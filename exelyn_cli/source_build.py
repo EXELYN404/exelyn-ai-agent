@@ -8,8 +8,45 @@ import subprocess
 import sys
 
 
+def _prebuilt_product_current(project_root: Path, product: str, out: Path) -> bool:
+    """A clean checkout of a commit that ships the compiled frontend already has this product.
+
+    The receipt also names the Node version and machine-specific paths, so it can read as stale on
+    another host even though the committed bytes are exactly what this tree compiled to.
+    """
+    marker = out / ("entry.js" if product == "tui" else "index.html")
+    if not marker.is_file():
+        return False
+    try:
+        relative = out.relative_to(project_root)
+    except ValueError:
+        return False
+    inputs = [
+        "ui-tui", "web", "apps/shared", "package.json", "pnpm-lock.yaml",
+        "pnpm-workspace.yaml", ".npmrc", "pm/lock.json", "scripts/build",
+        "scripts/generate-icons.mjs", "scripts/generate_icons.py", "assets",
+        "pyproject.toml", "uv.lock",
+    ]
+    try:
+        tracked = subprocess.run(
+            ["git", "-C", str(project_root), "ls-files", "--error-unmatch", str(relative)],
+            capture_output=True, check=False, timeout=30,
+        )
+        if tracked.returncode != 0:
+            return False
+        clean = subprocess.run(
+            ["git", "-C", str(project_root), "diff", "--quiet", "HEAD", "--", *inputs],
+            capture_output=True, check=False, timeout=30,
+        )
+    except (OSError, subprocess.SubprocessError):
+        return False
+    return clean.returncode == 0
+
+
 def source_product_current(project_root: Path, product: str, out: Path) -> bool:
     """Read the compiler's receipt without acquiring tools or dependencies."""
+    if _prebuilt_product_current(project_root, product, out):
+        return True
     from pm import env_for, installed_package
 
     installed = installed_package("node")

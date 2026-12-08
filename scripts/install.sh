@@ -106,6 +106,13 @@ case "$CHANNEL" in
     *) printf -- '--channel must be stable or main, not %s\n' "$CHANNEL" >&2; exit 2 ;;
 esac
 
+if [ -z "$INSTALL_DIR" ]; then
+    _install_script="${BASH_SOURCE[0]:-}"
+    if [ -n "$_install_script" ]; then
+        _install_root="$(cd "$(dirname "$_install_script")/.." 2>/dev/null && pwd -P)" || _install_root=""
+        [ -n "$_install_root" ] && [ -d "$_install_root/.git" ] && INSTALL_DIR="$_install_root"
+    fi
+fi
 INSTALL_DIR="${INSTALL_DIR:-$EXELYN_HOME/exelyn-agent}"
 export EXELYN_HOME
 
