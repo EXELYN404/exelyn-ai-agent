@@ -1,0 +1,5 @@
+name: exelyn-provider
+kind: model-provider
+version: 1.0.0
+description: EXELYN404 Portal
+author: EXELYN404

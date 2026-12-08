@@ -1,0 +1,181 @@
+#!/usr/bin/env bash
+# ============================================================================
+# venv-style activation of the Exelyn dev environment for an interactive shell.
+#
+#   source ./activate       (bash / zsh, repo root)
+#   source ./activate.fish  (fish)
+#   .\activate.ps1          (PowerShell)
+#
+# Applies the composed pm env (PATH + tool vars) to the CURRENT shell, with
+# save/restore: `deactivate` undoes exactly what activation changed.
+#
+# `exelyn` becomes a shell function for this checkout. It runs only while the
+# shell is inside this worktree and refuses outside it, so a sibling worktree
+# keeps its own command. A prompt prefix names the worktree.
+#
+# Scripts and other processes do not source this: they run under
+# `scripts/run-in-exelyn-env`. Both build on scripts/_activation.sh.
+#
+# Sync through setup before selecting the environment. PM owns freshness;
+# activation does not maintain a second dependency stamp. It trusts the
+# recorded tool digest instead of re-hashing every entry. `exelyn pm
+# install` and `exelyn update` keep that check.
+# ============================================================================
+_EXELYN_REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# Options: `--test-extras a,b` selects the test environment's runtime extras
+# (default: [all]); `--` ends options.
+# A bare `source ./activate` inherits the caller's positional parameters.
+# Ignore unrelated words so scripts with their own arguments can source it.
+_exelyn_test_env="--test-environment"
+_exelyn_expect_extras=""
+for _exelyn_arg in "$@"; do
+    if [ -n "$_exelyn_expect_extras" ]; then
+        _exelyn_test_env="--test-environment=$_exelyn_arg"
+        _exelyn_expect_extras=""
+        continue
+    fi
+    case "$_exelyn_arg" in
+        --) break ;;
+        --test-extras) _exelyn_expect_extras=1 ;;
+        --test-extras=*) _exelyn_test_env="--test-environment=${_exelyn_arg#--test-extras=}" ;;
+        *) : ;;
+    esac
+done
+if [ -n "$_exelyn_expect_extras" ]; then
+    printf '%s\n' 'activate: --test-extras needs a comma-separated list' >&2
+    unset _exelyn_arg _exelyn_test_env _exelyn_expect_extras
+    return 2 2>/dev/null || exit 2
+fi
+unset _exelyn_arg _exelyn_expect_extras
+
+# shellcheck source=scripts/_activation.sh
+. "$_EXELYN_REPO/scripts/_activation.sh"
+
+if ! exelyn_sync "$_EXELYN_REPO" "$_exelyn_test_env"; then
+    printf '%s\n' 'activate: setup failed; shell environment unchanged' >&2
+    unset _exelyn_test_env
+    return 1 2>/dev/null || exit 1
+fi
+unset _exelyn_test_env
+
+# Guard against double-sourcing: venv activate precedent (re-activating is a
+# no-op re-save; we keep it idempotent by deactivating first). Key on the
+# function, not the sentinel: child shells inherit __EXELYN_ACTIVATED from an
+# activated parent but never the function, and there is nothing to undo there.
+if [ "$(type -t deactivate 2>/dev/null)" = "function" ]; then
+    deactivate
+fi
+
+_exelyn_script="$(exelyn_compose_env "$_EXELYN_REPO" sh)" || {
+    echo "activate: could not compose the environment (see above)" >&2
+    unset _exelyn_script
+    return 1 2>/dev/null || exit 1
+}
+_exelyn_keys="$(printf '%s\n' "$_exelyn_script" | sed -n 's/^export \([A-Za-z_][A-Za-z0-9_]*\)=.*/\1/p' | tr '\n' ' ')"
+
+# --- snapshot what we are about to change (deactivate restores this) ---
+# __EXELYN_ACTIVATED is part of the composed env below (it carries the
+# installed-state path this environment was built from), so it is snapshotted
+# and exported with every other key — no separate assignment here.
+__EXELYN_SAVED_PATH="$PATH"
+for _exelyn_k in $_exelyn_keys; do
+    eval "__EXELYN_SAVED_$_exelyn_k=\"\${$_exelyn_k+set}\""
+    eval "__EXELYN_PRIOR_$_exelyn_k=\${$_exelyn_k-__EXELYN_UNSET__}"
+done
+exelyn_apply_env "$_exelyn_script"
+
+# This checkout, not whichever `exelyn` PATH finds. A function beats PATH, an
+# alias, and a hashed command, including the MSIX execution alias.
+__EXELYN_WORKTREE="$_EXELYN_REPO"
+# The branch names the worktree. A checkout cannot share a branch with another.
+__EXELYN_WORKTREE_NAME="$(git -C "$_EXELYN_REPO" rev-parse --abbrev-ref HEAD 2>/dev/null || :)"
+if [ -z "$__EXELYN_WORKTREE_NAME" ] || [ "$__EXELYN_WORKTREE_NAME" = HEAD ]; then
+    __EXELYN_WORKTREE_NAME="$(basename "$_EXELYN_REPO")"
+fi
+__EXELYN_SAVED_PS1="${PS1-__EXELYN_UNSET__}"
+__EXELYN_SAVED_PROMPT_COMMAND="${PROMPT_COMMAND-__EXELYN_UNSET__}"
+
+_exelyn_worktree_here() {
+    _exelyn_top="$(git rev-parse --show-toplevel 2>/dev/null)" || return 1
+    [ "$(cd "$_exelyn_top" && pwd -P)" = "$(cd "$__EXELYN_WORKTREE" && pwd -P)" ]
+}
+
+exelyn() {
+    _exelyn_worktree_here || {
+        printf '%s\n' "exelyn: $(pwd) is outside $__EXELYN_WORKTREE; refusing (the installed command is hidden while this checkout is active)" >&2
+        return 1
+    }
+    (
+        cd "$__EXELYN_WORKTREE" || exit 1
+        if [ -n "${PYTHON-}" ]; then
+            exec "$PYTHON" exelyn "$@"
+        elif [ -x .venv/Scripts/python.exe ]; then
+            exec .venv/Scripts/python.exe exelyn "$@"
+        elif [ -x .venv/bin/python ]; then
+            exec .venv/bin/python exelyn "$@"
+        elif [ -x venv/Scripts/python.exe ]; then
+            exec venv/Scripts/python.exe exelyn "$@"
+        elif [ -x venv/bin/python ]; then
+            exec venv/bin/python exelyn "$@"
+        else
+            exec python exelyn "$@"
+        fi
+    )
+}
+
+_exelyn_prompt() {
+    if [ "$__EXELYN_SAVED_PS1" = "__EXELYN_UNSET__" ]; then
+        _exelyn_base_ps1=""
+    else
+        _exelyn_base_ps1="$__EXELYN_SAVED_PS1"
+    fi
+    if _exelyn_worktree_here; then
+        PS1="($__EXELYN_WORKTREE_NAME) $_exelyn_base_ps1"
+    else
+        PS1="$_exelyn_base_ps1"
+    fi
+}
+
+if [ -n "${PROMPT_COMMAND-}" ]; then
+    PROMPT_COMMAND="_exelyn_prompt; ${PROMPT_COMMAND}"
+else
+    PROMPT_COMMAND=_exelyn_prompt
+fi
+_exelyn_prompt
+
+deactivate() {
+    export PATH="$__EXELYN_SAVED_PATH"
+    for _exelyn_k in $__EXELYN_KEY_LIST; do
+        eval "_exelyn_was=\"\$__EXELYN_SAVED_$_exelyn_k\""
+        eval "_exelyn_old=\"\$__EXELYN_PRIOR_$_exelyn_k\""
+        if [ "$_exelyn_was" != "set" ]; then
+            unset "$_exelyn_k"
+        else
+            export "$_exelyn_k=$_exelyn_old"
+        fi
+        unset "__EXELYN_SAVED_$_exelyn_k" "__EXELYN_PRIOR_$_exelyn_k"
+    done
+    if [ "$__EXELYN_SAVED_PS1" = "__EXELYN_UNSET__" ]; then
+        unset PS1
+    else
+        PS1="$__EXELYN_SAVED_PS1"
+    fi
+    if [ "$__EXELYN_SAVED_PROMPT_COMMAND" = "__EXELYN_UNSET__" ]; then
+        unset PROMPT_COMMAND
+    else
+        PROMPT_COMMAND="$__EXELYN_SAVED_PROMPT_COMMAND"
+    fi
+    unset __EXELYN_SAVED_PATH __EXELYN_KEY_LIST __EXELYN_ACTIVATED \
+          __EXELYN_WORKTREE __EXELYN_WORKTREE_NAME \
+          __EXELYN_SAVED_PS1 __EXELYN_SAVED_PROMPT_COMMAND
+    unset -f deactivate exelyn _exelyn_worktree_here _exelyn_prompt
+    unset _exelyn_k _exelyn_was _exelyn_old _exelyn_top
+}
+
+# remember the key list for deactivate (kept out of the loop vars above)
+__EXELYN_KEY_LIST="$_exelyn_keys"
+
+# The composition library is not part of the user's shell.
+unset -f exelyn_sync exelyn_bootstrap_python exelyn_compose_env exelyn_apply_env \
+         exelyn_activation_current exelyn_ensure_env
+unset _EXELYN_REPO _exelyn_script _exelyn_keys _exelyn_k _exelyn_top

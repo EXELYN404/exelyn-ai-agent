@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark" />
+  <title>EXELYN AGENT</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/app.css" />
+</head>
+<body>
+  <div id="app">
+    <aside id="sidebar" class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">E</div>
+        <div class="brand-text">
+          <span class="brand-name">EXELYN</span>
+          <span class="brand-sub">AGENT</span>
+        </div>
+        <button id="closeSidebar" class="icon-btn mobile-only" aria-label="Close menu">×</button>
+      </div>
+
+      <button id="newSession" class="btn primary block">
+        <span class="plus">+</span> New session
+      </button>
+
+      <nav class="nav" aria-label="Main">
+        <button class="nav-item active" data-view="chat"><span class="ni">◈</span> Chat</button>
+        <button class="nav-item" data-view="skills"><span class="ni">◇</span> Skills</button>
+        <button class="nav-item" data-view="cron"><span class="ni">◷</span> Automation</button>
+        <button class="nav-item" data-view="settings"><span class="ni">⚙</span> Settings</button>
+      </nav>
+
+      <div class="sidebar-section">
+        <div class="section-label">Sessions</div>
+        <div id="sessionList" class="session-list"></div>
+      </div>
+
+      <div class="sidebar-footer">
+        <span id="connDot" class="dot"></span>
+        <span id="connText">connecting</span>
+        <button id="toggleInspector" class="icon-btn" title="Toggle inspector" aria-label="Toggle inspector">▤</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button id="openSidebar" class="icon-btn mobile-only" aria-label="Open menu">☰</button>
+        <div class="crumbs">
+          <span class="app-name">EXELYN AGENT</span>
+          <span class="sep">/</span>
+          <span id="viewTitle">Chat</span>
+        </div>
+        <div class="top-meta">
+          <span id="modelChip" class="chip">no model</span>
+          <span id="cwdChip" class="chip muted" title="workspace"></span>
+        </div>
+      </header>
+
+      <section id="view-chat" class="view active">
+        <div id="messages" class="messages" aria-live="polite"></div>
+        <div class="composer">
+          <div class="composer-box">
+            <textarea id="prompt" rows="1" placeholder="Ask EXELYN to build, debug, or run…" spellcheck="false"></textarea>
+            <div class="composer-actions">
+              <div class="hints"><kbd>Enter</kbd> send · <kbd>Shift</kbd>+<kbd>Enter</kbd> newline</div>
+              <button id="send" class="btn primary">Send <span class="arrow">↵</span></button>
+            </div>
+          </div>
+          <div id="chatStatus" class="chat-status"></div>
+        </div>
+      </section>
+
+      <section id="view-skills" class="view">
+        <div class="page-head">
+          <div>
+            <h1>Skills</h1>
+            <p class="sub">Capabilities the agent can load on demand.</p>
+          </div>
+          <button id="refreshSkills" class="btn">Refresh</button>
+        </div>
+        <div id="skillsGrid" class="card-grid"></div>
+      </section>
+
+      <section id="view-cron" class="view">
+        <div class="page-head">
+          <div>
+            <h1>Automation</h1>
+            <p class="sub">Scheduled agent runs stored in your local cron store.</p>
+          </div>
+          <button id="refreshCron" class="btn">Refresh</button>
+        </div>
+        <form id="cronForm" class="panel-form">
+          <div class="field-row">
+            <label>Name<input id="cronName" placeholder="Nightly audit" /></label>
+            <label>Schedule<input id="cronSchedule" value="0 9 * * *" placeholder="0 9 * * *" /></label>
+          </div>
+          <label>Prompt<textarea id="cronPrompt" rows="3" placeholder="What should the agent do on each run?"></textarea></label>
+          <div class="form-actions">
+            <button class="btn primary" type="submit">Create job</button>
+            <span class="hint">Standard 5-field cron, local timezone.</span>
+          </div>
+        </form>
+        <div id="cronList" class="job-list"></div>
+      </section>
+
+      <section id="view-settings" class="view">
+        <div class="page-head">
+          <div>
+            <h1>Settings</h1>
+            <p class="sub">Credentials and model routing are written to <code id="settingsHome">~/.exelyn</code>.</p>
+          </div>
+        </div>
+        <form id="settingsForm" class="panel-form">
+          <div class="field-row">
+            <label>Provider
+              <select id="provider"></select>
+            </label>
+            <label>Model
+              <input id="model" list="modelOptions" placeholder="provider/model" autocomplete="off" />
+              <datalist id="modelOptions"></datalist>
+            </label>
+          </div>
+          <label>API key
+            <input id="apiKey" type="password" placeholder="sk-…" autocomplete="off" />
+            <span id="keyState" class="hint"></span>
+          </label>
+          <label>Base URL
+            <input id="baseUrl" placeholder="https://…/v1" autocomplete="off" />
+          </label>
+          <div class="form-actions">
+            <button class="btn primary" type="submit">Save settings</button>
+            <span id="settingsState" class="hint"></span>
+          </div>
+        </form>
+        <div class="info-grid">
+          <div class="info-card"><span class="info-label">Workspace</span><code id="infoCwd"></code></div>
+          <div class="info-card"><span class="info-label">Home</span><code id="infoHome"></code></div>
+          <div class="info-card"><span class="info-label">Version</span><code id="infoVersion"></code></div>
+        </div>
+      </section>
+    </main>
+
+    <aside id="inspector" class="inspector">
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-panel="files">Files</button>
+        <button class="tab" data-panel="terminal">Terminal</button>
+        <button class="tab" data-panel="logs">Logs</button>
+      </div>
+
+      <div id="panel-files" class="panel active">
+        <div class="panel-head">
+          <button id="filesUp" class="icon-btn" title="Up">↑</button>
+          <code id="filesPath">.</code>
+        </div>
+        <div id="filesList" class="file-list"></div>
+        <pre id="fileViewer" class="file-viewer" hidden></pre>
+      </div>
+
+      <div id="panel-terminal" class="panel">
+        <div class="panel-head"><code>bash</code><span class="hint">workspace</span></div>
+        <div id="termOut" class="term-out"></div>
+        <form id="termForm" class="term-form">
+          <span class="prompt-sym">$</span>
+          <input id="termInput" placeholder="ls -la" autocomplete="off" />
+          <button class="btn small" type="submit">Run</button>
+        </form>
+      </div>
+
+      <div id="panel-logs" class="panel">
+        <div class="panel-head"><code>events</code><button id="refreshLogs" class="icon-btn" title="Refresh">↻</button></div>
+        <div id="logList" class="log-list"></div>
+      </div>
+    </aside>
+  </div>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
