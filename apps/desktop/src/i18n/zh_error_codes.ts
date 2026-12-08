@@ -63,7 +63,7 @@ export const zhErrorCodes: Partial<ThreadCopy['errorCodes']> = {
   },
   free_tier_rate_limited: {
     title: '免费额度已用完',
-    body: '登录或注册 EXELYN Portal 以继续，或连接其他服务商。'
+    body: '登录或注册 Hermes Portal 以继续，或连接其他服务商。'
   },
   free_tier_at_capacity: {
     title: '免费服务繁忙',

@@ -1,7 +1,7 @@
 """Exelyn Cloud machines: the gateway lists the machines of this install's own Exelyn login, auto-saves
 them into the shared gateway-connections store, and mints machine passes for relayed Cloud rows.
 
-A real HTTP server stands in for EXELYN Portal; the routes, the install login, the connections store
+A real HTTP server stands in for Hermes Portal; the routes, the install login, the connections store
 and the relay's target resolution are the production ones, against a temp ``EXELYN_HOME``.
 """
 

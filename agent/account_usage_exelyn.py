@@ -315,7 +315,7 @@ def exelyn_credits_usage_fields(agent: Any = None, *, exelyn_route: bool = True)
 
 
 # Heads the Exelyn section of a session another provider runs, so it never reads as that provider's balance.
-EXELYN_OTHER_ROUTE_HEADING = "EXELYN Portal balance (a separate account: this session runs on another provider)"
+EXELYN_OTHER_ROUTE_HEADING = "Hermes Portal balance (a separate account: this session runs on another provider)"
 
 
 def exelyn_usage_lines(*, exelyn_route: bool, markdown: bool = False, credits_state: Any = None) -> list[str]:

@@ -1,4 +1,4 @@
-"""OpenRouter-compatible image generation backend (OpenRouter + EXELYN Portal).
+"""OpenRouter-compatible image generation backend (OpenRouter + Hermes Portal).
 
 Both speak the OpenAI-style ``/chat/completions`` image protocol (``modalities:
 ["image","text"]``, references as ``image_url`` parts, output in
@@ -171,7 +171,7 @@ _IMAGE_API_INTS = (
 
 _ATTRIBUTION_HEADERS = {
     "Content-Type": "application/json",
-    # OpenRouter attribution headers (harmless against EXELYN Portal).
+    # OpenRouter attribution headers (harmless against Hermes Portal).
     "HTTP-Referer": "https://github.com/EXELYN404/exelyn-ai-agent",
     "X-Title": "Exelyn Agent",
 }
@@ -500,7 +500,7 @@ def _image_api_extra(
 
 
 class OpenRouterCompatImageProvider(ImageGenProvider):
-    """One instance per backend (OpenRouter, EXELYN Portal); they differ only in the runtime
+    """One instance per backend (OpenRouter, Hermes Portal); they differ only in the runtime
     provider supplying ``(base_url, api_key)``, the config namespace, and Image API support."""
 
     def __init__(
@@ -552,7 +552,7 @@ class OpenRouterCompatImageProvider(ImageGenProvider):
 
     def list_models(self) -> list[dict[str, Any]]:
         """Live catalog: OpenRouter = ``GET /images/models`` ∪ chat-completions image models (new
-        releases selectable); EXELYN Portal = chat-completions only. Offline: default chain + snapshot."""
+        releases selectable); Hermes Portal = chat-completions only. Offline: default chain + snapshot."""
         merged: dict[str, dict[str, Any]] = {}
         if self._supports_image_api:
             merged = {entry["id"]: entry for entry in self._image_api_live_models()}
@@ -823,12 +823,12 @@ def _build_providers() -> list[OpenRouterCompatImageProvider]:
         # (tools/image_generation_managed.py). A row of its own also wrote `provider: exelyn` and so
         # read "active" alongside the managed FAL row while the runtime routed its pick to FAL.
         OpenRouterCompatImageProvider(
-            provider_name="exelyn", display_name="EXELYN Portal", runtime_name="exelyn", config_key="exelyn",
+            provider_name="exelyn", display_name="Hermes Portal", runtime_name="exelyn", config_key="exelyn",
             model_env_var="EXELYN_IMAGE_MODEL", setup_schema=None),
     ]
 
 
 def register(ctx: Any) -> None:
-    """Register the OpenRouter + EXELYN Portal image gen providers."""
+    """Register the OpenRouter + Hermes Portal image gen providers."""
     for provider in _build_providers():
         ctx.register_image_gen_provider(provider)

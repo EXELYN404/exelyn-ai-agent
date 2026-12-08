@@ -138,7 +138,7 @@ exelyn-agent/
 │   ├── main.py                   # Punto de entrada, análisis de argumentos, despacho de comandos
 │   ├── config.py                 # Gestión de configuración, migración, definiciones de variables de entorno
 │   ├── setup.py                  # Asistente de configuración interactivo
-│   ├── auth.py                   # Resolución de proveedor, OAuth, EXELYN Portal
+│   ├── auth.py                   # Resolución de proveedor, OAuth, Hermes Portal
 │   ├── models.py                 # Listas de selección de modelos de OpenRouter
 │   ├── banner.py                 # Banner de bienvenida, arte ASCII
 │   ├── commands.py               # Registro central de comandos de barra (CommandDef), autocompletado, ayudantes del gateway
@@ -190,7 +190,7 @@ exelyn-agent/
 |------|-----------|
 | `~/.exelyn/config.yaml` | Configuración (modelo, terminal, toolsets, compresión, etc.) |
 | `~/.exelyn/.env` | Claves API y secretos |
-| `~/.exelyn/auth.json` | Credenciales OAuth (EXELYN Portal) |
+| `~/.exelyn/auth.json` | Credenciales OAuth (Hermes Portal) |
 | `~/.exelyn/skills/` | Todas las habilidades activas (incluidas + instaladas desde hub + creadas por el agente) |
 | `~/.exelyn/memories/` | Memoria persistente (MEMORY.md, USER.md) |
 | `~/.exelyn/state.db` | Base de datos de sesiones SQLite |

@@ -47,7 +47,7 @@ class TestFastFails:
                     dr.cmd_dashboard_register(_ns())
         assert exc.value.code == 1
         out = capsys.readouterr().out
-        assert "not logged into EXELYN Portal" in out
+        assert "not logged into Hermes Portal" in out
         assert "exelyn setup" in out
 
     def test_managed_install_refuses(self, capsys):

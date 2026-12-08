@@ -1,4 +1,4 @@
-"""Tests for agent.portal_tags — EXELYN Portal request tag contract."""
+"""Tests for agent.portal_tags — Hermes Portal request tag contract."""
 
 from __future__ import annotations
 
@@ -8,7 +8,7 @@ from __future__ import annotations
 
 
 def test_exelyn_portal_tags_contains_product_and_client():
-    """Every EXELYN Portal request gets BOTH the product tag and the base-version tag."""
+    """Every Hermes Portal request gets BOTH the product tag and the base-version tag."""
     from agent.portal_tags import exelyn_portal_tags
     from exelyn_cli.version_info import get_version_info
 

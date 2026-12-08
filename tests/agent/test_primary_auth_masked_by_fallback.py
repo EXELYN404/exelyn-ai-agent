@@ -150,7 +150,7 @@ def _quota_exhausted():
 def _out_of_credits():
     from exelyn_cli.auth import AuthError
 
-    return AuthError("Your EXELYN Portal account has no usable credits.", provider="exelyn", code="no_usable_credits")
+    return AuthError("Your Hermes Portal account has no usable credits.", provider="exelyn", code="no_usable_credits")
 
 
 def _config_error(code):

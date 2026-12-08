@@ -40,7 +40,7 @@ const provider = {
   docs_url: "https://example.com/exelyn",
   flow: "device_code" as const,
   id: "exelyn",
-  name: "EXELYN Portal",
+  name: "Hermes Portal",
   status: { logged_in: false },
 };
 

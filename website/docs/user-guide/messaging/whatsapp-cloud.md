@@ -376,7 +376,7 @@ exelyn config set stt.provider exelyn
 exelyn gateway restart
 ```
 
-This uses your EXELYN Portal access token instead of needing a separate OpenAI key. (Older docs suggested `stt.use_gateway true` — that flag is legacy; the provider selection alone controls routing now.)
+This uses your Hermes Portal access token instead of needing a separate OpenAI key. (Older docs suggested `stt.use_gateway true` — that flag is legacy; the provider selection alone controls routing now.)
 
 ---
 

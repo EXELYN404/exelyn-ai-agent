@@ -1,4 +1,4 @@
-"""Tests for agent/exelyn_rate_guard.py — cross-session EXELYN Portal rate limit guard."""
+"""Tests for agent/exelyn_rate_guard.py — cross-session Hermes Portal rate limit guard."""
 
 import json
 import os
@@ -179,7 +179,7 @@ class TestAuxiliaryClientIntegration:
 class TestIsGenuineExelynRateLimit:
     """Tell a real account-level 429 apart from an upstream-capacity 429.
 
-    EXELYN Portal multiplexes upstreams (DeepSeek, Kimi, MiMo, Exelyn).
+    Hermes Portal multiplexes upstreams (DeepSeek, Kimi, MiMo, Exelyn).
     A 429 from an upstream out of capacity should NOT trip the
     cross-session breaker; a real user-quota 429 should.
     """
@@ -215,7 +215,7 @@ class TestIsGenuineExelynRateLimit:
         record_exelyn_rate_limit(headers=headers)
         assert exelyn_rate_limit_remaining() > 0
         verdict, _buffered, statuses = TestWelcomeRouteCopy._drive_guard(
-            "https://welcome-api.exelyn.ai/v1", monkeypatch
+            "https://welcome-api.nousresearch.com/v1", monkeypatch
         )
         assert verdict.action == "return"
         assert "/login" in statuses[0]
@@ -299,7 +299,7 @@ class TestWelcomeRouteCopy:
         from exelyn_cli import anon_auth
 
         verdict, buffered, statuses = self._drive_guard(
-            "https://welcome-api.exelyn.ai/v1", monkeypatch
+            "https://welcome-api.nousresearch.com/v1", monkeypatch
         )
 
         expected = anon_auth.free_tier_rate_limit_chat()

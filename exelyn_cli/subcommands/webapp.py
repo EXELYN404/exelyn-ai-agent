@@ -54,11 +54,11 @@ def build_webapp_parser(
 
     register_parser = webapp_subparsers.add_parser(
         "register",
-        help="Register the gateway Webapp with EXELYN Portal for OAuth sign-in",
+        help="Register the gateway Webapp with Hermes Portal for OAuth sign-in",
         description=(
-            "Register a EXELYN Portal OAuth client for the gateway-served Webapp and save its "
+            "Register a Hermes Portal OAuth client for the gateway-served Webapp and save its "
             "registration under the gateway home (webapp/sign-in-registration.json). Never overwrites "
-            "EXELYN_DASHBOARD_OAUTH_CLIENT_ID in .env. Requires being logged into EXELYN Portal "
+            "EXELYN_DASHBOARD_OAUTH_CLIENT_ID in .env. Requires being logged into Hermes Portal "
             "(exelyn setup or exelyn auth add exelyn)."
         ),
     )
@@ -93,7 +93,7 @@ def build_webapp_parser(
         dest="portal_url",
         default=None,
         metavar="URL",
-        help="Override the EXELYN Portal base URL (default: the portal you logged into or EXELYN_DASHBOARD_PORTAL_URL)",
+        help="Override the Hermes Portal base URL (default: the portal you logged into or EXELYN_DASHBOARD_PORTAL_URL)",
     )
     register_parser.set_defaults(func=cmd_webapp_register or _cmd_webapp_register)
 

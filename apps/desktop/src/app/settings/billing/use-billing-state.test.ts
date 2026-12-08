@@ -292,10 +292,10 @@ describe('deriveBillingView', () => {
     expect(view.summary).toContainEqual({ id: 'plan', label: 'Plan', value: 'Ultra · $200/mo' })
     expect(view.notice).toBeUndefined()
     expect(view.topupRow).toMatchObject({
-      action: { label: 'Buy credits', url: 'https://exelyn404.github.io/exelyn-ai-agent/billing' }
+      action: { label: 'Buy credits', url: 'https://portal.nousresearch.com/billing' }
     })
     expect(view.refillRow).toMatchObject({
-      action: { label: 'Manage', url: 'https://exelyn404.github.io/exelyn-ai-agent/billing' },
+      action: { label: 'Manage', url: 'https://portal.nousresearch.com/billing' },
       pill: { label: 'Enabled', tone: 'primary' }
     })
     expect(view.usageRows.map(row => row.id)).toEqual(['subscription_credits', 'topup_credits', 'monthly_cap'])
@@ -306,13 +306,13 @@ describe('deriveBillingView', () => {
 
     expect(view.status).toBe('normal')
     expect(view.paymentRow).toMatchObject({
-      action: { label: 'Manage', url: 'https://exelyn404.github.io/exelyn-ai-agent/billing' },
+      action: { label: 'Manage', url: 'https://portal.nousresearch.com/billing' },
       value: 'Visa •••• 4242 - subscription card'
     })
     expect(view.topupRow).toMatchObject({
-      action: { label: 'Buy credits', url: 'https://exelyn404.github.io/exelyn-ai-agent/billing' }
+      action: { label: 'Buy credits', url: 'https://portal.nousresearch.com/billing' }
     })
-    expect(view.plan?.link?.url).toBe('https://exelyn404.github.io/exelyn-ai-agent/manage-subscription?org_id=org_123')
+    expect(view.plan?.link?.url).toBe('https://portal.nousresearch.com/manage-subscription?org_id=org_123')
     expect(view.usageRows.find(row => row.id === 'subscription_credits')).toMatchObject({
       bar: { value: 0.4 },
       value: '$40 of $100 left'
@@ -332,7 +332,7 @@ describe('deriveBillingView', () => {
     )
 
     expect(view.refillRow).toMatchObject({
-      action: { label: 'Manage', url: 'https://exelyn404.github.io/exelyn-ai-agent/billing' },
+      action: { label: 'Manage', url: 'https://portal.nousresearch.com/billing' },
       pill: { label: 'Enabled', tone: 'primary' }
     })
   })
@@ -343,15 +343,15 @@ describe('deriveBillingView', () => {
 
     expect(view.notice).toBeUndefined()
     expect(view.topupRow).toMatchObject({
-      action: { label: 'Buy credits', url: 'https://exelyn404.github.io/exelyn-ai-agent/billing' },
+      action: { label: 'Buy credits', url: 'https://portal.nousresearch.com/billing' },
       description: 'A single charge on your card, added to your balance today.'
     })
     expect(view.paymentRow).toMatchObject({
-      action: { label: 'Manage payment method', url: 'https://exelyn404.github.io/exelyn-ai-agent/billing' }
+      action: { label: 'Manage payment method', url: 'https://portal.nousresearch.com/billing' }
     })
     expect(view.paymentRow?.value).toBeUndefined()
     expect(view.refillRow).toMatchObject({
-      action: { label: 'Manage', url: 'https://exelyn404.github.io/exelyn-ai-agent/billing' }
+      action: { label: 'Manage', url: 'https://portal.nousresearch.com/billing' }
     })
   })
 
@@ -369,7 +369,7 @@ describe('deriveBillingView', () => {
     expect(view.paymentRow?.value).toBe('Link · ada@example.com')
     expect(view.paymentRow?.action).toEqual({
       label: 'Manage',
-      url: 'https://exelyn404.github.io/exelyn-ai-agent/billing'
+      url: 'https://portal.nousresearch.com/billing'
     })
   })
 
@@ -380,9 +380,9 @@ describe('deriveBillingView', () => {
     )
 
     expect(view.notice).toBeUndefined()
-    expect(view.topupRow?.action?.url).toBe('https://exelyn404.github.io/exelyn-ai-agent/billing')
-    expect(view.paymentRow?.action?.url).toBe('https://exelyn404.github.io/exelyn-ai-agent/billing')
-    expect(view.refillRow?.action?.url).toBe('https://exelyn404.github.io/exelyn-ai-agent/billing')
+    expect(view.topupRow?.action?.url).toBe('https://portal.nousresearch.com/billing')
+    expect(view.paymentRow?.action?.url).toBe('https://portal.nousresearch.com/billing')
+    expect(view.refillRow?.action?.url).toBe('https://portal.nousresearch.com/billing')
   })
 
   it('derives a calm logged-out card with no account or usage rows', () => {
@@ -462,7 +462,7 @@ describe('deriveBillingView', () => {
     // The caption promises the portal is still reachable — so the link must exist.
     expect(view.plan?.link).toMatchObject({
       label: 'Adjust plan ↗',
-      url: 'https://exelyn404.github.io/exelyn-ai-agent/manage-subscription'
+      url: 'https://portal.nousresearch.com/manage-subscription'
     })
   })
 
@@ -555,7 +555,7 @@ describe('derivePlanCard (current-plan card)', () => {
     expect(view.plan?.action).toBeUndefined()
     expect(view.plan?.link).toMatchObject({
       label: 'Adjust plan ↗',
-      url: 'https://exelyn404.github.io/exelyn-ai-agent/manage-subscription?org_id=sid-5'
+      url: 'https://portal.nousresearch.com/manage-subscription?org_id=sid-5'
     })
   })
 
@@ -568,7 +568,7 @@ describe('derivePlanCard (current-plan card)', () => {
     expect(view.plan?.action).toBeUndefined()
     expect(view.plan?.link).toMatchObject({
       label: 'Adjust plan ↗',
-      url: 'https://exelyn404.github.io/exelyn-ai-agent/manage-subscription?org_id=sid-5'
+      url: 'https://portal.nousresearch.com/manage-subscription?org_id=sid-5'
     })
   })
 
@@ -745,7 +745,7 @@ describe('derivePlanTiers (plans grid)', () => {
     expect('action' in byName.Plus).toBe(false)
     expect(byName.Super).toMatchObject({
       action: {
-        url: 'https://exelyn404.github.io/exelyn-ai-agent/manage-subscription?org_id=org_personal_plus&plan=cltier222super222personal'
+        url: 'https://portal.nousresearch.com/manage-subscription?org_id=org_personal_plus&plan=cltier222super222personal'
       },
       creditsDisplay: '$110 credits/mo',
       state: 'upgrade'
@@ -779,7 +779,7 @@ describe('derivePlanTiers (plans grid)', () => {
     expect(view.tiers.some(tier => tier.state === 'downgrade')).toBe(false)
     expect(byName.Plus).toMatchObject({
       action: {
-        url: 'https://exelyn404.github.io/exelyn-ai-agent/manage-subscription?org_id=org_personal_free&plan=cltier111plus1111personal'
+        url: 'https://portal.nousresearch.com/manage-subscription?org_id=org_personal_free&plan=cltier111plus1111personal'
       }
     })
   })
@@ -947,26 +947,26 @@ describe('buildManageSubscriptionUrl', () => {
     expect(
       buildManageSubscriptionUrl({
         org_id: 'org_123',
-        portal_url: 'https://exelyn404.github.io/exelyn-ai-agent/billing'
+        portal_url: 'https://portal.nousresearch.com/billing'
       })
-    ).toBe('https://exelyn404.github.io/exelyn-ai-agent/manage-subscription?org_id=org_123')
+    ).toBe('https://portal.nousresearch.com/manage-subscription?org_id=org_123')
   })
 
   it('appends plan=<tierId> when a tier is chosen', () => {
     expect(
       buildManageSubscriptionUrl(
-        { org_id: 'org_123', portal_url: 'https://exelyn404.github.io/exelyn-ai-agent/billing' },
+        { org_id: 'org_123', portal_url: 'https://portal.nousresearch.com/billing' },
         null,
         'tier_abc'
       )
-    ).toBe('https://exelyn404.github.io/exelyn-ai-agent/manage-subscription?org_id=org_123&plan=tier_abc')
+    ).toBe('https://portal.nousresearch.com/manage-subscription?org_id=org_123&plan=tier_abc')
   })
 
   it('applies org_id + plan to the hard-coded portal fallback when no portal_url resolves', () => {
     // Regression: the fallback must be the last-resort ORIGIN, not a bare return that
     // silently drops org_id/plan.
     expect(buildManageSubscriptionUrl({ org_id: 'org_z', portal_url: null }, null, 'tier_q')).toBe(
-      'https://exelyn404.github.io/exelyn-ai-agent/manage-subscription?org_id=org_z&plan=tier_q'
+      'https://portal.nousresearch.com/manage-subscription?org_id=org_z&plan=tier_q'
     )
   })
 })

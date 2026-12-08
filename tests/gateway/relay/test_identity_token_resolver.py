@@ -10,7 +10,7 @@ Three modes:
   1b. Ambient token endpoint when token_url is configured WITHOUT client
      credentials: plain GET, body is the token (raw JWT or JSON envelope).
      The metadata-server pattern (e.g. Domino's $DOMINO_API_PROXY/access-token).
-  2. EXELYN Portal (resolve_exelyn_access_token) otherwise — the default.
+  2. Hermes Portal (resolve_exelyn_access_token) otherwise — the default.
 
 The HTTP calls and the Exelyn resolver are monkeypatched; these prove the mode
 SELECTION, the request shapes, and the fail-closed paths.

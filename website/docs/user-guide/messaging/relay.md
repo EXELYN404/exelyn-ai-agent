@@ -59,10 +59,10 @@ exelyn gateway enroll \
 
 What it does:
 
-1. Resolves a fresh EXELYN Portal access token from your existing login
+1. Resolves a fresh Hermes Portal access token from your existing login
    (`~/.exelyn/auth.json`) — this proves which Exelyn org (tenant) you own. If
    `gateway.idp.token_url` is configured, your own IdP is used instead (the
-   air-gapped / self-hosted-IdP path, no EXELYN Portal involved): with
+   air-gapped / self-hosted-IdP path, no Hermes Portal involved): with
    `client_id`/`client_secret` configured it performs a generic OAuth2
    client-credentials grant; with neither configured the URL is treated as an
    ambient token endpoint (plain GET whose response body is the token — the
@@ -130,7 +130,7 @@ Restart the gateway after changing it; an open relay socket is not torn down.
 | `GATEWAY_RELAY_WAKE_URL` / `gateway.relay_wake_url` | env / `config.yaml` | Optional wake-poke target for idle/suspended gateways. |
 | `GATEWAY_RELAY_PLATFORMS` | env | Comma-separated list of platforms this gateway fronts over one connection (e.g. `discord,telegram`). Usually stamped by the deployment/orchestrator. |
 | `GATEWAY_RELAY_BOT_IDS` | env | JSON map of per-platform bot identities, e.g. `{"discord": {"botId": "…"}}`. Paired with `GATEWAY_RELAY_PLATFORMS`. |
-| `gateway.idp.token_url` | `config.yaml` | When set, enrollment/provisioning authenticates against your own IdP instead of EXELYN Portal: OAuth2 client-credentials when `gateway.idp.client_id`/`client_secret` are also set; otherwise an ambient token endpoint (plain GET returning the token, raw or `{"access_token": …}`). |
+| `gateway.idp.token_url` | `config.yaml` | When set, enrollment/provisioning authenticates against your own IdP instead of Hermes Portal: OAuth2 client-credentials when `gateway.idp.client_id`/`client_secret` are also set; otherwise an ambient token endpoint (plain GET returning the token, raw or `{"access_token": …}`). |
 
 ## Supported capabilities
 

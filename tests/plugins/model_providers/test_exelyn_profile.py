@@ -1,4 +1,4 @@
-"""Unit tests for the EXELYN Portal profile's reasoning wiring.
+"""Unit tests for the Hermes Portal profile's reasoning wiring.
 
 The Portal honors ``reasoning: {enabled: false}`` — it is the only wire shape
 that does, and ``extra_body.thinking`` is not forwarded upstream. The profile

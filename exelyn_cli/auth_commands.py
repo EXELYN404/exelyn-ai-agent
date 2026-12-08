@@ -839,7 +839,7 @@ def auth_status_command(args) -> None:
     # is the refused refresh that takes the instance down (#135518).
     if status.get("grant_expiring"):
         approved = status.get("grant_obtained_at")
-        origin = f"device-code grant, approved {approved}" if approved else "reported by EXELYN Portal"
+        origin = f"device-code grant, approved {approved}" if approved else "reported by Hermes Portal"
         print(f"  grant expires: {status.get('grant_expires_at')} ({origin}) — "
               f"re-login soon with `exelyn auth add {provider} --type oauth`")
 

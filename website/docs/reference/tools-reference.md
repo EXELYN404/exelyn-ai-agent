@@ -55,7 +55,7 @@ One tool for both kinds of external app. A target is a managed connector (`"gmai
 
 The deadline for one call is five minutes, fixed by the backend when the call starts;
 reopening the chat or restarting the desktop never extends it. The tool is present only when the
-EXELYN Portal has enabled connectors for the signed-in account (the `managed_tools` claim on its
+Hermes Portal has enabled connectors for the signed-in account (the `managed_tools` claim on its
 token). Other sessions do not see it.
 
 ## `code_execution` toolset

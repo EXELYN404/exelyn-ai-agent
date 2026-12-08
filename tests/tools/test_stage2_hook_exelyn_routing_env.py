@@ -21,7 +21,7 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 STAGE2_HOOK = REPO_ROOT / "docker" / "stage2-hook.sh"
 
 PORTAL = "https://portal.staging-exelyn.ai"
-INFERENCE = "https://stg-api.exelyn.ai/v1"
+INFERENCE = "https://stg-inference-api.nousresearch.com/v1"
 NAMES = ("EXELYN_PORTAL_BASE_URL", "EXELYN_PORTAL_BASE_URL", "EXELYN_INFERENCE_BASE_URL")
 
 

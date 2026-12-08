@@ -247,7 +247,7 @@ def test_resolve_exelyn_runtime_credentials_invoke_jwt_is_idempotent(
         "providers": {
             "exelyn": {
                 "portal_base_url": "https://exelyn404.github.io/exelyn-ai-agent",
-                "inference_base_url": "https://api.exelyn.ai/v1",
+                "inference_base_url": "https://inference-api.nousresearch.com/v1",
                 "client_id": "exelyn-cli",
                 "token_type": "Bearer",
                 "scope": auth_mod.DEFAULT_EXELYN_SCOPE,
@@ -450,7 +450,7 @@ def test_get_exelyn_auth_status_empty_returns_not_logged_in(tmp_path, monkeypatc
 
 
 class TestLoginExelynSkipKeepsCurrent:
-    """When a user runs `exelyn model` → EXELYN Portal → Skip (keep current) after
+    """When a user runs `exelyn model` → Hermes Portal → Skip (keep current) after
     a successful OAuth login, the prior provider and model MUST be preserved.
 
     Regression: previously, _update_config_for_provider was called
@@ -492,7 +492,7 @@ class TestLoginExelynSkipKeepsCurrent:
         fake_auth_state = {
             "access_token": "fake-exelyn-token",
             "agent_key": "fake-agent-key",
-            "inference_base_url": "https://api.exelyn.ai",
+            "inference_base_url": "https://inference-api.nousresearch.com",
             "portal_base_url": "https://exelyn404.github.io/exelyn-ai-agent",
             "refresh_token": "fake-refresh",
             "token_expires_at": 9999999999,
@@ -692,7 +692,7 @@ def test_persist_exelyn_credentials_idempotent_no_duplicate_pool_entries(tmp_pat
 def test_refresh_token_reuse_detection_surfaces_actionable_message():
     """Regression for #15099.
 
-    When the EXELYN Portal server returns ``invalid_grant`` with
+    When the Hermes Portal server returns ``invalid_grant`` with
     ``error_description`` containing "reuse detected", Exelyn must surface an
     actionable message explaining that an external process consumed the
     refresh token.  The default opaque "Refresh token reuse detected; please
@@ -1058,7 +1058,7 @@ class TestStalePortalBaseUrlMigration:
             "active_provider": "exelyn",
             "providers": {
                 "exelyn": {
-                    "portal_base_url": "https://api.exelyn.ai",
+                    "portal_base_url": "https://inference-api.nousresearch.com",
                     "access_token": "test-token",
                     "refresh_token": "test-refresh",
                 }
@@ -1182,14 +1182,14 @@ def test_device_login_refuses_non_https_portal_inference_url(monkeypatch):
     from exelyn_cli.auth import PROVIDER_REGISTRY
 
     state = _run_device_login_with_portal_inference_url(
-        monkeypatch, "http://api.exelyn.ai/v1")
+        monkeypatch, "http://inference-api.nousresearch.com/v1")
     assert state["inference_base_url"] == PROVIDER_REGISTRY["exelyn"].inference_base_url.rstrip("/")
 
 
 def test_device_login_keeps_allowlisted_portal_inference_url(monkeypatch):
     state = _run_device_login_with_portal_inference_url(
-        monkeypatch, "https://api.exelyn.ai/v2/")
-    assert state["inference_base_url"] == "https://api.exelyn.ai/v2"
+        monkeypatch, "https://inference-api.nousresearch.com/v2/")
+    assert state["inference_base_url"] == "https://inference-api.nousresearch.com/v2"
 
 
 # =============================================================================

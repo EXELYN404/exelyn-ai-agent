@@ -19,7 +19,7 @@ def _data_policy_denied(model: str) -> openai.PermissionDeniedError:
         "code": "data_policy_denied", "type": "data_policy_denied", "requirement": ["no_training"],
         "sources": ["request"], "suggested_action": "switch_model",
     }}
-    request = httpx.Request("POST", "https://api.exelyn.ai/v1/chat/completions")
+    request = httpx.Request("POST", "https://inference-api.nousresearch.com/v1/chat/completions")
     return openai.PermissionDeniedError(f"Error code: 403 - {body}", response=httpx.Response(403, request=request,
                                         json=body), body=body)
 

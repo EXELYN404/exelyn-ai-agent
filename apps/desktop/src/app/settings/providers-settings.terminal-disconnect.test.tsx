@@ -102,14 +102,14 @@ describe('connected external provider row', () => {
           docs_url: '',
           flow: 'device_code',
           id: 'exelyn',
-          name: 'EXELYN Portal',
+          name: 'Hermes Portal',
           status: { logged_in: true }
         }
       ]
     })
 
     await renderAccounts()
-    fireEvent.click(await screen.findByRole('button', { name: 'Remove EXELYN Portal' }))
+    fireEvent.click(await screen.findByRole('button', { name: 'Remove Hermes Portal' }))
     fireEvent.click(await screen.findByRole('button', { name: 'Disconnect' }))
 
     await waitFor(() => expect(disconnectOAuthProvider).toHaveBeenCalled())

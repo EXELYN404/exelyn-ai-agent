@@ -1,4 +1,4 @@
-"""ExelynDashboardAuthProvider — EXELYN Portal OAuth (authorization-code + PKCE).
+"""ExelynDashboardAuthProvider — Hermes Portal OAuth (authorization-code + PKCE).
 
 Implements ``exelyn-account-service/docs/agent-dashboard-oauth-contract.md``; registers only
 when a client_id (``dashboard.oauth.client_id`` / ``EXELYN_DASHBOARD_OAUTH_CLIENT_ID``, shape
@@ -50,7 +50,7 @@ LAST_SKIP_REASON: str = ""  # cleared on every register() so restarts don't leak
 
 
 class ExelynDashboardAuthProvider(JwtOAuthProvider):
-    """EXELYN Portal OAuth via authorization-code + PKCE (S256)."""
+    """Hermes Portal OAuth via authorization-code + PKCE (S256)."""
 
     name = "exelyn"
     display_name = "EXELYN404"
@@ -177,7 +177,7 @@ class ExelynDashboardAuthProvider(JwtOAuthProvider):
         contract_version = claims.get("oauth_contract_version")
         if contract_version is None:
             logger.warning(
-                "EXELYN Portal token missing oauth_contract_version claim (contract says it should be %d); proceeding anyway.",
+                "Hermes Portal token missing oauth_contract_version claim (contract says it should be %d); proceeding anyway.",
                 _EXPECTED_CONTRACT_VERSION)
         elif contract_version != _EXPECTED_CONTRACT_VERSION:
             raise ProviderError(
@@ -214,14 +214,14 @@ def _settings() -> dict:
     if not client_id:
         raise SkipRegistration(
             "EXELYN_DASHBOARD_OAUTH_CLIENT_ID is not set (and dashboard.oauth.client_id "
-            "in config.yaml is empty). Run `exelyn webapp register` to register a EXELYN Portal "
+            "in config.yaml is empty). Run `exelyn webapp register` to register a Hermes Portal "
             "OAuth client for the Webapp, or set an 'agent:{instance_id}' client id via "
             "EXELYN_DASHBOARD_OAUTH_CLIENT_ID or dashboard.oauth.client_id in config.yaml.")
     if not client_id.startswith("agent:"):
         raise SkipRegistration(
             f"EXELYN_DASHBOARD_OAUTH_CLIENT_ID={client_id!r} doesn't match the contract "
             "shape 'agent:{instance_id}'. Run `exelyn webapp register` or set a valid "
-            "client id from the EXELYN Portal.",
+            "client id from the Hermes Portal.",
             level="warning")
     return {"client_id": client_id, "portal_url": portal_url,
             # Clock-skew tolerance for access-token exp/nbf/iat (config.yaml only; default 60s, 0 = strict).

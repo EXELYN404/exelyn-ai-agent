@@ -110,7 +110,7 @@ def failed_turn_notice(turn_messages: Any) -> str:
 
 
 def provider_label_for(provider: Any) -> str:
-    """Human-friendly provider name for chat copy (``"OpenRouter"``, ``"EXELYN Portal"``…)."""
+    """Human-friendly provider name for chat copy (``"OpenRouter"``, ``"Hermes Portal"``…)."""
     from exelyn_cli.models import provider_label
 
     return provider_label(str(provider or ""))

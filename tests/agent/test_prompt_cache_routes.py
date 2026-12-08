@@ -14,7 +14,7 @@ import pytest
 import agent.prompt_cache_routes as routes
 from agent.prompt_cache_lifecycle import learned_window
 
-_EXELYN = "https://api.exelyn.ai/v1"
+_EXELYN = "https://inference-api.nousresearch.com/v1"
 _T0 = 1_000_000.0
 
 

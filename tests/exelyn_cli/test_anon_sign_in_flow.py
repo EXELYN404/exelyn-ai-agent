@@ -391,7 +391,7 @@ def test_the_scope_is_entered_for_the_precondition_and_the_persist_but_never_aro
 
 @pytest.mark.parametrize("portal_url", [
     "https://attacker.example.com/v1",
-    "http://api.exelyn.ai/v1",
+    "http://inference-api.nousresearch.com/v1",
 ])
 def test_a_refused_portal_inference_url_is_not_stored(portal, free_account, monkeypatch, portal_url):
     # The URL receives the account bearer: off-allowlist / non-https falls back to the registry default.
@@ -413,12 +413,12 @@ def test_a_refused_portal_inference_url_is_not_stored(portal, free_account, monk
 def test_an_allowlisted_portal_inference_url_is_stored(portal, free_account, monkeypatch):
     monkeypatch.delenv("EXELYN_INFERENCE_BASE_URL", raising=False)
     _seed_free_tier()
-    portal.token_inference_url = "https://api.exelyn.ai:8443/v2"
+    portal.token_inference_url = "https://inference-api.nousresearch.com:8443/v2"
 
     assert _drain()[-1].kind == "completed"
 
     assert _load_auth_store()["providers"]["exelyn"]["inference_base_url"] == (
-        "https://api.exelyn.ai:8443/v2")
+        "https://inference-api.nousresearch.com:8443/v2")
 
 
 def test_the_inference_url_override_is_read_inside_the_profile_scope(portal, free_account, monkeypatch):

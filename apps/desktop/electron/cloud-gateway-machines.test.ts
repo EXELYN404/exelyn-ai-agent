@@ -365,7 +365,7 @@ test('the roster defers when the gateway listing is errored or stale after a fai
 
   // Gateway reports a failed portal re-list while keeping the previous awake machines.
   h.listing.state = 'error'
-  h.listing.error = 'EXELYN Portal answered 502.'
+  h.listing.error = 'Hermes Portal answered 502.'
   h.clock.ms += 60_000
   await expect(h.machines.shouldDeferRoster(row)).resolves.toBe(true)
   await expect(h.machines.confirmedMachineId(URL_A)).resolves.toBe('m1')

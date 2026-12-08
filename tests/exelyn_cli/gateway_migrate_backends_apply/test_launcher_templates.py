@@ -140,7 +140,7 @@ def test_an_unknown_environment_refuses_only_a_value_that_depends_on_one(home, c
     ("EXELYN_DASHBOARD_FILES_ROOT", False),  # not read by any sign-in provider
     ("EXELYN_DASHBOARD_BASIC_AUTH_SECRET", True),  # basic: the session-signing key
     ("EXELYN_DASHBOARD_OIDC_CLIENT_SECRET", True),  # self-hosted OIDC
-    ("EXELYN_DASHBOARD_OAUTH_CLIENT_ID", True),  # EXELYN Portal
+    ("EXELYN_DASHBOARD_OAUTH_CLIENT_ID", True),  # Hermes Portal
 ])
 def test_only_a_template_in_a_sign_in_setting_is_refused(home, capsys, key, refused):
     _dotenv(home, f"{key}=${{SOMEVAR}}\n")

@@ -32,7 +32,7 @@ All of this is available to Exelyn itself through the `cronjob_manage` tool, so 
 
 Whichever provider a job resolves to, its provider-specific request settings (e.g. `request_overrides` such as `extra_body`/`extra_headers` for custom providers) carry into the scheduled run just like an interactive session.
 
-`exelyn setup --portal` is the lowest-friction option for unattended runs since OAuth refresh is automatic. See [EXELYN Portal](../../integrations/exelyn-portal.md).
+`exelyn setup --portal` is the lowest-friction option for unattended runs since OAuth refresh is automatic. See [Hermes Portal](../../integrations/exelyn-portal.md).
 :::
 
 :::tip

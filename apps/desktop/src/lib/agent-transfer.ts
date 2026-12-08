@@ -1,7 +1,7 @@
 /**
  * Transfer this agent into a Exelyn Cloud agent: `exelyn backup` on the source, stream the archive
  * chunk by chunk to the cloud agent, which restores it with `exelyn import --keep-host` (it keeps
- * its own EXELYN Portal sign-in, model and provider, Exelyn Cloud tools and scheduler).
+ * its own Hermes Portal sign-in, model and provider, Exelyn Cloud tools and scheduler).
  * Pure async over an injected `request`, so it is tested without Electron. Never opens a dialog.
  */
 

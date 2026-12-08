@@ -6,7 +6,7 @@
     python3 run.py --report
     python3 run.py --schema <tree> <on|off>      # the delegate_task definition a tree builds, as OpenAI tool JSON
 
-Inference: DG_INFERENCE_URL + DG_INFERENCE_KEY, or (default) the EXELYN Portal agent key read fresh from
+Inference: DG_INFERENCE_URL + DG_INFERENCE_KEY, or (default) the Hermes Portal agent key read fresh from
 $EXELYN_HOME/auth.json for every cell. Read-only: the harness never refreshes or copies the OAuth grant.
 Resume-safe per (model, task, arm, rep). A cell that errors or times out scores 0 and stays in the denominator; a
 cell with no model turn (worker exit 3) is infra and is rerun, never scored.

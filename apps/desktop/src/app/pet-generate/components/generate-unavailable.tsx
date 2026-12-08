@@ -30,7 +30,7 @@ export function GenerateUnavailable({ onSetup }: GenerateUnavailableProps) {
       <p className="flex flex-wrap items-center justify-center gap-x-1.5 text-[0.6875rem] text-(--ui-text-tertiary)">
         <span>Grab a key from</span>
         <ExternalLink href="https://exelyn404.github.io/exelyn-ai-agent" showExternalIcon={false}>
-          EXELYN Portal
+          Hermes Portal
         </ExternalLink>
         <span>·</span>
         <ExternalLink

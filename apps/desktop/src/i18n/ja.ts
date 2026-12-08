@@ -275,7 +275,7 @@ export const jaOverrides = {
     handoffLead: '続きは次の場所で:',
     links: {
       github: 'GitHub Issues',
-      portal: 'EXELYN Portal サポート',
+      portal: 'Hermes Portal サポート',
       discord: 'Discord'
     }
   },
@@ -1369,14 +1369,14 @@ export const jaOverrides = {
       activeBackend: '使用中',
       activeBackendHint: 'これが現在アクティブなバックエンドです',
       useBackend: 'このバックエンドを使う',
-      exelynIncluded: 'Exelyn サブスクリプションに含まれています。有効にするには EXELYN Portal にサインインしてください。',
-      exelynAuthNeededTitle: 'EXELYN Portal にサインイン',
+      exelynIncluded: 'Exelyn サブスクリプションに含まれています。有効にするには Hermes Portal にサインインしてください。',
+      exelynAuthNeededTitle: 'Hermes Portal にサインイン',
       exelynAuthNeededMessage: provider =>
-        `${provider} は保存されましたが、EXELYN Portal にサインインするまで有効になりません。`,
+        `${provider} は保存されましたが、Hermes Portal にサインインするまで有効になりません。`,
       exelynAuthSignIn: 'サインイン',
-      exelynAuthDoneTitle: 'EXELYN Portal に接続しました',
+      exelynAuthDoneTitle: 'Hermes Portal に接続しました',
       exelynAuthDoneMessage: 'サブスクリプションのバックエンドが有効になりました。',
-      exelynAuthFailed: 'EXELYN Portal のサインインが完了しませんでした',
+      exelynAuthFailed: 'Hermes Portal のサインインが完了しませんでした',
       noApiKeyRequired: 'API キーは不要です。',
       postSetupHint: step =>
         `このバックエンドは一度だけインストールが必要です (${step})。このマシン上で実行され、数分かかる場合があります。`,
@@ -1827,8 +1827,8 @@ export const jaOverrides = {
       qrAlt: (platform: string) => `共有 ${platform} ボットの QR コード`,
       managed: 'Team Gateway が管理',
       managedNote: (platform: string) => `このインスタンスではメッセージを Team Gateway が扱うため、ゲートウェイは起動のたびに ${platform} の直接接続をオフにします。リレーと併用するには、ゲートウェイの環境に GATEWAY_RELAY_ALLOW_DIRECT_PLATFORMS=true を設定してください（直接接続があるとインスタンスがゼロまでスケールダウンできず、メッセージが二重に届くことがあります）。`,
-      managedIntro: 'このエージェントのアカウントは EXELYN Portal からリンクします。',
-      openPortal: 'EXELYN Portal でアカウントをリンク',
+      managedIntro: 'このエージェントのアカウントは Hermes Portal からリンクします。',
+      openPortal: 'Hermes Portal でアカウントをリンク',
       noNewAccount: (platform: string) =>
         `コードは無効になり、新しいアカウントは表示されませんでした。${platform} アカウントが一覧にない場合は、新しいコードを取得してもう一度お試しください。`
     },

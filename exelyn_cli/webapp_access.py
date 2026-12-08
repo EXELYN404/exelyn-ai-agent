@@ -209,12 +209,12 @@ def _register_exelyn_sign_in(
     except AuthError as exc:
         if getattr(exc, "relogin_required", False):
             raise WebappAccessError(
-                "You're not logged into EXELYN Portal.\n"
+                "You're not logged into Hermes Portal.\n"
                 "  Run `exelyn setup` (or `exelyn auth add exelyn`) first, then retry."
             ) from exc
-        raise WebappAccessError(f"Could not resolve a EXELYN Portal access token: {exc}") from exc
+        raise WebappAccessError(f"Could not resolve a Hermes Portal access token: {exc}") from exc
     except Exception as exc:
-        raise WebappAccessError(f"Could not resolve a EXELYN Portal access token: {exc}") from exc
+        raise WebappAccessError(f"Could not resolve a Hermes Portal access token: {exc}") from exc
     effective_name = explicit_name or (None if existing else f"webapp_{_generate_dashboard_name()}")
     try:
         result = _register_self_hosted_client(
@@ -672,7 +672,7 @@ def _plan_cli_register(target: Path, args) -> tuple[str, dict[str, Any], list[st
 
 
 def _validate_cli_config_plan(target: Path, updates: dict[str, Any], clears: list[str]) -> Optional[str]:
-    """Pre-flight config checks before contacting EXELYN Portal so a managed pin or invalid config
+    """Pre-flight config checks before contacting Hermes Portal so a managed pin or invalid config
     refuses cleanly without creating/mutating a Portal client."""
     import copy
 
@@ -787,7 +787,7 @@ def _target_home_scope(target: Path):
 
 
 def cmd_webapp_register(args) -> int:
-    """``exelyn webapp register``: register the gateway Webapp with EXELYN Portal."""
+    """``exelyn webapp register``: register the gateway Webapp with Hermes Portal."""
     import sys
 
     from exelyn_cli.config import is_managed

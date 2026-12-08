@@ -478,7 +478,7 @@ export const zhHantRedesign: RedesignOverlay = {
       linked: (platform: string) => `${platform} 帳號已連結。傳訊息給機器人就能和智慧體對話。`,
       managedNote: (platform: string) =>
         `此執行個體的訊息由 Team Gateway 承載，因此 Exelyn 每次啟動都會關閉 ${platform} 的直接連線。若要與中繼同時使用，請在 Exelyn 環境中設定 GATEWAY_RELAY_ALLOW_DIRECT_PLATFORMS=true（直接連線會使執行個體無法縮減到零，並可能重複傳遞訊息）。`,
-      managedIntro: '此智慧體的帳號在 EXELYN Portal 中連結。'
+      managedIntro: '此智慧體的帳號在 Hermes Portal 中連結。'
     },
     telegramQr: {
       savedRestarting: 'Telegram 已儲存；Exelyn 正在重新啟動…',

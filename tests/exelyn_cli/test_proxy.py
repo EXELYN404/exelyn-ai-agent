@@ -54,7 +54,7 @@ def test_exelyn_adapter_never_waits_on_a_free_tier_challenge_under_its_lock(tmp_
     def resolve(**_kwargs):
         seen.append(anon_challenge._background.get())
         return {"api_key": "k", "expires_at": "2099-01-01T00:00:00Z",
-                "base_url": "https://api.exelyn.ai/v1"}
+                "base_url": "https://inference-api.nousresearch.com/v1"}
 
     with patch("exelyn_cli.proxy.adapters.exelyn_portal.resolve_exelyn_runtime_credentials", side_effect=resolve):
         ExelynPortalAdapter().get_credential()
@@ -90,7 +90,7 @@ def test_exelyn_adapter_concurrent_refresh_serialized(tmp_path, monkeypatch):
             return {
                 "api_key": f"key-{idx}",
                 "expires_at": "2099-01-01T00:00:00Z",
-                "base_url": "https://api.exelyn.ai/v1",
+                "base_url": "https://inference-api.nousresearch.com/v1",
             }
         finally:
             in_flight.clear()

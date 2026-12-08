@@ -22,7 +22,7 @@ def test_first_connector_action_in_a_test_home_mints_no_portal_guest():
 
 
 @pytest.mark.parametrize("host", [
-    "exelyn404.github.io/exelyn-ai-agent", "api.exelyn.ai", b"WELCOME-API.EXELYN404.COM.",
+    "exelyn404.github.io/exelyn-ai-agent", "inference-api.nousresearch.com", b"WELCOME-API.EXELYN404.COM.",
     "telemetry.staging-exelyn.ai", "openrouter.ai", "models.dev", "raw.githubusercontent.com",
     "example.com", b"pypi.org",
 ])

@@ -1,12 +1,12 @@
 ---
 sidebar_position: 11
 title: 模型目录
-description: 远程托管的清单文件，驱动 OpenRouter 和 EXELYN Portal 的精选模型选择器列表。
+description: 远程托管的清单文件，驱动 OpenRouter 和 Hermes Portal 的精选模型选择器列表。
 ---
 
 # 模型目录
 
-Exelyn 从托管于文档站点旁的 JSON 清单中获取 **OpenRouter** 和 **EXELYN Portal** 的精选模型列表。这样维护者无需发布新的 `exelyn-agent` 版本即可更新选择器列表。
+Exelyn 从托管于文档站点旁的 JSON 清单中获取 **OpenRouter** 和 **Hermes Portal** 的精选模型列表。这样维护者无需发布新的 `exelyn-agent` 版本即可更新选择器列表。
 
 当清单不可达时（离线、网络受阻、托管故障），Exelyn 会静默回退到随 CLI 一同发布的仓库内置快照。清单永远不会导致选择器崩溃——最坏情况下，你看到的是与已安装版本捆绑的列表。
 
@@ -48,7 +48,7 @@ https://exelyn404.github.io/exelyn-ai-agent/docs/api/model-catalog.json
 
 - **`version`** — 整数类型的 schema 版本号。未来的 schema 会递增此值；Exelyn 拒绝处理版本号未知的清单，并回退到硬编码快照。
 - **`metadata`** — 清单、provider 及模型级别的自由格式字典，支持任意键。Exelyn 会忽略未知字段，因此你可以为条目添加注解（如 `"tier": "paid"`、`"tags": [...]` 等），无需协调 schema 变更。
-- **`description`** — 仅限 OpenRouter。驱动选择器徽章文本（`"recommended"`、`"free"` 或空字符串）。EXELYN Portal 不使用此字段。
+- **`description`** — 仅限 OpenRouter。驱动选择器徽章文本（`"recommended"`、`"free"` 或空字符串）。Hermes Portal 不使用此字段。
 - **定价和上下文长度**不在清单中。这些数据在获取时来自各 provider 的实时 API（`/v1/models` 端点、models.dev）。
 
 ## 获取行为

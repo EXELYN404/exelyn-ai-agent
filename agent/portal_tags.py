@@ -1,6 +1,6 @@
-"""Centralized EXELYN Portal request tags.
+"""Centralized Hermes Portal request tags.
 
-Every Exelyn request to the EXELYN Portal (main loop, auxiliary client, fallback
+Every Exelyn request to the Hermes Portal (main loop, auxiliary client, fallback
 paths) must carry the same product-attribution tags, sent in OpenAI-compatible
 ``extra_body['tags']``: ``["product=exelyn-agent", "client=exelyn-client-v<base_version>"]``.
 The value comes from the canonical runtime identity's base version so build
@@ -83,7 +83,7 @@ def conversation_tag(session_id: str) -> str:
 
 
 def exelyn_portal_tags(session_id: str | None = None) -> list[str]:
-    """Fresh list of the canonical EXELYN Portal tags.
+    """Fresh list of the canonical Hermes Portal tags.
 
     The ambient conversation context (lineage ROOT id) wins over the explicit
     ``session_id``, a fallback for callers outside any agent turn.

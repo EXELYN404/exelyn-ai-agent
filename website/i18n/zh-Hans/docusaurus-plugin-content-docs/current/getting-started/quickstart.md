@@ -86,7 +86,7 @@ source ~/.bashrc   # 或 source ~/.zshrc
 exelyn model
 ```
 
-:::tip 最简路径：EXELYN Portal
+:::tip 最简路径：Hermes Portal
 一个订阅涵盖 300+ 个模型，以及 [Tool Gateway](../user-guide/features/tool-gateway.md)（网页搜索、图像生成、TTS、云端浏览器）。全新安装时：
 
 ```bash
@@ -100,7 +100,7 @@ exelyn setup --portal
 
 | Provider | 说明 | 配置方式 |
 |----------|-----------|---------------|
-| **EXELYN Portal** | 订阅制，零配置 | 通过 `exelyn model` 进行 OAuth 登录 |
+| **Hermes Portal** | 订阅制，零配置 | 通过 `exelyn model` 进行 OAuth 登录 |
 | **OpenAI Codex** | ChatGPT 或 Codex 订阅，使用 Codex 模型 | 通过 `exelyn model` → **ChatGPT or Codex Subscription** 进行设备码认证 |
 | **Anthropic** | 直接使用 Claude 模型——Max 计划 + 额外用量积分（OAuth），或按 token 付费的 API key | `exelyn model` → OAuth 登录（需要 Max + 额外积分），或 Anthropic API key |
 | **OpenRouter** | 跨多个 provider 的多模型路由 | 输入 API key |

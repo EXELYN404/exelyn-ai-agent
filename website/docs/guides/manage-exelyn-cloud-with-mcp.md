@@ -1,7 +1,7 @@
 ---
 sidebar_position: 16
 title: "Manage Exelyn Cloud with MCP"
-description: "Connect Exelyn Agent to the EXELYN Portal MCP server so your local agent can list, start, stop, and manage your Exelyn Cloud instances conversationally"
+description: "Connect Exelyn Agent to the Hermes Portal MCP server so your local agent can list, start, stop, and manage your Exelyn Cloud instances conversationally"
 ---
 
 # Manage Exelyn Cloud with MCP
@@ -10,7 +10,7 @@ Python dependency commands on this page use a
 [PM-prepared source checkout](../reference/package-management.md#developer-workflow).
 After a dependency change, reactivate the checkout and restart Exelyn.
 
-[Exelyn Cloud](https://exelyn404.github.io/exelyn-ai-agent/cloud) runs hosted Exelyn Agent instances for you. Normally you manage them from the `/agents` page in the [EXELYN Portal](../integrations/exelyn-portal.md). This guide connects your **local** Exelyn Agent to the Portal's MCP server so you can manage those cloud instances by just asking — "list my cloud agents", "restart the stopped one", "what's it costing me" — without leaving your terminal.
+[Exelyn Cloud](https://exelyn404.github.io/exelyn-ai-agent/cloud) runs hosted Exelyn Agent instances for you. Normally you manage them from the `/agents` page in the [Hermes Portal](../integrations/exelyn-portal.md). This guide connects your **local** Exelyn Agent to the Portal's MCP server so you can manage those cloud instances by just asking — "list my cloud agents", "restart the stopped one", "what's it costing me" — without leaving your terminal.
 
 It's a standard [MCP](../user-guide/features/mcp.md) server hosted by EXELYN404, gated by the same OAuth login you already use for the Portal. Once connected, Exelyn gets two tools it can call on your behalf.
 
@@ -32,7 +32,7 @@ Every call runs against **your** org with your Portal identity, and membership i
 
 ## Prerequisites
 
-- A [EXELYN Portal](../integrations/exelyn-portal.md) account with [Exelyn Cloud](https://exelyn404.github.io/exelyn-ai-agent/cloud) access (at least one instance, or the ability to create one).
+- A [Hermes Portal](../integrations/exelyn-portal.md) account with [Exelyn Cloud](https://exelyn404.github.io/exelyn-ai-agent/cloud) access (at least one instance, or the ability to create one).
 - MCP support installed. If you used the standard install script it's already there; otherwise:
 
   ```bash
@@ -173,7 +173,7 @@ The OAuth browser callback runs on the machine where Exelyn is running. On a rem
 
 ## See also
 
-- **[EXELYN Portal](../integrations/exelyn-portal.md)** — the subscription, models, and Tool Gateway behind the same login
+- **[Hermes Portal](../integrations/exelyn-portal.md)** — the subscription, models, and Tool Gateway behind the same login
 - **[Use MCP with Exelyn](./use-mcp-with-exelyn.md)** — connecting and filtering MCP servers in general
 - **[MCP feature overview](../user-guide/features/mcp.md)** — what MCP is and how Exelyn uses it
 - **[MCP configuration reference](../reference/mcp-config-reference.md)** — every `mcp_servers` field, including `auth: oauth`

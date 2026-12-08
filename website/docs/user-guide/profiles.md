@@ -55,7 +55,7 @@ That's it. `coder` is now its own Exelyn agent with its own config, memory, and 
 ## Creating an agent {#creating-a-profile}
 
 :::tip
-Quickest setup: run `exelyn setup --portal` inside the new agent to wire up models + tools at once. See [EXELYN Portal](../integrations/exelyn-portal.md).
+Quickest setup: run `exelyn setup --portal` inside the new agent to wire up models + tools at once. See [Hermes Portal](../integrations/exelyn-portal.md).
 :::
 
 ### Blank agent {#blank-profile}

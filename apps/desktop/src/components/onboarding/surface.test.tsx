@@ -30,7 +30,7 @@ const idle: DesktopOnboardingState = {
   configured: true,
   flow: { status: 'idle' },
   mode: 'oauth',
-  providers: [makeOAuthProvider('exelyn', 'EXELYN Portal')],
+  providers: [makeOAuthProvider('exelyn', 'Hermes Portal')],
   reason: null,
   requested: false,
   firstRunSkipped: false,

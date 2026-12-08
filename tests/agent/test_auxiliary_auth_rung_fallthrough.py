@@ -24,7 +24,7 @@ fall through to the provider fallback" and guards its retry with try/except.
 The first test drives the real ladder generator with a scripted driver. The second
 exercises the real path end to end: a temp ``EXELYN_HOME`` whose ``config.yaml``
 declares a ``fallback_chain``, the real client construction and HTTP layer against a
-local endpoint, with only the credential sources stubbed (the Exelyn portal account
+local endpoint, with only the credential sources stubbed (the Hermes portal account
 probe and the runtime-credential fetch are external boundaries).
 """
 
@@ -42,7 +42,7 @@ import agent.auxiliary_client as aux
 
 AUX_MODEL = "z-ai/glm-5.3-flash"
 FALLBACK_MODEL = "fallback-model"
-EXELYN_HOST = "api.exelyn.ai"
+EXELYN_HOST = "inference-api.nousresearch.com"
 
 
 class _ApiError(Exception):

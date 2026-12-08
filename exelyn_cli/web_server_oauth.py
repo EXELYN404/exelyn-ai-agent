@@ -233,7 +233,7 @@ def _scoped_card(entry: dict[str, Any]) -> dict[str, Any]:
 # ``flow``: ``device_code`` = show code + URL + poll; ``external`` = delegated to a terminal/CLI.
 _OAUTH_PROVIDER_CATALOG: tuple[dict[str, Any], ...] = (
     # status_fn None → dispatched via auth.get_<provider>_auth_status.
-    {"id": "exelyn", "name": "EXELYN Portal", "flow": "device_code", "cli_command": "exelyn auth add exelyn",
+    {"id": "exelyn", "name": "Hermes Portal", "flow": "device_code", "cli_command": "exelyn auth add exelyn",
      "docs_url": "https://exelyn404.github.io/exelyn-ai-agent", "status_fn": None},
     {"id": "openai-codex", "name": "ChatGPT or Codex Subscription", "flow": "device_code",
      "cli_command": "exelyn auth add openai-codex", "docs_url": "https://platform.openai.com/docs",

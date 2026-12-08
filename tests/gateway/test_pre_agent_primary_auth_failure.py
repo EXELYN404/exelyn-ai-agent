@@ -19,7 +19,7 @@ _FALLBACK = {"provider": "anthropic", "model": "claude-sonnet-5", "api_key": "k"
 
 def _primary_auth_fails(**kw):
     if kw.get("requested") is None:  # the primary, resolved from config.yaml
-        raise AuthError("No access token found for EXELYN Portal", provider="exelyn")
+        raise AuthError("No access token found for Hermes Portal", provider="exelyn")
     return dict(_FALLBACK)
 
 

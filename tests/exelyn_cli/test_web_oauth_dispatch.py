@@ -50,9 +50,9 @@ def _fake_exelyn_device_data():
     return {
         "device_code": "device-code",
         "user_code": "EXELYN-1234",
-        "verification_uri": "https://exelyn404.github.io/exelyn-ai-agent/device",
+        "verification_uri": "https://portal.nousresearch.com/device",
         "verification_uri_complete": (
-            "https://exelyn404.github.io/exelyn-ai-agent/device?user_code=EXELYN-1234"
+            "https://portal.nousresearch.com/device?user_code=EXELYN-1234"
         ),
         "expires_in": 600,
         "interval": 5,

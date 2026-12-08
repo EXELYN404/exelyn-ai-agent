@@ -6670,7 +6670,7 @@ function installMediaPermissions() {
 //   * WebSocket upgrades require a single-use ``?ticket=`` minted at
 //     ``POST /api/auth/ws-ticket`` (cookie-authed). The legacy ``?token=``
 //     path is unconditionally rejected by gated gateways.
-//   * EXELYN Portal now issues a 24h ROTATING, reuse-detected refresh token
+//   * Hermes Portal now issues a 24h ROTATING, reuse-detected refresh token
 //     alongside the ~15-min access token (Portal NAS #293 / exelyn #37247).
 //     Both are set as HttpOnly cookies (``exelyn_session_at`` ~15 min,
 //     ``exelyn_session_rt`` 24h). When the AT cookie lapses but the RT cookie
@@ -7472,7 +7472,7 @@ async function freshGatewayWsUrl(profile, webContentsId) {
 
 // --- Exelyn Cloud: system-browser sign-in, discovery, per-agent bearers -----
 //
-// The "cloud" connection mode signs the desktop in to the Exelyn portal ONCE as
+// The "cloud" connection mode signs the desktop in to the Hermes portal ONCE as
 // the public OAuth client `exelyn-desktop` — in the user's default browser
 // (RFC 8252 loopback + PKCE), where the portal handles login, team choice and
 // consent. The resulting desktop token set (portal-session.ts) then:

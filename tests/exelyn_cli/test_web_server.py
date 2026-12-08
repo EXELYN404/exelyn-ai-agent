@@ -2801,7 +2801,7 @@ class TestNewEndpoints:
         from exelyn_cli import tools_config
         from exelyn_cli.exelyn_account import ExelynPortalAccountInfo
 
-        # Logged out of EXELYN Portal → managed subscription rows need sign-in.
+        # Logged out of Hermes Portal → managed subscription rows need sign-in.
         monkeypatch.setattr(
             "exelyn_cli.exelyn_subscription.get_exelyn_portal_account_info",
             lambda *a, **k: ExelynPortalAccountInfo(

@@ -51,7 +51,7 @@ classic conversational setup flow.
 
 The redesigned workspace is the default for both new and existing installations, with a global
 navigation rail beside New session, pinned chats, and chats nested under their agents.
-The layout does not require the Exelyn Portal skin: your saved skin, including custom skins,
+The layout does not require the Hermes Portal skin: your saved skin, including custom skins,
 and light/dark/system appearance continue to apply independently of the layout.
 The rail opens Chats, Agent settings (the existing Agents view), Capabilities,
 Library (Artifacts), and Routines (Scheduled jobs). Capabilities opens the existing page
@@ -116,7 +116,7 @@ For a named agent, run `exelyn -p work webapp`. Agents served by the default gat
 Binding the Webapp beyond loopback (`0.0.0.0`, `::`, or a LAN/Tailscale IP) or setting `webapp.public_url` turns on the [Webapp sign-in gate](./features/webapp-auth.md). The gateway refuses to serve the Webapp remotely until at least one sign-in provider is configured.
 
 ```bash
-# LAN / Tailscale with EXELYN Portal
+# LAN / Tailscale with Hermes Portal
 exelyn webapp register --lan
 exelyn webapp --host 0.0.0.0
 
@@ -288,7 +288,7 @@ The bar along the bottom of the chat shows live session state and exposes quick 
 - **Cache hit rate and tokens per second** — off by default; turn them on from the right-click menu. Cache hit rate is the share of this session's prompt tokens served from the provider's prompt cache (cached tokens cost less, so higher is cheaper — you can watch a session get cheaper as it warms up). Tokens per second is output throughput averaged over the last 10 model calls. Both update live during a turn.
 - **Customizable items** — right-click the status bar (**Show in status bar**) to choose what appears: the context meter, cache hit rate, tokens per second, workspace, model, approvals, turn/session timers, terminal, Command Center, backend version, and more — or hide the bar entirely (**Cmd/Ctrl+Shift+S** toggles it). The workspace item's menu offers **Open containing folder** only when the focused session runs on this computer; a session on a remote machine keeps its folder there, so use **Reveal in filetree** instead. When the OS file manager cannot find a path, the app says so instead of doing nothing.
 
-Chatting against a Exelyn instance on another machine instead of the bundled local backend? See [Connecting to a remote backend](#connecting-to-a-remote-backend) below — and for the full sign-in provider reference (EXELYN Portal OAuth, username/password, deployment session tokens, self-hosted OIDC, and `webapp.public_url`), see [Webapp Authentication](./features/webapp-auth.md).
+Chatting against a Exelyn instance on another machine instead of the bundled local backend? See [Connecting to a remote backend](#connecting-to-a-remote-backend) below — and for the full sign-in provider reference (Hermes Portal OAuth, username/password, deployment session tokens, self-hosted OIDC, and `webapp.public_url`), see [Webapp Authentication](./features/webapp-auth.md).
 
 #### Fonts
 
@@ -806,7 +806,7 @@ Saved connections belong to the whole app, and switching agents does not change 
 - **Signed out on every restart** — set `EXELYN_DASHBOARD_BASIC_AUTH_SECRET` to a stable value (or run `exelyn webapp password`, which writes a persistent signing secret to `config.yaml`). Without it the token-signing key is regenerated per boot, invalidating all sessions.
 - **Connection refused / times out** — the backend bound to `127.0.0.1` (the default) or a firewall/VPN is blocking the port. Bind to `0.0.0.0` or the tailscale IP and open the port to your trusted network.
 
-For all remote sign-in providers (EXELYN Portal OAuth, username/password, deployment session tokens, self-hosted OIDC, and `webapp.public_url`), see [Webapp Authentication](./features/webapp-auth.md); the env vars are catalogued under [Environment Variables → Webapp & Exelyn Desktop](../reference/environment-variables.md#web-dashboard--exelyn-desktop).
+For all remote sign-in providers (Hermes Portal OAuth, username/password, deployment session tokens, self-hosted OIDC, and `webapp.public_url`), see [Webapp Authentication](./features/webapp-auth.md); the env vars are catalogued under [Environment Variables → Webapp & Exelyn Desktop](../reference/environment-variables.md#web-dashboard--exelyn-desktop).
 
 ### Window context unavailable on Windows ARM64
 
@@ -975,7 +975,7 @@ generic error toast. The card offers recovery actions matched to the failure:
   `exelyn debug share --exelyn`; secrets are always redacted, the bundle is
   viewable by Exelyn staff only and auto-deletes after 14 days). On success you
   get a private view link to paste into your support thread, plus quick links
-  to GitHub Issues, EXELYN Portal Support, and Discord. On a remote or Cloud
+  to GitHub Issues, Hermes Portal Support, and Discord. On a remote or Cloud
   connection the backend bundles its own agent/gateway logs and the local
   Desktop log is attached alongside, so support sees both halves.
 - **Copy error details** — copies a compact plain-text summary (layer, code,

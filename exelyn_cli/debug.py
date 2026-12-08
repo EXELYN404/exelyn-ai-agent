@@ -648,7 +648,7 @@ def _run_debug_share_exelyn(args, *, log_lines: int, redact: bool) -> None:
           "(via Google login) can open it.\n"
           "\nPick up the discussion in:\n"
           "  GitHub Issues        https://github.com/EXELYN404/exelyn-ai-agent/issues\n"
-          "  EXELYN Portal Support  https://exelyn404.github.io/exelyn-ai-agent/help\n"
+          "  Hermes Portal Support  https://portal.nousresearch.com/help\n"
           "  Discord              https://discord.gg/EXELYN404")
 
 

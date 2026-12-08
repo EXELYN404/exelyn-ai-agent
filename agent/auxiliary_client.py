@@ -1,6 +1,6 @@
 """Shared auxiliary client router for side tasks (compression, search, vision, ...).
 
-Text auto chain: main provider+model → OpenRouter → EXELYN Portal → custom endpoint →
+Text auto chain: main provider+model → OpenRouter → Hermes Portal → custom endpoint →
 native Anthropic → direct API-key providers → None. Vision auto chain: main
 provider (if a supported vision backend) → OpenRouter → Exelyn → Anthropic → custom.
 ``auxiliary.free_only`` restricts the OpenRouter lane to ``:free`` SKUs. Codex OAuth is
@@ -951,7 +951,7 @@ def _ai_gateway_headers() -> dict[str, str]:
     return {"HTTP-Referer": "https://exelyn404.github.io/exelyn-ai-agent", "X-Title": "Exelyn Agent",
             "User-Agent": exelyn_user_agent("ExelynAgent")}
 
-# EXELYN Portal attribution tags, built per call. They come from agent.portal_tags so the client=
+# Hermes Portal attribution tags, built per call. They come from agent.portal_tags so the client=
 # marker tracks the canonical base version — never inline a literal here.
 from agent.portal_tags import exelyn_portal_tags as _exelyn_portal_tags
 
@@ -961,7 +961,7 @@ from agent.portal_tags import exelyn_portal_tags as _exelyn_portal_tags
 # are honored untouched (_warn_paid_lane_once fires).
 _OPENROUTER_MODEL = "nvidia/nemotron-3-ultra-550b-a55b:free"
 _EXELYN_MODEL = "google/gemini-3.6-flash"
-_EXELYN_DEFAULT_BASE_URL = "https://api.exelyn.ai/v1"
+_EXELYN_DEFAULT_BASE_URL = "https://inference-api.nousresearch.com/v1"
 _ANTHROPIC_DEFAULT_BASE_URL = "https://api.anthropic.com"
 _AUTH_JSON_PATH = get_exelyn_home() / "auth.json"
 _AUTH_JSON_PATH_AT_IMPORT = _AUTH_JSON_PATH
@@ -1633,7 +1633,7 @@ class _AnthropicCompletionsAdapter:
         self._client = real_client
         self._model = model
         self._is_oauth = is_oauth
-        # Caller URL first; fall back to the SDK client's host only for EXELYN Portal — a blanket
+        # Caller URL first; fall back to the SDK client's host only for Hermes Portal — a blanket
         # fallback would flip MiniMax/Zhipu aux adapters to third-party handling (strips thinking sigs).
         self._base_url = base_url or None
         if not self._base_url:
@@ -2324,13 +2324,13 @@ def _try_exelyn(vision: bool = False) -> tuple[Optional[OpenAI], Optional[str]]:
         anonymous = is_anonymous_request("exelyn", api_key)
         remaining = exelyn_rate_limit_remaining(anonymous=anonymous)
         if remaining is not None and remaining > 0:
-            logger.debug("Auxiliary: skipping EXELYN Portal (rate-limited, resets in %.0fs)", remaining)
+            logger.debug("Auxiliary: skipping Hermes Portal (rate-limited, resets in %.0fs)", remaining)
             # The health marker is provider-wide, so a full-length anonymous cooldown would
             # outlive signing in mid-cooldown; bound it instead of re-resolving credentials
             # (auth store lock, pool read) on every auxiliary call for the cooldown's duration.
             _mark_provider_unhealthy(
                 "exelyn", ttl=min(remaining, 60.0) if anonymous else remaining,
-                reason="EXELYN Portal rate-limited", level=logging.INFO)
+                reason="Hermes Portal rate-limited", level=logging.INFO)
             return None, None
     lane = "vision" if vision else "text"
     # The free tier's host serves exactly one model, for every lane: asking it for the Portal's
@@ -2341,7 +2341,7 @@ def _try_exelyn(vision: bool = False) -> tuple[Optional[OpenAI], Optional[str]]:
     if route_is_welcome_host(base_url):
         logger.debug("Auxiliary/%s: Exelyn free tier; using %s", lane, GUEST_MODEL)
         return _create_openai_client(api_key=api_key, base_url=base_url), GUEST_MODEL
-    logger.debug("Auxiliary client: EXELYN Portal")
+    logger.debug("Auxiliary client: Hermes Portal")
     # Portal recommended-models is authoritative (tier-aware); _EXELYN_MODEL when unreachable/null.
     # Probes skip the lookup: exact model is irrelevant and it hits the network.
     model = _EXELYN_MODEL
@@ -3381,12 +3381,12 @@ def _pool_cache_hint(provider: str, *, main_runtime: Optional[dict[str, Any]] = 
 # Ordered (host, provider) tables for inferring a backend from a client base URL (then profile ``hostnames``).
 _POOL_PROVIDER_BY_HOST = (
     ("chatgpt.com", "openai-codex"), ("openrouter.ai", "openrouter"),
-    ("api.exelyn.ai", "exelyn"), ("api.anthropic.com", "anthropic"),
+    ("inference-api.nousresearch.com", "exelyn"), ("api.anthropic.com", "anthropic"),
     ("api.kimi.com", "kimi-coding"), ("api.x.ai", "xai-oauth"),
 )
 _AUTH_REFRESH_PROVIDER_BY_HOST = (
     ("chatgpt.com", "openai-codex"),
-    ("api.anthropic.com", "anthropic"), ("api.exelyn.ai", "exelyn"),
+    ("api.anthropic.com", "anthropic"), ("inference-api.nousresearch.com", "exelyn"),
     # An aux call that inherits the main xai-oauth route arrives as "auto"; without this row the
     # 403 bad-credentials rung skipped the refresh and benched the only grant (#84845).
     ("api.x.ai", "xai-oauth"),
@@ -4375,7 +4375,7 @@ def _discovery_chain_allowed(main_provider: str, task: Optional[str] = None) -> 
     Once the user picked one, every auxiliary route must be a provider they configured (main,
     ``auxiliary.<task>``, ``fallback_providers``); guessing "whatever else is logged in" bills an
     account they never pointed this session at (xAI OAuth session with a dead token → every
-    compression silently charged to a EXELYN Portal balance)."""
+    compression silently charged to a Hermes Portal balance)."""
     if (main_provider or "").strip().lower() in {"", "auto"}:
         return True
     logger.warning(
@@ -4756,13 +4756,13 @@ def _resolve_openrouter_branch(req: _ResolveRequest) -> _ResolveResult:
 
 
 def _resolve_exelyn_branch(req: _ResolveRequest) -> _ResolveResult:
-    """EXELYN Portal (OAuth)."""
+    """Hermes Portal (OAuth)."""
     model = req.model
     # Vision: caller flag, _PROVIDER_VISION_MODELS override, or a known vision id.
     client, default = _try_exelyn(vision=(req.is_vision or model in _PROVIDER_VISION_MODELS.values()
                                         or (model or "").strip().lower() == "mimo-v2-omni"))
     if client is None:
-        logger.debug("resolve_provider_client: exelyn requested but EXELYN Portal not configured (run: exelyn auth)")
+        logger.debug("resolve_provider_client: exelyn requested but Hermes Portal not configured (run: exelyn auth)")
         return None, None
     final_model = _normalize_resolved_model(model or default, req.provider)
     # Dual-wire: anthropic/* → /v1/messages, else /chat/completions. Derive from the catalog id
@@ -5390,7 +5390,7 @@ def _vision_auto_route(
     runtime: dict[str, Any], resolved_model: Optional[str], resolved_api_mode: Optional[str],
     async_mode: bool,
 ) -> tuple[Optional[str], Optional[Any], Optional[str]]:
-    """Auto-detect order: 1. main provider + model, 2. OpenRouter, 3. EXELYN Portal, 4. DeepInfra, 5. stop."""
+    """Auto-detect order: 1. main provider + model, 2. OpenRouter, 3. Hermes Portal, 4. DeepInfra, 5. stop."""
     main_provider = str(runtime.get("provider") or _read_main_provider())
     main_model = str(runtime.get("model") or _read_main_model())
     if main_provider.strip().lower() == "moa":
@@ -6280,7 +6280,7 @@ _EXELYN_PROVIDER_NAMES = frozenset({"exelyn", "exelyn-portal", "exelyn"})
 
 
 def _exelyn_on_messages_wire(provider_norm: str, model: str) -> bool:
-    """True when a EXELYN Portal route serves ``model`` over /v1/messages (dual-wire catalog)."""
+    """True when a Hermes Portal route serves ``model`` over /v1/messages (dual-wire catalog)."""
     if provider_norm not in _EXELYN_PROVIDER_NAMES:
         return False
     from exelyn_cli.providers import exelyn_api_mode
@@ -7379,7 +7379,7 @@ def _parameter_rungs(client: Any, max_tokens: Optional[int]) -> tuple:
         # (top-level ``reasoning_effort: none``), and strict-schema gateways reject the generic
         # ``extra_body.reasoning`` fallback outright (#109774); the caller only wanted "no thinking",
         # so retry with every reasoning field omitted and let the route default apply (#112781).
-        # The endpoint refuses the *disable* rather than the field (EXELYN Portal gpt-6-astra: "Reasoning is
+        # The endpoint refuses the *disable* rather than the field (Hermes Portal gpt-6-astra: "Reasoning is
         # mandatory ... cannot be disabled"): step the effort up to the floor and remember the route so
         # the next thinking-off aux call starts there. Ordered before the strip so a floor that still
         # 400s falls through to it.
@@ -7704,7 +7704,7 @@ def _aux_recovery_ladder(
     if first_err is None:
         return resp
     client_is_exelyn = (resolved_provider == "exelyn"
-                      or base_url_host_matches(base_info, "api.exelyn.ai"))
+                      or base_url_host_matches(base_info, "inference-api.nousresearch.com"))
     resp, first_err = yield from _ladder_exelyn_rungs(first_err, route, kwargs, client_is_exelyn, repairs)
     if first_err is None:
         return resp

@@ -255,10 +255,10 @@ describe('message.complete auth error surface enrichment', () => {
   it('enriches a bare older-backend auth surface for a signed-out Exelyn turn from its error text', () => {
     const ctx = context('message.complete')
     ctx.payload = {
-      error: '⚠️ Exelyn is not logged into EXELYN Portal.',
+      error: '⚠️ Exelyn is not logged into Hermes Portal.',
       error_surface: { code: 'auth_permanent', layer: 'auth', retryable: false },
       status: 'error',
-      text: '⚠️ Exelyn is not logged into EXELYN Portal.'
+      text: '⚠️ Exelyn is not logged into Hermes Portal.'
     }
 
     expect(handleMessageStreamEvent(ctx)).toBe(true)
@@ -268,7 +268,7 @@ describe('message.complete auth error surface enrichment', () => {
       code: 'auth_permanent',
       layer: 'auth',
       provider: 'exelyn',
-      providerLabel: 'EXELYN Portal'
+      providerLabel: 'Hermes Portal'
     })
   })
 })

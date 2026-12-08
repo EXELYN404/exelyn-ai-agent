@@ -5,7 +5,7 @@
     python3 run.py <model> <reps> [--parallel=N] [--only=task1,task2]
     python3 run.py --report
 
-Inference: TCD_INFERENCE_URL + TCD_INFERENCE_KEY, or (default) the EXELYN Portal agent key read fresh from
+Inference: TCD_INFERENCE_URL + TCD_INFERENCE_KEY, or (default) the Hermes Portal agent key read fresh from
 $EXELYN_HOME/auth.json for every cell. Read-only: the harness never refreshes or copies the OAuth grant.
 Resume-safe per (model, task, arm, rep); errored cells score 0 and stay in the denominator.
 """

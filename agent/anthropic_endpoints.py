@@ -105,11 +105,11 @@ def _is_deepseek_anthropic_endpoint(base_url: str | None) -> bool:
 
 
 def _is_exelyn_portal_endpoint(base_url: str | None) -> bool:
-    """EXELYN Portal's Anthropic Messages route (Bearer JWT, verbatim catalog ids, native
-    thinking-signature replay). Trusted hosts only: prod ``api.exelyn.ai`` or the
+    """Hermes Portal's Anthropic Messages route (Bearer JWT, verbatim catalog ids, native
+    thinking-signature replay). Trusted hosts only: prod ``inference-api.nousresearch.com`` or the
     operator-set ``EXELYN_INFERENCE_BASE_URL`` host (exact hostname equality, so neither lookalike
     domains nor sibling hosts of the override match)."""
-    if base_url_host_matches(base_url or "", "api.exelyn.ai"):
+    if base_url_host_matches(base_url or "", "inference-api.nousresearch.com"):
         return True
     try:
         from exelyn_cli.auth import _exelyn_inference_env_override
@@ -122,7 +122,7 @@ def _is_exelyn_portal_endpoint(base_url: str | None) -> bool:
 
 def _requires_bearer_auth(base_url: str | None) -> bool:
     """Providers needing ``Authorization: Bearer`` instead of ``x-api-key``: MiniMax, Azure AI
-    Foundry, Palantir Foundry's LLM proxy, CommandCode, EXELYN Portal. Palantir/CommandCode use
+    Foundry, Palantir Foundry's LLM proxy, CommandCode, Hermes Portal. Palantir/CommandCode use
     hostname matching (not substring) so ``evil.com/palantirfoundry`` paths don't trigger it."""
     normalized = _normalized_lower(base_url)
     return (

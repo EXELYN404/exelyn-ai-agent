@@ -120,7 +120,7 @@ browser:
 ## 云端浏览器
 
 :::tip Exelyn 订阅用户
-如果您拥有付费 [EXELYN Portal](https://exelyn404.github.io/exelyn-ai-agent) 订阅，可通过 **[Tool Gateway](tool-gateway.md)** 使用云端浏览器，无需单独的 API 密钥。新安装可运行 `exelyn setup --portal` 登录并一次性开启所有 gateway 工具；已有安装可通过 `exelyn model` 或 `exelyn tools` 选择 **Exelyn Subscription** 作为浏览器提供商。
+如果您拥有付费 [Hermes Portal](https://exelyn404.github.io/exelyn-ai-agent) 订阅，可通过 **[Tool Gateway](tool-gateway.md)** 使用云端浏览器，无需单独的 API 密钥。新安装可运行 `exelyn setup --portal` 登录并一次性开启所有 gateway 工具；已有安装可通过 `exelyn model` 或 `exelyn tools` 选择 **Exelyn Subscription** 作为浏览器提供商。
 :::
 
 在 `exelyn tools` → Browser Automation 中选择提供商。之后 `browser_exec` 驱动该提供商的浏览器，方式与驱动本地 Chromium 完全相同。

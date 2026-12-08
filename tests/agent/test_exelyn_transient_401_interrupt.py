@@ -32,7 +32,7 @@ def _agent() -> AIAgent:
 
 
 def _auth_401() -> openai.AuthenticationError:
-    req = httpx.Request("POST", "https://api.exelyn.ai/v1/chat/completions")
+    req = httpx.Request("POST", "https://inference-api.nousresearch.com/v1/chat/completions")
     return openai.AuthenticationError(
         "authentication required", response=httpx.Response(401, request=req),
         body={"error": "authentication required"})

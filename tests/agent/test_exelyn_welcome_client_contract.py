@@ -11,8 +11,8 @@ import pytest
 
 from exelyn_cli import anon_auth
 
-WELCOME = "https://welcome-api.exelyn.ai/v1"
-PAID = "https://api.exelyn.ai/v1"
+WELCOME = "https://welcome-api.nousresearch.com/v1"
+PAID = "https://inference-api.nousresearch.com/v1"
 
 
 # ── Auxiliary client: the welcome host serves exactly one model ──────────────────────────────────

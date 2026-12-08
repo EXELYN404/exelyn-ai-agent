@@ -7,9 +7,9 @@ import pytest
 
 
 @pytest.mark.parametrize('provider,host,expected', [
-    ('exelyn', 'https://welcome-api.exelyn.ai/v1', True),
-    ('exelyn', 'https://api.exelyn.ai/v1', False),
-    ('custom', 'https://welcome-api.exelyn.ai/v1', False),
+    ('exelyn', 'https://welcome-api.nousresearch.com/v1', True),
+    ('exelyn', 'https://inference-api.nousresearch.com/v1', False),
+    ('custom', 'https://welcome-api.nousresearch.com/v1', False),
 ])
 def test_readiness_reports_selected_free_route(monkeypatch, provider, host, expected):
     from exelyn_cli.runtime_readiness import check_runtime_readiness

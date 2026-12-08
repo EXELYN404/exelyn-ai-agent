@@ -76,7 +76,7 @@ export interface SelectToolsetProviderResponse {
   capability?: string
   /** Present (true) when a managed Exelyn row was selected but the Portal
    *  entitlement is missing — the row won't activate until the user signs
-   *  in to EXELYN Portal. */
+   *  in to Hermes Portal. */
   needs_exelyn_auth?: boolean
   /** The managed feature key (e.g. "browser") when needs_exelyn_auth is set. */
   feature?: string

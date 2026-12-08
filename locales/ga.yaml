@@ -586,7 +586,7 @@ gateway:
     unknown_subcommand: "Fo-ordú /usage anaithnid: `{args}`. Bain triail as `/usage` nó `/usage reset [--force]`."
     reset_wrong_provider: "Níl athshocruithe teorann bainc ar fáil ach ar an soláthraí openai-codex. Athraigh le `/model` ar dtús."
   credits:
-    not_logged_in: "Níl tú logáilte isteach i EXELYN Portal. Logáil isteach chun d'iarmhéid creidmheasa a fheiceáil agus breis a chur leis."
+    not_logged_in: "Níl tú logáilte isteach i Hermes Portal. Logáil isteach chun d'iarmhéid creidmheasa a fheiceáil agus breis a chur leis."
   verbose:
     not_enabled: "Níl an t-ordú `/verbose` cumasaithe d'ardáin teachtaireachtaí.\n\nCumasaigh in `config.yaml`:\n```yaml\ndisplay:\n  tool_progress_command: true\n```"
     mode_off: "⚙️ Dul chun cinn uirlise: **AS** — gan aon ghníomhaíocht uirlise á thaispeáint."
@@ -899,7 +899,7 @@ gateway:
     db_then_restart: "{action} Ansin `exelyn {profile_arg}gateway restart`."
     db_unavailable: "⚠️ Níl bunachar sonraí na seisiún ar fáil — seans nach sábhálfar teachtaireachtaí agus beidh /resume folamh. Cúis: {cause}. {action}"
   exelyn_grant:
-    expiring: "⚠️ Rachaidh síniú isteach EXELYN Portal an gheata seo in éag {when} (i gceann thart ar {days} lá). Ina dhiaidh sin, stopfaidh samhlacha Exelyn agus uirlisí Tool Gateway ag obair anseo. Chun é a athnuachan, seol /login chugam i dteachtaireacht dhíreach, nó rith `exelyn auth add exelyn --type oauth` ar an óstach."
+    expiring: "⚠️ Rachaidh síniú isteach Hermes Portal an gheata seo in éag {when} (i gceann thart ar {days} lá). Ina dhiaidh sin, stopfaidh samhlacha Exelyn agus uirlisí Tool Gateway ag obair anseo. Chun é a athnuachan, seol /login chugam i dteachtaireacht dhíreach, nó rith `exelyn auth add exelyn --type oauth` ar an óstach."
   cron_store:
     unwritable: "⚠️ Níl stór cron {store} inscríofa ({error}) ó {since}. Táthar ag scipeáil jabanna sceidealaithe go dtí go nglacann sé le scríobh arís. Réiteach: {fix}."
     recovered: "✅ Tá stór cron {store} inscríofa arís; {skipped} rith scipeáilte, gach jab ag teacht suas uair amháin."
@@ -1727,7 +1727,7 @@ cli:
     subcommand_usage: "Úsáid: /billing [topup|upgrade]"
     load_failed: "{label}: {error}"
     load_failed_label: "Níorbh fhéidir an bhilleáil a lódáil"
-    not_logged_in: "Níl tú logáilte isteach i EXELYN Portal."
+    not_logged_in: "Níl tú logáilte isteach i Hermes Portal."
     run_portal_then: "Rith `exelyn portal` chun logáil isteach, ansin {cmd}."
     org_line: "Eagraíocht: {org}"
     org_line_role: "Eagraíocht: {org} · {role}"
@@ -2494,7 +2494,7 @@ cli:
     empty_base_url: "⚠️  D'fhill réiteoir an tsoláthraí URL bunaidh folamh. Seiceáil cumraíocht do sholáthraí nó rith: exelyn setup"
     switching_to_fallback: "⚠️  {reason} — ag athrú go dtí an cúltaca: {provider} / {model}"
     first_run_no_provider: "◆ Níl aon soláthraí inférála cumraithe fós — réitímis é sin."
-    first_run_pick_provider: "Roghnóidh tú soláthraí (is é EXELYN Portal OAuth an ceann is tapúla; ní gá eochair API) agus samhail."
+    first_run_pick_provider: "Roghnóidh tú soláthraí (is é Hermes Portal OAuth an ceann is tapúla; ní gá eochair API) agus samhail."
     first_run_prompt: "Socraigh soláthraí anois? [T/n]:"
     first_run_skipped: "Scipeáilte. Rith 'exelyn model' nó 'exelyn setup' am ar bith."
     first_run_cancelled: "Socrú cealaithe. Rith 'exelyn model' am ar bith."

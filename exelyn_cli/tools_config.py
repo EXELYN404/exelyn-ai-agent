@@ -222,13 +222,13 @@ TOOL_CATEGORIES: dict[str, dict[str, Any]] = {
         # picks the gateway at run time (tools/image_generation_managed.py).
         "providers": [
             _row("Exelyn Subscription", "subscription",
-                 "Managed image generation (FAL, Krea 3 and Krea 2, EXELYN Portal models) billed to your subscription", **_EXELYN,
+                 "Managed image generation (FAL, Krea 3 and Krea 2, Hermes Portal models) billed to your subscription", **_EXELYN,
                  managed_exelyn_feature="image_gen", override_env_vars=["FAL_KEY"], imagegen_backend="exelyn"),
         ],
     },
     "video_gen": {
         "name": "Video Generation", "icon": "🎬",
-        # Mirrors image_gen: managed FAL video billed via the EXELYN Portal. Plugin-backed rows (FAL BYOK, xAI, …)
+        # Mirrors image_gen: managed FAL video billed via the Hermes Portal. Plugin-backed rows (FAL BYOK, xAI, …)
         # are injected at runtime by ``_plugin_video_gen_providers()`` in ``_visible_providers``. Picking this row
         # sets video_gen.provider = "fal" + use_gateway so the FAL plugin routes through the managed queue gateway.
         "providers": [

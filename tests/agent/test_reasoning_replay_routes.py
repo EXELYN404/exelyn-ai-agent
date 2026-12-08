@@ -42,7 +42,7 @@ def _wire(provider, base_url, model="m", rejected=()):
     ("custom", "https://api.cerebras.ai/v1", "m", set()),
     ("fireworks", "https://api.fireworks.ai/inference/v1", "m", {"reasoning_content"}),
     # OpenRouter-format gateways, incl. the Portal (#118182 does not reproduce)
-    ("exelyn", "https://api.exelyn.ai/v1", "z-ai/glm-5.3",
+    ("exelyn", "https://inference-api.nousresearch.com/v1", "z-ai/glm-5.3",
      {"reasoning_content", "reasoning", "reasoning_details"}),
     ("kilocode", "https://api.kilo.ai/api/gateway", "m", {"reasoning_content", "reasoning", "reasoning_details"}),
     ("novita", "https://api.novita.ai/openai/v1", "m", {"reasoning_content", "reasoning_details"}),
@@ -83,7 +83,7 @@ class _Rejection(Exception):
 
 def _agent(model, db=None):
     return SimpleNamespace(
-        provider="exelyn", model=model, base_url="https://api.exelyn.ai/v1",
+        provider="exelyn", model=model, base_url="https://inference-api.nousresearch.com/v1",
         api_mode="chat_completions", _force_ascii_payload=False, _image_rejecting_models=set(),
         log_prefix="", _vprint=lambda *a, **k: None, session_id="s1" if db else None, _session_db=db,
         persistence=db,
@@ -111,7 +111,7 @@ def test_named_field_rejection_strips_once_per_model_and_never_loops(tmp_path):
     assert not rejected_reasoning_carriers(lane)
 
     assert _recover(lane, body, sent) is True
-    rejected = lane._reasoning_rejecting_routes[("exelyn", "api.exelyn.ai", "z-ai/glm-5.3-flash:US")]
+    rejected = lane._reasoning_rejecting_routes[("exelyn", "inference-api.nousresearch.com", "z-ai/glm-5.3-flash:US")]
     assert rejected == {"reasoning", "reasoning_details"}
     # The retry re-shapes the same api_messages for the narrowed route: reasoning_content survives.
     route = reasoning_replay_route("chat_completions", "exelyn", lane.model, lane.base_url, rejected=rejected)
@@ -145,7 +145,7 @@ def test_a_rejection_is_stored_and_reloaded_through_the_writer_handle(tmp_path):
         assert rejected_reasoning_carriers(resumed) == {"reasoning", "reasoning_details"}
 
     assert db.sessions.get_model_config_value("s1", "reasoning_rejected_carriers") == [
-        ["exelyn", "api.exelyn.ai", "z-ai/glm-5.3-flash:US", ["reasoning", "reasoning_details"]]]
+        ["exelyn", "inference-api.nousresearch.com", "z-ai/glm-5.3-flash:US", ["reasoning", "reasoning_details"]]]
 
 
 def test_route_shaping_keeps_private_native_carrier_for_the_transport():

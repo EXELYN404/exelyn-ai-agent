@@ -47,7 +47,7 @@ export const CONTROL_TEXT = 'text-xs'
 export const PROVIDER_GROUPS: ProviderPrefix[] = [
   {
     prefix: 'EXELYN_',
-    name: 'EXELYN Portal',
+    name: 'Hermes Portal',
     description: 'Hosted Exelyn & Exelyn-trained models',
     docsUrl: 'https://exelyn404.github.io/exelyn-ai-agent',
     priority: 0

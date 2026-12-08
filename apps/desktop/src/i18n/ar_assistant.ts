@@ -180,7 +180,7 @@ export const arAssistant = {
         },
         free_tier_rate_limited: {
           title: 'نفدت الحصة المجانية',
-          body: 'سجّل الدخول أو أنشئ حسابًا في EXELYN Portal للمتابعة، أو اربط مزوّدًا آخر.'
+          body: 'سجّل الدخول أو أنشئ حسابًا في Hermes Portal للمتابعة، أو اربط مزوّدًا آخر.'
         },
         free_tier_at_capacity: {
           title: 'الفئة المجانية مزدحمة',

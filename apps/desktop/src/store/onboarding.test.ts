@@ -566,7 +566,7 @@ describe('OAuth onboarding', () => {
       }
 
       if (path.startsWith('/api/model/options')) {
-        return { providers: [{ models: ['exelyn/m'], name: 'EXELYN Portal', slug: 'exelyn' }] }
+        return { providers: [{ models: ['exelyn/m'], name: 'Hermes Portal', slug: 'exelyn' }] }
       }
 
       return path.startsWith('/api/model/recommended-default') ? { model: 'exelyn/m' } : { ok: true }
@@ -574,7 +574,7 @@ describe('OAuth onboarding', () => {
     vi.spyOn(window, 'open').mockReturnValue(null)
     setOnboardingSurfaceActive('onboarding', true)
 
-    await startProviderOAuth(makeOAuthProvider('exelyn', 'EXELYN Portal'), {
+    await startProviderOAuth(makeOAuthProvider('exelyn', 'Hermes Portal'), {
       requestGateway: async method =>
         // SAFETY: onboarding reads only `provider_configured` from setup.status and `ok` from the rest.
         (method === 'setup.status' ? { provider_configured: true } : { ok: true }) as never
@@ -601,7 +601,7 @@ describe('OAuth onboarding', () => {
         return {
           providers: [
             {
-              name: 'EXELYN Portal',
+              name: 'Hermes Portal',
               slug: 'exelyn',
               models: [model]
             }
@@ -642,7 +642,7 @@ describe('OAuth onboarding', () => {
       baseState({
         flow: {
           status: 'awaiting_user',
-          provider: makeOAuthProvider('exelyn', 'EXELYN Portal'),
+          provider: makeOAuthProvider('exelyn', 'Hermes Portal'),
           start: {
             auth_url: 'https://portal.example/auth',
             expires_in: 600,
@@ -652,7 +652,7 @@ describe('OAuth onboarding', () => {
           code: 'fresh-code'
         },
         reason:
-          'No access token found for EXELYN Portal login. setup.status reports configured credentials, but runtime resolution still failed.',
+          'No access token found for Hermes Portal login. setup.status reports configured credentials, but runtime resolution still failed.',
         requested: true
       })
     )
@@ -664,7 +664,7 @@ describe('OAuth onboarding', () => {
     expect(state.flow.status).toBe('confirming_model')
 
     if (state.flow.status === 'confirming_model') {
-      expect(state.flow.label).toBe('EXELYN Portal')
+      expect(state.flow.label).toBe('Hermes Portal')
       expect(state.flow.currentModel).toBe(model)
     }
 
@@ -687,7 +687,7 @@ describe('OAuth onboarding', () => {
       }
 
       if (path.startsWith('/api/model/options')) {
-        return { providers: [{ name: 'EXELYN Portal', slug: 'exelyn', models: [model] }] }
+        return { providers: [{ name: 'Hermes Portal', slug: 'exelyn', models: [model] }] }
       }
 
       if (path.startsWith('/api/model/recommended-default?')) {
@@ -720,7 +720,7 @@ describe('OAuth onboarding', () => {
       baseState({
         flow: {
           status: 'awaiting_user',
-          provider: makeOAuthProvider('exelyn', 'EXELYN Portal'),
+          provider: makeOAuthProvider('exelyn', 'Hermes Portal'),
           start: {
             auth_url: 'https://portal.example/auth',
             expires_in: 600,
@@ -822,7 +822,7 @@ describe('manual onboarding (Settings / Add provider on an already-configured in
       }
 
       if (path.startsWith('/api/model/options')) {
-        return { providers: [{ name: 'EXELYN Portal', slug: 'exelyn', models: [model] }] }
+        return { providers: [{ name: 'Hermes Portal', slug: 'exelyn', models: [model] }] }
       }
 
       if (path.startsWith('/api/model/recommended-default?')) {
@@ -865,7 +865,7 @@ describe('manual onboarding (Settings / Add provider on an already-configured in
         manual: true,
         flow: {
           status: 'awaiting_user',
-          provider: makeOAuthProvider('exelyn', 'EXELYN Portal'),
+          provider: makeOAuthProvider('exelyn', 'Hermes Portal'),
           start: {
             auth_url: 'https://portal.example/auth',
             expires_in: 600,
@@ -913,7 +913,7 @@ describe('manual onboarding (Settings / Add provider on an already-configured in
           status: 'confirming_model',
           providerSlug: 'exelyn',
           currentModel: model,
-          label: 'EXELYN Portal',
+          label: 'Hermes Portal',
           saving: false
         },
         targetScope: { connectionId: null, profile: 'work' }
@@ -1290,7 +1290,7 @@ describe('device-code poll expiry', () => {
   function deviceCodeProvider() {
     // makeOAuthProvider builds a pkce provider; device-code flows need the
     // device_code branch instead.
-    return { ...makeOAuthProvider('exelyn', 'EXELYN Portal'), flow: 'device_code' as const }
+    return { ...makeOAuthProvider('exelyn', 'Hermes Portal'), flow: 'device_code' as const }
   }
 
   function deviceStart(expiresIn: number) {
@@ -1400,7 +1400,7 @@ describe('setOnboardingModel', () => {
     })
     $desktopOnboarding.set(confirmingModelState())
 
-    await setOnboardingModel('deepseek/deepseek-v4-flash-0731', 'exelyn', 'EXELYN Portal')
+    await setOnboardingModel('deepseek/deepseek-v4-flash-0731', 'exelyn', 'Hermes Portal')
 
     const flow = $desktopOnboarding.get().flow
     expect(flow.status).toBe('confirming_model')

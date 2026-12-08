@@ -160,7 +160,7 @@ function oauthExpiredMessage(): ThreadMessage {
           code: 'auth',
           layer: 'auth',
           provider: 'exelyn',
-          providerLabel: 'EXELYN Portal',
+          providerLabel: 'Hermes Portal',
           retryable: false
         }
       }
@@ -853,11 +853,11 @@ describe('expired OAuth grant recovery', () => {
   it('explains the expiry and re-runs that provider sign-in in one click', async () => {
     render(<Harness assistant={oauthExpiredMessage()} />)
 
-    expect(await screen.findByText(/EXELYN Portal sign-in expired/)).toBeTruthy()
+    expect(await screen.findByText(/Hermes Portal sign-in expired/)).toBeTruthy()
     // Signing in changes the outcome, so Retry stays as the follow-up click.
     expect(screen.getByRole('button', { name: 'Retry' })).toBeTruthy()
 
-    screen.getByRole('button', { name: 'Sign in to EXELYN Portal again' }).click()
+    screen.getByRole('button', { name: 'Sign in to Hermes Portal again' }).click()
     expect(startManualProviderOAuth).toHaveBeenCalledWith('exelyn', undefined)
   })
 
@@ -868,17 +868,17 @@ describe('expired OAuth grant recovery', () => {
         <Harness
           assistant={failedMessage(
             { code: 'auth_permanent', layer: 'auth', retryable: false },
-            '⚠️ Exelyn is not logged into EXELYN Portal.'
+            '⚠️ Exelyn is not logged into Hermes Portal.'
           )}
         />
       </MemoryRouter>
     )
 
-    expect(await screen.findByText(/EXELYN Portal sign-in expired/)).toBeTruthy()
+    expect(await screen.findByText(/Hermes Portal sign-in expired/)).toBeTruthy()
     expect(screen.queryByRole('button', { name: 'Update API key' })).toBeNull()
 
     const before = screen.getByTestId('location').textContent
-    screen.getByRole('button', { name: 'Sign in to EXELYN Portal again' }).click()
+    screen.getByRole('button', { name: 'Sign in to Hermes Portal again' }).click()
     expect(startManualProviderOAuth).toHaveBeenCalledWith('exelyn', undefined)
     expect(screen.getByTestId('location').textContent).toBe(before)
   })
@@ -890,7 +890,7 @@ describe('expired OAuth grant recovery', () => {
       </ComposerScopeProvider>
     )
 
-    ;(await screen.findByRole('button', { name: 'Sign in to EXELYN Portal again' })).click()
+    ;(await screen.findByRole('button', { name: 'Sign in to Hermes Portal again' })).click()
     expect(startManualProviderOAuth).toHaveBeenCalledWith('exelyn', { connectionId: 'gw-b', profile: 'bot-b' })
   })
 })

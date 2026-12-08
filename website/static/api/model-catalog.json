@@ -201,7 +201,7 @@
     },
     "exelyn": {
       "metadata": {
-        "display_name": "EXELYN Portal",
+        "display_name": "Hermes Portal",
         "note": "The entry labeled \"default\": true is the model Exelyn silently lands on when the user never picked one."
       },
       "models": [

@@ -15,7 +15,7 @@ import { FreePlanLimitStrip } from './plan-limit'
 
 const copy = en.freePlanLimit
 const orgId = 'org-test'
-const portal = `https://exelyn404.github.io/exelyn-ai-agent/manage-subscription?org_id=${orgId}`
+const portal = `https://portal.nousresearch.com/manage-subscription?org_id=${orgId}`
 const sessionId = 'limit-session'
 const prompt = 'Research these competitors and provide a summary.'
 

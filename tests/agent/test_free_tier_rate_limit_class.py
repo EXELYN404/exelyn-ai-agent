@@ -13,7 +13,7 @@ from agent.exelyn_rate_guard import is_long_welcome_rate_limit, welcome_refusal_
 from agent.turn_recovery import max_retries_exhausted_result, nonretryable_client_error_result
 from tests.exelyn_cli.anon_portal import make_jwt
 
-WELCOME = "https://welcome-api.exelyn.ai/v1"
+WELCOME = "https://welcome-api.nousresearch.com/v1"
 MODEL = "exelyn/welcome"
 
 
@@ -92,7 +92,7 @@ def test_named_account_same_response_is_not_a_free_tier_refusal(case_id, status,
 
 
 def test_anonymous_402_off_the_welcome_host_keeps_ordinary_402_handling():
-    paid = "https://api.exelyn.ai/v1"
+    paid = "https://inference-api.nousresearch.com/v1"
     error = _error(402, {"error": {"message": "payment required"}})
     classified = classify_api_error(error, provider="exelyn", model=MODEL, base_url=paid, api_key=make_jwt())
     assert "welcome_refusal" not in classified.error_context

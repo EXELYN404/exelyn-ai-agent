@@ -332,7 +332,7 @@ describe('createGatewayEventHandler', () => {
           message: 'out of credits',
           model: 'm',
           provider: 'exelyn',
-          provider_label: 'EXELYN Portal'
+          provider_label: 'Hermes Portal'
         },
         text: 'Billing or credits exhausted: ...'
       },

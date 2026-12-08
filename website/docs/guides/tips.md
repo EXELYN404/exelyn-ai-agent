@@ -9,7 +9,7 @@ description: "Practical advice to get the most out of Exelyn Agent — prompt ti
 A quick-wins collection of practical tips that make you immediately more effective with Exelyn Agent. Each section targets a different aspect — scan the headers and jump to what's relevant.
 
 :::tip Confused which model to pick?
-Run `exelyn setup --portal` — you get 300+ models including Claude, GPT-5, and Gemini under one subscription. See [EXELYN Portal](../integrations/exelyn-portal.md).
+Run `exelyn setup --portal` — you get 300+ models including Claude, GPT-5, and Gemini under one subscription. See [Hermes Portal](../integrations/exelyn-portal.md).
 :::
 
 ---

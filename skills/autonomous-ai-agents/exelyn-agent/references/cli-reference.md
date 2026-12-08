@@ -119,7 +119,7 @@ Multiple credentials per provider form a pool that rotates automatically and ski
 exelyn desktop / gui        Native desktop app
 exelyn dashboard            Web admin panel + embedded chat (--stop / --status)
 exelyn proxy                OpenAI-compatible local proxy backed by an OAuth provider
-exelyn portal               Quick setup / sign in via EXELYN Portal
+exelyn portal               Quick setup / sign in via Hermes Portal
 exelyn kanban <verb>        Multi-agent work-queue board
 exelyn project              Named multi-folder workspaces (see references/projects-and-folders.md)
 exelyn skin list|use|set    Switch/tweak skins (see references/themes.md)

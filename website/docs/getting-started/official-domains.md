@@ -16,7 +16,7 @@ EXELYN404 operates `exelynagent.com`, plus `exelyn.ai` and its subdomains. The o
 | [exelynagent.com](https://exelynagent.com/) | The Exelyn website: documentation, Desktop downloads, and the `install.sh` / `install.ps1` installers. The docs moved here from `exelyn404.github.io/exelyn-ai-agent` in December 2026 |
 | [exelyn404.github.io/exelyn-ai-agent](https://exelyn404.github.io/exelyn-ai-agent/) | The previous address. Its website, documentation, and Desktop pages now redirect to `exelynagent.com`, and it still serves the `install.sh` / `install.ps1` installers |
 | `exelyn-assets.exelyn.ai` | Release artifacts: Desktop packages and updates, the Termux APT repository, installer mirrors |
-| [exelyn404.github.io/exelyn-ai-agent](https://exelyn404.github.io/exelyn-ai-agent/) | EXELYN Portal: account sign-in, subscriptions, billing |
+| [exelyn404.github.io/exelyn-ai-agent](https://exelyn404.github.io/exelyn-ai-agent/) | Hermes Portal: account sign-in, subscriptions, billing |
 | `api.exelyn.ai` | The Exelyn inference API Exelyn calls when you use the Exelyn provider (no web page) |
 | [exelyn.ai](https://exelyn.ai/) | EXELYN404 website |
 

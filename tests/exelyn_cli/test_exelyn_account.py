@@ -1,4 +1,4 @@
-"""Tests for normalized EXELYN Portal account entitlement helpers."""
+"""Tests for normalized Hermes Portal account entitlement helpers."""
 
 from __future__ import annotations
 

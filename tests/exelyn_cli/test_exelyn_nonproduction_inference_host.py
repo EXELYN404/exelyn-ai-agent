@@ -16,7 +16,7 @@ import pytest
 
 from exelyn_cli import auth_exelyn
 
-PROD_INFERENCE = "https://api.exelyn.ai/v1"
+PROD_INFERENCE = "https://inference-api.nousresearch.com/v1"
 ENV_INFERENCE = "https://inference.example-env.exelyn.ai/v1"
 OTHER_EXELYN_HOST = "https://exelyn404.github.io/exelyn-ai-agent/v1"  # Exelyn-owned, but not an inference gateway
 NONPROD_PORTAL = "https://portal.example-env.exelyn.ai"

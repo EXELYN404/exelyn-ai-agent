@@ -637,7 +637,7 @@ class TestValidateOpenRouterVariantSuffixes:
 class TestValidateRequestedModelExelynPortalRecommendations:
     """Regression tests for issue #71312: the Exelyn Telegram picker (and any
     other messaging-platform /model validation, since they all share
-    validate_requested_model()) rejected models that are live EXELYN Portal
+    validate_requested_model()) rejected models that are live Hermes Portal
     recommendations (/api/exelyn/recommended-models) but not yet in the
     hardcoded curated catalog -- even though `exelyn chat` already accepts
     these via union_with_portal_free/paid_recommendations() at model-list

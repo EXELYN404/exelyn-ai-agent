@@ -586,7 +586,7 @@ gateway:
     unknown_subcommand: "未知的 /usage 子命令:`{args}`。請嘗試 `/usage` 或 `/usage reset [--force]`。"
     reset_wrong_provider: "儲存的用量重設僅在 openai-codex 提供者上可用。請先使用 `/model` 切換。"
   credits:
-    not_logged_in: "未登入 EXELYN Portal。登入後即可查看額度餘額並儲值。"
+    not_logged_in: "未登入 Hermes Portal。登入後即可查看額度餘額並儲值。"
   verbose:
     not_enabled: "`/verbose` 指令未在訊息平台上啟用。\n\n請在 `config.yaml` 中啟用：\n```yaml\ndisplay:\n  tool_progress_command: true\n```"
     mode_off: "⚙️ 工具進度：**OFF** — 不顯示任何工具活動。"
@@ -899,7 +899,7 @@ gateway:
     db_then_restart: "{action} 然後執行 `exelyn {profile_arg}gateway restart`。"
     db_unavailable: "⚠️ 工作階段資料庫無法使用 — 訊息可能不會被儲存，且 /resume 將是空的。原因：{cause}。{action}"
   exelyn_grant:
-    expiring: "⚠️ 此閘道的 EXELYN Portal 登入將於 {when} 到期（約 {days} 天後）。之後，這裡的 Exelyn 模型與 Tool Gateway 工具將無法使用。如需續期，請私訊我傳送 /login，或在主機上執行 `exelyn auth add exelyn --type oauth`。"
+    expiring: "⚠️ 此閘道的 Hermes Portal 登入將於 {when} 到期（約 {days} 天後）。之後，這裡的 Exelyn 模型與 Tool Gateway 工具將無法使用。如需續期，請私訊我傳送 /login，或在主機上執行 `exelyn auth add exelyn --type oauth`。"
   cron_store:
     unwritable: "⚠️ Cron 儲存區 {store} 自 {since} 起無法寫入（{error}）。在恢復可寫入之前，排程工作將被略過。修復方式：{fix}。"
     recovered: "✅ Cron 儲存區 {store} 已恢復可寫入；略過了 {skipped} 次執行，每個工作將補執行一次。"
@@ -1727,7 +1727,7 @@ cli:
     subcommand_usage: "用法：/billing [topup|upgrade]"
     load_failed: "{label}：{error}"
     load_failed_label: "無法載入帳務資訊"
-    not_logged_in: "尚未登入 EXELYN Portal。"
+    not_logged_in: "尚未登入 Hermes Portal。"
     run_portal_then: "執行 `exelyn portal` 登入，然後 {cmd}。"
     org_line: "組織：{org}"
     org_line_role: "組織：{org} · {role}"
@@ -2494,7 +2494,7 @@ cli:
     empty_base_url: "⚠️  提供方解析器回傳了空的 base URL。請檢查提供方設定，或執行：exelyn setup"
     switching_to_fallback: "⚠️  {reason} — 正在切換至備援：{provider} / {model}"
     first_run_no_provider: "◆ 尚未設定推論提供方 — 現在來設定吧。"
-    first_run_pick_provider: "你將選擇一個提供方（EXELYN Portal OAuth 最快，不需要 API 金鑰）和一個模型。"
+    first_run_pick_provider: "你將選擇一個提供方（Hermes Portal OAuth 最快，不需要 API 金鑰）和一個模型。"
     first_run_prompt: "現在就設定提供方？[Y/n]："
     first_run_skipped: "已跳過。你可以隨時執行 'exelyn model' 或 'exelyn setup'。"
     first_run_cancelled: "設定已取消。你可以隨時執行 'exelyn model'。"

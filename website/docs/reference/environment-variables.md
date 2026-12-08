@@ -17,7 +17,7 @@ Exelyn reads environment variables from the process environment and, for user-ma
 | `FIREWORKS_API_KEY` | Fireworks AI API key ([app.fireworks.ai](https://app.fireworks.ai/settings/users/api-keys)). Configure endpoint overrides with `model.base_url` in `config.yaml`. |
 | `EXELYN_OPENROUTER_CACHE` | Enable OpenRouter response caching (`1`/`true`/`yes`/`on`). Overrides `openrouter.response_cache` in config.yaml. See [Response Caching](https://openrouter.ai/docs/guides/features/response-caching). |
 | `EXELYN_OPENROUTER_CACHE_TTL` | Cache TTL in seconds (1-86400). Overrides `openrouter.response_cache_ttl` in config.yaml. |
-| `EXELYN_BASE_URL` | Override EXELYN Portal base URL (rarely needed; development/testing only) |
+| `EXELYN_BASE_URL` | Override Hermes Portal base URL (rarely needed; development/testing only) |
 | `EXELYN_INFERENCE_BASE_URL` | Override Exelyn inference endpoint directly |
 | `AI_GATEWAY_API_KEY` | Vercel AI Gateway API key ([ai-gateway.vercel.sh](https://ai-gateway.vercel.sh)) |
 | `AI_GATEWAY_BASE_URL` | Override AI Gateway base URL (default: `https://ai-gateway.vercel.sh/v1`) |
@@ -135,7 +135,7 @@ For native Anthropic auth, Exelyn prefers Claude Code's own credential files whe
 
 | Variable | Description |
 |----------|-------------|
-| `EXELYN_PORTAL_BASE_URL` | Override EXELYN Portal URL (for development/testing). Per-agent under multiplexing: set it in the served agent's `.env`. |
+| `EXELYN_PORTAL_BASE_URL` | Override Hermes Portal URL (for development/testing). Per-agent under multiplexing: set it in the served agent's `.env`. |
 | `EXELYN_INFERENCE_BASE_URL` | Override Exelyn inference API URL. Also the only non-production host a Portal response may name: when the Portal's returned inference URL matches this override it is accepted and persisted instead of being healed to production. Per-agent under multiplexing. |
 | `EXELYN_EXELYN_MIN_KEY_TTL_SECONDS` | Min agent key TTL before re-mint (default: 1800 = 30min) |
 | `EXELYN_EXELYN_TIMEOUT_SECONDS` | HTTP timeout for Exelyn credential / token flows |
@@ -565,9 +565,9 @@ These are set automatically by the Docker terminal backend when `proxy.enabled: 
 
 ### Webapp & Exelyn Desktop {#web-dashboard--exelyn-desktop}
 
-Auth for the gateway [Webapp](../user-guide/features/webapp-auth.md) and for connecting [Exelyn Desktop to a remote backend](../user-guide/desktop.md#connecting-to-a-remote-backend). For interactive CLI setup, use `exelyn webapp register` (EXELYN Portal OAuth) or `exelyn webapp password` (username/password). The `EXELYN_DASHBOARD_*` environment variables below remain supported for container, hosted, and declarative provisioning (Portal, Fly, Docker, Nix); env vars win over `config.yaml` when set non-empty.
+Auth for the gateway [Webapp](../user-guide/features/webapp-auth.md) and for connecting [Exelyn Desktop to a remote backend](../user-guide/desktop.md#connecting-to-a-remote-backend). For interactive CLI setup, use `exelyn webapp register` (Hermes Portal OAuth) or `exelyn webapp password` (username/password). The `EXELYN_DASHBOARD_*` environment variables below remain supported for container, hosted, and declarative provisioning (Portal, Fly, Docker, Nix); env vars win over `config.yaml` when set non-empty.
 
-Four sign-in providers ship in the box. For a remote Exelyn Desktop connection or any internet-facing Webapp, the recommended provider is **OAuth (EXELYN Portal)** — run `exelyn webapp register` (which stores the client in `<gateway_home>/webapp/sign-in-registration.json`) or inject `EXELYN_DASHBOARD_OAUTH_CLIENT_ID` for hosted/container deploys. The bundled **username/password** provider (`exelyn webapp password` or `EXELYN_DASHBOARD_BASIC_AUTH_*`) is the quickest option on a trusted LAN or behind a VPN, but is not suitable for direct public-internet exposure. To authenticate against your own identity provider, use **self-hosted OIDC** (`EXELYN_DASHBOARD_OIDC_*`). For token-only secret-managed deploys, use `EXELYN_DASHBOARD_SESSION_TOKEN`. Either way, a non-loopback bind (`exelyn webapp --host 0.0.0.0`) or non-loopback `webapp.public_url` engages the sign-in gate. See [Webapp Authentication](../user-guide/features/webapp-auth.md) for the full picture.
+Four sign-in providers ship in the box. For a remote Exelyn Desktop connection or any internet-facing Webapp, the recommended provider is **OAuth (Hermes Portal)** — run `exelyn webapp register` (which stores the client in `<gateway_home>/webapp/sign-in-registration.json`) or inject `EXELYN_DASHBOARD_OAUTH_CLIENT_ID` for hosted/container deploys. The bundled **username/password** provider (`exelyn webapp password` or `EXELYN_DASHBOARD_BASIC_AUTH_*`) is the quickest option on a trusted LAN or behind a VPN, but is not suitable for direct public-internet exposure. To authenticate against your own identity provider, use **self-hosted OIDC** (`EXELYN_DASHBOARD_OIDC_*`). For token-only secret-managed deploys, use `EXELYN_DASHBOARD_SESSION_TOKEN`. Either way, a non-loopback bind (`exelyn webapp --host 0.0.0.0`) or non-loopback `webapp.public_url` engages the sign-in gate. See [Webapp Authentication](../user-guide/features/webapp-auth.md) for the full picture.
 
 | Variable | Description |
 |----------|-------------|

@@ -59,5 +59,5 @@ def test_usage_slash_shows_account_limits_before_first_turn_inside_session_scope
     assert fetched == ["openai-codex"]
     assert "Account limits" in out, out
     # The profile's Exelyn balance follows the Codex block as its own section, read in the same scope.
-    assert out.index("Account limits") < out.index("EXELYN Portal balance") < out.index("Exelyn credits: 100 remaining"), out
+    assert out.index("Account limits") < out.index("Hermes Portal balance") < out.index("Exelyn credits: 100 remaining"), out
     assert "send a message first" not in out

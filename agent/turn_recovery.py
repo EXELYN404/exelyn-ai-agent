@@ -716,7 +716,7 @@ def recover_after_classification(
             "messages with image parts found; surfacing original error."
         )
 
-    # Route rejecting a reasoning disable: a reasoning-mandatory route (EXELYN Portal / OpenRouter,
+    # Route rejecting a reasoning disable: a reasoning-mandatory route (Hermes Portal / OpenRouter,
     # e.g. GLM-5.3) 400s on ``reasoning: {enabled: false}``; a chat-only OpenAI-compatible relay
     # 400s on the ``reasoning_effort: none`` the title/continuation disable projects (#114460).
     # The catalog guard in the provider profile normally swallows the first, but a process that
@@ -897,18 +897,18 @@ def _print_nonretryable_auth_guidance(
         else:  # exelyn
             _vlines(
                 agent,
-                "   💡 EXELYN Portal OAuth token was rejected (HTTP 401). Your token may be",
+                "   💡 Hermes Portal OAuth token was rejected (HTTP 401). Your token may be",
                 "      expired, revoked, or your account may be out of credits. To fix:",
                 "      1. Re-authenticate: exelyn portal",
                 "      2. Check your portal account: https://exelyn404.github.io/exelyn-ai-agent",
             )
-            # ``:free`` is OpenRouter slug syntax; EXELYN Portal will reject the model
+            # ``:free`` is OpenRouter slug syntax; Hermes Portal will reject the model
             # name even after a successful re-auth.
             if isinstance(model, str) and model.endswith(":free"):
                 _vlines(
                     agent,
                     f"      ⚠️  Note: `{model}` looks like an OpenRouter slug (`:free` suffix).",
-                    "         EXELYN Portal won't recognize that model name. Either switch to a",
+                    "         Hermes Portal won't recognize that model name. Either switch to a",
                     f"         Exelyn catalog model, or run `/model openrouter:{model}` to use OpenRouter.",
                 )
         return
@@ -1955,7 +1955,7 @@ def route_classified_error(
         if agent._try_activate_fallback(reason=classified.reason):
             return _fallback_break()
 
-    # EXELYN Portal: a genuine account-level 429 is recorded to a shared file so ALL
+    # Hermes Portal: a genuine account-level 429 is recorded to a shared file so ALL
     # sessions back off; is_genuine_exelyn_rate_limit excludes upstream 429s.
     if (
         is_rate_limited

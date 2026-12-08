@@ -545,7 +545,7 @@ export const en: Translations = {
     handoffLead: 'Pick up the discussion in:',
     links: {
       github: 'GitHub Issues',
-      portal: 'EXELYN Portal Support',
+      portal: 'Hermes Portal Support',
       discord: 'Discord'
     }
   },
@@ -2744,8 +2744,8 @@ export const en: Translations = {
       qrAlt: (platform: string) => `QR code for the shared ${platform} bot`,
       managed: 'Managed by Team Gateway',
       managedNote: (platform: string) => `Team Gateway carries messaging on this deployment, so the gateway turns the direct ${platform} connection off at every start. To run it alongside the relay, set GATEWAY_RELAY_ALLOW_DIRECT_PLATFORMS=true in the gateway's environment (a direct connection keeps the instance from scaling to zero and can deliver messages twice).`,
-      managedIntro: "This agent's accounts are linked from EXELYN Portal.",
-      openPortal: 'Link accounts in EXELYN Portal',
+      managedIntro: "This agent's accounts are linked from Hermes Portal.",
+      openPortal: 'Link accounts in Hermes Portal',
       noNewAccount: (platform: string) =>
         `The code is no longer active and no new account appeared. If your ${platform} account isn't listed, get a new code and try again.`
     },
@@ -4780,7 +4780,7 @@ export const en: Translations = {
       errorOpenExelynFolderFailed: 'Could not open the Exelyn folder',
       errorUpdateApiKey: 'Update API key',
       errorSignInAgain: provider => `Sign in to ${provider} again`,
-      errorSignInFreeTier: 'Sign in or sign up for EXELYN Portal',
+      errorSignInFreeTier: 'Sign in or sign up for Hermes Portal',
       errorConnectProvider: 'Use a different provider',
       errorOauthExpired: provider => `Your ${provider} sign-in expired or was revoked. Sign in again to keep chatting.`,
       errorOpenLogs: 'Open logs',

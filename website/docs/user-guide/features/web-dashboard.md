@@ -22,7 +22,7 @@ deprecated for hosting chats: the gateway is the supported backend for Exelyn De
 The web dashboard is a legacy browser-based UI for managing your Exelyn Agent installation.
 
 :::tip
-For remote sign-in on new setups, use [Webapp Authentication](./webapp-auth.md) (`exelyn webapp register`). If you also want EXELYN Portal to wire up the model and tool gateway, see [EXELYN Portal](../../integrations/exelyn-portal.md).
+For remote sign-in on new setups, use [Webapp Authentication](./webapp-auth.md) (`exelyn webapp register`). If you also want Hermes Portal to wire up the model and tool gateway, see [Hermes Portal](../../integrations/exelyn-portal.md).
 :::
 
 ## Quick Start
@@ -443,7 +443,7 @@ the API server and webhook endpoints) with its live connection status; platforms
 A consolidated administration panel for installation-wide operations:
 
 - **Host** — live system stats: OS / kernel, architecture, hostname, Python and Exelyn versions, CPU core count + utilization, memory, disk usage of the Exelyn home, uptime, and load average. (CPU/memory/disk come from `psutil` when installed; identity fields are always shown.) The Exelyn version shows an **update-status badge** (up to date / N commits behind) and a **Check for updates** button. When an update is available on a git install, an **Update now** button opens a confirmation dialog — showing how many commits you'll pull — before running `exelyn update` in the background. On Docker/Nix installs the dashboard can't apply the update in place, so it shows the correct out-of-band command instead.
-- **EXELYN Portal** — login status, the active inference provider, and the Tool Gateway routing table (which tools run via the Portal vs. locally), with a link to manage your subscription. Read-only mirror of `exelyn portal`.
+- **Hermes Portal** — login status, the active inference provider, and the Tool Gateway routing table (which tools run via the Portal vs. locally), with a link to manage your subscription. Read-only mirror of `exelyn portal`.
 - **Skill curator** — the background skill-maintenance status (active / paused, interval, last run) with pause/resume and a run-now button. Mirrors `exelyn curator`.
 - **Gateway** — start, stop, and restart the messaging gateway, with live status (running/stopped, PID, state)
 - **Memory** — pick the external memory provider (or built-in only), and reset the built-in `MEMORY.md` / `USER.md` stores
@@ -453,7 +453,7 @@ A consolidated administration panel for installation-wide operations:
 - **Shell hooks** — list configured hooks with their consent + executable status, **create** a hook (event, command, matcher, timeout, with an opt-in consent grant), and remove one. Hooks run arbitrary commands, so the create form carries a security warning and the hook only fires after consent is granted.
 - **Move to a single Exelyn** — shown only when an older Exelyn server (`exelyn dashboard` or `exelyn serve`) still serves the selected agent's home, or when the last move needs reporting. See [Moving a dashboard backend to the gateway](#moving-a-dashboard-backend-to-the-gateway).
 
-![System admin page — host stats and EXELYN Portal status](/img/dashboard/admin-system-top.png)
+![System admin page — host stats and Hermes Portal status](/img/dashboard/admin-system-top.png)
 
 ![System admin page — skill curator, gateway, memory, and credential pool](/img/dashboard/admin-system-curator.png)
 
@@ -464,7 +464,7 @@ Creating a shell hook (note the consent checkbox and the run-arbitrary-commands 
 ![New shell hook modal](/img/dashboard/admin-hook-create.png)
 
 :::warning Security
-The web dashboard reads and writes your `.env` file, which contains API keys and secrets. It binds to `127.0.0.1` by default — only accessible from your local machine, with no login required. Binding to any non-loopback address (including `0.0.0.0`) engages the [sign-in gate](./webapp-auth.md): the server refuses to start until an auth provider (EXELYN Portal OAuth, username/password, or OIDC) is configured.
+The web dashboard reads and writes your `.env` file, which contains API keys and secrets. It binds to `127.0.0.1` by default — only accessible from your local machine, with no login required. Binding to any non-loopback address (including `0.0.0.0`) engages the [sign-in gate](./webapp-auth.md): the server refuses to start until an auth provider (Hermes Portal OAuth, username/password, or OIDC) is configured.
 :::
 
 ## Reporting dashboard background services
@@ -1040,7 +1040,7 @@ same auth gate as the rest of `/api/`.
 | `GET /api/system/stats` | Host stats — OS, CPU, memory, disk, uptime |
 | `GET /api/exelyn/update/check` | Report update availability (commits behind, install method) without applying. For git installs that are behind, also returns a `commits` list (`sha`, `summary`, `author`, `at`) of what's changed. `?force=1` busts the 24h cache (the check goes through the GitHub API, never `git fetch`) |
 | `GET /api/curator` · `PUT .../paused` · `POST .../run` | Skill-curator status + pause/resume + run |
-| `GET /api/portal` | EXELYN Portal auth + Tool Gateway routing (read-only) |
+| `GET /api/portal` | Hermes Portal auth + Tool Gateway routing (read-only) |
 | `GET /api/cloud/machines` · `POST /api/cloud/machines/refresh` | Exelyn Cloud machines of this Exelyn's own Exelyn sign-in (the default agent's: the Exelyn sign-in is global, so every `/api/cloud/*` route reads it whichever agent the request names): `{portalBaseUrl, canDisconnect: true, accounts: [{account: {id, userId, label, org, canCreate, canConnect, source: install}, machines: [{id, name, status, dashboardUrl, dashboardGatewayState, isSleeping, asleep, health, accountId, connectionId, missing, disconnected, self}], state, error, listedAt}], self: {machineId}}`. The GET reads cached listings and re-lists any older than 60 s in the background; refresh (body `{accountId?}`) re-lists first, joining a re-list already running for the account. A Exelyn sign-in completed on this gateway lists on its own. The Webapp reaches a saved machine through this gateway's relay for every request (a sleeping one wakes on it); a read marked `X-Exelyn-Background: 1` (the Webapp's roster poll) answers `409 {error: "machine_asleep"}` instead of waking it. The header means nothing to this gateway's own routes. Each successful listing saves connectable machines as `cloud` connections (a hand-saved row at the same address is adopted: it keeps its kind and label and gains the machine link; the machine this gateway is, `self`, never; machines listed in `disconnectedCloudMachines` are skipped until reconnected or signed out) |
 | `GET /api/cloud/agents` | Exelyn Cloud machines of this Exelyn's own Exelyn sign-in (`?account=`, when given, must name it, else `404 unknown_account`): `{agents, org, account}`, or `{needsOrgSelection, orgs}` (pick with `?org=`). Not signed in → `409 portal_signin_required` |
 | `POST /api/cloud/agents/{id}/start` | Start one machine (`?account=`): `{agent}` with `lastError` / `statusChangedAt`, `200` running or `202` still starting. Portal refusals keep their status and code (`402` carries `minBalanceUsd`) |
@@ -1063,7 +1063,7 @@ Authentication and remote sign-in setup now live on the dedicated **[Webapp Auth
 
 Use `exelyn webapp` to configure and serve authenticated remote access — do not use `exelyn dashboard` for auth setup:
 
-- **EXELYN Portal OAuth (LAN / Tailscale or HTTPS reverse proxy / tunnel):** `exelyn webapp register` — see [Webapp Authentication → EXELYN404](./webapp-auth.md#exelyn-research).
+- **Hermes Portal OAuth (LAN / Tailscale or HTTPS reverse proxy / tunnel):** `exelyn webapp register` — see [Webapp Authentication → EXELYN404](./webapp-auth.md#exelyn-research).
 - **Username and password (trusted LAN / VPN only):** `exelyn webapp password` — see [Webapp Authentication → Username and password](./webapp-auth.md#username-password).
 - **Self-hosted OIDC (Keycloak, Authentik, Okta, etc.):** see [Webapp Authentication → Self-hosted OIDC](./webapp-auth.md#self-hosted-oidc).
 - **Deployment session token (`EXELYN_DASHBOARD_SESSION_TOKEN`):** see [Webapp Authentication → Deployment session token](./webapp-auth.md#deployment-session-token).

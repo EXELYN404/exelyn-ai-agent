@@ -20,7 +20,7 @@ function skippedState(overrides: Partial<DesktopOnboardingState> = {}): DesktopO
     configured: false,
     flow: { status: 'idle' },
     mode: 'oauth',
-    providers: [makeOAuthProvider('exelyn', 'EXELYN Portal')],
+    providers: [makeOAuthProvider('exelyn', 'Hermes Portal')],
     reason: null,
     requested: false,
     firstRunSkipped: true,
