@@ -1,0 +1,509 @@
+use std::sync::Arc;
+use std::time::Duration;
+
+use anyhow::{anyhow, Result};
+use futures_util::future::join_all;
+use serde_json::Value;
+use tokio::sync::{mpsc, RwLock};
+
+use crate::approvals::ApprovalCenter;
+use crate::config::{ApprovalMode, Config};
+use crate::cron::CronStore;
+use crate::memory::MemoryStore;
+use crate::providers::{ModelInfo, ProviderClient};
+use crate::sessions::{Session, SessionStore};
+use crate::skills::SkillStore;
+use crate::tools::{tool_definitions, Toolbox};
+use crate::types::{AgentEvent, Message};
+
+pub struct Runtime {
+    config: RwLock<Config>,
+    provider: RwLock<Option<ProviderClient>>,
+    pub sessions: SessionStore,
+    pub memory: MemoryStore,
+    pub skills: SkillStore,
+    pub cron: CronStore,
+    pub approvals: Arc<ApprovalCenter>,
+    pub toolbox: Toolbox,
+    events: mpsc::UnboundedSender<AgentEvent>,
+}
+
+impl Runtime {
+    pub fn new(config: Config, events: mpsc::UnboundedSender<AgentEvent>) -> Result<Arc<Self>> {
+        let root = crate::config::home_root();
+        std::fs::create_dir_all(&root).ok();
+        let memory = MemoryStore::new(&root);
+        let skills = SkillStore::new(&root);
+        let cron = CronStore::new(&root);
+        let sessions = SessionStore::new(&root);
+        let approvals = Arc::new(ApprovalCenter::new(config.approval_mode, events.clone()));
+        let provider = if config.provider_ready() {
+            ProviderClient::new(&config).ok()
+        } else {
+            None
+        };
+        let cwd = config.workdir();
+        let toolbox = Toolbox::new(
+            cwd,
+            memory.clone(),
+            skills.clone(),
+            cron.clone(),
+            sessions.clone(),
+            approvals.clone(),
+        );
+        Ok(Arc::new(Self {
+            config: RwLock::new(config),
+            provider: RwLock::new(provider),
+            sessions,
+            memory,
+            skills,
+            cron,
+            approvals,
+            toolbox,
+            events,
+        }))
+    }
+
+    pub async fn config(&self) -> Config {
+        self.config.read().await.clone()
+    }
+
+    pub async fn set_model(&self, model: &str) -> Result<()> {
+        let mut config = self.config.write().await;
+        config.model = model.to_string();
+        config.save()?;
+        if let Some(provider) = self.provider.write().await.as_mut() {
+            provider.model = model.to_string();
+        }
+        Ok(())
+    }
+
+    pub async fn set_approval_mode(&self, mode: ApprovalMode) {
+        self.approvals.set_mode(mode).await;
+        let mut config = self.config.write().await;
+        config.approval_mode = mode;
+        let _ = config.save();
+    }
+
+    pub async fn models(&self) -> Result<Vec<ModelInfo>> {
+        let provider = self.provider.read().await.clone();
+        let provider =
+            provider.ok_or_else(|| anyhow!("connect a provider first with `exelyn setup`"))?;
+        provider.list_models().await
+    }
+
+    pub async fn ensure_session(&self, session_id: &str, title: &str) -> Result<Session> {
+        if let Some(session) = self.sessions.load(session_id)? {
+            return Ok(session);
+        }
+        let mut session = self.sessions.create(title)?;
+        if !session_id.trim().is_empty() {
+            session.id = session_id.to_string();
+            self.sessions.save(&mut session)?;
+        }
+        Ok(session)
+    }
+
+    pub async fn run_turn(
+        self: Arc<Self>,
+        session_id: &str,
+        input: &str,
+        agent_id: &str,
+    ) -> Result<String> {
+        let result = self
+            .clone()
+            .run_turn_inner(session_id, input, agent_id, true)
+            .await;
+        if let Err(error) = &result {
+            let _ = self.events.send(AgentEvent::Error(error.to_string()));
+            let _ = self.events.send(AgentEvent::TurnDone {
+                agent: agent_id.to_string(),
+            });
+        }
+        result
+    }
+
+    async fn run_turn_inner(
+        self: Arc<Self>,
+        session_id: &str,
+        input: &str,
+        agent_id: &str,
+        allow_delegate: bool,
+    ) -> Result<String> {
+        let provider = self
+            .provider
+            .read()
+            .await
+            .clone()
+            .ok_or_else(|| anyhow!("no provider connected; run `exelyn setup`"))?;
+        let title = title_from(input);
+        let mut session = self.ensure_session(session_id, &title).await?;
+        if session.title == "New session" || session.title.trim().is_empty() {
+            session.title = title_from(input);
+        }
+        session.messages.push(Message::user(input));
+        self.sessions.save(&mut session)?;
+
+        let config = self.config.read().await.clone();
+        let mut messages = self.build_messages(&session, &config);
+        let tools = if allow_delegate {
+            tool_definitions()
+        } else {
+            tool_definitions()
+                .into_iter()
+                .filter(|tool| tool_name(tool) != "delegate")
+                .collect()
+        };
+
+        let _ = self.events.send(AgentEvent::AgentStatus {
+            agent: agent_id.to_string(),
+            state: "thinking".into(),
+            detail: provider.model.clone(),
+        });
+
+        let mut final_text = String::new();
+        for iteration in 0..config.max_iterations.max(1) {
+            let turn = provider
+                .stream_chat(&messages, &tools, &self.events, agent_id)
+                .await?;
+            let assistant_calls = turn.tool_calls.clone();
+            let assistant_content = turn.content.clone();
+            if !assistant_content.trim().is_empty() {
+                final_text = assistant_content.clone();
+            }
+            session.messages.push(Message {
+                role: "assistant".into(),
+                content: Some(assistant_content),
+                tool_calls: if assistant_calls.is_empty() {
+                    None
+                } else {
+                    Some(assistant_calls.clone())
+                },
+                ..Default::default()
+            });
+            self.sessions.save(&mut session)?;
+
+            if assistant_calls.is_empty() {
+                let _ = self.events.send(AgentEvent::AgentStatus {
+                    agent: agent_id.to_string(),
+                    state: "idle".into(),
+                    detail: String::new(),
+                });
+                let _ = self.events.send(AgentEvent::TurnDone {
+                    agent: agent_id.to_string(),
+                });
+                return Ok(final_text);
+            }
+
+            for call in assistant_calls {
+                let _ = self.events.send(AgentEvent::ToolStart {
+                    agent: agent_id.to_string(),
+                    id: call.id.clone(),
+                    name: call.function.name.clone(),
+                    args: call.function.arguments.clone(),
+                });
+                let _ = self.events.send(AgentEvent::AgentStatus {
+                    agent: agent_id.to_string(),
+                    state: "tool".into(),
+                    detail: call.function.name.clone(),
+                });
+                let outcome = if call.function.name == "delegate" {
+                    if allow_delegate {
+                        self.delegate(agent_id, &call.function.arguments).await
+                    } else {
+                        crate::types::ToolOutcome::err(
+                            "nested delegation is disabled",
+                            "delegate skipped",
+                        )
+                    }
+                } else {
+                    self.toolbox
+                        .execute(
+                            agent_id,
+                            &call.function.name,
+                            &call.function.arguments,
+                            &self.events,
+                        )
+                        .await
+                };
+                let _ = self.events.send(AgentEvent::ToolResult {
+                    id: call.id.clone(),
+                    ok: outcome.ok,
+                    output: outcome.display.clone(),
+                });
+                session.messages.push(Message::tool(
+                    call.id.clone(),
+                    call.function.name.clone(),
+                    outcome.content,
+                ));
+                self.sessions.save(&mut session)?;
+                messages = self.build_messages(&session, &config);
+            }
+
+            if iteration + 1 == config.max_iterations.max(1) {
+                let _ = self.events.send(AgentEvent::Notice(format!(
+                    "{agent_id}: reached the {} iteration limit",
+                    config.max_iterations
+                )));
+            }
+        }
+        let _ = self.events.send(AgentEvent::TurnDone {
+            agent: agent_id.to_string(),
+        });
+        Ok(final_text)
+    }
+
+    fn build_messages(&self, session: &Session, config: &Config) -> Vec<Message> {
+        let mut messages = vec![Message::system(self.system_prompt(config))];
+        let history = &session.messages;
+        if history.len() > 60 {
+            messages.push(Message::system(format!(
+                "Earlier turns were compacted. The active session is {:?}; use memory_search and read the workspace before assuming context.",
+                session.title
+            )));
+            messages.extend(history.iter().skip(history.len() - 40).cloned());
+        } else {
+            messages.extend(history.iter().cloned());
+        }
+        messages
+    }
+
+    fn system_prompt(&self, config: &Config) -> String {
+        let mut prompt = String::new();
+        prompt.push_str("You are EXELYN AGENT, a precise autonomous coding and operations agent running in a terminal.\n");
+        prompt.push_str("You work in the user's real workspace. Inspect before acting, use tools rather than guessing, and report what you verified.\n");
+        prompt.push_str("Prefer small, reversible changes. Never claim a command ran unless its tool result says it ran.\n");
+        prompt.push_str(&format!(
+            "Workspace: {}\nProvider: {}\nModel: {}\nApproval mode: {}\nDate: {}\n",
+            config.workdir().display(),
+            config.provider.label(),
+            if config.model.is_empty() {
+                "(not selected)"
+            } else {
+                &config.model
+            },
+            config.approval_mode,
+            chrono::Local::now().format("%Y-%m-%d %H:%M")
+        ));
+        if let Some(custom) = &config.system_prompt {
+            if !custom.trim().is_empty() {
+                prompt.push_str("\nUser instructions:\n");
+                prompt.push_str(custom.trim());
+                prompt.push('\n');
+            }
+        }
+        if let Ok(agents) = std::fs::read_to_string(config.workdir().join("AGENTS.md")) {
+            prompt.push_str("\nRepository instructions (AGENTS.md):\n");
+            prompt.push_str(&agents.chars().take(8000).collect::<String>());
+            prompt.push('\n');
+        }
+        let memories = self.memory.context(6000);
+        if !memories.trim().is_empty() {
+            prompt.push_str("\nPersistent memory:\n");
+            prompt.push_str(&memories);
+            prompt.push('\n');
+        }
+        let skills = self.skills.prompt_index();
+        if !skills.trim().is_empty() {
+            prompt.push_str("\nAvailable skills (use skill_view to read one):\n");
+            prompt.push_str(&skills);
+            prompt.push('\n');
+        }
+        prompt.push_str("\nTools are available. Use `delegate` only for genuinely independent sub-tasks. Keep final answers compact.\n");
+        prompt.push_str("After a complex task, persist durable lessons with memory_add. If you discover a reusable procedure, write it with skill_create. Use session_search to recall earlier work.\n");
+        prompt
+    }
+
+    async fn delegate(
+        self: &Arc<Self>,
+        parent: &str,
+        arguments: &str,
+    ) -> crate::types::ToolOutcome {
+        let value: Value = match serde_json::from_str(arguments) {
+            Ok(value) => value,
+            Err(error) => {
+                return crate::types::ToolOutcome::err(
+                    format!("invalid delegate args: {error}"),
+                    "delegate: invalid args",
+                )
+            }
+        };
+        let tasks = match value.get("tasks").and_then(Value::as_array) {
+            Some(tasks) if !tasks.is_empty() => tasks.clone(),
+            _ => {
+                return crate::types::ToolOutcome::err(
+                    "delegate needs a non-empty tasks array",
+                    "delegate: no tasks",
+                )
+            }
+        };
+        let mut futures = Vec::new();
+        for (index, task) in tasks.iter().enumerate().take(6) {
+            let role = task
+                .get("role")
+                .and_then(Value::as_str)
+                .unwrap_or("specialist")
+                .to_string();
+            let prompt = task
+                .get("task")
+                .and_then(Value::as_str)
+                .unwrap_or("")
+                .to_string();
+            if prompt.trim().is_empty() {
+                continue;
+            }
+            let agent_id = format!("{parent}/sub-{}-{}", index + 1, slug(&role));
+            let session_id = format!("{parent}-sub-{}-{}", index + 1, slug(&role));
+            let _ = self.events.send(AgentEvent::AgentSpawned {
+                agent: agent_id.clone(),
+                role: role.clone(),
+            });
+            let _ = self.events.send(AgentEvent::AgentStatus {
+                agent: agent_id.clone(),
+                state: "starting".into(),
+                detail: prompt.chars().take(100).collect(),
+            });
+            let runtime = self.clone();
+            let events = self.events.clone();
+            futures.push(async move {
+                let instruction = format!(
+                    "You are a delegated EXELYN sub-agent. Role: {role}.\nTask: {prompt}\nWork independently in the shared workspace. Do not ask the user questions; return a concise report with files changed, commands run and open risks."
+                );
+                let result = runtime
+                    .run_turn_inner(&session_id, &instruction, &agent_id, false)
+                    .await;
+                match result {
+                    Ok(summary) => {
+                        let summary = if summary.trim().is_empty() { "(sub-agent produced no text)".to_string() } else { summary };
+                        let _ = events.send(AgentEvent::AgentDone {
+                            agent: agent_id.clone(),
+                            summary: summary.clone(),
+                        });
+                        format!("### {role} ({agent_id})\n{summary}")
+                    }
+                    Err(error) => {
+                        let _ = events.send(AgentEvent::AgentDone {
+                            agent: agent_id.clone(),
+                            summary: format!("failed: {error}"),
+                        });
+                        format!("### {role} ({agent_id})\nfailed: {error}")
+                    }
+                }
+            });
+        }
+        if futures.is_empty() {
+            return crate::types::ToolOutcome::err("no valid delegate tasks", "delegate: no tasks");
+        }
+        let reports = join_all(futures).await;
+        crate::types::ToolOutcome::ok(
+            reports.join("\n\n"),
+            format!("delegate · {} sub-agents finished", reports.len()),
+        )
+    }
+
+    pub fn spawn_cron_loop(self: Arc<Self>) {
+        tokio::spawn(async move {
+            let mut tick = tokio::time::interval(Duration::from_secs(30));
+            tick.tick().await;
+            loop {
+                tick.tick().await;
+                let due = match self.cron.due(chrono::Utc::now()) {
+                    Ok(due) => due,
+                    Err(_) => continue,
+                };
+                for job in due {
+                    let _ = self.cron.mark_run(&job.id, chrono::Utc::now());
+                    let runtime = self.clone();
+                    let job_id = job.id.clone();
+                    let prompt = job.prompt.clone();
+                    tokio::spawn(async move {
+                        let agent_id = format!("cron-{job_id}");
+                        let _ = runtime
+                            .run_turn(&format!("cron-{job_id}"), &prompt, &agent_id)
+                            .await;
+                    });
+                }
+            }
+        });
+    }
+}
+
+fn title_from(input: &str) -> String {
+    let line = input.lines().next().unwrap_or("New session").trim();
+    if line.chars().count() > 56 {
+        format!("{}…", line.chars().take(56).collect::<String>())
+    } else if line.is_empty() {
+        "New session".into()
+    } else {
+        line.to_string()
+    }
+}
+
+fn slug(value: &str) -> String {
+    value
+        .chars()
+        .map(|c| {
+            if c.is_ascii_alphanumeric() {
+                c.to_ascii_lowercase()
+            } else {
+                '-'
+            }
+        })
+        .collect::<String>()
+        .trim_matches('-')
+        .chars()
+        .take(24)
+        .collect()
+}
+
+fn tool_name(tool: &Value) -> &str {
+    tool.get("function")
+        .and_then(|v| v.get("name"))
+        .and_then(Value::as_str)
+        .unwrap_or("")
+}
+
+pub fn tool_schema_summary() -> Vec<String> {
+    tool_definitions()
+        .iter()
+        .filter_map(|tool| {
+            let name = tool_name(tool);
+            if name.is_empty() {
+                None
+            } else {
+                Some(name.to_string())
+            }
+        })
+        .collect()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn titles_are_bounded() {
+        assert_eq!(title_from("  hello  "), "hello");
+        assert!(title_from(&"x".repeat(100)).chars().count() <= 57);
+    }
+
+    #[test]
+    fn schema_contains_core_tools() {
+        let names = tool_schema_summary();
+        for expected in [
+            "bash",
+            "read_file",
+            "write_file",
+            "edit_file",
+            "web_search",
+            "memory_add",
+            "cron_add",
+            "delegate",
+        ] {
+            assert!(
+                names.iter().any(|name| name == expected),
+                "missing {expected}"
+            );
+        }
+    }
+}

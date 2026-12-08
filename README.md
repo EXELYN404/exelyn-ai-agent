@@ -1,0 +1,200 @@
+# EXELYN AGENT
+
+**Autonomous terminal and Telegram agent, built in Rust.**
+
+EXELYN AGENT is a single binary that thinks, runs tools, remembers what matters, and keeps working from your terminal or a Telegram chat. The terminal interface is a focused, dark-first TUI built with `ratatui`; the headless runtime is the same engine used by the Telegram gateway.
+
+This is the Rust implementation in `exelyn-rs/`. It does not overwrite the existing web, desktop or TypeScript TUI sources in the repository.
+
+```text
+░█▀▀░█░█░█▀▀░█░░░█░█░█▀█░░░█▀█░█▀▀░█▀▀░█▀█░▀█▀
+░█▀▀░▄▀▄░█▀▀░█░░░░█░░█░█░░░█▀█░█░█░█▀▀░█░█░░█░
+░▀▀▀░▀░▀░▀▀▀░▀▀▀░░▀░░▀░▀░░░▀░▀░▀▀▀░▀▀▀░▀░▀░░▀░
+```
+
+## Features
+
+- **Modern TUI** — centered startup banner, compact header with provider/model/workspace, sessions and live sub-agent roster, streamed replies, and bordered tool cards.
+- **Real agent loop** — streams model output, parses tool calls, executes them, returns results to the model, and repeats until the task is finished.
+- **Approval system** — `smart`, `manual` and `off` modes. Destructive shell commands and writes outside the workspace stop for an explicit decision in the TUI or Telegram.
+- **Persistent sessions** — every turn is stored under `~/.exelyn/sessions`. Resume from the sidebar or `/sessions`.
+- **Persistent memory** — the agent writes durable facts with `memory_add`; relevant notes are injected into future system prompts.
+- **Session recall** — `session_search` scans past transcripts, so the agent can recover decisions and context from earlier work.
+- **Self-improving skills** — Markdown skills in `~/.exelyn/skills` are indexed automatically, read with `skill_view`, and created or improved with `skill_create` after reusable procedures.
+- **Cron** — schedule recurring agent prompts with `cron_add`; the runtime scheduler starts them while the TUI or gateway is running.
+- **Parallel sub-agents** — `delegate` or `/swarm <goal>` spawns independent workers and reports their progress in the agent panel.
+- **Workspace awareness** — reads `AGENTS.md` from the working directory as repository instructions.
+- **Web tools** — `web_search` and `web_fetch` for research without a separate API key.
+- **Telegram gateway** — long polling, per-chat sessions, approval buttons, streaming replies, and document upload/download.
+- **Four providers** — EXELYN Portal, OpenRouter, OpenCode Zen and Kilo Code. Switch provider or model without editing code.
+
+## Build
+
+Requirements: Rust 1.80+ (edition 2021), a C toolchain, and a POSIX shell.
+
+```bash
+cd exelyn-rs
+./install.sh
+```
+
+The script builds the release binary, installs `exelyn` into `~/.local/bin` (or `$PREFIX/bin`), and creates the `exelyn-agent` symlink alias. Add `~/.local/bin` to `PATH` if it is not already there.
+
+Manual build:
+
+```bash
+cargo build --release
+install -m 755 target/release/exelyn ~/.local/bin/exelyn
+ln -sf exelyn ~/.local/bin/exelyn-agent
+```
+
+## Connect a provider
+
+```bash
+exelyn setup
+```
+
+`setup` asks for a provider, connects it, lets you choose a model, and stores everything in `~/.exelyn/config.toml`.
+
+| Provider | Connection | Default base URL |
+| --- | --- | --- |
+| **EXELYN Portal** | Browser device flow, or `sk-exelyn-` API key | `https://exelyn-ai-cloud.vercel.app/api/v1` |
+| **OpenRouter** | API key | `https://openrouter.ai/api/v1` |
+| **OpenCode Zen** | API key | `https://opencode.ai/zen/v1` |
+| **Kilo Code** | API key | `https://ai-gateway.kilo.ai/api/v1` |
+
+Direct commands:
+
+```bash
+exelyn portal --provider exelyn
+exelyn portal --provider openrouter --api-key "$OPENROUTER_API_KEY"
+exelyn model --list
+exelyn model openai/gpt-5
+```
+
+Environment overrides are supported: `EXELYN_API_KEY`, `OPENROUTER_API_KEY`, `OPENCODE_API_KEY` / `OPENCODE_ZEN_API_KEY`, and `KILOCODE_API_KEY` / `KILO_API_KEY`. `EXELYN_BASE_URL` overrides the gateway URL for self-hosted or test endpoints.
+
+## Run
+
+```bash
+exelyn                 # terminal UI
+exelyn --tui           # explicit terminal UI
+exelyn run "inspect the repo and run the tests"
+exelyn gateway         # Telegram long polling
+```
+
+### TUI shortcuts
+
+| Key | Action |
+| --- | --- |
+| `Enter` | send the prompt |
+| `Tab` | complete a slash command |
+| `Ctrl+N` | new session |
+| `Ctrl+L` | clear the transcript |
+| `Ctrl+C` / `Ctrl+Q` | quit |
+| `Up` / `Down` | history, or scroll the transcript |
+| `PageUp` / `PageDown` | scroll the transcript |
+| `y` / `n` | approve or deny a pending tool action |
+
+Slash commands: `/help`, `/model`, `/approvals`, `/skills`, `/sessions`, `/status`, `/swarm`, `/cron`, `/memory`, `/tools`, `/new`, `/clear`, `/quit`.
+
+## Telegram gateway
+
+1. Create a bot with [@BotFather](https://t.me/BotFather) and copy the token.
+2. Put the token and your numeric Telegram user ID in `~/.exelyn/config.toml`:
+
+```toml
+[telegram]
+bot_token = "123456:ABC..."
+allowed_users = ["123456789"]
+```
+
+Or use environment variables:
+
+```bash
+export TELEGRAM_BOT_TOKEN="123456:ABC..."
+export TELEGRAM_ALLOWED_USERS="123456789"
+exelyn gateway
+```
+
+The gateway refuses to start with an empty allowlist. In chat:
+
+- Send any text to run a turn in a per-chat session.
+- `/new`, `/model`, `/status`, `/approvals`, `/skills`, `/sessions`, `/swarm <goal>`, `/send <path>`.
+- Dangerous tools arrive as an approval message with **Approve** / **Deny** buttons. Text replies `yes <id>` and `no <id>` also work.
+- Documents sent to the bot are downloaded to `~/.exelyn/downloads` and handed to the agent.
+
+## Approval modes
+
+| Mode | Behavior |
+| --- | --- |
+| `smart` | Read-only tools run freely. Destructive shell patterns and writes outside the workspace ask first. |
+| `manual` | Every shell, write and edit asks first. |
+| `off` | No prompts. Use only in a disposable environment. |
+
+Change it from the TUI with `/approvals [smart|manual|off]`, from Telegram with `/approvals`, or in `config.toml`.
+
+## Tools
+
+The model can call:
+
+`bash` · `read_file` · `write_file` · `edit_file` · `list_dir` · `search_files` · `web_search` · `web_fetch` · `memory_add` · `memory_search` · `session_search` · `skill_list` · `skill_view` · `skill_create` · `cron_add` · `cron_list` · `cron_remove` · `todo_write` · `delegate`
+
+Tool output is capped, long output is truncated with a marker, and the transcript shows a compact card for each call.
+
+## Data layout
+
+```text
+~/.exelyn/
+├── config.toml          # provider, model, approvals, Telegram
+├── auth.json            # EXELYN device-flow token (mode 0600)
+├── sessions/            # one JSON file per session
+├── memory/              # MEMORY.md and daily notes
+├── skills/              # Markdown skills
+├── cron.json            # scheduled jobs
+├── downloads/           # Telegram documents
+└── (target workspace)/.exelyn-todo.json
+```
+
+Set `EXELYN_HOME` to use a different root, which is useful for testing and isolated profiles.
+
+## Architecture
+
+```text
+src/
+├── main.rs        CLI, setup, portal, model, headless run, gateway
+├── agent.rs       agent loop, sessions, context, delegation, cron scheduler
+├── providers.rs   four OpenAI-compatible gateways, SSE streaming, device flow
+├── tools.rs       terminal, file, search, web, memory, skills, cron tools
+├── approvals.rs   risk classifier and pending-approval broker
+├── sessions.rs    persistent JSON sessions
+├── memory.rs      persistent memory index
+├── skills.rs      Markdown skill store
+├── cron.rs        cron parsing and due-job selection
+├── telegram.rs    long polling, approvals, documents
+├── tui.rs         ratatui interface
+├── config.rs      config, auth and provider catalogue
+└── types.rs       messages, tool calls, runtime events
+```
+
+The runtime is transport-neutral. The TUI and the Telegram gateway both subscribe to the same `AgentEvent` stream, so streaming text, tool cards, approvals and sub-agent status behave the same everywhere.
+
+## Tests
+
+```bash
+cargo test
+cargo build --release
+```
+
+The suite covers configuration, provider URLs, model parsing, approval classification, memory, skills, sessions, cron, tool execution and TUI helpers.
+
+## Security
+
+- Telegram requires an explicit user allowlist.
+- Approval mode defaults to `smart`.
+- Secrets are stored with `0600` permissions where the platform supports it.
+- The agent executes real commands in the real workspace. Review tool cards and approvals before granting `off` mode.
+- Never commit `~/.exelyn`, API keys or bot tokens.
+
+## License
+
+MIT. See [LICENSE](LICENSE). Copyright (c) 2026 EXELYN404.
