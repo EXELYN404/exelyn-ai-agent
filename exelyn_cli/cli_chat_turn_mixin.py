@@ -472,6 +472,18 @@ class CLIChatTurnMixin:
             set_sudo_password_callback,
         )
         from agent.vault_backends.unlock import set_code_prompt_callback, set_save_login_prompt_callback, set_unlock_prompt_callback
+        if isinstance(message, str) and not message.lstrip().startswith("/"):
+            try:
+                from exelyn_cli.swarm_router import route_task
+
+                decision = route_task(message)
+                if decision.use_swarm:
+                    from exelyn_cli.swarm_autopilot import run_swarm_turn
+
+                    turn.result = run_swarm_turn(self, message, decision)
+                    return
+            except Exception:
+                logging.debug("swarm auto-route skipped", exc_info=True)
         # terminal_tool callbacks are thread-local: run()'s registration is invisible here.
         set_sudo_password_callback(self._sudo_password_callback)
         set_approval_callback(self._approval_callback)

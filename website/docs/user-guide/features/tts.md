@@ -13,7 +13,7 @@ After a dependency change, reactivate the checkout and restart Exelyn.
 Exelyn Agent supports both text-to-speech output and voice message transcription across all messaging platforms.
 
 :::tip Exelyn Subscribers
-If you have a paid [Hermes Portal](https://exelyn404.github.io/exelyn-ai-agent) subscription, OpenAI TTS is available through the **[Tool Gateway](tool-gateway.md)** without a separate OpenAI API key. New installs can run `exelyn setup --portal` to log in and turn on every gateway tool at once; existing installs can pick **Exelyn Subscription** for just TTS via `exelyn model` or `exelyn tools`.
+If you have a paid [EXELYN Portal](https://exelyn404.github.io/exelyn-ai-agent) subscription, OpenAI TTS is available through the **[Tool Gateway](tool-gateway.md)** without a separate OpenAI API key. New installs can run `exelyn setup --portal` to log in and turn on every gateway tool at once; existing installs can pick **Exelyn Subscription** for just TTS via `exelyn model` or `exelyn tools`.
 :::
 
 ## Text-to-Speech

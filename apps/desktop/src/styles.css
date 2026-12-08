@@ -1342,12 +1342,12 @@
   animation: arc-border var(--arc-duration) linear infinite;
 }
 
-/* Flip the arc's travel direction (e.g. the Hermes Portal hero row). */
+/* Flip the arc's travel direction (e.g. the EXELYN Portal hero row). */
 .arc-border.arc-reverse::before {
   animation-direction: reverse;
 }
 
-/* Hermes Portal hero: slower, blue → orange arc. */
+/* EXELYN Portal hero: slower, blue → orange arc. */
 .arc-border.arc-exelyn,
 :root.dark .arc-border.arc-exelyn {
   --arc-c1: #4f8cff;

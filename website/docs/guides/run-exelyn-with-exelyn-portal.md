@@ -1,12 +1,12 @@
 ---
 sidebar_position: 1
-title: "Run Exelyn Agent with Hermes Portal"
+title: "Run Exelyn Agent with EXELYN Portal"
 description: "Start-to-finish walkthrough: subscribe, set up, switch models, enable gateway tools, and verify routing"
 ---
 
-# Run Exelyn Agent with Hermes Portal
+# Run Exelyn Agent with EXELYN Portal
 
-This guide walks you through running Exelyn Agent on a [Hermes Portal](https://exelyn404.github.io/exelyn-ai-agent) subscription end to end — from signing up to verifying that every tool routes correctly. If you just want the overview of what the Portal is and what's in the subscription, see the [Hermes Portal integration page](../integrations/exelyn-portal.md). This page is the task script.
+This guide walks you through running Exelyn Agent on a [EXELYN Portal](https://exelyn404.github.io/exelyn-ai-agent) subscription end to end — from signing up to verifying that every tool routes correctly. If you just want the overview of what the Portal is and what's in the subscription, see the [EXELYN Portal integration page](../integrations/exelyn-portal.md). This page is the task script.
 
 ## Prerequisites
 
@@ -18,7 +18,7 @@ You do **not** need: an OpenAI key, an Anthropic key, a web search account, a FA
 
 ## 1. Get a subscription
 
-Open [exelyn404.github.io/exelyn-ai-agent/manage-subscription](https://portal.nousresearch.com/manage-subscription), sign up, and pick a plan.
+Open [exelyn404.github.io/exelyn-ai-agent/manage-subscription](https://exelyn-ai-cloud.vercel.app/manage-subscription), sign up, and pick a plan.
 
 Already subscribed? Skip to step 2.
 
@@ -63,7 +63,7 @@ exelyn portal info
 You should see:
 
 ```
-  Hermes Portal
+  EXELYN Portal
   ───────────
   Auth:    ✓ logged in
   Portal:  https://exelyn404.github.io/exelyn-ai-agent
@@ -71,13 +71,13 @@ You should see:
 
   Tool Gateway
   ────────────
-  Web search & extract  via Hermes Portal
-  Image generation      via Hermes Portal
-  Text-to-speech        via Hermes Portal
-  Browser automation    via Hermes Portal
+  Web search & extract  via EXELYN Portal
+  Image generation      via EXELYN Portal
+  Text-to-speech        via EXELYN Portal
+  Browser automation    via EXELYN Portal
 ```
 
-If any line shows something other than "via Hermes Portal" or the auth line says "not logged in", jump to [Troubleshooting](#troubleshooting) below.
+If any line shows something other than "via EXELYN Portal" or the auth line says "not logged in", jump to [Troubleshooting](#troubleshooting) below.
 
 ## 4. Run your first conversation
 
@@ -136,7 +136,7 @@ exelyn tools
 # → TTS              → "Exelyn Subscription"     (recommended)
 ```
 
-These rows appear in `exelyn tools` even before you've logged into Hermes Portal — if you pick "Exelyn Subscription" without an active session, Exelyn runs the Portal login inline (without changing your inference provider or your other tools).
+These rows appear in `exelyn tools` even before you've logged into EXELYN Portal — if you pick "Exelyn Subscription" without an active session, Exelyn runs the Portal login inline (without changing your inference provider or your other tools).
 
 Verify your mix with:
 
@@ -144,7 +144,7 @@ Verify your mix with:
 exelyn portal tools
 ```
 
-You'll see per-tool routing — `via Hermes Portal` for the ones routed through the subscription, and the partner name (`browserbase`, `firecrawl`, etc.) for the ones using your own keys.
+You'll see per-tool routing — `via EXELYN Portal` for the ones routed through the subscription, and the partner name (`browserbase`, `firecrawl`, etc.) for the ones using your own keys.
 
 ## 7. (Optional) Enable voice mode
 
@@ -200,12 +200,12 @@ Or interactively:
 
 ```bash
 exelyn model
-# pick Hermes Portal
+# pick EXELYN Portal
 ```
 
 Re-verify with `exelyn portal info`.
 
-### Tool Gateway tools showing partner names instead of "via Hermes Portal"
+### Tool Gateway tools showing partner names instead of "via EXELYN Portal"
 
 Per-tool config is overriding the gateway. Run:
 
@@ -268,7 +268,7 @@ That's the deal. If you're using more than two of those backends anyway, the sub
 
 ## See also
 
-- **[Hermes Portal integration page](../integrations/exelyn-portal.md)** — Overview of what's in the subscription
+- **[EXELYN Portal integration page](../integrations/exelyn-portal.md)** — Overview of what's in the subscription
 - **[Tool Gateway](../user-guide/features/tool-gateway.md)** — Full details on every gateway-routed tool
 - **[Subscription proxy](../user-guide/features/subscription-proxy.md)** — Use your Portal subscription from non-Exelyn tools
 - **[Voice mode](../user-guide/features/voice-mode.md)** — Set up voice conversations on the Portal subscription

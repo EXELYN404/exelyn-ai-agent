@@ -1343,7 +1343,7 @@ class CredentialPool(CredentialPoolSelectionMixin, CredentialPoolAdminMixin, Cre
 
         Another process refreshing via ``resolve_exelyn_runtime_credentials``
         writes fresh tokens under ``_auth_store_lock``; adopting them avoids a
-        "refresh token reuse" revocation on the Hermes Portal.
+        "refresh token reuse" revocation on the EXELYN Portal.
         """
         if self.provider != "exelyn" or entry.source != "device_code":
             return entry

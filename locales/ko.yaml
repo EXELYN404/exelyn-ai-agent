@@ -586,7 +586,7 @@ gateway:
     unknown_subcommand: "알 수 없는 /usage 하위 명령: `{args}`. `/usage` 또는 `/usage reset [--force]`를 사용해 보세요."
     reset_wrong_provider: "적립된 사용량 한도 초기화는 openai-codex 공급자에서만 사용할 수 있습니다. 먼저 `/model`로 전환하세요."
   credits:
-    not_logged_in: "Hermes Portal에 로그인되어 있지 않습니다. 로그인하면 크레딧 잔액 확인 및 충전을 할 수 있습니다."
+    not_logged_in: "EXELYN Portal에 로그인되어 있지 않습니다. 로그인하면 크레딧 잔액 확인 및 충전을 할 수 있습니다."
   verbose:
     not_enabled: "`/verbose` 명령은 메시징 플랫폼에서 활성화되어 있지 않습니다.\n\n`config.yaml`에서 활성화하세요:\n```yaml\ndisplay:\n  tool_progress_command: true\n```"
     mode_off: "⚙️ 도구 진행 상황: **OFF** — 도구 활동이 표시되지 않습니다."
@@ -899,7 +899,7 @@ gateway:
     db_then_restart: "{action} 그런 다음 `exelyn {profile_arg}gateway restart`를 실행하세요."
     db_unavailable: "⚠️ 세션 데이터베이스를 사용할 수 없어요 — 메시지가 저장되지 않을 수 있고 /resume이 비어 있을 거예요. 원인: {cause}. {action}"
   exelyn_grant:
-    expiring: "⚠️ 이 게이트웨이의 Hermes Portal 로그인이 {when}에 만료됩니다(약 {days}일 남음). 그 후에는 여기서 Exelyn 모델과 Tool Gateway 도구가 작동하지 않습니다. 갱신하려면 다이렉트 메시지로 /login을 보내거나 호스트에서 `exelyn auth add exelyn --type oauth`를 실행하세요."
+    expiring: "⚠️ 이 게이트웨이의 EXELYN Portal 로그인이 {when}에 만료됩니다(약 {days}일 남음). 그 후에는 여기서 Exelyn 모델과 Tool Gateway 도구가 작동하지 않습니다. 갱신하려면 다이렉트 메시지로 /login을 보내거나 호스트에서 `exelyn auth add exelyn --type oauth`를 실행하세요."
   cron_store:
     unwritable: "⚠️ cron 저장소 {store}에 {since}부터 쓸 수 없습니다 ({error}). 다시 쓸 수 있을 때까지 예약된 작업을 건너뜁니다. 해결: {fix}."
     recovered: "✅ cron 저장소 {store}에 다시 쓸 수 있습니다. 건너뛴 실행 {skipped}건, 작업마다 한 번씩 따라잡습니다."
@@ -1727,7 +1727,7 @@ cli:
     subcommand_usage: "사용법: /billing [topup|upgrade]"
     load_failed: "{label}: {error}"
     load_failed_label: "결제 정보를 불러올 수 없어요"
-    not_logged_in: "Hermes Portal에 로그인되어 있지 않아요."
+    not_logged_in: "EXELYN Portal에 로그인되어 있지 않아요."
     run_portal_then: "`exelyn portal`로 로그인한 뒤 {cmd}을(를) 실행하세요."
     org_line: "조직: {org}"
     org_line_role: "조직: {org} · {role}"
@@ -2494,7 +2494,7 @@ cli:
     empty_base_url: "⚠️  제공자 리졸버가 빈 기본 URL을 반환했어요. 제공자 설정을 확인하거나 exelyn setup을 실행해 주세요"
     switching_to_fallback: "⚠️  {reason} — 대체 제공자로 전환해요: {provider} / {model}"
     first_run_no_provider: "◆ 아직 설정된 추론 제공자가 없어요 — 지금 설정해 볼게요."
-    first_run_pick_provider: "제공자(Hermes Portal OAuth가 가장 빨라요, API 키 불필요)와 모델을 선택하게 돼요."
+    first_run_pick_provider: "제공자(EXELYN Portal OAuth가 가장 빨라요, API 키 불필요)와 모델을 선택하게 돼요."
     first_run_prompt: "지금 제공자를 설정할까요? [Y/n]:"
     first_run_skipped: "건너뛰었어요. 언제든 'exelyn model' 또는 'exelyn setup'을 실행할 수 있어요."
     first_run_cancelled: "설정이 취소됐어요. 언제든 'exelyn model'을 실행할 수 있어요."

@@ -37,7 +37,7 @@ def test_first_run_keeps_imported_model_unless_user_picks_another(pick_portal, e
     def answer(question, choices, default=0, description=None):
         menus.append((question, list(choices)))
         if pick_portal:
-            for prefix in ("Sign in to a portal", "Hermes Portal"):
+            for prefix in ("Sign in to EXELYN Portal", "Sign in to a portal", "EXELYN Portal"):
                 if any(c.startswith(prefix) for c in choices):
                     return next(i for i, c in enumerate(choices) if c.startswith(prefix))
         return default

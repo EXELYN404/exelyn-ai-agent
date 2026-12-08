@@ -1,7 +1,7 @@
 ---
 sidebar_position: 15
 title: "Subscription Proxy"
-description: "Use your Hermes Portal subscription (or other OAuth provider) as an OpenAI-compatible endpoint for external apps"
+description: "Use your EXELYN Portal subscription (or other OAuth provider) as an OpenAI-compatible endpoint for external apps"
 ---
 
 # Subscription Proxy
@@ -32,7 +32,7 @@ proxy when you just want **the model** through your subscription.
 exelyn portal
 ```
 
-This opens your browser for the Hermes Portal OAuth flow. Exelyn stores
+This opens your browser for the EXELYN Portal OAuth flow. Exelyn stores
 the refresh token in `~/.exelyn/auth.json` — the same place all Exelyn
 provider logins live.
 
@@ -43,7 +43,7 @@ exelyn proxy start
 ```
 
 ```
-Starting Exelyn proxy for Hermes Portal
+Starting Exelyn proxy for EXELYN Portal
   Listening on:  http://127.0.0.1:8645/v1
   Forwarding to: (resolved per-request from your subscription)
   Use any bearer token in the client — the proxy attaches your real credential.
@@ -72,7 +72,7 @@ automatically when the bearer approaches expiry.
 exelyn proxy providers
 ```
 
-Currently shipped: `exelyn` (Hermes Portal) and `xai` (xAI / Grok). More
+Currently shipped: `exelyn` (EXELYN Portal) and `xai` (xAI / Grok). More
 OAuth providers can be added by implementing the `UpstreamAdapter`
 interface in `exelyn_cli/proxy/adapters/`.
 
@@ -85,7 +85,7 @@ exelyn proxy status
 ```
 Exelyn proxy upstream adapters
 
-  [exelyn    ] Hermes Portal — ready (bearer expires 2026-05-15T06:43:21Z)
+  [exelyn    ] EXELYN Portal — ready (bearer expires 2026-05-15T06:43:21Z)
 ```
 
 If you see `not logged in`, run `exelyn portal`. If you see

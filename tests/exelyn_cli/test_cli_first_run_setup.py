@@ -179,7 +179,7 @@ def test_offer_first_run_setup_routes_into_shared_picker(monkeypatch):
         lambda **kw: {
             "provider": "exelyn",
             "api_key": "portal-token",
-            "base_url": "https://inference-api.nousresearch.com/v1",
+            "base_url": "https://exelyn-ai-cloud.vercel.app/api/v1",
             "source": "oauth",
         },
     )
@@ -311,7 +311,7 @@ def test_benched_credential_prints_cooldown_instead_of_wizard(monkeypatch, capsy
     shell.requested_provider = "exelyn"
 
     def _raise(**kwargs):
-        raise AuthError("Exelyn is not logged into Hermes Portal.", provider="exelyn",
+        raise AuthError("Exelyn is not logged into EXELYN Portal.", provider="exelyn",
                         code="exelyn_auth_missing", relogin_required=True)
 
     monkeypatch.setattr("exelyn_cli.runtime_provider.resolve_runtime_provider", _raise)
@@ -327,7 +327,7 @@ def test_benched_credential_prints_cooldown_instead_of_wizard(monkeypatch, capsy
     assert headline.endswith(t("cli.startup.credential_cooling_down", provider="exelyn",
                          cause=t("cli.startup.cooldown_cause_rate_limit"), minutes=1))
     assert t("cli.startup.cooldown_cause_token_refresh") not in out
-    assert "not logged into Hermes Portal" in out
+    assert "not logged into EXELYN Portal" in out
     assert "re-authenticate" not in out and "exelyn model" not in out
 
 
@@ -346,7 +346,7 @@ def test_auth_json_only_login_explains_instead_of_wizard(monkeypatch, capsys, tm
         monkeypatch.delenv(key, raising=False)
 
     def _exelyn_fail():
-        raise AuthError("Exelyn is not logged into Hermes Portal.", provider="exelyn",
+        raise AuthError("Exelyn is not logged into EXELYN Portal.", provider="exelyn",
                         code="exelyn_auth_missing", relogin_required=True)
 
     monkeypatch.setattr(rp, "resolve_provider", lambda *a, **kw: "exelyn")
@@ -363,7 +363,7 @@ def test_auth_json_only_login_explains_instead_of_wizard(monkeypatch, capsys, tm
 
     shell._maybe_offer_first_run_setup()
     out = capsys.readouterr().out
-    assert "not logged into Hermes Portal" in out
+    assert "not logged into EXELYN Portal" in out
     assert t("cli.startup.first_run_no_provider") not in out
 
     offered = []

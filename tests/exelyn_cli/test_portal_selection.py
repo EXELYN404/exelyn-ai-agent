@@ -1,4 +1,4 @@
-"""Portal catalogue, selection, and per-portal credential storage."""
+"""Portal catalogue, connection, and credential-storage behaviour."""
 
 from __future__ import annotations
 
@@ -12,176 +12,289 @@ import pytest
 def home(tmp_path, monkeypatch):
     home = tmp_path / "exelyn"
     monkeypatch.setenv("EXELYN_HOME", str(home))
-    monkeypatch.delenv("EXELYN_PORTAL_BASE_URL", raising=False)
-    monkeypatch.delenv("EXELYN_INFERENCE_BASE_URL", raising=False)
+    for name in (
+        "EXELYN_PORTAL_BASE_URL", "EXELYN_INFERENCE_BASE_URL", "EXELYN_API_KEY",
+        "KILOCODE_API_KEY", "KILO_API_KEY", "OPENCODE_API_KEY", "OPENCODE_ZEN_API_KEY",
+        "KILOCODE_BASE_URL", "OPENCODE_ZEN_BASE_URL",
+    ):
+        monkeypatch.delenv(name, raising=False)
     return home
 
 
-def test_catalogue_puts_exelyn_first_and_keeps_hermes_available():
+def test_catalogue_has_three_portals_in_order():
     from exelyn_cli.portal_registry import PORTALS
 
-    assert [portal.id for portal in PORTALS][:2] == ["exelyn", "hermes"]
-    assert PORTALS[0].status == "coming_soon"
-    assert PORTALS[1].available
+    assert [portal.id for portal in PORTALS] == ["exelyn", "kilocode", "opencode"]
+    assert PORTALS[0].recommended is True
+    assert PORTALS[0].auth_kind == "device"
+    assert PORTALS[1].provider_id == "kilocode"
+    assert PORTALS[2].provider_id == "opencode-zen"
+    assert all(portal.available for portal in PORTALS)
 
 
 def test_fresh_profile_defaults_to_exelyn_portal(home):
     from exelyn_cli.portal_registry import active_portal, active_portal_id
 
     assert active_portal_id() == "exelyn"
-    assert active_portal().status == "coming_soon"
+    assert active_portal().label == "EXELYN Portal"
 
 
-def test_switching_portals_preserves_both_logins(home):
-    from exelyn_cli.portal_store import (
-        get_portal_state,
-        portal_is_logged_in,
-        save_portal_state,
-        set_active_portal,
-    )
+def test_switching_portals_preserves_both_logins(home, monkeypatch):
+    import exelyn_cli.portal_connect as portal_connect
+    from exelyn_cli.portal_store import get_portal_state, portal_is_logged_in, set_active_portal
 
-    save_portal_state("hermes", {
-        "access_token": "hermes-token",
-        "portal_base_url": "https://portal.nousresearch.com",
-    })
-    assert portal_is_logged_in("hermes")
+    monkeypatch.setattr(
+        portal_connect, "_request_json",
+        lambda method, url, **kwargs: {"data": [{"id": "model/one"}]})
+
+    portal_connect.connect_with_api_key("exelyn", "sk-exelyn-keep")
+    portal_connect.connect_with_api_key("opencode", "opencode-key")
+    assert portal_is_logged_in("exelyn")
+    assert portal_is_logged_in("opencode")
 
     set_active_portal("exelyn")
-    assert not portal_is_logged_in("exelyn")
-    assert get_portal_state("hermes")["access_token"] == "hermes-token"
+    assert portal_is_logged_in("exelyn")
+    assert portal_is_logged_in("opencode")
+    assert get_portal_state("exelyn")["access_token"] == "sk-exelyn-keep"
 
-    save_portal_state("exelyn", {"access_token": "exelyn-token"})
-    set_active_portal("hermes")
-
-    assert get_portal_state("exelyn")["access_token"] == "exelyn-token"
-    assert get_portal_state("hermes")["access_token"] == "hermes-token"
     store = json.loads((home / "auth.json").read_text())
-    assert store["active_portal"] == "hermes"
+    assert store["active_portal"] == "exelyn"
+    env = (home / ".env").read_text()
+    assert "EXELYN_API_KEY=sk-exelyn-keep" in env
+    assert "OPENCODE_API_KEY=opencode-key" in env
 
 
-def test_choose_portal_skips_coming_soon_and_explains(home, monkeypatch):
-    from exelyn_cli import portal_select
+def test_connect_with_api_key_writes_env_config_and_runtime_state(home, monkeypatch):
+    import exelyn_cli.portal_connect as portal_connect
+    from exelyn_cli.auth_exelyn import get_exelyn_auth_status_local, resolve_exelyn_runtime_credentials
+
+    monkeypatch.setattr(
+        portal_connect, "_request_json",
+        lambda method, url, **kwargs: {"data": [{"id": "z/model-b"}, {"id": "a/model-a"}]})
+
+    result = portal_connect.connect_with_api_key("exelyn", "sk-exelyn-testkey")
+
+    assert result["portal"] == "exelyn"
+    assert result["models"] == ["a/model-a", "z/model-b"]
+    assert "EXELYN_API_KEY=sk-exelyn-testkey" in (home / ".env").read_text()
+    config = (home / "config.yaml").read_text()
+    assert "provider: exelyn" in config
+    assert "https://exelyn-ai-cloud.vercel.app/api/v1" in config
+
+    creds = resolve_exelyn_runtime_credentials()
+    assert creds["api_key"] == "sk-exelyn-testkey"
+    assert creds["base_url"] == "https://exelyn-ai-cloud.vercel.app/api/v1"
+    assert creds["source"] == "api_key"
+    assert get_exelyn_auth_status_local()["logged_in"] is True
+
+
+def test_connect_rejects_wrong_exelyn_prefix(home, monkeypatch):
+    import exelyn_cli.portal_connect as portal_connect
+
+    with pytest.raises(portal_connect.PortalError, match="sk-exelyn-"):
+        portal_connect.connect_with_api_key("exelyn", "sk-wrong")
+
+
+def test_device_flow_start_and_poll_approves(home, monkeypatch):
+    import exelyn_cli.portal_connect as portal_connect
+    from exelyn_cli.portal_registry import get_portal
+    from exelyn_cli.portal_store import portal_is_logged_in
 
     calls = []
 
-    def fake_prompt(question, choices, default=0, description=None):
-        calls.append((list(choices), description))
-        return 0 if len(calls) == 1 else 1
+    def fake_request(method, url, **kwargs):
+        calls.append(url)
+        if url.endswith("/api/auth/device/code"):
+            return {
+                "device_code": "dev123", "user_code": "EXLN-ABCD",
+                "expires_in": 900, "interval": 5,
+            }
+        if url.endswith("/api/auth/device/token"):
+            return {
+                "access_token": "sk-exelyn-device",
+                "base_url": "https://exelyn-ai-cloud.vercel.app/api/v1",
+            }
+        if url.endswith("/api/v1/models"):
+            return {"data": [{"id": "openai/kilo-auto/free"}]}
+        raise AssertionError(url)
 
-    monkeypatch.setattr("exelyn_cli.setup.is_noninteractive", lambda: False)
-    monkeypatch.setattr("exelyn_cli.setup.prompt_choice", fake_prompt)
+    monkeypatch.setattr(portal_connect, "_request_json", fake_request)
+    spec = get_portal("exelyn")
 
-    chosen = portal_select.choose_portal()
+    info = portal_connect.start_device_flow(spec)
+    assert info["user_code"] == "EXLN-ABCD"
+    assert info["verification_uri_complete"] == "https://exelyn-ai-cloud.vercel.app/connect?code=EXLN-ABCD"
 
-    assert chosen is not None and chosen.id == "hermes"
-    assert len(calls) == 2
-    assert "coming soon" in calls[1][1].lower()
-
-
-def test_login_refuses_a_coming_soon_portal_without_falling_back(home, capsys):
-    from exelyn_cli.auth import PROVIDER_REGISTRY, _login_exelyn
-
-    args = argparse.Namespace(
-        portal_url=None, inference_url=None, client_id=None, scope=None,
-        no_browser=True, timeout=1.0, ca_bundle=None, insecure=False,
-    )
-    with pytest.raises(SystemExit) as exc:
-        _login_exelyn(args, PROVIDER_REGISTRY["exelyn"])
-
-    assert exc.value.code == 1
-    output = capsys.readouterr().out
-    assert "Exelyn Portal is coming soon" in output
-    assert "Hermes Portal" in output
-
-
-def test_effective_routing_uses_the_portal_recorded_in_the_state(home):
-    from exelyn_cli.auth_exelyn import _exelyn_effective_routing
-
-    portal_url, stored, effective, client_id = _exelyn_effective_routing({
-        "portal_id": "hermes",
-        "portal_base_url": "https://portal.nousresearch.com",
-        "inference_base_url": "https://inference-api.nousresearch.com/v1",
-        "access_token": "token",
-    })
-
-    assert portal_url == "https://portal.nousresearch.com"
-    assert stored == effective == "https://inference-api.nousresearch.com/v1"
-    assert client_id == "hermes-cli"
+    result = portal_connect.poll_device_flow(spec, info["device_code"])
+    assert result["status"] == "approved"
+    assert result["models"] == ["openai/kilo-auto/free"]
+    assert portal_is_logged_in("exelyn")
+    assert calls[0].endswith("/api/auth/device/code")
+    assert calls[1].endswith("/api/auth/device/token")
 
 
-def test_refresh_heals_to_the_portal_in_the_state(home):
-    from exelyn_cli.auth_exelyn import _healed_exelyn_inference_url
-
-    assert _healed_exelyn_inference_url({
-        "portal_base_url": "https://portal.nousresearch.com",
-        "inference_base_url": "https://inference-api.nousresearch.com/v2",
-        "refresh_token": "refresh",
-    }) == "https://inference-api.nousresearch.com/v2"
-
-
-def test_infer_portal_id_prefers_explicit_id_then_host():
-    from exelyn_cli.portal_registry import infer_portal_id
-
-    assert infer_portal_id({"portal_id": "exelyn"}) == "exelyn"
-    assert infer_portal_id({"portal_base_url": "https://portal.nousresearch.com"}) == "hermes"
-    assert infer_portal_id({}) is None
-
-
-def test_portal_summary_reports_login_without_leaking_tokens(home):
-    from exelyn_cli.portal_store import portal_state_summary, save_portal_state
-
-    save_portal_state("hermes", {
-        "access_token": "secret-token",
-        "portal_base_url": "https://portal.nousresearch.com",
-    })
-    summary = portal_state_summary("hermes")
-
-    assert summary is not None
-    assert summary["logged_in"] is True
-    assert summary["status"] == "available"
-    assert "access_token" not in summary
-
-
-def test_portal_use_switches_and_warns_for_coming_soon(home, capsys):
-    from exelyn_cli.portal_cli import _cmd_use
-    from exelyn_cli.portal_registry import active_portal_id
-
-    assert _cmd_use(argparse.Namespace(portal_id="hermes")) == 0
-    assert active_portal_id() == "hermes"
-    assert "Active portal: Hermes Portal" in capsys.readouterr().out
-
-    assert _cmd_use(argparse.Namespace(portal_id="exelyn")) == 0
-    assert active_portal_id() == "exelyn"
-    output = capsys.readouterr().out
-    assert "Exelyn Portal is coming soon" in output
-
-
-def test_portal_state_survives_a_json_round_trip(home):
-    from exelyn_cli.portal_store import save_portal_state
-
-    save_portal_state("hermes", {
-        "access_token": "hermes-token",
-        "portal_base_url": "https://portal.nousresearch.com",
-    })
-    store = json.loads((home / "auth.json").read_text())
-    assert store["portal_states"]["hermes"]["access_token"] == "hermes-token"
-
-
-def test_only_the_available_portal_accepts_a_custom_url(home):
+def test_device_flow_reports_pending(home, monkeypatch):
+    import exelyn_cli.portal_connect as portal_connect
     from exelyn_cli.portal_registry import get_portal
 
-    assert get_portal("exelyn").allow_custom_portal_url is False
-    assert get_portal("hermes").allow_custom_portal_url is True
+    def fake_request(method, url, **kwargs):
+        raise portal_connect.PortalError(
+            "authorization pending", code="authorization_pending",
+            status=400, payload={"error": "authorization_pending"})
+
+    monkeypatch.setattr(portal_connect, "_request_json", fake_request)
+    result = portal_connect.poll_device_flow(get_portal("exelyn"), "dev123")
+    assert result["status"] == "pending"
 
 
-def test_setup_portal_flag_accepts_an_id_or_acts_as_a_boolean():
-    import argparse
+def test_discovers_kilo_key_from_local_config(home, tmp_path, monkeypatch):
+    from exelyn_cli.portal_discovery import discover_portal_credentials
+    from exelyn_cli.portal_registry import get_portal
 
-    from exelyn_cli.subcommands.setup import build_setup_parser
+    monkeypatch.setenv("HOME", str(tmp_path))
+    config = tmp_path / ".kilocode" / "config.json"
+    config.parent.mkdir(parents=True)
+    config.write_text(json.dumps({"kilocode": {"apiKey": "kilo_local_test_key_123456"}}))
+    monkeypatch.setattr(
+        "exelyn_cli.portal_connect.fetch_models",
+        lambda spec, token=None, **kwargs: ["kilo/model"],
+    )
+
+    found = discover_portal_credentials(get_portal("kilocode"))
+
+    assert found is not None
+    assert found.token == "kilo_local_test_key_123456"
+    assert found.source.startswith("file:")
+    assert found.models == ("kilo/model",)
+
+
+def test_discovers_opencode_key_from_auth_json(home, tmp_path, monkeypatch):
+    from exelyn_cli.portal_discovery import discover_portal_credentials
+    from exelyn_cli.portal_registry import get_portal
+
+    monkeypatch.setenv("HOME", str(tmp_path))
+    auth = tmp_path / ".local" / "share" / "opencode" / "auth.json"
+    auth.parent.mkdir(parents=True)
+    auth.write_text(json.dumps({"opencode": {"type": "api", "key": "oc_local_test_key_123456"}}))
+    monkeypatch.setattr(
+        "exelyn_cli.portal_connect.fetch_models",
+        lambda spec, token=None, **kwargs: ["opencode/model"],
+    )
+
+    found = discover_portal_credentials(get_portal("opencode"))
+
+    assert found is not None
+    assert found.token == "oc_local_test_key_123456"
+    assert found.models == ("opencode/model",)
+
+
+def test_discovery_skips_invalid_local_candidates(home, tmp_path, monkeypatch):
+    from exelyn_cli.portal_discovery import discover_portal_credentials
+    from exelyn_cli.portal_registry import get_portal
+
+    monkeypatch.setenv("HOME", str(tmp_path))
+    monkeypatch.setenv("KILOCODE_API_KEY", "kilo_invalid_key_123456")
+    monkeypatch.setenv("KILO_API_KEY", "kilo_valid_key_123456")
+
+    def _fetch(spec, token=None, **kwargs):
+        return [] if token == "kilo_invalid_key_123456" else ["kilo/model"]
+
+    monkeypatch.setattr("exelyn_cli.portal_connect.fetch_models", _fetch)
+
+    found = discover_portal_credentials(get_portal("kilocode"))
+
+    assert found is not None
+    assert found.token == "kilo_valid_key_123456"
+    assert found.source == "env:KILO_API_KEY"
+
+
+def test_connect_interactive_imports_local_key_without_prompt(home, tmp_path, monkeypatch):
+    import exelyn_cli.portal_connect as portal_connect
+    from exelyn_cli.portal_registry import get_portal
+
+    monkeypatch.setenv("HOME", str(tmp_path))
+    config = tmp_path / ".kilocode" / "config.json"
+    config.parent.mkdir(parents=True)
+    config.write_text(json.dumps({"apiKey": "kilo_local_test_key_123456"}))
+    monkeypatch.setattr(
+        portal_connect, "fetch_models",
+        lambda spec, token=None, **kwargs: ["kilo/model"],
+    )
+    monkeypatch.setattr(
+        portal_connect, "_ask_key",
+        lambda spec: (_ for _ in ()).throw(AssertionError("should not prompt for a local key")),
+    )
+
+    result = portal_connect.connect_interactive(get_portal("kilocode"), open_browser=False)
+
+    assert result["discovered"] is True
+    assert result["models"] == ["kilo/model"]
+    assert "KILOCODE_API_KEY=kilo_local_test_key_123456" in (home / ".env").read_text()
+
+
+def test_connect_interactive_opens_dashboard_when_no_local_key(home, tmp_path, monkeypatch):
+    import webbrowser
+
+    import exelyn_cli.portal_connect as portal_connect
+    from exelyn_cli.portal_registry import get_portal
+
+    monkeypatch.setenv("HOME", str(tmp_path))
+    opened: list[str] = []
+    monkeypatch.setattr(webbrowser, "open", lambda url, new=0: opened.append(url))
+    monkeypatch.setattr(
+        portal_connect, "fetch_models",
+        lambda spec, token=None, **kwargs: ["kilo/model"],
+    )
+    monkeypatch.setattr(portal_connect, "_ask_key", lambda spec: "kilo_pasted_key_123456")
+
+    result = portal_connect.connect_interactive(get_portal("kilocode"), open_browser=True)
+
+    assert opened == ["https://kilo.ai"]
+    assert result["portal"] == "kilocode"
+    assert result["models"] == ["kilo/model"]
+
+
+def test_portal_state_summary_marks_api_key_support(home):
+    from exelyn_cli.portal_store import portal_state_summary
+
+    assert portal_state_summary("exelyn")["api_key_supported"] is True
+    assert portal_state_summary("kilocode")["api_key_supported"] is True
+    assert portal_state_summary("opencode")["api_key_supported"] is True
+
+
+def test_portal_state_summary_never_leaks_the_key(home, monkeypatch):
+    import exelyn_cli.portal_connect as portal_connect
+    from exelyn_cli.portal_store import portal_state_summary
+
+    monkeypatch.setattr(
+        portal_connect, "_request_json",
+        lambda method, url, **kwargs: {"data": [{"id": "model/one"}]})
+    portal_connect.connect_with_api_key("exelyn", "sk-exelyn-secret")
+
+    summary = portal_state_summary("exelyn")
+    assert summary["connected"] is True
+    assert "access_token" not in summary
+    assert "sk-exelyn-secret" not in json.dumps(summary)
+
+
+def test_infer_portal_id_from_new_hosts():
+    from exelyn_cli.portal_registry import infer_portal_id
+
+    assert infer_portal_id({"portal_base_url": "https://exelyn-ai-cloud.vercel.app"}) == "exelyn"
+    assert infer_portal_id({"portal_base_url": "https://exelyn-ai-cloud.vercel.app"}) == "exelyn"
+    assert infer_portal_id({"portal_base_url": "https://ai-gateway.kilo.ai"}) == "kilocode"
+    assert infer_portal_id({"portal_base_url": "https://opencode.ai"}) == "opencode"
+
+
+def test_cli_registers_portal_and_connect_commands():
+    from exelyn_cli.portal_cli import add_parser, build_connect_parser
 
     parser = argparse.ArgumentParser()
-    build_setup_parser(parser.add_subparsers(), cmd_setup=lambda _args: None)
+    sub = parser.add_subparsers(dest="command")
+    add_parser(sub)
+    build_connect_parser(sub)
 
-    assert parser.parse_args(["setup", "--portal", "hermes"]).portal == "hermes"
-    assert parser.parse_args(["setup", "--portal"]).portal is True
-    assert parser.parse_args(["setup"]).portal is False
+    assert parser.parse_args(["connect", "sk-exelyn-key"]).api_key == "sk-exelyn-key"
+    assert parser.parse_args(["portal", "use", "exelyn"]).portal_id == "exelyn"
+    assert parser.parse_args(["portal", "login", "kilocode"]).portal_id == "kilocode"
+    assert parser.parse_args(["portal", "login", "opencode"]).portal_id == "opencode"

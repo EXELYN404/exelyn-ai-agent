@@ -586,7 +586,7 @@ gateway:
     unknown_subcommand: "أمر فرعي غير معروف لـ /usage: `{args}`. جرّب `/usage` أو `/usage reset [--force]`."
     reset_wrong_provider: "إعادة تعيين الاستخدام المُدّخر متاحة فقط على مزوّد openai-codex. بدّل عبر `/model` أولًا."
   credits:
-    not_logged_in: "لم تُسجّل الدخول إلى Hermes Portal. سجّل الدخول لرؤية رصيد أرصدتك وإعادة الشحن."
+    not_logged_in: "لم تُسجّل الدخول إلى EXELYN Portal. سجّل الدخول لرؤية رصيد أرصدتك وإعادة الشحن."
   verbose:
     not_enabled: "الأمر `/verbose` غير مُفعّل لمنصّات المراسلة.\n\nفعّله في `config.yaml`:\n```yaml\ndisplay:\n  tool_progress_command: true\n```"
     mode_off: "⚙️ تقدّم الأدوات: **مُعطّل** — لا يُعرض نشاط الأدوات."
@@ -899,7 +899,7 @@ gateway:
     db_then_restart: "{action} ثم `exelyn {profile_arg}gateway restart`."
     db_unavailable: "⚠️ قاعدة بيانات الجلسات غير متاحة — قد لا تُحفظ الرسائل وسيكون /resume فارغًا. السبب: {cause}. {action}"
   exelyn_grant:
-    expiring: "⚠️ ينتهي تسجيل دخول هذه البوابة إلى Hermes Portal في {when} (بعد نحو {days} يوم). بعد ذلك تتوقف نماذج Exelyn وأدوات Tool Gateway عن العمل هنا. لتجديده، أرسل /login إليّ في رسالة مباشرة، أو شغّل `exelyn auth add exelyn --type oauth` على المضيف."
+    expiring: "⚠️ ينتهي تسجيل دخول هذه البوابة إلى EXELYN Portal في {when} (بعد نحو {days} يوم). بعد ذلك تتوقف نماذج Exelyn وأدوات Tool Gateway عن العمل هنا. لتجديده، أرسل /login إليّ في رسالة مباشرة، أو شغّل `exelyn auth add exelyn --type oauth` على المضيف."
   cron_store:
     unwritable: "⚠️ مخزن cron ‏{store} غير قابل للكتابة ({error}) منذ {since}. يتم تخطي المهام المجدولة حتى يقبل الكتابة مجددًا. الحل: {fix}."
     recovered: "✅ مخزن cron ‏{store} قابل للكتابة مجددًا؛ {skipped} تشغيل/تشغيلات متخطاة، وستُعوَّض كل مهمة مرة واحدة."
@@ -1727,7 +1727,7 @@ cli:
     subcommand_usage: "الاستخدام: /billing [topup|upgrade]"
     load_failed: "{label}: {error}"
     load_failed_label: "تعذّر تحميل الفوترة"
-    not_logged_in: "لم تسجّل الدخول إلى Hermes Portal."
+    not_logged_in: "لم تسجّل الدخول إلى EXELYN Portal."
     run_portal_then: "شغّل `exelyn portal` لتسجيل الدخول، ثم {cmd}."
     org_line: "المؤسسة: {org}"
     org_line_role: "المؤسسة: {org} · {role}"
@@ -2494,7 +2494,7 @@ cli:
     empty_base_url: "⚠️  أعاد محدّد المزوّد عنوان URL أساسيًا فارغًا. تحقق من إعدادات المزوّد أو شغّل: exelyn setup"
     switching_to_fallback: "⚠️  {reason} — جارٍ التبديل إلى البديل: {provider} / {model}"
     first_run_no_provider: "◆ لم يُضبط أي مزوّد استدلال بعد — لنُصلح ذلك."
-    first_run_pick_provider: "ستختار مزوّدًا (Hermes Portal OAuth هو الأسرع؛ لا يحتاج مفتاح API) ونموذجًا."
+    first_run_pick_provider: "ستختار مزوّدًا (EXELYN Portal OAuth هو الأسرع؛ لا يحتاج مفتاح API) ونموذجًا."
     first_run_prompt: "هل تريد إعداد مزوّد الآن؟ [Y/n]:"
     first_run_skipped: "تم التخطّي. شغّل 'exelyn model' أو 'exelyn setup' في أي وقت."
     first_run_cancelled: "أُلغي الإعداد. شغّل 'exelyn model' في أي وقت."

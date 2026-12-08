@@ -1118,7 +1118,7 @@ export const arSettings = {
       noProviderOptions: 'لا تحتوي مجموعة الأدوات هذه على خيارات مزوّد — فعّلها لتعمل مع إعدادك الحالي.',
       noProviders: 'لا يوجد مزوّدون متاحون لمجموعة الأدوات هذه الآن.',
       ready: 'جاهز',
-      exelynIncluded: 'مُضمّن مع اشتراك Exelyn — سجّل الدخول إلى Hermes Portal للتفعيل.',
+      exelynIncluded: 'مُضمّن مع اشتراك Exelyn — سجّل الدخول إلى EXELYN Portal للتفعيل.',
       noApiKeyRequired: 'لا يلزم مفتاح API.',
       postSetupHint: step =>
         `تحتاج هذه الخلفية إلى تثبيت لمرة واحدة (${step}). يعمل على هذا الجهاز — قد يستغرق بضع دقائق.`,

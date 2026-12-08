@@ -1,212 +1,206 @@
-<div align="center">
-
 # EXELYN AGENT
 
-**An autonomous AI agent for your terminal and your browser.**
+**An autonomous AI agent for the terminal and the local web.**
 
-Plan, execute, inspect, and ship — with a fast CLI, a focused TUI, and a local web GUI that puts the whole agent on one screen.
+EXELYN AGENT reads your workspace, edits files, runs commands, searches the web, and streams every tool call back to you. It runs locally, keeps its state in `~/.exelyn`, and gives you two first-class surfaces: a modern TUI for daily work and a local Web GUI for visual inspection.
 
-[Quick start](#quick-start) · [Web GUI](#web-gui) · [CLI](#cli) · [Skills](#skills) · [Automation](#automation)
-
-</div>
-
----
-
-## What it is
-
-EXELYN AGENT is a local-first coding and operations agent. You describe an outcome; it reads the workspace, runs commands, edits files, searches the web, and reports back with a clear trail of every tool call it made.
-
-It is built for people who live in a terminal but occasionally want a proper interface: the same agent runs behind `exelyn`, `exelyn tui`, and `exelyn web`.
-
-```
-  ░█▀▀░█░█░█▀▀░█░░░█░█░█▀█░░░█▀█░█▀▀░█▀▀░█▀█░▀█▀
-  ░█▀▀░▄▀▄░█▀▀░█░░░░█░░█░█░░░█▀█░█░█░█▀▀░█░█░░█░
-  ░▀▀▀░▀░▀░▀▀▀░▀▀▀░░▀░░▀░▀░░░▀░▀░▀▀▀░▀▀▀░▀░▀░░▀░
+```text
+exelyn          # opens the TUI
+exelyn web      # opens the local Web GUI at http://127.0.0.1:9119
 ```
 
 ## Highlights
 
-| | |
-|---|---|
-| **Modern CLI & TUI** | Hairline panels, generous spacing, a live status bar, and collapsible tool-execution blocks. Dark-first palette with cyan, emerald, and violet accents. |
-| **Local Web GUI** | `exelyn web` serves a three-column workspace at `http://127.0.0.1:9119`: sessions, streaming chat, and a file/terminal/log inspector. No cloud account required. |
-| **Persistent memory** | Project notes, session history, and learned preferences survive restarts and follow you between CLI and web. |
-| **Real execution** | Terminal commands, file reads and writes, patches, search, and browser automation — each surfaced as an inspectable tool card. |
-| **Skills** | A large catalog of on-demand capabilities. Enable, disable, and inspect them from the CLI or the web GUI. |
-| **Automation** | Cron-style jobs that run the agent on a schedule, with pause, resume, and manual trigger from either interface. |
-| **Bring your own model** | OpenRouter, OpenAI, Anthropic, Gemini, DeepSeek, Groq, or any OpenAI-compatible endpoint. Keys stay on your machine. |
+- **Modern TUI by default** — a fixed multi-agent sidebar, a clean banner/status header, a large chat transcript with collapsible tool cards, and a full-width composer.
+- **Local Web GUI** — chat, sessions, skills, automation, file browser, terminal, live logs, and the Swarm Room; responsive on phone and desktop.
+- **Multi-agent cat swarm** — a Lead and five specialists work in parallel and report back through the sidebar and the Web Swarm Room.
+- **One-question setup** — choose EXELYN Portal, Kilo Code, OpenCode Zen, or your own provider, pick a model, then enter the TUI, Web GUI, or classic CLI.
+- **Persistent memory and sessions** — project notes, conversation history, profiles, checkpoints, and backups.
+- **Real tools** — terminal, file read/write, search, browser automation, vision, image/video generation, TTS/STT, MCP, plugins, and skills.
+- **Automation** — cron jobs, webhook-driven runs, blueprints, standing goals, and queue/steer controls.
+- **Messaging gateway** — Telegram, Discord, Slack, WhatsApp, Signal, Matrix, Email, SMS, Teams, and more.
 
-## Quick start
+## Requirements
 
-### From source
+- Python 3.11+
+- Git
+- Node.js/pnpm only when building the TypeScript TUI or desktop app from source
+- A terminal with 256 colours for the TUI
 
-The pinned dependency set targets **Python 3.14**. Use `uv` so the correct
-interpreter is provisioned automatically:
+## Install
 
 ```bash
-curl -LsSf https://astral.sh/uv/install.sh | sh
-source ~/.local/bin/env
-
 git clone https://github.com/EXELYN404/exelyn-ai-agent.git
 cd exelyn-ai-agent
-
-uv venv --python 3.14
+python -m venv .venv
 source .venv/bin/activate
-uv pip install -e .
-
-exelyn setup      # choose a provider and paste an API key
-exelyn            # start the interactive CLI
+pip install -e .
 ```
 
-> Python 3.11–3.13 can run the source, but `pip install -e .` will not install
-> the pinned core dependencies there. Use Python 3.14 or `bash scripts/install.sh`.
->
-> **Debian/Ubuntu/ChromeOS:** if you create the environment manually with
-> `python3 -m venv` and see `ensurepip is not available`, install the matching
-> venv package first (for example `sudo apt install python3.13-venv`).
+Windows PowerShell:
 
-### With the installer
-
-```bash
+```powershell
 git clone https://github.com/EXELYN404/exelyn-ai-agent.git
 cd exelyn-ai-agent
-bash scripts/install.sh
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -e .
 ```
 
-The installer sets up an isolated environment, links the `exelyn` and `exelyn-agent` commands, and runs the first-time setup wizard.
-
-> Requires Python 3.11–3.14. Windows, macOS, and Linux are supported.
-
-## Web GUI
+The repository also ships a bootstrap installer:
 
 ```bash
-exelyn web
+curl -fsSL https://raw.githubusercontent.com/EXELYN404/exelyn-ai-agent/main/scripts/install.sh | bash
 ```
 
-Opens `http://127.0.0.1:9119` in your default browser.
+## First run
 
 ```bash
-exelyn web --port 8080          # different port
-exelyn web --host 0.0.0.0       # expose on the LAN (prints an access token)
-exelyn web --no-open            # headless
+exelyn setup
 ```
 
-`exelyn dashboard` is an alias for `exelyn web`.
+The short path asks one question:
 
-The interface is a single responsive page with three regions:
+1. **EXELYN Portal** (recommended) — browser approval or `sk-exelyn-...` API key.
+2. **Kilo Code** — Kilo AI Gateway API key.
+3. **OpenCode Zen** — OpenCode API key.
+4. **Own provider** — OpenAI, Anthropic, OpenRouter, a local server, or any OpenAI-compatible endpoint.
 
-- **Sidebar** — new session, chat history, and navigation for Chat, Skills, Automation, and Settings.
-- **Main** — streaming assistant output, markdown and code rendering, and tool-call cards for bash, file reads/writes, and searches.
-- **Inspector** — browse workspace files, open a file preview, run a terminal command, or watch live server events.
+After authentication and model selection, choose where to go:
 
-Settings, model selection, API keys, skill toggles, and cron jobs are all editable from the browser. No terminal round-trip needed.
+```text
+> Buka TUI (recommended)
+  Buka Web GUI lokal
+  Mulai classic CLI
+  Keluar ke shell
+```
 
-## CLI
+Advanced configuration stays out of the happy path:
 
 ```bash
-exelyn                      # interactive CLI
-exelyn "fix the failing tests"
-exelyn --tui                # full-screen terminal UI
-exelyn web                  # local web GUI
-exelyn model                # switch model and provider
-exelyn status               # health of every component
-exelyn cron list            # scheduled jobs
-exelyn --help               # all commands
+exelyn setup --advanced
+exelyn setup model
+exelyn setup gateway
+exelyn setup tools
 ```
 
-Useful flags:
+## Surfaces
 
-| Flag | Purpose |
-|---|---|
-| `-m, --model` | Override the model for one run |
-| `--provider` | Override the inference provider |
-| `-t, --toolsets` | Restrict the tools available to the agent |
-| `--resume` | Continue a previous session |
-| `--yolo` | Skip approval prompts (use with care) |
-| `--safe-mode` | Disable risky tools |
+| Surface | Command | Notes |
+|---|---|---|
+| TUI | `exelyn` | Default interactive surface. Full-screen layout, fixed multi-agent sidebar, tool cards, streaming. |
+| Classic CLI | `exelyn --cli` | Scrollback-friendly REPL for SSH, tmux, pipes, and scripting. |
+| Web GUI | `exelyn web` | Local dashboard at `127.0.0.1:9119`; add `--host 0.0.0.0` for LAN. |
+| Headless server | `exelyn serve` | Backend for remote clients and the desktop app. |
+| Desktop app | `exelyn desktop` | Electron/React workspace. |
+
+The TUI and CLI share the same agent, tools, sessions, and config. The TUI is a shell around the same runtime, not a separate agent.
+
+### TUI layout
+
+```text
+┌──────────────────────────────────────────────────────────────┐
+│ ┌────────────────┐  ┌──────────────────────────────────────┐ │
+│ │  MULTI AGENT   │  │              BANNER                  │ │
+│ │  ● Lead        │  └──────────────────────────────────────┘ │
+│ │  ● Architect   │  ┌──────────────────────────────────────┐ │
+│ │  ● Frontend    │  │                                      │ │
+│ │  ● Backend     │  │        CHAT / TOOL CARDS             │ │
+│ │  ● Researcher  │  │                                      │ │
+│ │  ● QA          │  │                                      │ │
+│ └────────────────┘  └──────────────────────────────────────┘ │
+│ ┌──────────────────────────────────────────────────────────┐ │
+│ │                     INPUT CHAT                           │ │
+│ └──────────────────────────────────────────────────────────┘ │
+└──────────────────────────────────────────────────────────────┘
+```
+
+The left sidebar is reserved for multi-agent status. Sessions, skills, and automation open from slash commands or the command palette, not from that sidebar.
+
+## Multi-agent swarm
+
+```bash
+exelyn swarm "build a small REST API"
+exelyn swarm --plain "audit the auth flow"
+exelyn swarm --json "map the repository"
+exelyn swarm --simulate "demo mission"
+exelyn swarm --max-parallel 3 "ship the feature"
+```
+
+In an interactive session the router detects complex, multi-workstream requests and can escalate to the swarm automatically. The Web GUI opens the Swarm Room when a swarm starts.
 
 ## Portals
 
-EXELYN AGENT can sign in through a portal instead of an API key. List the available portals and switch the active one:
+| Portal | Auth |
+|---|---|
+| **EXELYN Portal** | Browser device approval or `sk-exelyn-...` API key |
+| **Kilo Code** | `KILOCODE_API_KEY` / `KILO_API_KEY` |
+| **OpenCode Zen** | `OPENCODE_API_KEY` / `OPENCODE_ZEN_API_KEY` |
 
 ```bash
 exelyn portal list
-exelyn portal use hermes
-exelyn portal login
-exelyn portal status
+exelyn portal login exelyn
+exelyn portal use exelyn
+exelyn connect sk-exelyn-your-key
 ```
 
-The setup wizard, model picker, and login command accept the portal directly:
+Portal credentials live in `~/.exelyn/auth.json`; API keys live in `~/.exelyn/.env` with `0600` permissions.
+
+## Common commands
 
 ```bash
-exelyn setup --portal hermes
-exelyn model --portal hermes
-exelyn auth add exelyn --portal hermes
+exelyn model          # choose provider and model
+exelyn doctor         # environment and credential checks
+exelyn status         # component status
+exelyn sessions       # list sessions
+exelyn skills         # inspect and manage skills
+exelyn tools          # enable or disable tools
+exelyn cron           # scheduled runs
+exelyn gateway        # messaging integrations
+exelyn update         # update the install
 ```
 
-Exelyn Portal is shown as **coming soon**. Hermes Portal remains available for existing subscriptions and keeps its own saved login, so switching portals never signs you out of the other one. The same picker appears in `exelyn web` under **Settings → Portal**.
+## Inside a chat
+
+- `Enter` sends.
+- `Shift+Enter` inserts a newline.
+- `Ctrl+C` interrupts the turn.
+- `Ctrl+P` opens the command palette.
+- `/help` lists slash commands.
+- `/swarm` starts a multi-agent mission.
+- `/resume`, `/skills`, `/cron`, and `/status` cover the common workflows.
 
 ## Configuration
 
-EXELYN AGENT keeps its state in `~/.exelyn`:
+- `~/.exelyn/config.yaml` — agent, model, tools, terminal, gateway, memory.
+- `~/.exelyn/.env` — API keys and secrets.
+- `~/.exelyn/auth.json` — portal OAuth state.
+- `~/.exelyn/sessions/` — session database and history.
 
-```
-~/.exelyn/
-├── config.yaml      # model, provider, agent settings
-├── .env             # provider credentials
-├── sessions/        # conversation history
-├── cron/            # scheduled jobs and output
-└── webgui/          # web sessions and UI state
-```
-
-Edit settings interactively with `exelyn setup`, or open **Settings** in the web GUI. The GUI writes the same `config.yaml` and `.env` files the CLI reads, so a model chosen in the browser is immediately available on the command line.
-
-## Skills
-
-Skills are small, self-contained capabilities the agent loads only when relevant. List and manage them with:
-
-```bash
-exelyn skills list
-exelyn skills inspect <name>
-```
-
-The web GUI's **Skills** page shows the full catalog with descriptions and one-click enable/disable.
-
-## Automation
-
-Schedule recurring work without leaving the agent:
-
-```bash
-exelyn cron add "0 9 * * 1-5" "Summarize yesterday's CI failures"
-exelyn cron list
-exelyn cron run <job-id>
-```
-
-The **Automation** page in the web GUI exposes the same store: create a job, pause it, resume it, trigger a run, or delete it.
+Run `exelyn config edit` to edit the active profile, or use `exelyn setup <section>` for one area at a time.
 
 ## Project layout
 
+```text
+exelyn_cli/       CLI, TUI launcher, setup, local web GUI
+agent/            agent runtime, tools, swarm, memory, checkpoints
+gateway/          messaging adapters and API server
+tools/            tool implementations and toolsets
+skills/           bundled skills
+optional-skills/  optional catalog
+plugins/          bundled and platform plugins
+ui-tui/           TypeScript TUI
+web/              React web app
+apps/desktop/     Electron desktop app
+website/          documentation site
+tests/            Python and TypeScript tests
 ```
-agent/               core agent loop, tools, memory, model routing
-exelyn_cli/          CLI entrypoints, banner, skin engine, web GUI
-exelyn_cli/webgui/   self-contained local web server and static UI
-exelyn_platform/     gateway and platform integrations
-skills/              bundled skill catalog
-optional-skills/     opt-in skill catalog
-cron/                scheduler and job store
-ui-tui/              terminal UI (TypeScript)
-tests/               unit, integration, and end-to-end suites
-```
-
-## Development
-
-```bash
-pip install -e .
-pytest tests/ -q
-```
-
-The web GUI has no build step: `exelyn_cli/webgui/static/` is plain HTML, CSS, and JavaScript served directly by the Python process.
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT. The original MIT notice is preserved in `LICENSE`; copyright also includes EXELYN404.
+
+## Links
+
+- Repository: <https://github.com/EXELYN404/exelyn-ai-agent>
+- Issues: <https://github.com/EXELYN404/exelyn-ai-agent/issues>

@@ -1,11 +1,10 @@
 """Tests for the setup wizard's returning-user behavior.
 
 On an existing install:
-- Bare `exelyn setup` drops straight into the full reconfigure wizard
+- Bare `exelyn setup` fills missing items only; it does not run the full wizard.
+- `exelyn setup --reconfigure` / `--advanced` runs the full reconfigure wizard
   (every prompt shows the current value as its default).
-- `exelyn setup --quick` runs the narrower "fill in missing items" flow.
-- `exelyn setup --reconfigure` is a backwards-compat alias for the
-  bare-setup default.
+- `exelyn setup --quick` is an explicit alias for the bare-setup default.
 
 On a fresh install, all three are no-ops — fall through to first-time setup.
 """
@@ -98,10 +97,9 @@ def _enter_fresh_install_patches(stack, **extra):
 
 
 class TestExistingInstallDefault:
-    """Bare `exelyn setup` on an existing install = full reconfigure wizard."""
+    """Bare `exelyn setup` on an existing install = fill missing items only."""
 
-    def test_bare_setup_runs_full_reconfigure_without_menu(self, existing_install):
-        """No menu, no prompt_choice — just run every section in sequence."""
+    def test_bare_setup_runs_quick_setup_without_menu(self, existing_install):
         args = _make_setup_args()  # no flags
 
         with ExitStack() as stack:
@@ -118,12 +116,33 @@ class TestExistingInstallDefault:
             from exelyn_cli.setup import run_setup_wizard
             run_setup_wizard(args)
 
-        # No menu shown.
         m["prompt_choice"].assert_not_called()
-        # Quick-setup path NOT taken.
+        m["quick"].assert_called_once()
+        m["model"].assert_not_called()
+        m["terminal"].assert_not_called()
+        m["agent"].assert_not_called()
+        m["gateway"].assert_not_called()
+        m["tools"].assert_not_called()
+
+    def test_advanced_runs_full_reconfigure_without_menu(self, existing_install):
+        args = _make_setup_args(reconfigure=True)
+
+        with ExitStack() as stack:
+            m = _enter_existing_install_patches(
+                stack,
+                prompt_choice="exelyn_cli.setup.prompt_choice",
+                quick="exelyn_cli.setup._run_quick_setup",
+                model="exelyn_cli.setup.setup_model_provider",
+                terminal="exelyn_cli.setup.setup_terminal_backend",
+                agent="exelyn_cli.setup.setup_agent_settings",
+                gateway="exelyn_cli.setup.setup_gateway",
+                tools="exelyn_cli.setup.setup_tools",
+            )
+            from exelyn_cli.setup import run_setup_wizard
+            run_setup_wizard(args)
+
+        m["prompt_choice"].assert_not_called()
         m["quick"].assert_not_called()
-        # Model/terminal/gateway/tools run; agent settings are no longer
-        # prompted on existing installs (they keep their tuned values).
         m["model"].assert_called_once()
         m["terminal"].assert_called_once()
         m["agent"].assert_not_called()

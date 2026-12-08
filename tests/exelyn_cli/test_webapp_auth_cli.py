@@ -33,7 +33,7 @@ def _reg_args(**overrides) -> argparse.Namespace:
 
 @pytest.fixture()
 def reg_env(tmp_path, monkeypatch):
-    """Isolated EXELYN_HOME + fake Hermes Portal (no network) for ``exelyn webapp register`` tests."""
+    """Isolated EXELYN_HOME + fake EXELYN Portal (no network) for ``exelyn webapp register`` tests."""
     from exelyn_cli import auth, dashboard_register
 
     root = tmp_path / "exelyn-home"
@@ -403,7 +403,7 @@ class TestWebappRegisterLifecycleAndSecurity:
         monkeypatch.setattr("exelyn_cli.auth.resolve_exelyn_access_token", lambda: (_ for _ in ()).throw(err))
         assert webapp_access.cmd_webapp_register(_reg_args()) == 1
         out = capsys.readouterr().out
-        assert "not logged into Hermes Portal" in out
+        assert "not logged into EXELYN Portal" in out
         assert "exelyn setup" in out
 
     def test_named_profile_targets_multiplexed_gateway_home(self, reg_env, monkeypatch):

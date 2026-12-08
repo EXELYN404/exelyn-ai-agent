@@ -947,11 +947,11 @@ class TestFetchEndpointModelMetadata:
 
 
 # =========================================================================
-# Hermes Portal context-window resolution (provider="exelyn")
+# EXELYN Portal context-window resolution (provider="exelyn")
 # =========================================================================
 
 class TestExelynPortalContextResolution:
-    """Hermes Portal /v1/models is authoritative for what Exelyn infra enforces
+    """EXELYN Portal /v1/models is authoritative for what Exelyn infra enforces
     and may diverge from the OpenRouter catalog.
 
     Invariants this class pins down:
@@ -977,18 +977,18 @@ class TestExelynPortalContextResolution:
         """An empty model name must not substring-match arbitrary catalog
         entries — '' is a substring of every key, so pre-fix it "matched"
         whatever the endpoint listed first (e.g. a 32K embedding model on
-        the Hermes portal) and poisoned the resolved context length."""
+        the EXELYN portal) and poisoned the resolved context length."""
         import agent.model_metadata as mm
         mock_fetch.return_value = {
             "voyageai/voyage-code-4": {"context_length": 32_000},
             "x-ai/grok-4.6": {"context_length": 500_000},
         }
         assert mm._resolve_endpoint_context_length(
-            "", "https://inference-api.nousresearch.com/v1"
+            "", "https://exelyn-ai-cloud.vercel.app/api/v1"
         ) is None
         # Non-empty names still fuzzy-match.
         assert mm._resolve_endpoint_context_length(
-            "grok-4.6", "https://inference-api.nousresearch.com/v1"
+            "grok-4.6", "https://exelyn-ai-cloud.vercel.app/api/v1"
         ) == 500_000
         # Single-model endpoints still resolve even with an empty name.
         mock_fetch.return_value = {"only-model": {"context_length": 131_072}}
@@ -1015,7 +1015,7 @@ class TestExelynPortalContextResolution:
             "qwen/qwen3.6-plus": {"context_length": 1_000_000},
         }
 
-        base_url = "https://inference-api.nousresearch.com/v1"
+        base_url = "https://exelyn-ai-cloud.vercel.app/api/v1"
         ctx = mm.get_model_context_length(
             model="qwen3.6-plus",
             base_url=base_url,
@@ -1043,7 +1043,7 @@ class TestExelynPortalContextResolution:
         cache_file = tmp_path / "context_length_cache.yaml"
         monkeypatch.setattr(mm, "_get_context_cache_path", lambda: cache_file)
 
-        base_url = "https://inference-api.nousresearch.com/v1"
+        base_url = "https://exelyn-ai-cloud.vercel.app/api/v1"
         stale_key = f"qwen3.6-plus@{base_url}"
         other_key = "other-model@https://api.openai.com/v1"
         cache_file.write_text(yaml.safe_dump({"context_lengths": {

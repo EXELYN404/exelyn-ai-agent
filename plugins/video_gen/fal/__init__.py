@@ -296,7 +296,7 @@ def _submit_fal_video_request(endpoint: str, arguments: dict[str, Any]):
                 raise ValueError(
                     f"Exelyn Subscription gateway rejected endpoint '{endpoint}' (HTTP {status}): {billing}") from exc
             raise ValueError(f"Exelyn Subscription gateway rejected endpoint '{endpoint}' (HTTP {status}). This model may not yet be enabled "
-                             f"on the Hermes Portal's FAL proxy. Either:\n  • Set FAL_KEY in your environment to use FAL.ai directly, or\n"
+                             f"on the EXELYN Portal's FAL proxy. Either:\n  • Set FAL_KEY in your environment to use FAL.ai directly, or\n"
                              f"  • Pick a different model via `exelyn tools` → Video Generation.") from exc
         raise
 

@@ -942,7 +942,7 @@ def _no_auth_provider_message(host: str) -> str:
         fix_hint = ""
 
     oauth_hint = (
-        "  • OAuth: run `exelyn webapp register` (Hermes Portal) or "
+        "  • OAuth: run `exelyn webapp register` (EXELYN Portal) or "
         "install a DashboardAuthProvider plugin.\n"
         if own_url is not None
         else "  • OAuth: set dashboard.oauth.client_id / EXELYN_DASHBOARD_OAUTH_CLIENT_ID "

@@ -79,7 +79,7 @@ export interface CloudOrg {
   role: string
 }
 
-/** One signed-in Hermes Portal account: a person (`userId`, the token's `sub`) in one team. */
+/** One signed-in EXELYN Portal account: a person (`userId`, the token's `sub`) in one team. */
 export interface CloudAccount {
   /** Stable key `${userId}:${org.id}`; the IPC handle for every per-account call. */
   id: string

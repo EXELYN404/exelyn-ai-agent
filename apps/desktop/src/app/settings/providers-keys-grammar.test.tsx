@@ -52,7 +52,7 @@ const provider: OAuthProvider = {
   docs_url: '',
   flow: 'device_code',
   id: 'exelyn',
-  name: 'Hermes Portal',
+  name: 'EXELYN Portal',
   status: { logged_in: true }
 }
 

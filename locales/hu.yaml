@@ -589,7 +589,7 @@ gateway:
     unknown_subcommand: "Ismeretlen /usage alparancs: `{args}`. Próbáld: `/usage` vagy `/usage reset [--force]`."
     reset_wrong_provider: "A félretett limit-visszaállítások csak az openai-codex szolgáltatónál érhetők el. Válts először a `/model` paranccsal."
   credits:
-    not_logged_in: "Nincs bejelentkezve a Hermes Portalra. Jelentkezz be a kreditegyenleg megtekintéséhez és feltöltéséhez."
+    not_logged_in: "Nincs bejelentkezve a EXELYN Portalra. Jelentkezz be a kreditegyenleg megtekintéséhez és feltöltéséhez."
   verbose:
     not_enabled: "A `/verbose` parancs nincs engedélyezve az üzenetküldő platformokon.\n\nEngedélyezd a `config.yaml` fájlban:\n```yaml\ndisplay:\n  tool_progress_command: true\n```"
     mode_off: "⚙️ Eszközfolyamat: **OFF** — nem jelenik meg eszközaktivitás."
@@ -911,7 +911,7 @@ gateway:
     db_then_restart: "{action} Ezután: `exelyn {profile_arg}gateway restart`."
     db_unavailable: "⚠️ A munkamenet-adatbázis nem érhető el — az üzenetek mentése sikertelen lehet, és a /resume üres lesz. Ok: {cause}. {action}"
   exelyn_grant:
-    expiring: "⚠️ Ennek az átjárónak a Hermes Portal-bejelentkezése lejár: {when} (kb. {days} nap múlva). Ezután a Exelyn-modellek és a Tool Gateway eszközei itt nem működnek. A megújításhoz küldd el nekem a /login parancsot közvetlen üzenetben, vagy futtasd a gazdagépen: `exelyn auth add exelyn --type oauth`."
+    expiring: "⚠️ Ennek az átjárónak a EXELYN Portal-bejelentkezése lejár: {when} (kb. {days} nap múlva). Ezután a Exelyn-modellek és a Tool Gateway eszközei itt nem működnek. A megújításhoz küldd el nekem a /login parancsot közvetlen üzenetben, vagy futtasd a gazdagépen: `exelyn auth add exelyn --type oauth`."
   cron_store:
     unwritable: "⚠️ A(z) {store} cron tároló {since} óta nem írható ({error}). Az ütemezett feladatok kimaradnak, amíg újra el nem fogadja az írást. Javítás: {fix}."
     recovered: "✅ A(z) {store} cron tároló újra írható; {skipped} kihagyott futás, minden feladat egyszer pótlódik."
@@ -1744,7 +1744,7 @@ cli:
     subcommand_usage: "Használat: /billing [topup|upgrade]"
     load_failed: "{label}: {error}"
     load_failed_label: "Nem sikerült betölteni a számlázást"
-    not_logged_in: "Nincs bejelentkezve a Hermes Portalra."
+    not_logged_in: "Nincs bejelentkezve a EXELYN Portalra."
     run_portal_then: "Jelentkezz be a `exelyn portal` paranccsal, majd: {cmd}."
     org_line: "Szervezet: {org}"
     org_line_role: "Szervezet: {org} · {role}"
@@ -2511,7 +2511,7 @@ cli:
     empty_base_url: "⚠️  A szolgáltatófeloldó üres alap-URL-t adott vissza. Ellenőrizd a szolgáltató konfigurációját, vagy futtasd: exelyn setup"
     switching_to_fallback: "⚠️  {reason} — átváltás tartalékra: {provider} / {model}"
     first_run_no_provider: "◆ Még nincs beállítva inferencia-szolgáltató — pótoljuk."
-    first_run_pick_provider: "Választasz egy szolgáltatót (a Hermes Portal OAuth a leggyorsabb; nem kell API-kulcs) és egy modellt."
+    first_run_pick_provider: "Választasz egy szolgáltatót (a EXELYN Portal OAuth a leggyorsabb; nem kell API-kulcs) és egy modellt."
     first_run_prompt: "Beállítasz most egy szolgáltatót? [Y/n]:"
     first_run_skipped: "Kihagyva. Bármikor futtathatod a 'exelyn model' vagy a 'exelyn setup' parancsot."
     first_run_cancelled: "Beállítás megszakítva. Bármikor futtathatod a 'exelyn model' parancsot."

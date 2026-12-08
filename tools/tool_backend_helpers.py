@@ -44,7 +44,7 @@ def exelyn_tool_gateway_unavailable_message(capability: str = "the Exelyn Tool G
     except Exception:
         pass
     return (f"{capability} is unavailable. Run `exelyn model` to refresh your "
-            "Hermes Portal login and billing status.")
+            "EXELYN Portal login and billing status.")
 
 
 def normalize_browser_cloud_provider(value: object | None) -> str:

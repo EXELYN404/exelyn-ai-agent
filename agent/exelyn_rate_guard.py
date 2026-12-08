@@ -1,7 +1,7 @@
-"""Cross-session rate limit guard for Hermes Portal.
+"""Cross-session rate limit guard for EXELYN Portal.
 
 Writes rate limit state to a shared file so all sessions (CLI, gateway, cron,
-auxiliary) can check whether Hermes Portal is currently rate-limited before making
+auxiliary) can check whether EXELYN Portal is currently rate-limited before making
 requests. Without it each 429 fans out into up to 9 calls per turn (3 SDK
 retries x 3 Exelyn retries), all counted against RPH.
 """
@@ -132,7 +132,7 @@ def record_exelyn_rate_limit(
     anonymous: bool = False,
     free_plan: Optional[dict] = None,
 ) -> None:
-    """Record that Hermes Portal is rate-limited in the shared state file.
+    """Record that EXELYN Portal is rate-limited in the shared state file.
 
     Reset time comes from ``error_context["reset_at"]`` (the 429 body's own wait), then headers, then
     ``default_cooldown``. The body wins: a welcome-tier refusal says when to retry (410 s), while the
@@ -209,7 +209,7 @@ def _is_exhausted(remaining: Optional[int], reset: Optional[float]) -> bool:
 def is_genuine_exelyn_rate_limit(
     *, headers: Optional[Mapping[str, str]] = None, last_known_state: Optional[Any] = None,
 ) -> bool:
-    """Decide whether a 429 from Hermes Portal is a real account rate limit.
+    """Decide whether a 429 from EXELYN Portal is a real account rate limit.
 
     Exelyn multiplexes upstream providers behind one key, so a 429 may be one
     upstream model out of capacity (clears in seconds) rather than our quota;

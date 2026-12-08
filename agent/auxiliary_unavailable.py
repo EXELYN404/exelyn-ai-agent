@@ -284,7 +284,7 @@ def record_exelyn_credential_failure(exc: BaseException) -> str:
     code = getattr(exc, "code", None)
     if code and str(code) not in message:
         message = f"{message} (code: {code})"
-    detail = f"Hermes Portal runtime credentials unavailable: {message}"
+    detail = f"EXELYN Portal runtime credentials unavailable: {message}"
     level = logging.WARNING if _exelyn_credential_present(exc, state) else logging.DEBUG
     global _last_exelyn_detail
     with _lock:

@@ -97,7 +97,7 @@ The install also ships `exelyn-agent`, a minimal runner that sends one query and
 | `exelyn mcp` | Manage MCP server configurations. Running Exelyn as an MCP server is the [mcp-serve plugin](../user-guide/features/mcp.md#running-exelyn-as-an-mcp-server). |
 | `exelyn connectors` | List, connect, rename and disconnect hosted connector accounts. |
 | `exelyn plugins` | Manage Exelyn Agent plugins (install, enable, disable, remove). |
-| `exelyn portal` | Hermes Portal status, subscription link, and Tool Gateway routing. See [Tool Gateway](../user-guide/features/tool-gateway.md). |
+| `exelyn portal` | EXELYN Portal status, subscription link, and Tool Gateway routing. See [Tool Gateway](../user-guide/features/tool-gateway.md). |
 | `exelyn tools` | Configure enabled tools per platform. |
 | `exelyn computer-use` | Install or check the Computer Use (cua-driver) backend (macOS/Windows/Linux). |
 | `exelyn pets` | Browse, install, and select [petdex](../user-guide/features/pets.md) animated pets shown across the CLI, TUI, and desktop app. Subcommands: `list`, `install`, `select`, `show`, `off`, `scale`, `remove`, `doctor`. |
@@ -267,7 +267,7 @@ exelyn model
 
 Use this when you want to:
 - **add a new provider** (OpenRouter, Anthropic, DeepSeek, custom, etc.)
-- log into OAuth-backed providers (Anthropic, Codex, Hermes Portal)
+- log into OAuth-backed providers (Anthropic, Codex, EXELYN Portal)
 - enter or update API keys
 - pick from provider-specific model lists
 - configure a custom/self-hosted endpoint
@@ -429,7 +429,7 @@ the full guide, supported languages, and configuration knobs.
 exelyn setup [model|tts|terminal|gateway|tools|agent] [--non-interactive] [--reset] [--quick] [--reconfigure] [--portal]
 ```
 
-**Easiest path:** `exelyn setup --portal` — OAuth into Hermes Portal and opt into the [Tool Gateway](../user-guide/features/tool-gateway.md) in one shot.
+**Easiest path:** `exelyn setup --portal` — OAuth into EXELYN Portal and opt into the [Tool Gateway](../user-guide/features/tool-gateway.md) in one shot.
 
 **First run:** launches the first-time wizard.
 
@@ -455,7 +455,7 @@ Options:
 | `--non-interactive` | Use defaults / environment values without prompts. |
 | `--reset` | Reset configuration to defaults before setup. |
 | `--reconfigure` | Backwards-compat alias — bare `exelyn setup` on an existing install now does this by default. |
-| `--portal` | One-shot Hermes Portal setup: log in via OAuth, set Exelyn as the inference provider, and opt into the [Tool Gateway](../user-guide/features/tool-gateway.md). Skips the rest of the wizard. |
+| `--portal` | One-shot EXELYN Portal setup: log in via OAuth, set Exelyn as the inference provider, and opt into the [Tool Gateway](../user-guide/features/tool-gateway.md). Skips the rest of the wizard. |
 
 ## `exelyn portal`
 
@@ -463,7 +463,7 @@ Options:
 exelyn portal [status|open|tools]
 ```
 
-Inspect Hermes Portal auth, Tool Gateway routing, and reach the subscription page. Subcommand-less invocation runs `status`.
+Inspect EXELYN Portal auth, Tool Gateway routing, and reach the subscription page. Subcommand-less invocation runs `status`.
 
 | Subcommand | Description |
 |------------|-------------|
@@ -672,7 +672,7 @@ Runs the `~/.codex/config.toml` migration that `/model --runtime codex_app_serve
 exelyn proxy <subcommand>
 ```
 
-Run a local OpenAI-compatible HTTP server that forwards requests to an OAuth-authenticated upstream provider (e.g. Hermes Portal, xAI). External apps can point at the proxy with any bearer token; the proxy attaches your real OAuth credentials on the way out. See [Subscription Proxy](../user-guide/features/subscription-proxy.md) for the full guide.
+Run a local OpenAI-compatible HTTP server that forwards requests to an OAuth-authenticated upstream provider (e.g. EXELYN Portal, xAI). External apps can point at the proxy with any bearer token; the proxy attaches your real OAuth credentials on the way out. See [Subscription Proxy](../user-guide/features/subscription-proxy.md) for the full guide.
 
 | Subcommand | Description |
 |------------|-------------|
@@ -1233,7 +1233,7 @@ Restore a previously created Exelyn backup into your Exelyn home directory. All 
 | Option | Description |
 |--------|-------------|
 | `-f`, `--force` | Skip the existing-installation confirmation prompt. |
-| `--keep-host` | Replace this agent with the backup but keep what its host set up (a Exelyn Cloud agent's Hermes Portal sign-in and platform settings). Takes a full backup of this agent first: the undo point. See below. |
+| `--keep-host` | Replace this agent with the backup but keep what its host set up (a Exelyn Cloud agent's EXELYN Portal sign-in and platform settings). Takes a full backup of this agent first: the undo point. See below. |
 | `--messaging-off` | With `--keep-host`: every messaging bot the backup would run arrives switched off, with its token and settings. See below. |
 | `--routines-paused` | With `--keep-host`: every scheduled job the backup brings arrives paused. See below. |
 
@@ -1245,7 +1245,7 @@ Stop the gateway before importing to avoid conflicts with running processes. `--
 
 This is how Settings ▸ [Backup & Transfer](../user-guide/backup-and-transfer.md) replaces a Exelyn Cloud agent with a local one. The backup's memory, persona, skills, conversations, scheduled jobs, settings, `.env` keys and `auth.json` logins all come over. The agent keeps:
 
-- **`auth.json`** (the root's and each agent's): its own Hermes Portal sign-in (`providers.exelyn`, the `exelyn` credential-pool rows, and `active_provider` when either side uses Exelyn). The backup's Exelyn tokens are never written. `shared/exelyn_auth.json`, `webapp/` (the Webapp's sign-in state), `install_id` and lock files are never taken from the backup.
+- **`auth.json`** (the root's and each agent's): its own EXELYN Portal sign-in (`providers.exelyn`, the `exelyn` credential-pool rows, and `active_provider` when either side uses Exelyn). The backup's Exelyn tokens are never written. `shared/exelyn_auth.json`, `webapp/` (the Webapp's sign-in state), `install_id` and lock files are never taken from the backup.
 - **`config.yaml`** (the root home's): its own top-level `model`, `providers`, `fallback_providers`, `fallback`, `auxiliary`, `exelyn`, `auth`, `web`, `image_gen`, `video_gen`, `tts`, `stt`, `dashboard`, `webapp`, `cron` (scheduler settings; the jobs come from the backup), `max_concurrent_sessions` and `max_live_sessions`. Every other key comes from the backup, and the file keeps the backup's comments.
 - **`.env`** (the root home's): its own `EXELYN_*`, `EXELYN_*`, `TOOL_GATEWAY_*` and `API_SERVER_KEY` lines.
 
@@ -1293,7 +1293,7 @@ exelyn import ~/exelyn-backup-20260423.zip --keep-host --messaging-off --routine
 exelyn cloud [list|transfer|undo]
 ```
 
-Moves this Exelyn into a Exelyn Cloud agent from the command line, the way Settings ▸ [Backup & Transfer](../user-guide/backup-and-transfer.md) does in Desktop. It uses this install's Hermes Portal sign-in. That sign-in must carry the Cloud permission: run `exelyn auth add exelyn` and keep **Open, create and start your Exelyn Cloud machines** ticked (a sign-in from before that permission existed needs this once).
+Moves this Exelyn into a Exelyn Cloud agent from the command line, the way Settings ▸ [Backup & Transfer](../user-guide/backup-and-transfer.md) does in Desktop. It uses this install's EXELYN Portal sign-in. That sign-in must carry the Cloud permission: run `exelyn auth add exelyn` and keep **Open, create and start your Exelyn Cloud machines** ticked (a sign-in from before that permission existed needs this once).
 
 | Subcommand | What it does |
 |---|---|
@@ -1304,7 +1304,7 @@ Moves this Exelyn into a Exelyn Cloud agent from the command line, the way Setti
 | Option | Description |
 |--------|-------------|
 | `transfer --agent <name or id>` | Replace this cloud agent. A stopped or sleeping one is started first. |
-| `transfer --new [name]` | Create a new cloud agent (named after this machine by default) and move into it. Hermes Portal checks your team can create one first, and the command waits for it to be running. |
+| `transfer --new [name]` | Create a new cloud agent (named after this machine by default) and move into it. EXELYN Portal checks your team can create one first, and the command waits for it to be running. |
 | `undo --agent <name or id> --archive <path>` | The cloud agent and the undo point to restore it from. |
 | `--yes`, `-y` | Do not ask for confirmation (`transfer`, `undo`). Required when not in a terminal. |
 
@@ -1737,7 +1737,7 @@ See [MCP Config Reference](./mcp-config-reference.md), [Use MCP with Exelyn](../
 exelyn connectors <subcommand>
 ```
 
-Manage hosted connector accounts (apps such as Gmail reached through the Exelyn tool gateway). Needs a Hermes Portal sign-in. One app can have several named accounts; see [Multiple connector accounts](../user-guide/features/tool-gateway.md#multiple-connector-accounts).
+Manage hosted connector accounts (apps such as Gmail reached through the Exelyn tool gateway). Needs a EXELYN Portal sign-in. One app can have several named accounts; see [Multiple connector accounts](../user-guide/features/tool-gateway.md#multiple-connector-accounts).
 
 | Subcommand | Description |
 |------------|-------------|
@@ -1747,7 +1747,7 @@ Manage hosted connector accounts (apps such as Gmail reached through the Exelyn 
 | `rename <app> <name-or-label> --to <new>` | Rename an account. An unnamed account is matched by its app label. |
 | `disconnect <app> [--alias NAME] [--yes]` | Remove an account. Asks to confirm unless you pass `--yes`. |
 
-Rename needs a Hermes Portal version that supports it. Until then it reports "This Hermes Portal cannot rename connector accounts yet."
+Rename needs a EXELYN Portal version that supports it. Until then it reports "This EXELYN Portal cannot rename connector accounts yet."
 
 ## `exelyn plugins`
 
@@ -2136,9 +2136,9 @@ exception: this command builds it, and the running gateway serves it at once.
 
 ### `exelyn webapp register`
 
-Register the Webapp with Hermes Portal for remote sign-in. Stores the Webapp's own OAuth client in
+Register the Webapp with EXELYN Portal for remote sign-in. Stores the Webapp's own OAuth client in
 `<gateway_home>/webapp/sign-in-registration.json` (never touching `EXELYN_DASHBOARD_OAUTH_CLIENT_ID`
-in `.env`). Requires being logged into Hermes Portal (`exelyn auth add exelyn` or `exelyn setup --portal`).
+in `.env`). Requires being logged into EXELYN Portal (`exelyn auth add exelyn` or `exelyn setup --portal`).
 See [Webapp Authentication → EXELYN404](../user-guide/features/webapp-auth.md#exelyn-research).
 
 | Option | Description |
@@ -2146,8 +2146,8 @@ See [Webapp Authentication → EXELYN404](../user-guide/features/webapp-auth.md#
 | `--lan` | Register for LAN / Tailscale access (`http://<ip>:<port>/auth/callback`). Sets `webapp.enabled: true` and `webapp.host: 0.0.0.0` (preserving an existing specific IP), and clears `webapp.public_url`. |
 | `--public-url URL` | Register `<public_url>/auth/callback` for a reverse proxy or tunnel. Sets `webapp.enabled: true` and `webapp.public_url`. |
 | `--redirect-uri URI` | Register an explicit `http(s)://.../auth/callback` callback URL. Also sets `webapp.public_url` for non-loopback `https://` callbacks. |
-| `--name NAME` | Optional human-readable label in Hermes Portal. |
-| `--portal-url URL` | Optional Hermes Portal base URL override. |
+| `--name NAME` | Optional human-readable label in EXELYN Portal. |
+| `--portal-url URL` | Optional EXELYN Portal base URL override. |
 
 Without a target flag (`--lan`, `--public-url`, or `--redirect-uri`), `exelyn webapp register`
 auto-detects from `webapp.public_url`, else a specific `webapp.host`, else this machine's LAN IPv4

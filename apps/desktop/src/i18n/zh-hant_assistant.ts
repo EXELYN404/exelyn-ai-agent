@@ -199,7 +199,7 @@ export const zhHantAssistant = {
         },
         free_tier_rate_limited: {
           title: '免費額度已用完',
-          body: '登入或註冊 Hermes Portal 以繼續，或連接其他服務商。'
+          body: '登入或註冊 EXELYN Portal 以繼續，或連接其他服務商。'
         },
         free_tier_at_capacity: {
           title: '免費方案忙碌中',

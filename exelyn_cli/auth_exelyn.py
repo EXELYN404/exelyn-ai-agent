@@ -1,4 +1,4 @@
-"""Hermes Portal OAuth: device-code login, refresh, shared-store mirroring, JWT selection, status.
+"""EXELYN Portal OAuth: device-code login, refresh, shared-store mirroring, JWT selection, status.
 
 Split out of ``exelyn_cli/auth.py``; origin helpers are imported lazily inside each function
 so ``exelyn_cli.auth.<name>`` patches still intercept (and no import cycle).
@@ -46,7 +46,7 @@ def _unusable_invoke_jwt_error(reason: str, *, no_refresh_token: bool = False) -
     """
     detail = " and no refresh token is available" if no_refresh_token else ""
     return _exelyn_err(
-        f"Hermes Portal access token is not a usable inference JWT ({reason}){detail}. "
+        f"EXELYN Portal access token is not a usable inference JWT ({reason}){detail}. "
         f"{_UNUSABLE_JWT_RELOGIN}",
         "exelyn_auth_missing_refresh_token" if no_refresh_token else reason, relogin=True)
 
@@ -77,7 +77,7 @@ _EXELYN_EMPTY_AGENT_KEY_FIELDS: dict[str, Any] = {
     "agent_key": None, "agent_key_id": None, "agent_key_expires_at": None,
     "agent_key_expires_in": None, "agent_key_reused": None, "agent_key_obtained_at": None}
 
-_EXELYN_STALE_PORTAL_HOSTS: frozenset[str] = frozenset({"exelyn404.github.io", "api.exelyn.ai", "inference-api.nousresearch.com"})
+_EXELYN_STALE_PORTAL_HOSTS: frozenset[str] = frozenset({"exelyn404.github.io", "api.exelyn.ai"})
 
 #: The fallback deadline for a Portal that does not report one: there the device-code grant
 #: hard-expires 30 days after the human approved it and a rotation does NOT extend it (#135518).
@@ -161,7 +161,7 @@ def _format_exelyn_entitlement_auth_error(error: AuthError) -> str:
     with suppress(Exception):
         if message := _portal_entitlement_message("Exelyn model access"):
             return message
-    return f"{error} Check credits or billing in Hermes Portal, then retry."
+    return f"{error} Check credits or billing in EXELYN Portal, then retry."
 
 
 def _migrate_stale_exelyn_portal_url(providers: dict[str, Any]) -> None:
@@ -175,14 +175,14 @@ def _migrate_stale_exelyn_portal_url(providers: dict[str, Any]) -> None:
         exelyn["portal_base_url"] = DEFAULT_EXELYN_PORTAL_URL
 
 
-# Allowlist of hosts the Hermes Portal proxy will forward inference JWTs to — a bearer sent anywhere
+# Allowlist of hosts the EXELYN Portal proxy will forward inference JWTs to — a bearer sent anywhere
 # else would leak. Consulted only for URLs from the NETWORK side (Portal refresh responses);
 # the EXELYN_INFERENCE_BASE_URL env override bypasses it (documented dev/staging escape hatch, the
 # user set it themselves).
 _ALLOWED_EXELYN_INFERENCE_HOSTS: frozenset[str] = frozenset({
-    "inference-api.nousresearch.com",
+    "exelyn-ai-cloud.vercel.app",
     # Free-tier (anonymous) host: serves the single ``exelyn/welcome`` model.
-    "welcome-api.nousresearch.com"})
+    "exelyn-ai-cloud.vercel.app"})
 
 def _exelyn_inference_host_allowed(hostname: Optional[str], portal_id: Optional[str] = None) -> bool:
     """Production hosts always; otherwise only the host the operator named in
@@ -392,8 +392,19 @@ def _exelyn_invoke_jwt_is_usable(
         min_ttl_seconds=min_ttl_seconds) is None
 
 
+def _is_exelyn_api_key_state(state: dict[str, Any] | None) -> bool:
+    """True for the EXELYN Portal quick-connect state (``sk-exelyn-...``)."""
+    state = state or {}
+    if str(state.get("auth_method") or "").strip().lower() in {"api_key", "portal_api_key"}:
+        return True
+    token = state.get("access_token")
+    return isinstance(token, str) and token.startswith("sk-exelyn-")
+
+
 def _state_invoke_jwt_status(state: dict[str, Any], token: Any) -> Optional[str]:
     """``_exelyn_invoke_jwt_status`` for *token* using *state*'s scope / expires_at (patchable)."""
+    if _is_exelyn_api_key_state(state):
+        return None
     from exelyn_cli.auth import _exelyn_invoke_jwt_status
     return _exelyn_invoke_jwt_status(
         token, scope=state.get("scope"), expires_at=state.get("expires_at"),
@@ -865,7 +876,7 @@ def _refresh_access_token(
         return payload
     if 500 <= response.status_code <= 599:
         raise AuthError(
-            f"Hermes Portal is temporarily unavailable (HTTP {response.status_code}).",
+            f"EXELYN Portal is temporarily unavailable (HTTP {response.status_code}).",
             provider="exelyn", code="temporarily_unavailable", retryable=True)
     # Vercel's Security Checkpoint in front of the Portal answers non-browser clients with a
     # 403 (``x-vercel-mitigated: deny``) or 429 (``challenge``) page (#120602). That is the edge
@@ -875,14 +886,14 @@ def _refresh_access_token(
     if mitigated:
         from agent.retry_utils import parse_retry_after_seconds
         raise AuthError(
-            f"Hermes Portal's edge firewall challenged the token refresh (HTTP {response.status_code}, "
+            f"EXELYN Portal's edge firewall challenged the token refresh (HTTP {response.status_code}, "
             f"x-vercel-mitigated={mitigated}). Credentials kept; try again shortly.",
             provider="exelyn", code="upstream_blocked", retryable=True,
             retry_after=parse_retry_after_seconds(response.headers))
     if response.status_code == 429:
         from agent.retry_utils import parse_retry_after_seconds
         raise AuthError(
-            "Hermes Portal rate-limited the token refresh (HTTP 429). Credentials kept; try again shortly.",
+            "EXELYN Portal rate-limited the token refresh (HTTP 429). Credentials kept; try again shortly.",
             provider="exelyn", code=MODEL_RATE_LIMITED_CODE, retryable=True,
             retry_after=parse_retry_after_seconds(response.headers))
     from exelyn_cli.auth import _OAUTH_GRANT_DEAD_CODES
@@ -907,7 +918,7 @@ def _refresh_access_token(
     # server retired the original and revoked the whole session chain as a token-theft signal.
     if code == "refresh_token_reused" or "reuse" in description.lower():
         description = (
-            "Hermes Portal detected refresh-token reuse and revoked this session.\n"
+            "EXELYN Portal detected refresh-token reuse and revoked this session.\n"
             "This usually means an external process (monitoring script, "
             "custom self-heal hook, or another Exelyn install sharing "
             "~/.exelyn/auth.json) called POST /api/oauth/token with Exelyn's "
@@ -1006,7 +1017,7 @@ def _healed_exelyn_inference_url(refreshed: dict[str, Any]) -> str:
     from exelyn_cli.portal_registry import active_portal, get_portal, infer_portal_id
     portal_id = infer_portal_id(refreshed)
     if not portal_id and (refreshed.get("refresh_token") or refreshed.get("access_token")):
-        portal_id = "hermes"  # legacy store predating portal_id
+        portal_id = "exelyn"
     spec = get_portal(portal_id) or active_portal()
     url = _validate_exelyn_inference_url_from_network(
         refreshed.get("inference_base_url"), portal_id=spec.id)
@@ -1112,6 +1123,10 @@ def refresh_exelyn_oauth_from_state(
         "refresh_expires_at": src.get("refresh_expires_at"),
         "agent_key": src.get("agent_key"), "agent_key_expires_at": src.get("agent_key_expires_at"),
         "tls": {"insecure": bool(insecure), "ca_bundle": ca_bundle}}
+    if _is_exelyn_api_key_state(src):
+        state["agent_key"] = state.get("access_token")
+        state["agent_key_expires_at"] = None
+        return state
     verify = _resolve_verify(insecure=insecure, ca_bundle=ca_bundle, auth_state=state)
     with _exelyn_http_client(timeout_seconds or 15.0, verify) as client:
         current_invoke_jwt_status = _state_invoke_jwt_status(state, state.get("access_token"))
@@ -1122,7 +1137,7 @@ def refresh_exelyn_oauth_from_state(
                     raise _unusable_invoke_jwt_error(
                         current_invoke_jwt_status, no_refresh_token=True)
                 raise _exelyn_err(
-                    "No refresh token is available for Hermes Portal.", "exelyn_auth_missing_refresh_token",
+                    "No refresh token is available for EXELYN Portal.", "exelyn_auth_missing_refresh_token",
                     relogin=True)
             refreshed = _refresh_access_token(
                 client=client, portal_base_url=state["portal_base_url"],
@@ -1338,7 +1353,7 @@ class _ExelynRuntimeResolve:
                     self.persist("runtime_shared_merge_missing_access_token")
         if not self.has_access_token():
             raise _exelyn_err(
-                "No access token found for Hermes Portal login.", "exelyn_auth_missing_access_token", relogin=True)
+                "No access token found for EXELYN Portal login.", "exelyn_auth_missing_access_token", relogin=True)
         invoke_jwt_status = self.invoke_jwt_status()
         self.skip_refresh_if_peer_rotated()
         if not (self.force_refresh or invoke_jwt_status is not None):
@@ -1397,11 +1412,22 @@ def _resolve_exelyn_runtime_credentials(
         raise _exelyn_err(coming_soon_message(spec), "portal_coming_soon", relogin=True)
     with _provider_state_transaction("exelyn") as (auth_store, state, state_source_path):
         if not state:
-            raise _exelyn_err("Exelyn is not logged into Hermes Portal.", "exelyn_auth_missing", relogin=True)
+            raise _exelyn_err("Exelyn is not logged into EXELYN Portal.", "exelyn_auth_missing", relogin=True)
         from exelyn_cli.anon_auth import guest_without_free_tier
         if guest_without_free_tier(state):
             # Not terminal (no relogin): the identity stays for connectors.
-            raise _exelyn_err("Exelyn is not logged into Hermes Portal.", "exelyn_auth_missing")
+            raise _exelyn_err("EXELYN Portal is not connected.", "exelyn_auth_missing")
+        if _is_exelyn_api_key_state(state):
+            api_key = state.get("access_token")
+            if not isinstance(api_key, str) or not api_key:
+                raise _exelyn_err("EXELYN Portal API key is missing.", "exelyn_auth_missing", relogin=True)
+            base_url = (
+                state.get("inference_base_url") or DEFAULT_EXELYN_INFERENCE_URL).rstrip("/")
+            return {
+                "provider": "exelyn", "base_url": base_url, "api_key": api_key,
+                "key_id": None, "expires_at": None, "expires_in": 0,
+                "source": "api_key", "auth_path": "api_key",
+                "state_path": str(state_source_path or _auth_file_path())}
         run = _ExelynRuntimeResolve(
             auth_store, state, state_source_path, force_refresh=force_refresh,
             stale_access_token=stale_access_token, timeout_seconds=timeout_seconds)
@@ -1895,7 +1921,7 @@ def _pick_exelyn_model_after_login(
         print("No free models currently available.")
         print(unavailable_message or f"Upgrade at {_url} to access paid models.")
     else:
-        print("No curated models available for Hermes Portal.")
+        print("No curated models available for EXELYN Portal.")
     return None
 
 
@@ -1942,85 +1968,44 @@ def _restore_active_provider(prior_active_provider: Any) -> None:
 
 
 def _login_exelyn(args, pconfig: ProviderConfig) -> None:
-    """Portal device authorization flow for the active portal."""
-    from exelyn_cli.portal_registry import active_portal, coming_soon_message
+    """Connect the active portal, then pick a model from its live catalogue."""
+    import copy
+
+    from exelyn_cli.config import load_config, save_config
+    from exelyn_cli.portal_connect import PortalError, run_portal_model_flow
+    from exelyn_cli.portal_registry import active_portal, active_portal_id
+
     spec = active_portal()
-    custom_url = getattr(args, "portal_url", None)
-    if custom_url and not spec.allow_custom_portal_url:
-        print()
-        print(f"{spec.label} does not support a custom portal URL.")
-        raise SystemExit(1)
-    if not spec.available and not custom_url:
-        print()
-        print(coming_soon_message(spec))
-        raise SystemExit(1)
-    from exelyn_cli.auth import (
-        _auth_store_lock, _load_auth_store, _exelyn_device_code_login, _save_active_provider_state,
-        _save_model_choice, _sync_exelyn_pool_from_auth_store, _update_config_for_provider,
-        _write_shared_exelyn_state, format_auth_error)
-    timeout_seconds = getattr(args, "timeout", None) or 15.0
-    ca_bundle = (
-        getattr(args, "ca_bundle", None) or os.getenv("EXELYN_CA_BUNDLE")
-        or os.getenv("SSL_CERT_FILE"))
+    prior_portal = active_portal_id()
+    prior_config = copy.deepcopy(load_config() or {})
+    from exelyn_cli.auth import _load_auth_store
+
+    prior_active_provider = (_load_auth_store() or {}).get("active_provider")
+    prior_model = prior_config.get("model") if isinstance(prior_config.get("model"), dict) else {}
+    prior_has_model = bool(str(prior_model.get("default") or "").strip())
     try:
-        auth_state = _offer_shared_exelyn_import(timeout_seconds)
-        if auth_state is None:
-            auth_state = _exelyn_device_code_login(
-                portal_base_url=getattr(args, "portal_url", None) or spec.portal_url or None,
-                inference_base_url=getattr(args, "inference_url", None) or spec.inference_url or None,
-                client_id=getattr(args, "client_id", None) or spec.client_id or pconfig.client_id,
-                scope=getattr(args, "scope", None) or spec.scope or None,
-                open_browser=not getattr(args, "no_browser", False),
-                timeout_seconds=timeout_seconds, insecure=bool(getattr(args, "insecure", False)),
-                ca_bundle=ca_bundle)
-        inference_base_url = auth_state["inference_base_url"]
-        # Snapshot BEFORE _save_provider_state overwrites active_provider to "exelyn", so a
-        # model-picker "Skip (keep current)" can restore the user's previous provider.
-        with _auth_store_lock():
-            prior_active_provider = _load_auth_store().get("active_provider")
-        saved_to = _save_active_provider_state("exelyn", auth_state)
-        # Mirror to the shared store so other profiles can one-tap import (best-effort inside).
-        _write_shared_exelyn_state(auth_state, renewal=False)
-        handoff = drain()  # a replaced free tier hands its apps over once both saves land
-        _sync_exelyn_pool_from_auth_store()
-        from exelyn_cli.anon_auth import settle_after_upgrade
-        settle_after_upgrade(auth_state)  # a config left on the free tier's route moves to the account
-        print()
-        print("Login successful!")
-        print(f"  Auth state: {saved_to}")
-        for line in (line for view in handoff for line in result_lines(view)):
-            print(f"  {line}")
-        # Pick the model BEFORE writing the provider to config.yaml so config is never half-updated.
-        selected_model = None
-        try:
-            selected_model = _pick_exelyn_model_after_login(auth_state, inference_base_url)
-        except Exception as exc:
-            message = format_auth_error(exc) if isinstance(exc, AuthError) else str(exc)
-            print()
-            print(f"Login succeeded, but could not fetch available models. Reason: {message}")
-        # No model (Skip, fetch failed, nothing curated): keep the previous provider rather than
-        # switch to Exelyn with a mismatched model; the Exelyn tokens stay saved for future use.
-        if not selected_model:
-            _restore_active_provider(prior_active_provider)
-            print()
-            print("No provider change. Exelyn credentials saved for future use.")
-            print(f"  Run `exelyn model` again to switch to {spec.label}.")
-            return
-        config_path = _update_config_for_provider(
-            "exelyn", inference_base_url, default_model=selected_model)
-        _save_model_choice(selected_model)
-        print(f"Default model set to: {selected_model}")
-        print(f"  Config updated: {config_path} (model.provider=exelyn)")
+        selected = run_portal_model_flow(copy.deepcopy(prior_config), portal=spec)
     except KeyboardInterrupt:
         print("\nLogin cancelled.")
         raise SystemExit(130)
-    except Exception as exc:
-        from exelyn_cli.auth_error_copy import sign_in_failure_lines
-        logger.debug("exelyn login failed: %r", exc)
-        print()
-        for line in sign_in_failure_lines(exc, service_host=_portal_host(getattr(args, "portal_url", None))):
-            print(line)
+    except PortalError as exc:
+        print(f"\n{spec.label} connection failed: {exc}")
         raise SystemExit(1)
+    if not selected:
+        # Credentials are saved, but a cancelled model pick must not switch the
+        # active provider or rewrite the existing model block.
+        save_config(prior_config)
+        from exelyn_cli.auth import _auth_store_lock, _save_auth_store
+
+        with _auth_store_lock():
+            store = _load_auth_store()
+            if prior_active_provider and prior_has_model:
+                store["active_provider"] = prior_active_provider
+            else:
+                store.pop("active_provider", None)
+            store["active_portal"] = prior_portal
+            _save_auth_store(store)
+        print(f"\n{spec.label} credentials saved. Run `exelyn model` to pick a model.")
 
 
 def _portal_host(portal_url: Optional[str]) -> str:

@@ -265,7 +265,7 @@ def _prompt_model_selection(
     """
     from exelyn_cli.cli_output import line_input
     _unavailable = unavailable_models or []
-    # Sale chrome is Hermes Portal-only, even if pricing.original is present for another provider.
+    # Sale chrome is EXELYN Portal-only, even if pricing.original is present for another provider.
     sale_chrome = (confirm_provider or "").strip().lower() == "exelyn"
 
     def _confirmed_selection(mid: str) -> Optional[str]:

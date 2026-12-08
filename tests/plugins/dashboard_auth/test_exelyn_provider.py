@@ -152,7 +152,7 @@ class TestPluginRegister:
         self, monkeypatch
     ):
         """Phase 7 follow-up: EXELYN_DASHBOARD_PORTAL_URL is optional —
-        defaults to the production Hermes Portal. The user shouldn't have
+        defaults to the production EXELYN Portal. The user shouldn't have
         to set it for the common production deployment path."""
         monkeypatch.setenv("EXELYN_DASHBOARD_OAUTH_CLIENT_ID", "agent:inst1")
         monkeypatch.delenv("EXELYN_DASHBOARD_PORTAL_URL", raising=False)

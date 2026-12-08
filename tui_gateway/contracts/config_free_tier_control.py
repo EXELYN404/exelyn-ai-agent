@@ -522,7 +522,7 @@ class ModelOptionsParams(ProfileParams):
 # ``model.save_key``'s ``provider`` — the parent consolidates into contracts/common.py.
 class ModelPricing(Result):
     """``exelyn_cli/inventory.py::_apply_pricing`` — formatted $/Mtok strings (``""`` unknown,
-    ``"free"``); the sale fields are Hermes Portal-only."""
+    ``"free"``); the sale fields are EXELYN Portal-only."""
 
     input: str
     output: str

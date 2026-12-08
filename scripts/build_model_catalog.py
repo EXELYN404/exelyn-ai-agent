@@ -84,7 +84,7 @@ def build_catalog() -> dict:
             },
             "exelyn": {
                 "metadata": {
-                    "display_name": "Hermes Portal",
+                    "display_name": "EXELYN Portal",
                     "note": (
                         'The entry labeled "default": true is the model Exelyn '
                         "silently lands on when the user never picked one."

@@ -25,7 +25,7 @@ exelyn chat -q "Hello"
 exelyn chat --model "anthropic/claude-sonnet-4"
 
 # 使用指定提供商
-exelyn chat --provider exelyn        # 使用 Hermes Portal
+exelyn chat --provider exelyn        # 使用 EXELYN Portal
 exelyn chat --provider openrouter  # 强制使用 OpenRouter
 
 # 使用指定工具集

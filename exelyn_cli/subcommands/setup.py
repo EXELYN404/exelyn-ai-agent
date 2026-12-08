@@ -22,18 +22,18 @@ def build_setup_parser(subparsers, *, cmd_setup: Callable) -> None:
     setup_parser.add_argument(
         "--reset", action="store_true", help="Reset configuration to defaults")
     setup_parser.add_argument(
-        "--reconfigure", action="store_true",
-        help="(Default on existing installs.) Re-run the full wizard, "
-        "showing current values as defaults. Kept for backwards "
-        "compatibility — a bare 'exelyn setup' now does this.")
+        "--reconfigure", "--advanced", dest="reconfigure", action="store_true",
+        help="Run the full advanced wizard, showing current values as defaults. "
+        "A bare 'exelyn setup' on an existing install only fills missing items.")
     setup_parser.add_argument(
         "--quick", action="store_true",
         help="On existing installs: only prompt for items that are missing "
         "or unset, instead of running the full reconfigure wizard.")
     setup_parser.add_argument(
         "--portal", nargs="?", const=True, default=False,
-        help="One-shot portal setup: log in via OAuth, pick a model, set the "
+        help="One-shot portal setup: connect EXELYN Portal (browser approval or API key), "
+        "Kilo Code, or OpenCode, pick a live model, set the "
         "portal as the inference provider, and opt into the Tool Gateway. "
-        "Pass a portal id (exelyn, hermes) to preselect it; skips the rest "
-        "of the wizard.")
+        "Pass a portal id (exelyn, kilocode, opencode) to preselect it; skips "
+        "the rest of the wizard.")
     setup_parser.set_defaults(func=cmd_setup)

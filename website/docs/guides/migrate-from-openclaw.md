@@ -15,7 +15,7 @@ On a fresh install, run `exelyn setup`. When it finds `~/.openclaw` it asks **"I
 :::
 
 :::tip
-If your OpenClaw setup was multi-provider, `exelyn setup --portal` collapses it to one OAuth — 300+ models plus the Tool Gateway in a single login. See [Hermes Portal](../integrations/exelyn-portal.md).
+If your OpenClaw setup was multi-provider, `exelyn setup --portal` collapses it to one OAuth — 300+ models plus the Tool Gateway in a single login. See [EXELYN Portal](../integrations/exelyn-portal.md).
 :::
 
 ## Quick start

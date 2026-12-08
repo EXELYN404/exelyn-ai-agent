@@ -519,7 +519,7 @@ class TestNestedDictModelDefaultPairing:
                 },
                 "providers": {
                     "exelyn": {
-                        "base_url": "https://inference-api.nousresearch.com/v1",
+                        "base_url": "https://exelyn-ai-cloud.vercel.app/api/v1",
                     },
                 },
             },

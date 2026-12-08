@@ -22,6 +22,8 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import parse_qs, unquote, urlparse
 
+from exelyn_cli.auth_constants import DEFAULT_EXELYN_INFERENCE_URL
+
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 STATIC_DIR = Path(__file__).resolve().parent / "static"
 APP_NAME = "EXELYN AGENT"
@@ -71,9 +73,21 @@ _MODEL_CATALOG: dict[str, dict[str, Any]] = {
         "models": ["llama-4-maverick-17b-128e-instruct", "qwen-3-32b"],
     },
     "exelyn": {
-        "label": "Exelyn Portal",
-        "env": "",
-        "base_url": "",
+        "label": "EXELYN Portal",
+        "env": "EXELYN_API_KEY",
+        "base_url": DEFAULT_EXELYN_INFERENCE_URL,
+        "models": [],
+    },
+    "kilocode": {
+        "label": "Kilo Code (Kilo Gateway)",
+        "env": "KILOCODE_API_KEY",
+        "base_url": "https://ai-gateway.kilo.ai/api/v1",
+        "models": [],
+    },
+    "opencode-zen": {
+        "label": "OpenCode (OpenCode Zen)",
+        "env": "OPENCODE_API_KEY",
+        "base_url": "https://opencode.ai/zen/v1",
         "models": [],
     },
     "custom": {
@@ -89,6 +103,20 @@ _AGENT_LOCK = threading.Lock()
 _AGENTS: dict[str, Any] = {}
 _EVENTS: list[dict[str, Any]] = []
 _EVENTS_LOCK = threading.Lock()
+
+_SWARM_LOCK = threading.Lock()
+_SWARM_THREAD: threading.Thread | None = None
+_SWARM_STATE: dict[str, Any] = {
+    "running": False,
+    "run_id": "",
+    "task": "",
+    "started": 0.0,
+    "finished": 0.0,
+    "summary": "",
+    "error": "",
+    "simulated": False,
+    "report_path": "",
+}
 
 
 # --------------------------------------------------------------------------- paths
@@ -160,6 +188,25 @@ def _save_config(update: dict[str, Any]) -> None:
         yaml.dump(data, handle)
 
 
+def _save_config_section(section: str, value: Any) -> None:
+    """Write one top-level config section without touching unrelated settings."""
+    from ruamel.yaml import YAML
+
+    path = _home() / "config.yaml"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    yaml = YAML()
+    yaml.preserve_quotes = True
+    data = {}
+    if path.exists():
+        try:
+            data = yaml.load(path.read_text(encoding="utf-8")) or {}
+        except Exception:
+            data = {}
+    data[section] = value
+    with path.open("w", encoding="utf-8") as handle:
+        yaml.dump(data, handle)
+
+
 def _write_env(name: str, value: str) -> None:
     if not name:
         return
@@ -204,10 +251,12 @@ def _settings() -> dict[str, Any]:
     env_name = spec.get("env", "")
     if provider == "exelyn":
         try:
-            from exelyn_cli.portal_store import active_portal_id, portal_is_logged_in
-            has_key = portal_is_logged_in(active_portal_id())
+            from exelyn_cli.portal_registry import active_portal_id
+            from exelyn_cli.portal_store import portal_is_logged_in
+
+            has_key = portal_is_logged_in(active_portal_id()) or _env_has("EXELYN_API_KEY")
         except Exception:
-            has_key = False
+            has_key = _env_has("EXELYN_API_KEY")
     else:
         has_key = bool(model.get("api_key")) or _env_has(env_name)
     return {
@@ -217,6 +266,127 @@ def _settings() -> dict[str, Any]:
         "has_key": has_key,
         "env_var": env_name,
     }
+
+
+# --------------------------------------------------------------------------- swarm
+
+
+def _swarm_settings() -> dict[str, Any]:
+    from agent.swarm import ROLES, load_role_models
+    from exelyn_cli.cat_sprites import breed_for
+
+    saved = load_role_models()
+    roles = []
+    for role in ROLES:
+        entry = saved.get(role.id, {})
+        breed = breed_for(role.id)
+        roles.append({
+            "id": role.id,
+            "label": role.label,
+            "name": role.name,
+            "display": breed.display,
+            "breed": breed.breed,
+            "breed_role": breed.role,
+            "personality": breed.personality,
+            "color": role.color,
+            "badge": role.badge,
+            "focus": role.focus,
+            "worker": role.worker,
+            "model": entry.get("model", ""),
+            "provider": entry.get("provider", ""),
+        })
+    return {"roles": roles, "default_model": _settings().get("model", "")}
+
+
+def _swarm_save_settings(body: dict[str, Any]) -> dict[str, Any]:
+    from agent.swarm import ROLE_BY_ID
+
+    incoming = body.get("roles")
+    if not isinstance(incoming, dict):
+        raise ValueError("roles must be an object keyed by role id")
+    clean: dict[str, dict[str, str]] = {}
+    for role_id, value in incoming.items():
+        if role_id not in ROLE_BY_ID:
+            continue
+        if isinstance(value, str):
+            entry = {"model": value.strip()}
+        elif isinstance(value, dict):
+            entry = {k: str(value.get(k) or "").strip() for k in ("model", "provider") if str(value.get(k) or "").strip()}
+        else:
+            continue
+        if entry.get("model"):
+            clean[role_id] = entry
+    _save_config_section("swarm", {"roles": clean})
+    _log("swarm.settings.saved", f"{len(clean)} roles")
+    return _swarm_settings()
+
+
+def _swarm_state_payload() -> dict[str, Any]:
+    from agent.swarm_events import get_swarm_bus
+
+    with _SWARM_LOCK:
+        state = dict(_SWARM_STATE)
+    state["ok"] = True
+    state["events"] = get_swarm_bus().history(250)
+    return state
+
+
+def _swarm_start(body: dict[str, Any]) -> dict[str, Any]:
+    from agent.swarm import SwarmOrchestrator
+    from agent.swarm_events import get_swarm_bus
+
+    global _SWARM_THREAD
+    task = str(body.get("task") or "").strip()
+    if not task:
+        raise ValueError("task is required")
+    with _SWARM_LOCK:
+        if _SWARM_STATE.get("running"):
+            raise ValueError("A swarm run is already active.")
+        _SWARM_STATE.update({
+            "running": True,
+            "run_id": "",
+            "task": task,
+            "started": time.time(),
+            "finished": 0.0,
+            "summary": "",
+            "error": "",
+            "simulated": bool(body.get("simulate")),
+            "report_path": "",
+        })
+    bus = get_swarm_bus()
+    bus.clear()
+    try:
+        max_parallel = max(1, min(5, int(body.get("max_parallel") or 4)))
+    except (TypeError, ValueError):
+        max_parallel = 4
+    simulate = bool(body.get("simulate"))
+    orchestrator = SwarmOrchestrator(PROJECT_ROOT, bus=bus, max_parallel=max_parallel, step_delay=0.05 if simulate else 0.12)
+
+    def _worker() -> None:
+        import asyncio
+
+        try:
+            result = asyncio.run(orchestrator.run(task, simulate=simulate)) or {}
+            with _SWARM_LOCK:
+                _SWARM_STATE.update({
+                    "running": False,
+                    "run_id": str(result.get("run_id") or ""),
+                    "finished": time.time(),
+                    "summary": str(result.get("summary") or ""),
+                    "simulated": bool(result.get("simulated")),
+                    "report_path": str(result.get("report_path") or ""),
+                })
+            _log("swarm.done", str(result.get("run_id") or ""))
+        except Exception as exc:
+            message = f"{type(exc).__name__}: {exc}"
+            bus.publish({"type": "run.error", "message": message})
+            with _SWARM_LOCK:
+                _SWARM_STATE.update({"running": False, "finished": time.time(), "error": message})
+            _log("swarm.error", message)
+
+    _SWARM_THREAD = threading.Thread(target=_worker, name="exelyn-swarm-web", daemon=True)
+    _SWARM_THREAD.start()
+    return _swarm_state_payload()
 
 
 # --------------------------------------------------------------------------- sessions
@@ -516,10 +686,19 @@ def _build_agent(settings: dict[str, Any], queue: Any) -> Any:
         provider = None
     base_url = settings.get("base_url") or None
     if provider == "exelyn":
-        from exelyn_cli.auth_exelyn import resolve_exelyn_runtime_credentials
-        creds = resolve_exelyn_runtime_credentials()
-        base_url = creds.get("base_url") or base_url
-        api_key = creds.get("api_key") or api_key
+        try:
+            from exelyn_cli.auth_exelyn import resolve_exelyn_runtime_credentials
+
+            creds = resolve_exelyn_runtime_credentials()
+            base_url = creds.get("base_url") or base_url
+            api_key = creds.get("api_key") or api_key
+        except Exception:
+            from exelyn_cli.portal_connect import inference_base_url
+            from exelyn_cli.portal_registry import get_portal
+
+            spec = get_portal("exelyn")
+            base_url = (base_url or (inference_base_url(spec) if spec else "")).rstrip("/") or None
+            api_key = api_key or os.environ.get("EXELYN_API_KEY")
 
     def on_delta(text: Any) -> None:
         if text is None:
@@ -566,6 +745,54 @@ def _build_agent(settings: dict[str, Any], queue: Any) -> Any:
     return agent
 
 
+def _run_auto_swarm(session: dict[str, Any], message: str, queue: Any, decision: Any) -> None:
+    """Run a web chat turn through the swarm and stream the existing cat board."""
+    queue.put({
+        "type": "swarm.started",
+        "task": message,
+        "roles": list(getattr(decision, "roles", ()) or ()),
+        "reason": getattr(decision, "reason", ""),
+        "score": getattr(decision, "score", 0.0),
+    })
+    queue.put({"type": "status", "status": "thinking"})
+    try:
+        _swarm_start({"task": message})
+    except Exception as exc:
+        queue.put({"type": "error", "message": f"Swarm could not start: {exc}"})
+        return
+    deadline = time.monotonic() + 1800
+    while time.monotonic() < deadline:
+        with _SWARM_LOCK:
+            state = dict(_SWARM_STATE)
+        if not state.get("running"):
+            break
+        time.sleep(0.2)
+    with _SWARM_LOCK:
+        state = dict(_SWARM_STATE)
+    if state.get("running"):
+        queue.put({"type": "error", "message": "Swarm is still running after 30 minutes."})
+        return
+    summary = str(state.get("summary") or state.get("error") or "Swarm finished without a summary.")
+    report = str(state.get("report_path") or "")
+    final = summary + (f"\n\nReport: `{report}`" if report else "")
+    session["messages"].append({"role": "user", "content": message})
+    session["messages"].append({"role": "assistant", "content": final})
+    if session["title"] in ("", "New session"):
+        session["title"] = message.strip().splitlines()[0][:60] or "New session"
+    _save_session(session)
+    _log("chat.swarm.done", session["id"])
+    queue.put({
+        "type": "done",
+        "text": final,
+        "session_id": session["id"],
+        "swarm": {
+            "run_id": state.get("run_id", ""),
+            "report_path": report,
+            "simulated": bool(state.get("simulated")),
+        },
+    })
+
+
 def _run_turn(session: dict[str, Any], message: str, queue: Any) -> None:
     try:
         settings = _settings()
@@ -576,6 +803,15 @@ def _run_turn(session: dict[str, Any], message: str, queue: Any) -> None:
                     "message": "No model configured. Open Settings, choose a provider and model, then save.",
                 }
             )
+            return
+        try:
+            from exelyn_cli.swarm_router import route_task
+
+            decision = route_task(message)
+        except Exception:
+            decision = None
+        if decision is not None and decision.use_swarm:
+            _run_auto_swarm(session, message, queue, decision)
             return
         queue.put({"type": "status", "status": "initializing"})
         with _AGENT_LOCK:
@@ -715,11 +951,14 @@ class _Handler(BaseHTTPRequestHandler):
                     "settings": _settings(),
                     "providers": _providers(),
                     "portals": _portals_state(),
+                    "swarm": _swarm_settings(),
                     "auth_required": self.server.requires_token,  # type: ignore[attr-defined]
                 }
             )
         elif path == "/api/portals":
             self._json({"ok": True, **_portals_state()})
+        elif path == "/api/portal/models":
+            self._json({"ok": True, **_portal_models(query.get("id", [""])[0])})
         elif path == "/api/sessions":
             self._json({"ok": True, "sessions": _list_sessions()})
         elif path.startswith("/api/sessions/"):
@@ -737,6 +976,16 @@ class _Handler(BaseHTTPRequestHandler):
             with _EVENTS_LOCK:
                 events = list(_EVENTS[-120:])
             self._json({"ok": True, "events": events})
+        elif path == "/api/swarm/state":
+            self._json(_swarm_state_payload())
+        elif path == "/api/swarm/settings":
+            self._json({"ok": True, **_swarm_settings()})
+        elif path == "/api/swarm/sprites":
+            from exelyn_cli.cat_sprites import sprite_catalog
+
+            self._json({"ok": True, "roles": sprite_catalog()})
+        elif path == "/api/swarm/stream":
+            self._swarm_stream()
         elif path == "/api/health":
             self._json({"ok": True, "app": APP_NAME, "pid": os.getpid()})
         else:
@@ -749,6 +998,18 @@ class _Handler(BaseHTTPRequestHandler):
             self._json({"ok": True, "settings": _settings()})
         elif path == "/api/portal/select":
             self._json({"ok": True, **_select_portal(str(body.get("id") or ""))})
+        elif path == "/api/portal/discover":
+            self._json({"ok": True, **_portal_discover(str(body.get("id") or ""))})
+        elif path == "/api/portal/connect":
+            self._json({"ok": True, **_portal_connect(
+                str(body.get("id") or ""), str(body.get("api_key") or ""))})
+        elif path == "/api/portal/device/start":
+            self._json({"ok": True, **_portal_device_start(str(body.get("id") or ""))})
+        elif path == "/api/portal/device/poll":
+            self._json({"ok": True, **_portal_device_poll(
+                str(body.get("id") or ""), str(body.get("device_code") or ""))})
+        elif path == "/api/portal/models":
+            self._json({"ok": True, **_portal_models(str(body.get("id") or ""))})
         elif path == "/api/sessions":
             session = _new_session(str(body.get("title") or "New session"))
             self._json({"ok": True, "session": session})
@@ -764,6 +1025,10 @@ class _Handler(BaseHTTPRequestHandler):
             self._json({"ok": True, **_cron_action(job_id, action)})
         elif path == "/api/terminal":
             self._json({"ok": True, **_run_terminal(str(body.get("command") or ""))})
+        elif path == "/api/swarm":
+            self._json(_swarm_start(body))
+        elif path == "/api/swarm/settings":
+            self._json({"ok": True, **_swarm_save_settings(body)})
         elif path == "/api/chat":
             self._chat(body)
         else:
@@ -836,6 +1101,47 @@ class _Handler(BaseHTTPRequestHandler):
         finally:
             self.close_connection = True
 
+    def _swarm_stream(self) -> None:
+        """Server-Sent Events feed for the live cat board."""
+        from agent.swarm_events import get_swarm_bus
+
+        bus = get_swarm_bus()
+        subscriber, history = bus.subscribe(replay=True)
+        self.send_response(200)
+        self.send_header("Content-Type", "text/event-stream; charset=utf-8")
+        self.send_header("Cache-Control", "no-cache")
+        self.send_header("Connection", "close")
+        self.send_header("X-Accel-Buffering", "no")
+        self._security_headers()
+        self.end_headers()
+        self.wfile.flush()
+
+        def send(payload: dict[str, Any]) -> None:
+            self.wfile.write(f"data: {json.dumps(payload, ensure_ascii=False)}\n\n".encode("utf-8"))
+            self.wfile.flush()
+
+        try:
+            send({"type": "stream.open", "ok": True})
+            for event in history:
+                send(event)
+            last = time.time()
+            while True:
+                try:
+                    event = subscriber.get(timeout=1.0)
+                except Exception:
+                    if time.time() - last > 15:
+                        self.wfile.write(b": keep-alive\n\n")
+                        self.wfile.flush()
+                        last = time.time()
+                    continue
+                send(event)
+                last = time.time()
+        except (BrokenPipeError, ConnectionResetError):
+            pass
+        finally:
+            bus.unsubscribe(subscriber)
+            self.close_connection = True
+
     def _static(self, name: str, content_type: str) -> None:
         path = STATIC_DIR / name
         if not path.exists():
@@ -876,6 +1182,98 @@ def _select_portal(portal_id: str) -> dict[str, Any]:
     _AGENTS.clear()
     _log("portal.selected", portal_id)
     return _portals_state()
+
+
+def _portal_discover(portal_id: str) -> dict[str, Any]:
+    from exelyn_cli.portal_connect import PortalError, connect_discovered_credentials
+    from exelyn_cli.portal_registry import get_portal
+
+    spec = get_portal(portal_id)
+    if spec is None:
+        raise ValueError(f"Unknown portal: {portal_id}")
+    if spec.auth_kind != "api_key":
+        raise ValueError(f"{spec.label} does not use an API key")
+    try:
+        result = connect_discovered_credentials(spec)
+    except PortalError as exc:
+        raise ValueError(str(exc)) from exc
+    if result is None:
+        return {**_portals_state(), "found": False, "portal_id": spec.id, "models": []}
+    _AGENTS.clear()
+    _log("portal.discovered", spec.id)
+    return {
+        **_portals_state(),
+        "found": True,
+        "connected": spec.id,
+        "source": result.get("source") or "",
+        "models": result.get("models") or [],
+    }
+
+
+def _portal_connect(portal_id: str, api_key: str) -> dict[str, Any]:
+    from exelyn_cli.portal_connect import PortalError, connect_with_api_key
+
+    if not portal_id:
+        raise ValueError("portal id is required")
+    if not api_key:
+        raise ValueError("API key is required")
+    try:
+        result = connect_with_api_key(portal_id, api_key)
+    except PortalError as exc:
+        raise ValueError(str(exc)) from exc
+    _AGENTS.clear()
+    _log("portal.connected", portal_id)
+    return {**_portals_state(), "models": result.get("models") or [], "connected": portal_id}
+
+
+def _portal_device_start(portal_id: str) -> dict[str, Any]:
+    from exelyn_cli.portal_connect import PortalError, start_device_flow
+    from exelyn_cli.portal_registry import get_portal
+
+    spec = get_portal(portal_id)
+    if spec is None:
+        raise ValueError(f"Unknown portal: {portal_id}")
+    try:
+        info = start_device_flow(spec)
+    except PortalError as exc:
+        raise ValueError(str(exc)) from exc
+    _log("portal.device.started", spec.id)
+    return info
+
+
+def _portal_device_poll(portal_id: str, device_code: str) -> dict[str, Any]:
+    from exelyn_cli.portal_connect import PortalError, poll_device_flow
+    from exelyn_cli.portal_registry import get_portal
+
+    spec = get_portal(portal_id)
+    if spec is None:
+        raise ValueError(f"Unknown portal: {portal_id}")
+    if not device_code:
+        raise ValueError("device_code is required")
+    try:
+        result = poll_device_flow(spec, device_code)
+    except PortalError as exc:
+        raise ValueError(str(exc)) from exc
+    if result.get("status") == "approved":
+        _AGENTS.clear()
+        _log("portal.device.approved", spec.id)
+        result.pop("access_token", None)
+        result.update(_portals_state())
+    return result
+
+
+def _portal_models(portal_id: str) -> dict[str, Any]:
+    from exelyn_cli.portal_connect import PortalError, fetch_models
+    from exelyn_cli.portal_registry import get_portal
+
+    spec = get_portal(portal_id)
+    if spec is None:
+        raise ValueError(f"Unknown portal: {portal_id}")
+    try:
+        models = fetch_models(spec)
+    except PortalError as exc:
+        raise ValueError(str(exc)) from exc
+    return {"portal_id": spec.id, "models": models, "count": len(models)}
 
 
 def _version() -> str:

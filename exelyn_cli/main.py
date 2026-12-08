@@ -188,7 +188,7 @@ def _config_default_interface_early() -> str:
                 if isinstance(iface, str) and iface.strip().lower() == "tui":
                     value = "tui"
     except Exception:
-        value = "cli"  # best-effort — default to classic REPL on any error
+        value = "tui"  # best-effort — the modern TUI is the default surface
     _EARLY_INTERFACE_CACHE = (cfg_path, value)
     return value
 
@@ -308,6 +308,7 @@ from exelyn_cli.subcommands.mcp import build_mcp_parser
 from exelyn_cli.subcommands.connectors import build_connectors_parser
 from exelyn_cli.subcommands.vault import build_vault_parser
 from exelyn_cli.subcommands.moa import build_moa_parser
+from exelyn_cli.subcommands.swarm import build_swarm_parser
 from exelyn_cli.subcommands.fallback import build_fallback_parser
 from exelyn_cli.subcommands.worktree import build_worktree_parser
 from exelyn_cli.subcommands.browser import build_browser_parser
@@ -1627,7 +1628,7 @@ cmd_dump = _forward_command("cmd_dump", "exelyn_cli.dump", "run_dump", doc='Dump
 cmd_debug = _forward_command("cmd_debug", "exelyn_cli.debug", "run_debug", doc='Debug tools (share report, etc.).')
 cmd_skin = _forward_command("cmd_skin", "exelyn_cli.skin_cmd", "skin_command", doc='Skin management (list / use / set).')
 cmd_import = _forward_command("cmd_import", "exelyn_cli.backup", "run_import", forward_return=True, doc='Restore a Exelyn backup from a zip file.')
-cmd_dashboard_register = _forward_command("cmd_dashboard_register", "exelyn_cli.dashboard_register", "cmd_dashboard_register", doc='Register a self-hosted dashboard OAuth client with Hermes Portal.')
+cmd_dashboard_register = _forward_command("cmd_dashboard_register", "exelyn_cli.dashboard_register", "cmd_dashboard_register", doc='Register a self-hosted dashboard OAuth client with EXELYN Portal.')
 cmd_webapp = _forward_command("cmd_webapp", "exelyn_cli.webapp_launcher", "cmd_webapp", forward_return=True, doc='Open the browser-hosted Desktop the gateway serves.')
 cmd_gateway_enroll = _forward_command("cmd_gateway_enroll", "exelyn_cli.gateway_enroll", "cmd_gateway_enroll", doc='Enroll a self-hosted gateway with a relay connector.')
 cmd_prompt_size = _forward_command("cmd_prompt_size", "exelyn_cli.prompt_size", "cmd_prompt_size", doc='Show a byte/char breakdown of the system prompt + tool schemas.')
@@ -1657,9 +1658,14 @@ def cmd_model(args):
     from exelyn_cli.observability.shared_metrics_setup import provider_setup_surface
     from exelyn_cli.setup import run_setup_action_with_navigation
 
+    # Normal `exelyn model` runs offer the four portals when the Exelyn/EXELYN
+    # provider row is chosen. An explicit --portal already made the choice.
+    choose_portal = hasattr(args, "portal") and not getattr(args, "portal", None)
     with provider_setup_surface("cli_model"):
         run_setup_action_with_navigation(
-            "Model & Provider", lambda: select_provider_and_model(args=args), cancelled_message="No change.",
+            "Model & Provider",
+            lambda: select_provider_and_model(args=args, choose_portal=choose_portal),
+            cancelled_message="No change.",
         )
 
 
@@ -1739,7 +1745,7 @@ def _resolve_active_provider(config, model_cfg, effective_provider, custom_provi
             if exc.code == "no_provider_configured":
                 # The picker that is about to open IS the fix; a warning that says
                 # "run `exelyn model`" from inside `exelyn model` is circular.
-                print("No provider is set up yet — pick one below. (Hermes Portal works without an API key.)")
+                print("No provider is set up yet — pick one below. (EXELYN Portal uses browser approval; EXELYN Portal also accepts an sk-exelyn- key.)")
             elif effective_provider == "auto":
                 print(f"Warning: {format_auth_error(exc)} Falling back to auto provider detection.")
             active = None  # no provider yet; default to first in list
@@ -2538,11 +2544,12 @@ _BUILTIN_SUBCOMMANDS = frozenset(
     {
         "acp", "approvals", "auth", "backup", "bundles", "checkpoints", "cloud", "codex-runtime", "completion",
         "clipboard", "computer-use", "connectors",
-        "config", "console", "cron", "curator", "dashboard", "serve", "debug", "doctor",
+        "config", "console", "cron", "curator", "dashboard", "serve", "debug", "doctor", "swarm",
         "dump", "egress", "fallback", "gateway", "hooks", "import", "insights",
         "gui", "desktop", "kanban", "login", "logout", "logs", "lsp", "mcp", "memory", "migrate", "moa",
         "journey", "memory-graph", "learning",
         "model", "monitoring", "pairing", "pause", "peer", "pets", "plugins", "portal", "profile",
+        "connect",
         "project", "proxy", "prompt-size", "resume", "send", "sessions", "setup",
         "skin", "skills", "slack", "status", "tools", "uninstall", "update",
         "usage", "vault",
@@ -3078,6 +3085,7 @@ def _build_cli_parser():
 
     build_model_parser(subparsers, cmd_model=cmd_model)
     build_moa_parser(subparsers)
+    build_swarm_parser(subparsers)
     build_fallback_parser(subparsers)
     build_worktree_parser(subparsers)
     build_browser_parser(subparsers)
@@ -3117,7 +3125,9 @@ def _build_cli_parser():
     build_peer_parser(subparsers)
 
     from exelyn_cli.portal_cli import add_parser as _add_portal_parser
+    from exelyn_cli.portal_cli import build_connect_parser as _build_connect_parser
     _add_portal_parser(subparsers)
+    _build_connect_parser(subparsers)
 
     from exelyn_cli.kanban import build_parser as _build_kanban_parser
     _build_kanban_parser(subparsers).set_defaults(func=cmd_kanban)

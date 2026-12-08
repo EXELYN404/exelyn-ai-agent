@@ -16,7 +16,7 @@ interface LandingProps {
 
 /**
  * What a newcomer's empty chat says above the composer ($landingMoment): "Welcome to Exelyn Agent"
- * before a first task (18695:18388; "Welcome to Hermes Portal" where sign up is required), "Welcome
+ * before a first task (18695:18388; "Welcome to EXELYN Portal" where sign up is required), "Welcome
  * back." after one (C4, C5), "Good to see you again." after a month away (C8). The check-in takes its
  * place while it is due (C7). The app knows no one's name, so it is never "Welcome back, [name]"
  * (18732:32622).

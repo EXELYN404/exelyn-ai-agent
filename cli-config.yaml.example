@@ -83,8 +83,8 @@ model:
   # Inference provider selection:
   #   "auto"         - Auto-detect from credentials (default)
   #   "openrouter"   - OpenRouter (requires: OPENROUTER_API_KEY or OPENAI_API_KEY)
-  #   "exelyn"         - Hermes Portal OAuth (requires: exelyn auth add exelyn)
-  #   "exelyn-api"     - Hermes Portal API key (requires: EXELYN_API_KEY)
+  #   "exelyn"         - EXELYN Portal OAuth (requires: exelyn auth add exelyn)
+  #   "exelyn-api"     - EXELYN Portal API key (requires: EXELYN_API_KEY)
   #   "anthropic"    - Direct Anthropic API (requires: ANTHROPIC_API_KEY)
   #   "openai-codex" - OpenAI Codex (requires: exelyn auth)
   #   "gemini"      - Use Google AI Studio direct (requires: GOOGLE_API_KEY or GEMINI_API_KEY)
@@ -896,11 +896,11 @@ compression:
 # browser screenshot analysis, web page summarization, TTS audio-tag insertion,
 # and context compression.
 #
-# By default these use Gemini Flash via OpenRouter or Hermes Portal and are
+# By default these use Gemini Flash via OpenRouter or EXELYN Portal and are
 # auto-detected from your credentials.  You do NOT need to change anything
 # here for normal usage.
 #
-# WARNING: Overriding these with providers other than OpenRouter or Hermes Portal
+# WARNING: Overriding these with providers other than OpenRouter or EXELYN Portal
 # is EXPERIMENTAL and may not work.  Not all models/providers support vision,
 # produce usable summaries, or accept the same API format.  Change at your own
 # risk — if things break, reset to "auto" / empty values.
@@ -910,9 +910,9 @@ compression:
 # local endpoint for compression (just needs text).
 #
 # Provider options:
-#   "auto"       - Best available: OpenRouter → Hermes Portal → main endpoint (default)
+#   "auto"       - Best available: OpenRouter → EXELYN Portal → main endpoint (default)
 #   "openrouter" - Force OpenRouter (requires OPENROUTER_API_KEY)
-#   "exelyn"       - Force Hermes Portal (requires: exelyn auth add exelyn)
+#   "exelyn"       - Force EXELYN Portal (requires: exelyn auth add exelyn)
 #   "gemini"      - Force Google AI Studio direct (requires: GOOGLE_API_KEY or GEMINI_API_KEY)
 #   "ollama-cloud" - Ollama Cloud (requires: OLLAMA_API_KEY)
 #   "codex"       - Force Codex OAuth (requires: exelyn model → Codex).
@@ -1370,7 +1370,7 @@ agent:
   # Default 3.
   # max_verify_nudges: 3
 
-  # Reasoning effort level (OpenRouter and Hermes Portal)
+  # Reasoning effort level (OpenRouter and EXELYN Portal)
   # Controls how much "thinking" the model does before responding.
   # Options: "xhigh" (max), "high", "medium", "low", "minimal", "none" (disable)
   # Providers with bespoke thinking tiers (a relay serving fast/thinking): use the
@@ -2325,7 +2325,7 @@ updates:
 # Web Dashboard
 # =============================================================================
 # OAuth gate configuration for `exelyn dashboard --host <non-loopback>`.
-# The bundled Hermes Portal plugin reads these on startup; settings here are
+# The bundled EXELYN Portal plugin reads these on startup; settings here are
 # the canonical surface. Each can be overridden by an environment variable:
 #
 #   dashboard.oauth.client_id   <-  EXELYN_DASHBOARD_OAUTH_CLIENT_ID

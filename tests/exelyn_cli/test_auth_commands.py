@@ -508,7 +508,7 @@ def test_auth_add_exelyn_oauth_persists_pool_entry(tmp_path, monkeypatch):
     # `exelyn auth add exelyn` must also populate providers.exelyn so the
     # 401-recovery path (resolve_exelyn_runtime_credentials) can refresh an
     # invoke JWT when the token expires. If this mirror is missing, recovery
-    # raises "Exelyn is not logged into Hermes Portal" and the agent dies.
+    # raises "Exelyn is not logged into EXELYN Portal" and the agent dies.
     singleton = payload["providers"]["exelyn"]
     assert singleton["access_token"] == token
     assert singleton["refresh_token"] == "refresh-token"

@@ -72,7 +72,14 @@ def _check_auth_providers(should_fix: bool, f: Finding) -> None:
     """Refresh-free OAuth status snapshot (doctor must never trigger a token refresh)."""
     with warn_on_error("Auth provider status", "(could not check: {e})"):
         from exelyn_cli.auth import get_exelyn_auth_status_local, get_codex_auth_status, get_minimax_oauth_auth_status
-        _login_row("Hermes Portal auth", get_exelyn_auth_status_local())
+        from exelyn_cli.portal_registry import active_portal
+        from exelyn_cli.portal_store import portal_is_logged_in
+
+        portal = active_portal()
+        portal_status = (
+            get_exelyn_auth_status_local() if portal.id == "exelyn"
+            else {"logged_in": portal_is_logged_in(portal.id)})
+        _login_row(f"{portal.label} auth", portal_status)
         # Native OAuth is Exelyn' own device-code flow; the Codex CLI only imports existing ~/.codex/auth.json
         # tokens, so the hint sits under the Codex row (not as another provider's remedy).
         if not _login_row("OpenAI Codex auth", get_codex_auth_status(), show_error=True) and not _safe_which("codex"):

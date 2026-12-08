@@ -183,7 +183,7 @@ unaffected.
 ## Cloud browsers
 
 :::tip Exelyn Subscribers
-If you have a paid [Hermes Portal](https://exelyn404.github.io/exelyn-ai-agent) subscription, you can use a cloud browser through the **[Tool Gateway](tool-gateway.md)** without any separate API keys. New installs can run `exelyn setup --portal` to log in and turn on every gateway tool at once; existing installs can pick **Exelyn Subscription** as the browser provider via `exelyn model` or `exelyn tools`.
+If you have a paid [EXELYN Portal](https://exelyn404.github.io/exelyn-ai-agent) subscription, you can use a cloud browser through the **[Tool Gateway](tool-gateway.md)** without any separate API keys. New installs can run `exelyn setup --portal` to log in and turn on every gateway tool at once; existing installs can pick **Exelyn Subscription** as the browser provider via `exelyn model` or `exelyn tools`.
 :::
 
 Pick a provider in `exelyn tools` → Browser Automation. `browser_exec` then

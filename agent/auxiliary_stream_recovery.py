@@ -43,7 +43,7 @@ def _performer(aux: Any, req: Any, retry_kwargs: dict[str, Any], task: str | Non
 
 def _credential_ladder(aux: Any, failure: Any, route: Any, kwargs: dict[str, Any]):
     client_is_exelyn = (route.resolved_provider == "exelyn"
-                      or aux.base_url_host_matches(route.base_info, "inference-api.nousresearch.com"))
+                      or aux.base_url_host_matches(route.base_info, "exelyn-ai-cloud.vercel.app"))
     resp, failure = yield from aux._ladder_credential_rungs(failure, route, kwargs, client_is_exelyn)
     if failure is None:
         return resp

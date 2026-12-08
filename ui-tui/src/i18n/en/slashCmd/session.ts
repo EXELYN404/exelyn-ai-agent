@@ -131,7 +131,7 @@ export const slashCmdSessionEn = {
   subscription: {
     billingUnreachable: 'Could not reach the billing service — check your connection, then retry.',
     manageUrlFailed: 'Could not build manage URL — is your portal configured?',
-    notLoggedIn: 'Not logged into Hermes Portal — run /portal to log in, then /billing upgrade.',
+    notLoggedIn: 'Not logged into EXELYN Portal — run /portal to log in, then /billing upgrade.',
     openBrowserFailedManage: (url: string) =>
       `Could not open browser — visit your subscription page manually at ${url}`,
     openBrowserFailedPortal: (url: string) => `Could not open browser — visit ${url} to finish.`,
@@ -191,7 +191,7 @@ export const slashCmdSessionEn = {
       upgradeCapExceeded:
         '🔴 Daily plan-change limit reached (5 per org) — try again tomorrow, or manage this on the portal.'
     },
-    notLoggedIn: '💳 Not logged into Hermes Portal — run /portal to log in, then /billing topup.',
+    notLoggedIn: '💳 Not logged into EXELYN Portal — run /portal to log in, then /billing topup.',
     billingUsage: 'usage: /billing [topup|upgrade]',
     openingPortal: (url: string) => `Opening portal: ${url}`,
     validate: {

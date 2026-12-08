@@ -81,7 +81,7 @@ def _post_enroll(
             pass
         if exc.code == 401:
             message = (
-                "Connector rejected the caller identity (401). Your Hermes Portal "
+                "Connector rejected the caller identity (401). Your EXELYN Portal "
                 "token could not be verified — try `exelyn auth add exelyn` and retry."
             )
         elif exc.code == 403:
@@ -138,7 +138,7 @@ def cmd_gateway_enroll(args) -> None:
 
     # Caller-identity token (proves the tenant). ``gateway.relay`` owns the ONE resolver shared with
     # the runtime self-provision path: generic OIDC client-credentials when ``gateway.idp.token_url``
-    # is set (air-gapped / self-hosted IdP), otherwise Hermes Portal.
+    # is set (air-gapped / self-hosted IdP), otherwise EXELYN Portal.
     try:
         from gateway.relay import _resolve_relay_identity_token
 
@@ -146,10 +146,10 @@ def cmd_gateway_enroll(args) -> None:
     except AuthError as exc:
         if getattr(exc, "relogin_required", False):
             _fail(
-                "✗ You're not logged into Hermes Portal.",
+                "✗ You're not logged into EXELYN Portal.",
                 "  Run `exelyn setup` (or `exelyn auth add exelyn`) first, then retry.",
             )
-        _fail(f"✗ Could not resolve a Hermes Portal access token: {exc}")
+        _fail(f"✗ Could not resolve a EXELYN Portal access token: {exc}")
     except Exception as exc:
         _fail(f"✗ Could not resolve a caller-identity token: {exc}")
 

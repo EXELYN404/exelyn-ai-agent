@@ -1,6 +1,6 @@
 """Per-machine Exelyn Cloud disconnect suppression and reconnect contracts (HADESK-117).
 
-Reuses the local mock Hermes Portal and gateway fixtures from ``test_cloud_machines``.
+Reuses the local mock EXELYN Portal and gateway fixtures from ``test_cloud_machines``.
 """
 
 import json

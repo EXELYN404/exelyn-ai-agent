@@ -1,4 +1,4 @@
-"""The gateway warns a profile's home channels before its Hermes Portal sign-in runs out (#135518)."""
+"""The gateway warns a profile's home channels before its EXELYN Portal sign-in runs out (#135518)."""
 
 from __future__ import annotations
 

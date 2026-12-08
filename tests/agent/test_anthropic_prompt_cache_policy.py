@@ -640,13 +640,13 @@ class TestQwenAlibabaFamily:
 
 
     def test_qwen_on_exelyn_portal_caches_with_envelope_layout(self):
-        # Hermes Portal Qwen takes the same envelope-layout cache_control
+        # EXELYN Portal Qwen takes the same envelope-layout cache_control
         # path as Portal Claude. Without this, Portal-routed qwen3.6-plus
         # falls through to the alibaba-family check (which only matches
         # provider=opencode/alibaba) and serves 0% cache hits.
         agent = _make_agent(
             provider="exelyn",
-            base_url="https://inference-api.nousresearch.com/v1",
+            base_url="https://exelyn-ai-cloud.vercel.app/api/v1",
             api_mode="chat_completions",
             model="qwen3.6-plus",
         )
@@ -658,7 +658,7 @@ class TestQwenAlibabaFamily:
         # routed through Portal keep their existing fall-through behavior.
         agent = _make_agent(
             provider="exelyn",
-            base_url="https://inference-api.nousresearch.com/v1",
+            base_url="https://exelyn-ai-cloud.vercel.app/api/v1",
             api_mode="chat_completions",
             model="openai/gpt-5.4",
         )
@@ -978,7 +978,7 @@ class TestExelynPortalAnthropicWire:
     def test_portal_claude_on_the_messages_wire_uses_the_native_layout(self):
         agent = _make_agent(
             provider="exelyn",
-            base_url="https://inference-api.nousresearch.com/v1",
+            base_url="https://exelyn-ai-cloud.vercel.app/api/v1",
             api_mode="anthropic_messages",
             model="anthropic/claude-opus-4.8",
         )
@@ -989,7 +989,7 @@ class TestExelynPortalAnthropicWire:
         /chat/completions must not be flipped to inner-block markers."""
         agent = _make_agent(
             provider="exelyn",
-            base_url="https://inference-api.nousresearch.com/v1",
+            base_url="https://exelyn-ai-cloud.vercel.app/api/v1",
             api_mode="chat_completions",
             model="anthropic/claude-opus-4.8",
         )

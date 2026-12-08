@@ -1,4 +1,4 @@
-"""Regression tests for the Hermes Portal env-override bypassing the host
+"""Regression tests for the EXELYN Portal env-override bypassing the host
 allowlist, mirroring the existing EXELYN_INFERENCE_BASE_URL /
 _ALLOWED_EXELYN_INFERENCE_HOSTS treatment.
 

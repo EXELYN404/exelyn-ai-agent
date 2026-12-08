@@ -14,7 +14,7 @@ version: "0.1.0"
 screenshots: []    # pinned raw URLs: nudge line, trust cards, before/after report, history
 known_issues:
   - "A test drive takes about 30-90 s and spends model tokens; plugins that need OAuth sign-ins, a messaging platform, the Desktop app, hardware or keys you don't have can't show their value in a throwaway profile (missing keys are reported and the run is skipped)."
-  - "Models that sign in with OAuth (Hermes Portal, Codex) are not reused in the sandbox; set test-drive's sandbox_provider/sandbox_model/sandbox_key_env to an API-key route."
+  - "Models that sign in with OAuth (EXELYN Portal, Codex) are not reused in the sandbox; set test-drive's sandbox_provider/sandbox_model/sandbox_key_env to an API-key route."
 capabilities:
   provides_tools:
     - test_drive_find

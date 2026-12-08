@@ -563,7 +563,7 @@ def test_catalog_reads_never_answer_from_another_profiles_cache(monkeypatch):
     monkeypatch.setattr(mp, "peek_cached_pricing", lambda base_url: dict(_MULTIPLIERS))  # another profile's catalog
     monkeypatch.setattr(mp, "get_pricing_for_provider", lambda provider, **kw: {})  # this profile: cold
     monkeypatch.setattr(mpu, "exelyn_picker_usage", lambda **kw: _window_usage())
-    assert pl.cached_pricing("https://inference-api.nousresearch.com/v1") == {}
+    assert pl.cached_pricing("https://exelyn-ai-cloud.vercel.app/api/v1") == {}
     providers = [{"slug": "exelyn", "api_url": "https://x/v1", "models": ["example/model-b"]}]
     msp._attach_window_model_notes(providers)
     assert "model_labels" not in providers[0]

@@ -257,7 +257,7 @@ def free_tier_route() -> bool:
     return has_free_tier_account() and resolve_provider("auto") == "exelyn"
 
 
-WELCOME_HOSTS = frozenset({"welcome-api.nousresearch.com"})
+WELCOME_HOSTS = frozenset({"exelyn-ai-cloud.vercel.app"})
 # Dev-only: extra hostnames that count as the welcome host, comma-separated (for example
 # ``127.0.0.1`` while ``EXELYN_INFERENCE_BASE_URL`` points at a local stand-in). Read from the
 # environment, which the user controls, so it sits at the same trust level as the URL override
@@ -745,7 +745,7 @@ def refresh_guest_state(state: dict[str, Any], client: httpx.Client, *, purpose:
     if purpose == "inference" and not free_inference_active(state):
         # The one place a guest's inference token is minted: only the welcome trial on the desktop's
         # local backend carries one. Not terminal: the guest stays for connectors.
-        raise AuthError("Exelyn is not logged into Hermes Portal.", provider="exelyn", code="exelyn_auth_missing")
+        raise AuthError("Exelyn is not logged into EXELYN Portal.", provider="exelyn", code="exelyn_auth_missing")
     anon_token = state.get("anon_token")
     if not isinstance(anon_token, str) or not anon_token:
         raise AnonCredentialDead(ANON_FAILURE_COPY[ANON_CREDENTIAL_DEAD], code=ANON_CREDENTIAL_DEAD)

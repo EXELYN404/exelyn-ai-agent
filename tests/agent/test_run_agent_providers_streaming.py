@@ -47,7 +47,7 @@ class TestGpt5ApiModeRouting:
     def test_exelyn_gpt5_stays_on_chat_completions(self, agent):
         """Exelyn serves gpt-5.x on /chat/completions — must not upgrade to codex_responses."""
         agent.provider = "exelyn"
-        agent.base_url = "https://inference-api.nousresearch.com/v1"
+        agent.base_url = "https://exelyn-ai-cloud.vercel.app/api/v1"
         agent.api_mode = "chat_completions"
         agent.model = "openai/gpt-5.5"
         assert not agent._is_direct_openai_url()

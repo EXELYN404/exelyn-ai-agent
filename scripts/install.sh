@@ -701,7 +701,7 @@ chosen_channel() {
 # exelyn_cli.update_channel.default_channel decides.
 is_official_repo() {
     printf '%s' "$1" | tr '[:upper:]' '[:lower:]' \
-        | grep -Eq '^(https://github\.com/|git@github\.com:|ssh://git@github\.com/)exelyn/exelyn-agent(\.git)?/?$'
+        | grep -Eq '^(https://github\.com/|git@github\.com:|ssh://git@github\.com/)exelyn404/exelyn-ai-agent(\.git)?/?$'
 }
 
 # The latest published stable release (vX.Y.Z), the release `exelyn update` resolves for the

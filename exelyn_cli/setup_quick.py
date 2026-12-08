@@ -108,6 +108,7 @@ def _run_portal_one_shot(config: dict, portal=None, *, force_choice: bool = Fals
     print_success("Portal setup complete.")
     _info("  Run `exelyn portal info` to inspect routing.", "  Run `exelyn` to start chatting.")
     _record_setup_completed(config)
+    post_setup_launcher()
 
 
 def _imported_model_label(config: dict) -> str:
@@ -128,7 +129,7 @@ def _imported_model_label(config: dict) -> str:
 
 
 def _quick_setup_exelyn_portal(config: dict) -> None:
-    """Quick Setup's portal step: choose a portal, OAuth login + model selection."""
+    """Quick Setup's portal step: choose one of the four portals, then log in."""
     from exelyn_cli.portal_select import choose_portal
     from exelyn_cli.portal_store import set_active_portal
     from exelyn_cli.setup import _info, print_header, print_info, print_warning
@@ -192,13 +193,11 @@ def _own_provider(config: dict) -> None:
 # offered only when they can work (``first_run_power_rows``).
 _POWER_ROWS: tuple[tuple[str, str], ...] = (
     ("imported", "Keep my imported model ({label})"),
-    ("free", "Free, start now — no account, no API key"),
     ("portal", "Sign in to a portal — 300+ models + web, image, browser tools"),
     ("own", "Use my own API key or a subscription (ChatGPT, OpenCode Go, …)"),
 )
 _POWER_FLOWS = {
     "imported": lambda config: None,
-    "free": _claim_free_tier,
     "portal": lambda config: _quick_setup_exelyn_portal(config),
     "own": _own_provider,
 }
@@ -250,6 +249,44 @@ def _print_first_run_primer(config: dict) -> None:
     print()
     print(f"  Start chatting:  {color('exelyn', Colors.GREEN, Colors.BOLD)}")
     print()
+
+
+def post_setup_launcher() -> None:
+    """After portal/provider setup, let the user choose the surface to enter now."""
+    from exelyn_cli.setup import is_noninteractive, print_header, prompt_choice
+
+    if os.environ.get("EXELYN_SETUP_NO_LAUNCH") == "1" or is_noninteractive():
+        return
+    if not (sys.stdin.isatty() and sys.stdout.isatty()):
+        return
+
+    print_header("Ready", gap=True)
+    choice = prompt_choice("Mau lanjut ke mana?", [
+        "Buka TUI (recommended)",
+        "Buka Web GUI lokal",
+        "Mulai classic CLI",
+        "Keluar ke shell",
+    ], 0)
+    commands = (
+        ["exelyn", "--tui"],
+        ["exelyn", "web"],
+        ["exelyn", "--cli"],
+    )
+    if choice >= len(commands):
+        return
+    command = commands[choice]
+    try:
+        os.execvp(command[0], command)
+    except OSError as exc:
+        from exelyn_cli.setup import print_warning
+        print_warning(f"Could not launch {' '.join(command)}: {exc}")
+        print_info_launch_fallback(command)
+    return
+
+
+def print_info_launch_fallback(command: list[str]) -> None:
+    from exelyn_cli.setup import print_info
+    print_info(f"Run it yourself with: {' '.join(command)}")
 
 
 def _run_first_time_quick_setup(config: dict, exelyn_home, is_existing: bool, power: str = "portal"):
@@ -373,7 +410,7 @@ def _run_blank_slate_setup(config: dict, exelyn_home, is_existing: bool):
 
     # Step 1: Provider & Model (REQUIRED — the agent cannot run without it)
     print_header("Step 1 — Provider & Model (required)")
-    setup_model_provider(config)
+    setup_model_provider(config, portals=True)
     save_config(config)
 
     # Step 2: Terminal backend (where commands run — a core decision)

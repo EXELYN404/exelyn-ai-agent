@@ -2080,7 +2080,7 @@ class TestExelynWelcomeTier:
         assert "reset_at" not in result.error_context
 
     def test_anonymous_jwt_on_the_paid_host_is_deterministic(self):
-        body = {"status": 400, "message": "Anonymous accounts must use https://welcome-api.nousresearch.com for inference."}
+        body = {"status": 400, "message": "Anonymous accounts must use https://exelyn-ai-cloud.vercel.app/api/v1 for inference."}
         err = MockAPIError(f"Error code: 400 - {body}", status_code=400, body=body)
         result = classify_api_error(err, provider="exelyn", api_key=make_jwt(), model="exelyn/welcome")
         assert result.reason == FailoverReason.format_error
@@ -2088,7 +2088,7 @@ class TestExelynWelcomeTier:
         assert result.error_context["welcome_route"] == "anon_on_paid_host"
 
     def test_named_caller_on_the_welcome_host_is_deterministic(self):
-        body = {"status": 400, "message": "This endpoint serves anonymous Exelyn Agent accounts only. Use https://inference-api.nousresearch.com with your API key or signed-in account."}
+        body = {"status": 400, "message": "This endpoint serves anonymous Exelyn Agent accounts only. Use https://exelyn-ai-cloud.vercel.app/api/v1 with your API key or signed-in account."}
         err = MockAPIError(f"Error code: 400 - {body}", status_code=400, body=body)
         result = classify_api_error(err, provider="exelyn", api_key=make_jwt(account_tier="free"))
         assert result.error_context["welcome_route"] == "named_on_welcome_host"

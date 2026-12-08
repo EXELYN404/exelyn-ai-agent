@@ -1,7 +1,7 @@
-"""Hermes Portal ``anthropic/*`` models route on the native Messages wire.
+"""EXELYN Portal ``anthropic/*`` models route on the native Messages wire.
 
 Portal serves its ``anthropic/*`` catalog at
-``https://inference-api.nousresearch.com/v1/messages`` alongside the
+``https://exelyn-ai-cloud.vercel.app/api/v1/messages`` alongside the
 OpenAI-compatible ``/v1/chat/completions`` used by everything else it proxies.
 These tests pin the contracts that make that routing correct:
 
@@ -33,7 +33,7 @@ def _native_wire_selected(monkeypatch):
     ``test_exelyn_anthropic_wire_default.py``."""
     monkeypatch.setattr(_providers, "_exelyn_anthropic_wire", lambda: "native")
 
-PORTAL_URL = "https://inference-api.nousresearch.com/v1"
+PORTAL_URL = "https://exelyn-ai-cloud.vercel.app/api/v1"
 # Staging / preview hosts used via EXELYN_INFERENCE_BASE_URL — not the prod
 # hostname, so Portal behaviour must key off provider=exelyn.
 STAGING_URL = "https://ai.wildebeest-newton.ts.net/v1"
@@ -184,7 +184,7 @@ class TestClientShape:
         Bearer token. Hostname matching must reject it."""
         from agent.anthropic_endpoints import _is_exelyn_portal_endpoint, _requires_bearer_auth
 
-        spoofed = "https://inference-api.nousresearch.com.attacker.test/v1"
+        spoofed = "https://exelyn-ai-cloud.vercel.app/api/v1.attacker.test/v1"
         assert not _is_exelyn_portal_endpoint(spoofed)
         assert not _requires_bearer_auth(spoofed)
 

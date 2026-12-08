@@ -41,7 +41,7 @@ python3 evals/schema_dedupe/run.py anthropic/claude-fable-5.2 3 --parallel=8
 python3 evals/schema_dedupe/run.py --report
 ```
 
-Inference defaults to the Hermes Portal agent key, read fresh from `$EXELYN_HOME/auth.json` for every cell
+Inference defaults to the EXELYN Portal agent key, read fresh from `$EXELYN_HOME/auth.json` for every cell
 (read-only). Set `SDD_INFERENCE_URL` + `SDD_INFERENCE_KEY` for any other OpenAI-compatible endpoint.
 Errored cells score 0 and stay in the denominator; exit 3 (no model turn, or a manage_connections call
 that bypassed the stub) is an infra failure and is never written.
