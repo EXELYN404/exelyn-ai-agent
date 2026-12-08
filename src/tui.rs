@@ -809,7 +809,7 @@ fn draw_header(frame: &mut Frame, app: &App, area: Rect) {
                 .add_modifier(Modifier::BOLD),
         ),
         Span::styled(
-            " AGENT",
+            "AGENT ",
             Style::default().fg(TEXT).add_modifier(Modifier::BOLD),
         ),
         Span::styled("  ·  ", Style::default().fg(BORDER)),
