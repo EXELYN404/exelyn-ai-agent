@@ -47,7 +47,7 @@ For Exelyn specifically, native sign-in means:
 ## How it works
 
 ```
-Desktop app                Gateway (/auth/native/*)          Hermes Portal (IDP)
+Desktop app                Gateway (/auth/native/*)          EXELYN Portal (IDP)
    │ 1. open loopback 127.0.0.1:<random port>
    │ 2. system browser ─►  /auth/native/authorize
    │    (PKCE challenge)    (starts the normal PKCE login) ─► /oauth/authorize
@@ -184,7 +184,7 @@ The relevant endpoints (all public, pre-auth bootstrap, same as the existing
 
 - [OAuth over SSH / Remote Hosts](./oauth-over-ssh.md) — the loopback-callback
   pattern for provider/MCP OAuth on remote machines.
-- [Run Exelyn with Hermes Portal](./run-exelyn-with-exelyn-portal.md)
+- [Run Exelyn with EXELYN Portal](./run-exelyn-with-exelyn-portal.md)
 - [Exelyn Desktop](../user-guide/desktop.md) — connection modes, including
   Exelyn Cloud.
 - [Webapp Authentication](../user-guide/features/webapp-auth.md) — remote sign-in setup for the gateway Webapp.

@@ -14,7 +14,7 @@ import pytest
 import agent.auxiliary_client as ac
 
 
-EXELYN_BASE_URL = "https://inference-api.nousresearch.com/v1"
+EXELYN_BASE_URL = "https://exelyn-ai-cloud.vercel.app/api/v1"
 
 
 @pytest.fixture(autouse=True)

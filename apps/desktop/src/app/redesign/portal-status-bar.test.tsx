@@ -53,7 +53,7 @@ describe('the redesign’s split of the statusbar', () => {
     ])
   })
 
-  it('includes Hermes Portal plan-usage, prompt-cache, and system-resources on the bar in bar order', () => {
+  it('includes EXELYN Portal plan-usage, prompt-cache, and system-resources on the bar in bar order', () => {
     const withReadouts = [
       ...BAR,
       item('prompt-cache', { label: 'Cache live · 4m', toggleLabel: 'Prompt cache' }),

@@ -199,7 +199,7 @@ def test_pricing_fetch_seeds_the_mirror(cold_process, offline, monkeypatch):
         lambda req, *, timeout: _response(_CATALOG),
     )
     models_pricing.fetch_models_with_pricing(
-        base_url="https://inference-api.nousresearch.com"
+        base_url="https://exelyn-ai-cloud.vercel.app/api/v1"
     )
 
     cold_process()

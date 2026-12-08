@@ -47,7 +47,7 @@ test('clearBillingBlock with no arg clears any active block', () => {
 })
 
 test('runBillingRecovery routes Exelyn to in-app Settings, never an external link', () => {
-  runBillingRecovery(makeBlock({ is_exelyn: true, provider: 'exelyn', provider_label: 'Hermes Portal' }))
+  runBillingRecovery(makeBlock({ is_exelyn: true, provider: 'exelyn', provider_label: 'EXELYN Portal' }))
   expect($billingSettingsRequest.get()).toBe(1)
   expect(openExternalLink).not.toHaveBeenCalled()
 })

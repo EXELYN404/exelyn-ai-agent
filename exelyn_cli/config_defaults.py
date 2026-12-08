@@ -822,7 +822,7 @@ DEFAULT_CONFIG: dict[str, Any] = {
         "cli_multiline_shortcuts": True,
         # `exelyn`/`exelyn chat` launches "cli" (prompt_toolkit REPL) | "tui" (Ink); --cli, --tui, EXELYN_TUI=1 win.
         # cli_layout = the REPL's look: "modern" (glyph rows, status under the composer) | "classic" (boxed panels).
-        "interface": "cli", "cli_layout": "modern",
+        "interface": "tui", "cli_layout": "modern",
         # Native TUI uses the terminal's primary buffer and scrollback instead of the custom
         # alternate-screen viewport. Flags win: `--native` / `--tui-native` and `--cli`.
         "tui_native": False,
@@ -1015,7 +1015,7 @@ DEFAULT_CONFIG: dict[str, Any] = {
         # leaves disconnected sessions ``ended_at IS NULL`` forever — phantom "active" rows in /resume and
         # dashboards. See #65194.
         "startup_orphan_sweep": True,
-        # OAuth gate (engaged when --host is set and --insecure is not), read by the Hermes Portal
+        # OAuth gate (engaged when --host is set and --insecure is not), read by the EXELYN Portal
         # plugin. Env EXELYN_DASHBOARD_OAUTH_CLIENT_ID / EXELYN_DASHBOARD_PORTAL_URL win when
         # non-empty. Empty client_id = no provider; empty portal_url = production.
         "oauth": {
@@ -1764,11 +1764,11 @@ DEFAULT_CONFIG: dict[str, Any] = {
         # provider falls back to the built-in so cron never loses its trigger.
         "provider": "",
         # Chronos settings; consulted only when provider == "chronos". All non-secret — the agent
-        # holds NO scheduler credentials (provision reuses the Hermes Portal token).
+        # holds NO scheduler credentials (provision reuses the EXELYN Portal token).
         "chronos": {
             # NAS/portal base URL that arms/cancels one-shots and mints the inbound fire JWT (used
             # as the expected issuer).
-            "portal_url": "https://portal.nousresearch.com",
+            "portal_url": "https://exelyn-ai-cloud.vercel.app",
             # This agent's publicly reachable base URL; NAS POSTs {callback_url}/api/cron/fire. ""
             # -> Chronos unavailable, resolver falls back to the built-in ticker.
             "callback_url": "",
@@ -1976,7 +1976,7 @@ DEFAULT_CONFIG: dict[str, Any] = {
         "max_size_mb": 5,      # max size per log file before rotation
         "backup_count": 3,     # rotated backups to keep
     },
-    # Remote model-catalog manifest: curated OpenRouter / Hermes Portal model lists fetched from this
+    # Remote model-catalog manifest: curated OpenRouter / EXELYN Portal model lists fetched from this
     # URL (falls back to the in-repo snapshot on network failure), so picker lists update without a
     # release. Default URL is served by the docs-site GitHub Pages deploy.
     "model_catalog": {
@@ -2672,7 +2672,7 @@ from exelyn_cli.config_defaults_env import OptionalEnvVars, _base_url, _env, _ms
 # tools=[...] lists the model tools the key unlocks. Provider entries: config_provider_env (on first read).
 OPTIONAL_ENV_VARS = OptionalEnvVars({
     # ── Provider (handled in provider selection, not shown in checklists) ──
-    "EXELYN_BASE_URL": _base_url("Hermes Portal"),
+    "EXELYN_BASE_URL": _base_url("EXELYN Portal"),
     "EXELYN_ANON_API_SECRET": _env(
         "Shared secret for the Exelyn free-tier sign-up endpoints while they are in their gated "
         "integration phase (not needed once the gate is removed)",

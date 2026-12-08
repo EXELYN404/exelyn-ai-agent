@@ -31,7 +31,7 @@ EXELYN_OVERLAYS: dict[str, ExelynOverlay] = {
     "openrouter": ExelynOverlay(is_aggregator=True, base_url_env_var="OPENROUTER_BASE_URL"),
     "exelyn": ExelynOverlay(auth_type="oauth_device_code",
                             base_url_override=DEFAULT_EXELYN_INFERENCE_URL,
-                            extra_env_vars=("EXELYN_API_KEY", "HERMES_API_KEY"),
+                            extra_env_vars=("EXELYN_API_KEY",),
                             base_url_env_var="EXELYN_PORTAL_BASE_URL"),
     "openai-codex": ExelynOverlay(transport="codex_responses", auth_type="oauth_external",
                                   base_url_override="https://chatgpt.com/backend-api/codex"),
@@ -151,7 +151,7 @@ _HOST_IDENTITY_ALIAS_EXCEPTIONS = frozenset({"openai"})
 # -- Display labels for providers not in the models.dev catalog ---------------
 
 _LABEL_OVERRIDES: dict[str, str] = {
-    "moa": "Mixture of Agents", "exelyn": "Hermes Portal", "openai-codex": "ChatGPT or Codex Subscription",
+    "moa": "Mixture of Agents", "exelyn": "EXELYN Portal", "openai-codex": "ChatGPT or Codex Subscription",
     "kilo": "Kilo Code (Kilo Gateway)", "opencode": "OpenCode (OpenCode Zen)",
     "stepfun": "StepFun Step Plan", "xiaomi": "Xiaomi MiMo", "gmi": "GMI Cloud",
     "upstage": "Upstage Solar", "actual": "Actual Computer", "tencent-tokenhub": "Tencent TokenHub",
@@ -465,7 +465,7 @@ def host_mandated_api_mode(base_url: str = "") -> Optional[str]:
 
 
 def exelyn_api_mode(model: str = "") -> str:
-    """Wire protocol for a Hermes Portal model. Portal serves its ``anthropic/*`` catalog on a native
+    """Wire protocol for a EXELYN Portal model. Portal serves its ``anthropic/*`` catalog on a native
     Messages route alongside OpenAI-compatible chat/completions for everything else.
 
     ``anthropic/*`` rides chat/completions by default for now (``exelyn.anthropic_wire``). Measured

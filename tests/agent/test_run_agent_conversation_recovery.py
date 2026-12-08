@@ -1196,7 +1196,7 @@ class TestRetryExhaustion:
         content after retries".
 
         Regression: running a Claude refusal through an OpenAI-compatible
-        portal (Hermes Portal fronting Anthropic) returns ``message.refusal``
+        portal (EXELYN Portal fronting Anthropic) returns ``message.refusal``
         with empty content. The transport now promotes that to a
         ``content_filter`` finish reason and the loop surfaces it as a terminal
         ``content_policy_blocked`` result instead of retrying a deterministic
@@ -1320,7 +1320,7 @@ class TestExelynCredentialRefresh:
             captured.update(kwargs)
             return {
                 "api_key": "new-exelyn-key",
-                "base_url": "https://inference-api.nousresearch.com/v1",
+                "base_url": "https://exelyn-ai-cloud.vercel.app/api/v1",
             }
 
         def _fake_openai(**kwargs):
@@ -1356,7 +1356,7 @@ class TestExelynCredentialRefresh:
         assert captured["force_refresh"] is True
         assert rebuilt["kwargs"]["api_key"] == "new-exelyn-key"
         assert (
-            rebuilt["kwargs"]["base_url"] == "https://inference-api.nousresearch.com/v1"
+            rebuilt["kwargs"]["base_url"] == "https://exelyn-ai-cloud.vercel.app/api/v1"
         )
         assert "default_headers" not in rebuilt["kwargs"]
         assert isinstance(agent.client, _RebuiltClient)
@@ -1375,9 +1375,9 @@ class TestExelynCredentialRefresh:
         agent.api_mode = "anthropic_messages"
         agent.model = "anthropic/claude-opus-4.8"
         agent.api_key = "stale-exelyn-key"
-        agent.base_url = "https://inference-api.nousresearch.com/v1"
+        agent.base_url = "https://exelyn-ai-cloud.vercel.app/api/v1"
         agent._anthropic_api_key = "stale-exelyn-key"
-        agent._anthropic_base_url = "https://inference-api.nousresearch.com/v1"
+        agent._anthropic_base_url = "https://exelyn-ai-cloud.vercel.app/api/v1"
         agent._client_kwargs = {}
         agent.client = None
 
@@ -1391,7 +1391,7 @@ class TestExelynCredentialRefresh:
             captured.update(kwargs)
             return {
                 "api_key": "fresh-portal-jwt",
-                "base_url": "https://inference-api.nousresearch.com/v1",
+                "base_url": "https://exelyn-ai-cloud.vercel.app/api/v1",
             }
 
         def _fake_rebuild():
@@ -1413,10 +1413,10 @@ class TestExelynCredentialRefresh:
         assert ok is True
         assert captured["force_refresh"] is True
         assert agent.api_key == "fresh-portal-jwt"
-        assert agent.base_url == "https://inference-api.nousresearch.com/v1"
+        assert agent.base_url == "https://exelyn-ai-cloud.vercel.app/api/v1"
         assert agent._anthropic_api_key == "fresh-portal-jwt"
         assert agent._anthropic_base_url == (
-            "https://inference-api.nousresearch.com/v1"
+            "https://exelyn-ai-cloud.vercel.app/api/v1"
         )
         assert rebuild_calls["count"] == 1
         assert isinstance(agent._anthropic_client, _RebuiltAnthropic)

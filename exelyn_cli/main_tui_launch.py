@@ -580,7 +580,7 @@ def _sync_bundled_skills_quietly() -> None:
 
 def _resolve_use_tui(args) -> bool:
     """Decide whether to launch the TUI: ``--cli`` → classic; ``--tui`` → TUI; no TTY → classic;
-    ``EXELYN_TUI=1`` → TUI; ``display.interface`` config; default classic.
+    ``EXELYN_TUI=1`` → TUI; ``display.interface`` config; default TUI.
 
     The TTY gate is load-bearing: ambient preferences must never hijack a piped
     ``exelyn chat -q`` (kanban workers, cron) — the Ink no-TTY bail-out exits 0 and
@@ -599,7 +599,7 @@ def _resolve_use_tui(args) -> bool:
         return True
     try:
         from exelyn_cli.config import load_config
-        iface = (load_config().get("display", {}) or {}).get("interface", "cli")
-        return isinstance(iface, str) and iface.strip().lower() == "tui"
+        iface = (load_config().get("display", {}) or {}).get("interface", "tui")
+        return not (isinstance(iface, str) and iface.strip().lower() == "cli")
     except Exception:
-        return False
+        return True

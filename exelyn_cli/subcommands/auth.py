@@ -17,13 +17,13 @@ def build_auth_parser(subparsers, *, cmd_auth: Callable) -> None:
         help="Credential type to add")
     auth_add.add_argument("--label", help="Optional display label")
     auth_add.add_argument(
-        "--portal", help="exelyn only: portal id to sign in to (exelyn, hermes)")
+        "--portal", help="exelyn only: portal id to sign in to (exelyn, kilocode, opencode)")
     auth_add.add_argument(
         "--priority", type=int,
         help="Place the new credential at this priority (0 = tried first under fill_first); "
              "appends last when omitted")
     auth_add.add_argument("--api-key", help="API key value (otherwise prompted securely)")
-    auth_add.add_argument("--portal-url", help="Hermes portal base URL")
+    auth_add.add_argument("--portal-url", help="EXELYN portal base URL")
     auth_add.add_argument("--inference-url", help="Exelyn inference base URL")
     auth_add.add_argument("--client-id", help="OAuth client id")
     auth_add.add_argument("--scope", help="OAuth scope override")

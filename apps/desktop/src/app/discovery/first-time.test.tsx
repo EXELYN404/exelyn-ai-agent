@@ -508,7 +508,7 @@ describe('a newcomer’s landing as they settle in (Onboarding 03)', () => {
     $guidanceLedger.set({ renameSplash: 'not_applicable' })
     const { container } = renderLanding()
 
-    expect(heading()).toBe('Welcome to Hermes Portal')
+    expect(heading()).toBe('Welcome to EXELYN Portal')
     expect(screen.getByText(copy.landing.subtitleRetired)).toBeTruthy()
     expect(container.querySelector('.discovery-welcome-eyebrow')).toBeNull()
   })

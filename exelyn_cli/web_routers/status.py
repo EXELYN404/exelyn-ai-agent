@@ -952,7 +952,7 @@ async def update_learning_node(body: LearningNodeEdit, profile: Optional[str] = 
         body.profile or profile, lambda: edit_node(body.id, body.content), 400, "edit failed")
 
 
-# Portal — Hermes Portal auth + Tool Gateway routing status (read-only).
+# Portal — EXELYN Portal auth + Tool Gateway routing status (read-only).
 
 
 @router.get("/api/portal")
@@ -964,7 +964,7 @@ async def get_portal_status(profile: Optional[str] = None):
 
 def _feature_state(feat) -> str:
     if getattr(feat, "managed_by_exelyn", False):
-        return "via Hermes Portal"
+        return "via EXELYN Portal"
     if getattr(feat, "active", False):
         return getattr(feat, "current_provider", None) or "active"
     return "not configured"
@@ -998,7 +998,7 @@ def _get_portal_status_sync():
         # Free tier: a token exists, so logged_in stays true for callers that only ask "is there a
         # credential"; surfaces that render an account must branch on free_tier first.
         "free_tier": bool(auth.get("free_tier")), "account_tier": auth.get("account_tier"),
-        "subscription_url": "https://portal.nousresearch.com/manage-subscription",
+        "subscription_url": "https://exelyn-ai-cloud.vercel.app/manage-subscription",
         "features": features}
 
 

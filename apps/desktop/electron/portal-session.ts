@@ -1,7 +1,7 @@
 /**
  * portal-session.ts
  *
- * Exelyn Desktop's own session with the Hermes portal, as the public OAuth
+ * Exelyn Desktop's own session with the EXELYN portal, as the public OAuth
  * client `exelyn-desktop` (see portal-oauth.ts for the wire shapes).
  *
  *   - Sign-in opens the user's DEFAULT BROWSER (RFC 8252 loopback + PKCE);
@@ -94,7 +94,7 @@ function isRefreshRejection(error: unknown): boolean {
   return status === 401 || (status === 400 && (code === 'invalid_grant' || code === 'unauthorized_client'))
 }
 
-// Canonical Hermes portal base URL, overridable for staging/dev. Mirrors the CLI
+// Canonical EXELYN portal base URL, overridable for staging/dev. Mirrors the CLI
 // convention (exelyn_cli/auth.py DEFAULT_EXELYN_PORTAL_URL + the same env names)
 // so a single override flips every Exelyn surface to the same portal.
 const DEFAULT_EXELYN_PORTAL_URL = 'https://exelyn404.github.io/exelyn-ai-agent'

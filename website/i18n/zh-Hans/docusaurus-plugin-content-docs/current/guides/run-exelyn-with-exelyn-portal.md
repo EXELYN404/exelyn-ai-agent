@@ -1,12 +1,12 @@
 ---
 sidebar_position: 1
-title: "通过 Hermes Portal 运行 Exelyn Agent"
+title: "通过 EXELYN Portal 运行 Exelyn Agent"
 description: "完整操作指南：订阅、配置、切换模型、启用 gateway 工具并验证路由"
 ---
 
-# 通过 Hermes Portal 运行 Exelyn Agent
+# 通过 EXELYN Portal 运行 Exelyn Agent
 
-本指南带你从头到尾完成在 [Hermes Portal](https://exelyn404.github.io/exelyn-ai-agent) 订阅下运行 Exelyn Agent 的全过程——从注册账号到验证每个工具的路由是否正确。如果你只想了解 Portal 的概述及订阅内容，请参阅 [Hermes Portal 集成页面](../integrations/exelyn-portal.md)。本页是操作步骤脚本。
+本指南带你从头到尾完成在 [EXELYN Portal](https://exelyn404.github.io/exelyn-ai-agent) 订阅下运行 Exelyn Agent 的全过程——从注册账号到验证每个工具的路由是否正确。如果你只想了解 Portal 的概述及订阅内容，请参阅 [EXELYN Portal 集成页面](../integrations/exelyn-portal.md)。本页是操作步骤脚本。
 
 ## 前提条件
 
@@ -18,7 +18,7 @@ description: "完整操作指南：订阅、配置、切换模型、启用 gatew
 
 ## 1. 获取订阅
 
-打开 [exelyn404.github.io/exelyn-ai-agent/manage-subscription](https://portal.nousresearch.com/manage-subscription)，注册并选择一个套餐。
+打开 [exelyn404.github.io/exelyn-ai-agent/manage-subscription](https://exelyn-ai-cloud.vercel.app/manage-subscription)，注册并选择一个套餐。
 
 已订阅？跳至第 2 步。
 
@@ -63,7 +63,7 @@ exelyn portal info
 你应该看到：
 
 ```
-  Hermes Portal
+  EXELYN Portal
   ───────────
   Auth:    ✓ logged in
   Portal:  https://exelyn404.github.io/exelyn-ai-agent
@@ -71,13 +71,13 @@ exelyn portal info
 
   Tool Gateway
   ────────────
-  Web search & extract  via Hermes Portal
-  Image generation      via Hermes Portal
-  Text-to-speech        via Hermes Portal
-  Browser automation    via Hermes Portal
+  Web search & extract  via EXELYN Portal
+  Image generation      via EXELYN Portal
+  Text-to-speech        via EXELYN Portal
+  Browser automation    via EXELYN Portal
 ```
 
-如果任何一行显示的不是"via Hermes Portal"，或者 auth 行显示"not logged in"，请跳至下方的[故障排查](#troubleshooting)。
+如果任何一行显示的不是"via EXELYN Portal"，或者 auth 行显示"not logged in"，请跳至下方的[故障排查](#troubleshooting)。
 
 ## 4. 运行第一次对话
 
@@ -142,7 +142,7 @@ exelyn tools
 exelyn portal tools
 ```
 
-你将看到每个工具的路由情况——通过订阅路由的工具显示 `via Hermes Portal`，使用你自己密钥的工具显示合作方名称（`browserbase`、`firecrawl` 等）。
+你将看到每个工具的路由情况——通过订阅路由的工具显示 `via EXELYN Portal`，使用你自己密钥的工具显示合作方名称（`browserbase`、`firecrawl` 等）。
 
 ## 7. （可选）启用语音模式
 
@@ -197,12 +197,12 @@ exelyn config set model.provider exelyn
 
 ```bash
 exelyn model
-# 选择 Hermes Portal
+# 选择 EXELYN Portal
 ```
 
 使用 `exelyn portal info` 重新验证。
 
-### Tool Gateway 工具显示合作方名称而非"via Hermes Portal"
+### Tool Gateway 工具显示合作方名称而非"via EXELYN Portal"
 
 按工具的配置覆盖了 gateway 设置。运行：
 
@@ -265,7 +265,7 @@ exelyn auth logout exelyn       # 清除本地 refresh token
 
 ## 另请参阅
 
-- **[Hermes Portal 集成页面](../integrations/exelyn-portal.md)** — 订阅内容概述
+- **[EXELYN Portal 集成页面](../integrations/exelyn-portal.md)** — 订阅内容概述
 - **[Tool Gateway](../user-guide/features/tool-gateway.md)** — 每个 gateway 路由工具的完整说明
 - **[订阅代理](../user-guide/features/subscription-proxy.md)** — 在非 Exelyn 工具中使用你的 Portal 订阅
 - **[语音模式](../user-guide/features/voice-mode.md)** — 在 Portal 订阅上配置语音对话

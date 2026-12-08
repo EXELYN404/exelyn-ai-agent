@@ -1,4 +1,4 @@
-"""Hermes Portal ``anthropic/*`` wire selection when ``exelyn.anthropic_wire`` is ``auto``.
+"""EXELYN Portal ``anthropic/*`` wire selection when ``exelyn.anthropic_wire`` is ``auto``.
 
 Portal serves Claude two ways and Exelyn cannot tell which from the request: an OpenRouter
 passthrough (today, for every ``anthropic/*`` id) or GMI/Vertex (planned once GMI is back). The

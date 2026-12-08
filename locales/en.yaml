@@ -590,7 +590,7 @@ gateway:
     unknown_subcommand: "Unknown /usage subcommand: `{args}`. Try `/usage` or `/usage reset [--force]`."
     reset_wrong_provider: "Banked usage resets are only available on the openai-codex provider. Switch with `/model` first."
   credits:
-    not_logged_in: "Not logged into Hermes Portal. Log in to see your credit balance and top up."
+    not_logged_in: "Not logged into EXELYN Portal. Log in to see your credit balance and top up."
   verbose:
     not_enabled: "The `/verbose` command is not enabled for messaging platforms.\n\nEnable it in `config.yaml`:\n```yaml\ndisplay:\n  tool_progress_command: true\n```"
     mode_off: "⚙️ Tool progress: **OFF** — no tool activity shown."
@@ -925,7 +925,7 @@ gateway:
     db_then_restart: "{action} Then `exelyn {profile_arg}gateway restart`."
     db_unavailable: "⚠️ Session database unavailable — messages may not be saved and /resume will be empty. Cause: {cause}. {action}"
   exelyn_grant:
-    expiring: "⚠️ This gateway's Hermes Portal sign-in expires {when} (about {days} day(s) from now). After that, Exelyn models and Tool Gateway tools stop working here. To renew it, send /login to me in a direct message, or run `exelyn auth add exelyn --type oauth` on the host."
+    expiring: "⚠️ This gateway's EXELYN Portal sign-in expires {when} (about {days} day(s) from now). After that, Exelyn models and Tool Gateway tools stop working here. To renew it, send /login to me in a direct message, or run `exelyn auth add exelyn --type oauth` on the host."
   cron_store:
     unwritable: "⚠️ Cron store {store} is not writable ({error}) since {since}. Scheduled jobs are being skipped until it accepts writes again. Fix: {fix}."
     recovered: "✅ Cron store {store} is writable again; {skipped} skipped run(s), catching up once per job."
@@ -1795,7 +1795,7 @@ cli:
     # shared helpers (/billing topup + /billing upgrade)
     load_failed: "{label}: {error}"
     load_failed_label: "Couldn't load billing"
-    not_logged_in: "Not logged into Hermes Portal."
+    not_logged_in: "Not logged into EXELYN Portal."
     run_portal_then: "Run `exelyn portal` to log in, then {cmd}."
     org_line: "Org: {org}"
     org_line_role: "Org: {org} · {role}"
@@ -2590,7 +2590,7 @@ cli:
     empty_base_url: "⚠️  Provider resolver returned an empty base URL. Check your provider config or run: exelyn setup"
     switching_to_fallback: "⚠️  {reason} — switching to fallback: {provider} / {model}"
     first_run_no_provider: "◆ No inference provider is configured yet — let's fix that."
-    first_run_pick_provider: "You'll pick a provider (Hermes Portal OAuth is the fastest; no API key needed) and a model."
+    first_run_pick_provider: "You'll pick a provider (EXELYN Portal OAuth is the fastest; no API key needed) and a model."
     first_run_prompt: "Set up a provider now? [Y/n]:"
     first_run_skipped: "Skipped. Run 'exelyn model' or 'exelyn setup' any time."
     first_run_cancelled: "Setup cancelled. Run 'exelyn model' any time."

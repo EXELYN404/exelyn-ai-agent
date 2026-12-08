@@ -50,15 +50,14 @@ else:
 AUTH_STORE_VERSION = 1
 AUTH_LOCK_TIMEOUT_SECONDS = 15.0
 
-# Hermes Portal defaults. This is the working account portal: the optional
-# EXELYN Portal is selected explicitly through ``portal_registry``.
-DEFAULT_EXELYN_PORTAL_URL = "https://portal.nousresearch.com"
-DEFAULT_EXELYN_INFERENCE_URL = "https://inference-api.nousresearch.com/v1"
-# The free tier's (anonymous account) inference host. NAS hands it to the client on every token
-# exchange (``inference_base_url``); this literal is the fallback when that field is absent or fails
-# the host allowlist, because the paid host cross-refuses an anonymous JWT with a 400.
-DEFAULT_EXELYN_WELCOME_URL = "https://welcome-api.nousresearch.com/v1"
-DEFAULT_EXELYN_CLIENT_ID = "hermes-cli"
+# EXELYN Portal defaults.  The portal is selected explicitly through
+# ``portal_registry``; these values are the final fallback.
+DEFAULT_EXELYN_PORTAL_URL = "https://exelyn-ai-cloud.vercel.app"
+DEFAULT_EXELYN_INFERENCE_URL = "https://exelyn-ai-cloud.vercel.app/api/v1"
+# Fallback host for the welcome/guest exchange.  The welcome flow is disabled
+# until an EXELYN-hosted guest endpoint exists.
+DEFAULT_EXELYN_WELCOME_URL = "https://exelyn-ai-cloud.vercel.app/api/v1"
+DEFAULT_EXELYN_CLIENT_ID = "exelyn-agent"
 EXELYN_AGENT_CLIENT_NAME = "EXELYN AGENT"
 EXELYN_API_KEY_PREFIX = "sk-exelyn-"
 EXELYN_DEVICE_CODE_PATH = "/api/auth/device/code"
@@ -70,7 +69,7 @@ EXELYN_MODELS_PATH = "/api/v1/models"
 WELCOME_CLAIM_FLAG = "welcome_claim"
 EXELYN_INFERENCE_INVOKE_SCOPE = "inference:invoke"
 EXELYN_BILLING_MANAGE_SCOPE = "billing:manage"
-# Lets a ``exelyn-cli`` login open, create and start Exelyn Cloud machines (``exelyn_cli/cloud_agents``).
+# Lets an ``exelyn-agent`` login open, create and start Exelyn Cloud machines (``exelyn_cli/cloud_agents``).
 EXELYN_CLOUD_AGENTS_MANAGE_SCOPE = "cloud_agents:manage"
 DEFAULT_EXELYN_SCOPE = EXELYN_INFERENCE_INVOKE_SCOPE
 EXELYN_DEVICE_CODE_SOURCE = "device_code"

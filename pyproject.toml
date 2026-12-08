@@ -613,7 +613,7 @@ Issues = "https://github.com/EXELYN404/exelyn-ai-agent/issues"
 
 [project.scripts]
 exelyn = "exelyn_cli.main:main"
-exelyn-agent = "agent.legacy_cli:main"
+exelyn-agent = "exelyn_cli.main:main"
 exelyn-acp = "acp_adapter.entry:main"
 
 [tool.exelyn]

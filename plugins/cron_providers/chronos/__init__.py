@@ -148,7 +148,7 @@ class ChronosCronScheduler(CronScheduler):
             "Chronos: NAS rejected this agent's Exelyn credential for agent-cron (403 invalid_client). "
             "The Exelyn token in auth.json is not this instance's provisioned identity (an agent:* client "
             "or the hosted bootstrap session), so no job can be armed. A normal `exelyn auth` re-login "
-            "cannot fix this; the hosted credential has to be restored from the Hermes Portal. Falling back "
+            "cannot fix this; the hosted credential has to be restored from the EXELYN Portal. Falling back "
             "to the built-in cron ticker for this process so scheduled jobs keep firing on time.")
         if self._stop_event is None:
             return  # start() never ran (e.g. a CLI `exelyn cron add`); nothing to tick here

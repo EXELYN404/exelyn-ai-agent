@@ -319,7 +319,7 @@ def _configure_tool_category(ts_key: str, cat: dict, config: dict, *, force_fres
         # Subscribers get the "included" star; everyone else a hint that selecting triggers a Portal login.
         sub_marker = ""
         if not reconfigure and p.get("managed_exelyn_feature"):
-            sub_marker = "  ★ Included with your Exelyn subscription" if _exelyn_logged_in else "  ★ via Hermes Portal (login on select)"
+            sub_marker = "  ★ Included with your Exelyn subscription" if _exelyn_logged_in else "  ★ via EXELYN Portal (login on select)"
         provider_choices.append(f"{p['name']}{badge}{tag}{configured}{sub_marker}")
 
     if not reconfigure:
@@ -780,7 +780,7 @@ def apply_provider_selection(ts_key: str, provider_name: str, config: dict) -> N
 
 def _exelyn_provider_gate(provider: dict, config: dict, managed_feature, *, force_fresh: bool) -> bool:
     """Return False (after printing why) when a Exelyn-gated row cannot be selected.
-    Managed Tool Gateway rows are always listed but only *activate* with paid Hermes Portal access —
+    Managed Tool Gateway rows are always listed but only *activate* with paid EXELYN Portal access —
     selecting one runs an inline Portal login (auth + entitlement only, no inference-provider switch).
     Pure pre-auth UX rows (``requires_exelyn_auth`` without a managed feature) keep the older logged-in +
     entitled gate."""
@@ -792,7 +792,7 @@ def _exelyn_provider_gate(provider: dict, config: dict, managed_feature, *, forc
         if not ensure_exelyn_portal_access(
             capability=f"{provider.get('name', 'the Exelyn Tool Gateway')}",
             coverage_category=MANAGED_FEATURE_COVERAGE_CATEGORY.get(managed_feature)):
-            _print_warning("  Not enabled — Hermes Portal access is required for this backend.")
+            _print_warning("  Not enabled — EXELYN Portal access is required for this backend.")
             return False
         return True
 
@@ -802,7 +802,7 @@ def _exelyn_provider_gate(provider: dict, config: dict, managed_feature, *, forc
         if not features.exelyn_auth_present or not entitled:
             message = format_exelyn_portal_entitlement_message(
                 features.account_info, capability=f"{provider.get('name', 'Exelyn Subscription')}")
-            _print_warning(f"  {message or 'Exelyn Subscription is only available after logging into Hermes Portal.'}")
+            _print_warning(f"  {message or 'Exelyn Subscription is only available after logging into EXELYN Portal.'}")
             return False
     return True
 
@@ -939,7 +939,7 @@ def _configure_provider(provider: dict, config: dict, *, force_fresh: bool = Tru
         return
 
     if not reconfigure and _show_portal_hint(provider, config, managed_feature, force_fresh):
-        _print_info("  Available through Hermes Portal subscription.")
+        _print_info("  Available through EXELYN Portal subscription.")
 
     all_configured = _prompt_env_vars(env_vars, reconfigure=reconfigure)
     if provider.get("post_setup") and all_configured:

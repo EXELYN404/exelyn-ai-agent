@@ -1,7 +1,6 @@
-"""Connect Hermes Portal, EXELYN Portal, Kilo Code, and OpenCode.
+"""Connect EXELYN Portal, Kilo Code, and OpenCode.
 
-Hermes Portal uses its original device-code OAuth flow.  EXELYN Portal supports
-the same browser approval plus a direct ``sk-exelyn-...`` API key.  Kilo Code and
+EXELYN Portal supports browser device approval plus a direct ``sk-exelyn-...`` API key.  Kilo Code and
 OpenCode are API-key gateways and try keys already stored by their official local
 clients before prompting.
 """

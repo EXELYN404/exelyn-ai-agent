@@ -80,7 +80,7 @@ export const jaErrorCodes: Partial<ThreadCopy['errorCodes']> = {
   },
   free_tier_rate_limited: {
     title: '無料枠を使い切りました',
-    body: '続けるには Hermes Portal にサインインまたは登録するか、別のプロバイダーを接続してください。'
+    body: '続けるには EXELYN Portal にサインインまたは登録するか、別のプロバイダーを接続してください。'
   },
   free_tier_at_capacity: {
     title: '無料枠が混み合っています',

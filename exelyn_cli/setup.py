@@ -750,16 +750,16 @@ def _run_setup_wizard_impl(args):
         # Full reconfigure wizard is the default (Enter keeps each current value); `--quick`
         # narrows it to missing items (partial import, cleared key). --reconfigure is a
         # backwards-compatible no-op here.
-        if quick_requested:
+        if not reconfigure_requested:
             _run_setup_steps([("Quick Setup", lambda: _run_quick_setup(config, exelyn_home))])
             _record_setup_completed(config)
             return
-        print_header("Reconfigure", gap=True)
+        print_header("Advanced Setup", gap=True)
         print_success("You already have Exelyn configured.")
         _info("Running the full wizard — each prompt shows your current value.",
               "Press Enter to keep it, or type a new value to change it.", "",
               "Tip: jump straight to a section with 'exelyn setup model|terminal|",
-              "     gateway|tools|agent', or fill only missing items with --quick.")
+              "     gateway|tools|agent'.")
     else:
         # First-time setup (--reconfigure / --quick are meaningless here; fall through)
         print()
@@ -778,6 +778,7 @@ def _run_setup_wizard_impl(args):
             _run_setup_steps([(labels[pick], lambda: setup_quick._run_first_time_quick_setup(
                 config, exelyn_home, is_existing, key))])
             _record_setup_completed(config)
+            setup_quick.post_setup_launcher()
             return
         label, runner = _FIRST_TIME_MODES[pick - len(power)]
         if runner is not None:

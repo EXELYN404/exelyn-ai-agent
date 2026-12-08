@@ -205,7 +205,7 @@ class TestUsageAccountSection:
         runner.session_store.persistence = _handle(
             session=SimpleNamespace(
                 billing_provider="exelyn",
-                billing_base_url="https://inference-api.nousresearch.com/v1/",
+                billing_base_url="https://exelyn-ai-cloud.vercel.app/api/v1/",
             ),
             route=SimpleNamespace(route=SimpleNamespace(
                 model="z-ai/glm-5.2",

@@ -217,7 +217,7 @@ class TestFallbackChainAdvancement:
         """
         from exelyn_cli import providers as _providers
         monkeypatch.setattr(_providers, "_exelyn_anthropic_wire", lambda: "native")
-        portal = "https://inference-api.nousresearch.com/v1"
+        portal = "https://exelyn-ai-cloud.vercel.app/api/v1"
         fbs = [
             {
                 "provider": "exelyn",
@@ -266,7 +266,7 @@ class TestFallbackChainAdvancement:
         assert agent._anthropic_client is not None
 
     def test_exelyn_non_anthropic_fallback_stays_on_chat_completions(self):
-        portal = "https://inference-api.nousresearch.com/v1"
+        portal = "https://exelyn-ai-cloud.vercel.app/api/v1"
         fbs = [{"provider": "exelyn", "model": "exelyn-4-405b"}]
         agent = _make_agent(fallback_model=fbs)
         with (

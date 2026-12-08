@@ -514,7 +514,7 @@ export const zhRedesign: RedesignOverlay = {
     relayLink: {
       managedNote: (platform: string) =>
         `此实例的消息由 Team Gateway 承载，因此 Exelyn 每次启动都会关闭 ${platform} 的直连。若要与中继同时使用，请在 Exelyn 环境中设置 GATEWAY_RELAY_ALLOW_DIRECT_PLATFORMS=true（直连会使实例无法缩容到零，并可能重复投递消息）。`,
-      managedIntro: '此智能体的账号在 Hermes Portal 中关联。'
+      managedIntro: '此智能体的账号在 EXELYN Portal 中关联。'
     },
     telegramQr: {
       savedRestarting: 'Telegram 已保存；Exelyn 正在重启…',

@@ -190,7 +190,7 @@ Connectors need a Exelyn identity. You do not have to sign in for one: if you
 have no Exelyn account, the first `manage_connections` action (or connecting an
 app from the desktop Connectors page) creates a free Exelyn identity for you, on
 every surface. Opening the Connectors page creates none: until an identity
-exists it lists the hosted apps from the Hermes Portal's public catalog, which
+exists it lists the hosted apps from the EXELYN Portal's public catalog, which
 needs no sign-in.
 It does not change your model provider: outside builds that ship
 the Exelyn free tier it is used for connectors and managed tools only. Until it exists, `tool_search` sends nothing to the

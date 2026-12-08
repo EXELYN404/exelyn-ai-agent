@@ -2401,12 +2401,12 @@ export const deOverrides = {
       activeBackend: 'Aktiv',
       activeBackendHint: 'Das ist Ihr aktives Backend',
       useBackend: 'Dieses Backend verwenden',
-      exelynIncluded: 'In einem Exelyn-Abo enthalten – melden Sie sich im Hermes Portal an, um es zu aktivieren.',
-      exelynAuthNeededTitle: 'Im Hermes Portal anmelden',
+      exelynIncluded: 'In einem Exelyn-Abo enthalten – melden Sie sich im EXELYN Portal an, um es zu aktivieren.',
+      exelynAuthNeededTitle: 'Im EXELYN Portal anmelden',
       exelynAuthNeededMessage: provider =>
-        `${provider} ist gespeichert, wird aber erst aktiviert, wenn Sie sich im Hermes Portal anmelden.`,
+        `${provider} ist gespeichert, wird aber erst aktiviert, wenn Sie sich im EXELYN Portal anmelden.`,
       exelynAuthSignIn: 'Anmelden',
-      exelynAuthDoneTitle: 'Hermes Portal verbunden',
+      exelynAuthDoneTitle: 'EXELYN Portal verbunden',
       exelynAuthDoneMessage: 'Ihre Abo-Backends sind jetzt aktiv.',
       exelynAuthFailed: 'Die Exelyn-Portal-Anmeldung wurde nicht abgeschlossen',
       exelynAuthFailedMessage: 'Versuchen Sie es erneut.',
@@ -3166,8 +3166,8 @@ export const deOverrides = {
       qrAlt: (platform: string) => `QR-Code für den gemeinsamen ${platform}-Bot`,
       managed: 'Von Team Gateway verwaltet',
       managedNote: (platform: string) => `Team Gateway übernimmt auf dieser Instanz das Messaging, daher schaltet das Gateway die direkte ${platform}-Verbindung bei jedem Start ab. Um sie parallel zum Relay zu betreiben, setze GATEWAY_RELAY_ALLOW_DIRECT_PLATFORMS=true in der Umgebung des Gateways (eine direkte Verbindung verhindert das Herunterskalieren auf null und kann Nachrichten doppelt zustellen).`,
-      managedIntro: 'Die Konten dieses Agenten werden im Hermes Portal verknüpft.',
-      openPortal: 'Konten im Hermes Portal verknüpfen',
+      managedIntro: 'Die Konten dieses Agenten werden im EXELYN Portal verknüpft.',
+      openPortal: 'Konten im EXELYN Portal verknüpfen',
       noNewAccount: (platform: string) =>
         `Der Code ist nicht mehr aktiv und es ist kein neues Konto erschienen. Falls dein ${platform}-Konto nicht aufgeführt ist, hol dir einen neuen Code und versuche es erneut.`
     },
@@ -5283,7 +5283,7 @@ export const deOverrides = {
         },
         free_tier_rate_limited: {
           title: 'Kostenloses Kontingent aufgebraucht',
-          body: 'Melden Sie sich bei Hermes Portal an oder registrieren Sie sich, um weiterzumachen, oder verbinden Sie einen anderen Anbieter.'
+          body: 'Melden Sie sich bei EXELYN Portal an oder registrieren Sie sich, um weiterzumachen, oder verbinden Sie einen anderen Anbieter.'
         },
         free_tier_at_capacity: {
           title: 'Kostenloser Zugang ist ausgelastet',
@@ -5355,7 +5355,7 @@ export const deOverrides = {
       errorOpenExelynFolderFailed: 'Der Exelyn-Ordner konnte nicht geöffnet werden',
       errorUpdateApiKey: 'API-Key aktualisieren',
       errorSignInAgain: provider => `Erneut bei ${provider} anmelden`,
-      errorSignInFreeTier: 'Bei Hermes Portal anmelden oder registrieren',
+      errorSignInFreeTier: 'Bei EXELYN Portal anmelden oder registrieren',
       errorOauthExpired: provider =>
         `Ihre Anmeldung bei ${provider} ist abgelaufen oder wurde widerrufen. Melden Sie sich erneut an, um weiterzuchatten.`,
       errorOpenLogs: 'Logs öffnen',

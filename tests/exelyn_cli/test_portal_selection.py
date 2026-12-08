@@ -21,23 +21,22 @@ def home(tmp_path, monkeypatch):
     return home
 
 
-def test_catalogue_has_four_portals_in_order():
+def test_catalogue_has_three_portals_in_order():
     from exelyn_cli.portal_registry import PORTALS
 
-    assert [portal.id for portal in PORTALS] == ["hermes", "exelyn", "kilocode", "opencode"]
+    assert [portal.id for portal in PORTALS] == ["exelyn", "kilocode", "opencode"]
     assert PORTALS[0].recommended is True
-    assert PORTALS[0].auth_kind == "legacy_device"
-    assert PORTALS[1].auth_kind == "device"
-    assert PORTALS[2].provider_id == "kilocode"
-    assert PORTALS[3].provider_id == "opencode-zen"
+    assert PORTALS[0].auth_kind == "device"
+    assert PORTALS[1].provider_id == "kilocode"
+    assert PORTALS[2].provider_id == "opencode-zen"
     assert all(portal.available for portal in PORTALS)
 
 
-def test_fresh_profile_defaults_to_hermes_portal(home):
+def test_fresh_profile_defaults_to_exelyn_portal(home):
     from exelyn_cli.portal_registry import active_portal, active_portal_id
 
-    assert active_portal_id() == "hermes"
-    assert active_portal().label == "Hermes Portal"
+    assert active_portal_id() == "exelyn"
+    assert active_portal().label == "EXELYN Portal"
 
 
 def test_switching_portals_preserves_both_logins(home, monkeypatch):
@@ -148,33 +147,6 @@ def test_device_flow_reports_pending(home, monkeypatch):
     assert result["status"] == "pending"
 
 
-def test_legacy_hermes_login_persists_oauth_state(home, monkeypatch):
-    import exelyn_cli.portal_connect as portal_connect
-    from exelyn_cli.portal_registry import get_portal
-    from exelyn_cli.portal_store import get_portal_state, portal_is_logged_in
-
-    monkeypatch.setattr(
-        portal_connect, "fetch_models",
-        lambda spec, token=None, **kwargs: ["hermes/model"])
-    monkeypatch.setattr(
-        "exelyn_cli.auth_exelyn._exelyn_device_code_login",
-        lambda **kwargs: {
-            "access_token": "hermes-access", "refresh_token": "hermes-refresh",
-            "portal_base_url": "https://portal.nousresearch.com",
-            "inference_base_url": "https://inference-api.nousresearch.com/v1",
-            "auth_method": "oauth_device_code",
-        })
-
-    result = portal_connect.connect_interactive(get_portal("hermes"), open_browser=False)
-
-    assert result["status"] == "approved"
-    assert result["models"] == ["hermes/model"]
-    assert portal_is_logged_in("hermes")
-    state = get_portal_state("hermes")
-    assert state["access_token"] == "hermes-access"
-    assert state["portal_id"] == "hermes"
-
-
 def test_discovers_kilo_key_from_local_config(home, tmp_path, monkeypatch):
     from exelyn_cli.portal_discovery import discover_portal_credentials
     from exelyn_cli.portal_registry import get_portal
@@ -282,81 +254,10 @@ def test_connect_interactive_opens_dashboard_when_no_local_key(home, tmp_path, m
     assert result["models"] == ["kilo/model"]
 
 
-def test_hermes_rejects_api_key_connection(home):
-    import exelyn_cli.portal_connect as portal_connect
-
-    with pytest.raises(portal_connect.PortalError, match="browser approval"):
-        portal_connect.connect_with_api_key("hermes", "not-an-api-key")
-
-
-def test_hermes_device_flow_uses_form_endpoints(home, monkeypatch):
-    import exelyn_cli.portal_connect as portal_connect
-    from exelyn_cli.portal_registry import get_portal
-
-    calls: list[tuple[str, dict]] = []
-
-    def _form(url, *, form, timeout=20.0):
-        calls.append((url, form))
-        return {
-            "device_code": "device-code",
-            "user_code": "EXLN-TEST",
-            "verification_uri": "https://portal.nousresearch.com/device",
-            "verification_uri_complete": "https://portal.nousresearch.com/device?code=EXLN-TEST",
-            "expires_in": 900,
-            "interval": 5,
-        }
-
-    monkeypatch.setattr(portal_connect, "_request_form", _form)
-
-    info = portal_connect.start_device_flow(get_portal("hermes"))
-
-    assert calls[0][0].endswith("/api/oauth/device/code")
-    assert calls[0][1] == {"client_id": "hermes-cli", "scope": calls[0][1]["scope"]}
-    assert info["portal_id"] == "hermes"
-    assert info["user_code"] == "EXLN-TEST"
-
-
-def test_hermes_device_poll_persists_oauth_state(home, monkeypatch):
-    import exelyn_cli.portal_connect as portal_connect
-    from exelyn_cli.portal_registry import get_portal
-    from exelyn_cli.portal_store import get_portal_state
-
-    calls: list[tuple[str, dict]] = []
-
-    def _form(url, *, form, timeout=20.0):
-        calls.append((url, form))
-        return {
-            "access_token": "hermes-access-token",
-            "refresh_token": "hermes-refresh-token",
-            "expires_in": 3600,
-            "scope": "inference.invoke",
-            "token_type": "Bearer",
-        }
-
-    monkeypatch.setattr(portal_connect, "_request_form", _form)
-    monkeypatch.setattr(
-        portal_connect, "fetch_models",
-        lambda spec, token=None, **kwargs: ["hermes/model"],
-    )
-
-    result = portal_connect.poll_device_flow(get_portal("hermes"), "device-code")
-
-    assert result["status"] == "approved"
-    assert calls[0][0].endswith("/api/oauth/token")
-    assert calls[0][1]["grant_type"] == "urn:ietf:params:oauth:grant-type:device_code"
-    assert calls[0][1]["client_id"] == "hermes-cli"
-    state = get_portal_state("hermes")
-    assert state["access_token"] == "hermes-access-token"
-    assert state["refresh_token"] == "hermes-refresh-token"
-    assert state["auth_method"] == "legacy_device"
-    assert state["source"] == "legacy_portal"
-
-
 def test_portal_state_summary_marks_api_key_support(home):
     from exelyn_cli.portal_store import portal_state_summary
 
     assert portal_state_summary("exelyn")["api_key_supported"] is True
-    assert portal_state_summary("hermes")["api_key_supported"] is False
     assert portal_state_summary("kilocode")["api_key_supported"] is True
     assert portal_state_summary("opencode")["api_key_supported"] is True
 
@@ -380,7 +281,7 @@ def test_infer_portal_id_from_new_hosts():
     from exelyn_cli.portal_registry import infer_portal_id
 
     assert infer_portal_id({"portal_base_url": "https://exelyn-ai-cloud.vercel.app"}) == "exelyn"
-    assert infer_portal_id({"portal_base_url": "https://portal.nousresearch.com"}) == "hermes"
+    assert infer_portal_id({"portal_base_url": "https://exelyn-ai-cloud.vercel.app"}) == "exelyn"
     assert infer_portal_id({"portal_base_url": "https://ai-gateway.kilo.ai"}) == "kilocode"
     assert infer_portal_id({"portal_base_url": "https://opencode.ai"}) == "opencode"
 
@@ -394,6 +295,6 @@ def test_cli_registers_portal_and_connect_commands():
     build_connect_parser(sub)
 
     assert parser.parse_args(["connect", "sk-exelyn-key"]).api_key == "sk-exelyn-key"
-    assert parser.parse_args(["portal", "use", "hermes"]).portal_id == "hermes"
+    assert parser.parse_args(["portal", "use", "exelyn"]).portal_id == "exelyn"
     assert parser.parse_args(["portal", "login", "kilocode"]).portal_id == "kilocode"
     assert parser.parse_args(["portal", "login", "opencode"]).portal_id == "opencode"

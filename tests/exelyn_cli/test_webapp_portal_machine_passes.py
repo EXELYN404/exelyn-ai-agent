@@ -1,4 +1,4 @@
-"""On the gateway's Webapp behind the sign-in gate, a Hermes Portal machine pass works on its own.
+"""On the gateway's Webapp behind the sign-in gate, a EXELYN Portal machine pass works on its own.
 
 Exelyn Desktop and the Exelyn mobile apps get their pass for a Exelyn Cloud machine from the Portal's
 token exchange (RFC 8693), never from a browser login on the machine's listener: its ``sid`` names a

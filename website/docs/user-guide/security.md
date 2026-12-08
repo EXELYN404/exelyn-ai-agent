@@ -1081,7 +1081,7 @@ The former startup certificate guard is gone with it: Exelyn no longer
 validates `EXELYN_CA_BUNDLE` / `SSL_CERT_FILE` / `REQUESTS_CA_BUNDLE` /
 `CURL_CA_BUNDLE` at launch, so there is no `SSLConfigurationError` and the
 `EXELYN_SKIP_SSL_GUARD` escape hatch has no effect. `EXELYN_CA_BUNDLE` is
-still honoured by the Hermes Portal login flow only (`exelyn login`, or its
+still honoured by the EXELYN Portal login flow only (`exelyn login`, or its
 `--ca-bundle` flag); the standard `SSL_CERT_FILE` / `REQUESTS_CA_BUNDLE` / `CURL_CA_BUNDLE` variables
 are still read by the plain `requests`/`urllib` calls some tools make (and by
 `pip`, `uv`, `curl`, Node), so a stale path in one of them now fails at the

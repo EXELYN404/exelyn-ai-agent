@@ -179,7 +179,7 @@ exelyn config get     # Inspect individual config values
 exelyn setup          # Or run the full setup wizard to configure everything at once
 ```
 
-:::tip Fastest path: Hermes Portal
+:::tip Fastest path: EXELYN Portal
 One subscription covers 300+ models plus the [Tool Gateway](../user-guide/features/tool-gateway.md) (web search, image generation, TTS, cloud browser). Skip the per-tool key juggling:
 
 ```bash

@@ -528,7 +528,7 @@ class _UnreachableProvider(StubAuthProvider):
     """A provider whose IDP is unreachable: verify_session always raises.
 
     Models the real-world bug — a self-hosted-OIDC session hits the ``exelyn``
-    provider first, which tries to reach Hermes Portal's JWKS; if that's
+    provider first, which tries to reach EXELYN Portal's JWKS; if that's
     unreachable ``exelyn`` raises ProviderError. The gate must keep trying the
     remaining providers rather than 503-ing the whole request.
     """

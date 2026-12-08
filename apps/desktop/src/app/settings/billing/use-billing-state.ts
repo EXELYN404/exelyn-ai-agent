@@ -22,8 +22,8 @@ import type {
 import { $stepUpInFlight } from './use-step-up'
 
 export const EMPTY_BILLING_VALUE = '—'
-export const FALLBACK_PORTAL_BILLING_URL = 'https://portal.nousresearch.com/billing'
-export const FALLBACK_PORTAL_URL = 'https://portal.nousresearch.com'
+export const FALLBACK_PORTAL_BILLING_URL = 'https://exelyn-ai-cloud.vercel.app/billing'
+export const FALLBACK_PORTAL_URL = 'https://exelyn-ai-cloud.vercel.app'
 
 // The billing endpoint is the authoritative source of truth for balance / cap /
 // plan — the inference `x-exelyn-credits-*` headers are best-effort and can drift

@@ -14,7 +14,7 @@ vi.mock('@/exelyn', async importOriginal => ({
   getGlobalModelOptions: async () => ({
     providers: [
       { free_tier: false, models: ['gpt-5.6-terra'], name: 'OpenAI OAuth (ChatGPT)', slug: 'openai' },
-      { models: ['deepseek/deepseek-v4-flash-0731'], name: 'Hermes Portal', slug: 'exelyn' }
+      { models: ['deepseek/deepseek-v4-flash-0731'], name: 'EXELYN Portal', slug: 'exelyn' }
     ]
   })
 }))
@@ -104,7 +104,7 @@ describe('ConfirmingModelPanel model pick', () => {
     await screen.findByText('Pro')
 
     // The user signed in with OpenAI OAuth; the picker offers a deepseek
-    // model that only Hermes Portal serves.
+    // model that only EXELYN Portal serves.
     fireEvent.click(screen.getByRole('button', { name: 'Change' }))
     fireEvent.click(await screen.findByRole('button', { name: 'pick-exelyn-model' }))
 
@@ -121,7 +121,7 @@ describe('ConfirmingModelPanel model pick', () => {
 
     if (flow.status === 'confirming_model') {
       expect(flow.providerSlug).toBe('exelyn')
-      expect(flow.label).toBe('Hermes Portal')
+      expect(flow.label).toBe('EXELYN Portal')
     }
   })
 })

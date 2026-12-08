@@ -9,7 +9,7 @@ import pytest
 from agent.credits_tracker import CreditsState
 from tests.agent.test_primary_runtime_restore import _make_agent
 
-EXELYN_URL = "https://inference-api.nousresearch.com/v1"
+EXELYN_URL = "https://exelyn-ai-cloud.vercel.app/api/v1"
 
 
 @pytest.fixture

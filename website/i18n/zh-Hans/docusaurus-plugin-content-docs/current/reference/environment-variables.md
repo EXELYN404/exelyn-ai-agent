@@ -16,7 +16,7 @@ description: "Exelyn Agent 使用的所有环境变量完整参考"
 | `OPENROUTER_BASE_URL` | 覆盖 OpenRouter 兼容的 base URL |
 | `EXELYN_OPENROUTER_CACHE` | 启用 OpenRouter 响应缓存（`1`/`true`/`yes`/`on`）。覆盖 config.yaml 中的 `openrouter.response_cache`。参见 [Response Caching](https://openrouter.ai/docs/guides/features/response-caching)。 |
 | `EXELYN_OPENROUTER_CACHE_TTL` | 缓存 TTL（秒，1-86400）。覆盖 config.yaml 中的 `openrouter.response_cache_ttl`。 |
-| `EXELYN_BASE_URL` | 覆盖 Hermes Portal base URL（极少使用；仅用于开发/测试） |
+| `EXELYN_BASE_URL` | 覆盖 EXELYN Portal base URL（极少使用；仅用于开发/测试） |
 | `EXELYN_INFERENCE_BASE_URL` | 直接覆盖 Exelyn 推理端点 |
 | `AI_GATEWAY_API_KEY` | Vercel AI Gateway API 密钥（[ai-gateway.vercel.sh](https://ai-gateway.vercel.sh)） |
 | `AI_GATEWAY_BASE_URL` | 覆盖 AI Gateway base URL（默认：`https://ai-gateway.vercel.sh/v1`） |
@@ -104,7 +104,7 @@ description: "Exelyn Agent 使用的所有环境变量完整参考"
 
 | 变量 | 描述 |
 |----------|-------------|
-| `EXELYN_PORTAL_BASE_URL` | 覆盖 Hermes Portal URL（用于开发/测试） |
+| `EXELYN_PORTAL_BASE_URL` | 覆盖 EXELYN Portal URL（用于开发/测试） |
 | `EXELYN_INFERENCE_BASE_URL` | 覆盖 Exelyn 推理 API URL |
 | `EXELYN_EXELYN_MIN_KEY_TTL_SECONDS` | 重新铸造前的最小 agent 密钥 TTL（默认：1800 = 30 分钟） |
 | `EXELYN_EXELYN_TIMEOUT_SECONDS` | Exelyn 凭证/token 流程的 HTTP 超时 |

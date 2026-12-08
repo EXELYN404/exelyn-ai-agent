@@ -188,7 +188,7 @@ def _config_default_interface_early() -> str:
                 if isinstance(iface, str) and iface.strip().lower() == "tui":
                     value = "tui"
     except Exception:
-        value = "cli"  # best-effort — default to classic REPL on any error
+        value = "tui"  # best-effort — the modern TUI is the default surface
     _EARLY_INTERFACE_CACHE = (cfg_path, value)
     return value
 
@@ -1658,7 +1658,7 @@ def cmd_model(args):
     from exelyn_cli.observability.shared_metrics_setup import provider_setup_surface
     from exelyn_cli.setup import run_setup_action_with_navigation
 
-    # Normal `exelyn model` runs offer the four portals when the Exelyn/Hermes
+    # Normal `exelyn model` runs offer the four portals when the Exelyn/EXELYN
     # provider row is chosen. An explicit --portal already made the choice.
     choose_portal = hasattr(args, "portal") and not getattr(args, "portal", None)
     with provider_setup_surface("cli_model"):
@@ -1745,7 +1745,7 @@ def _resolve_active_provider(config, model_cfg, effective_provider, custom_provi
             if exc.code == "no_provider_configured":
                 # The picker that is about to open IS the fix; a warning that says
                 # "run `exelyn model`" from inside `exelyn model` is circular.
-                print("No provider is set up yet — pick one below. (Hermes Portal uses browser approval; EXELYN Portal also accepts an sk-exelyn- key.)")
+                print("No provider is set up yet — pick one below. (EXELYN Portal uses browser approval; EXELYN Portal also accepts an sk-exelyn- key.)")
             elif effective_provider == "auto":
                 print(f"Warning: {format_auth_error(exc)} Falling back to auto provider detection.")
             active = None  # no provider yet; default to first in list

@@ -73,7 +73,7 @@ _MODEL_CATALOG: dict[str, dict[str, Any]] = {
         "models": ["llama-4-maverick-17b-128e-instruct", "qwen-3-32b"],
     },
     "exelyn": {
-        "label": "Hermes Portal",
+        "label": "EXELYN Portal",
         "env": "EXELYN_API_KEY",
         "base_url": DEFAULT_EXELYN_INFERENCE_URL,
         "models": [],

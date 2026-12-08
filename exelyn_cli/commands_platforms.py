@@ -410,7 +410,7 @@ _SLACK_RESERVED_COMMANDS = frozenset({
 # rather than a recurring interactive surface (context, loop, save, approvals). Keep TIGHT — the
 # parity test reads this set. Aliases are never pinned ahead of canonicals.
 _SLACK_VIA_EXELYN_ONLY = frozenset({
-    "billing", "moa", "debug", "init", "version", "diff", "update",
+    "moa", "debug", "init", "version", "diff", "update",
     "refine", "review", "pause", "whoami", "platforms", "insights", "login",
     # Recovery-only, after a restart lost a turn: `/exelyn discard` reaches it.
     "discard",

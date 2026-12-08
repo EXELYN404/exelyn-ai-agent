@@ -47,7 +47,7 @@ generated from the same CSS, so neither needs a hand edit. `scripts/check` fails
 are stale or a redesign stylesheet restates a value a token owns, and the page's coverage tests fail
 when a file in `src/components/ui/` is neither shown nor listed as not shown with a reason.
 
-The Hermes portal design system (https://exelyn404.github.io/exelyn-ai-agent/ds) is the brand's reference for the
+The EXELYN portal design system (https://exelyn404.github.io/exelyn-ai-agent/ds) is the brand's reference for the
 portal; this app's language shares its spirit (the navy family, one brand blue, a display face for
 names over a plain sans) but is the web app's own reference, with its own names and values. No
 token-for-token parity with the portal is claimed or checked.
@@ -329,7 +329,7 @@ page's sidebar panel), never closer to its edges than `--portal-frame-inset`, an
 agent's routines in the shared page sidebar panel like Agents (see Routines below).
 Workspace pages (Capabilities, Library, …) and the overlay pages lie in the same
 workspace frame as the chat. Without an explicit skin pick, the redesign paints the
-Hermes Portal skin and classic paints Exelyn (`defaultSkinName`); flipping the
+EXELYN Portal skin and classic paints Exelyn (`defaultSkinName`); flipping the
 shell never writes a pick.
 
 Redesigned surfaces use neutral foreground-derived fills and strokes, not
@@ -409,7 +409,7 @@ The global Agents icon uses the Figma robot silhouette tinted by `currentColor`,
 sharing its peers' inactive, hover, and selected tones in both light and dark themes;
 rail destinations rest at .4 ink on navy tiles and the open one takes the brighter tile with its glyph in
 full ink.
-The Hermes Portal skin supplies only the seeds the roles read (`--ui-base`, `--ui-bg-chrome`, the
+The EXELYN Portal skin supplies only the seeds the roles read (`--ui-base`, `--ui-bg-chrome`, the
 floating `--ui-bg-elevated`, the canvas `--portal-skin-window`: navy `#0a0a1a` / `#07071a` /
 `#0d0d1e` on dark); the shell's panels derive from them. Custom theme choices and classic styling
 stay available.
@@ -429,7 +429,7 @@ one bar, Send as its glyph). `$portalPreferred`, the
 window-independent preference, is only for behaviour every window must agree on
 (setup flow, metrics, session scope, the plugin SDK). Brand marks, floating
 surfaces (`app/redesign/portal-floating.css`) and the control scale (`portal-controls.css`, 36px
-inside pages and dialogs) belong to the redesign, not to the Hermes Portal theme, which carries
+inside pages and dialogs) belong to the redesign, not to the EXELYN Portal theme, which carries
 palette and typography only.
 Turning it off restores classic onboarding and all classic agent rows without
 migrating conversations or destroying the redesign's saved visibility.

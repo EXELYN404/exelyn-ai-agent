@@ -477,7 +477,7 @@ def test_model_flow_exelyn_does_not_restore_stale_custom_api_key(tmp_path, monke
     monkeypatch.setattr(
         "exelyn_cli.auth.resolve_exelyn_runtime_credentials",
         lambda *args, **kwargs: {
-            "base_url": "https://inference-api.nousresearch.com/v1",
+            "base_url": "https://exelyn-ai-cloud.vercel.app/api/v1",
             "api_key": "exelyn-key",
         },
     )
@@ -506,7 +506,7 @@ def test_model_flow_exelyn_does_not_restore_stale_custom_api_key(tmp_path, monke
     model = config.get("model")
     assert model["provider"] == "exelyn"
     assert model["default"] == selected_model
-    assert model["base_url"] == "https://inference-api.nousresearch.com/v1"
+    assert model["base_url"] == "https://exelyn-ai-cloud.vercel.app/api/v1"
     assert "api_key" not in model
     assert "api_mode" not in model
 

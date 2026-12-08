@@ -7,7 +7,7 @@ const provider = (slug: string, name = slug): ModelOptionProvider => ({ name, sl
 
 describe('ModelPicker provider filtering', () => {
   it('keeps the selected provider when clearing the provider filter', () => {
-    const exelyn = provider('exelyn', 'Hermes Portal')
+    const exelyn = provider('exelyn', 'EXELYN Portal')
     const ollama = provider('ollama-cloud', 'Ollama Cloud')
 
     const rows = [

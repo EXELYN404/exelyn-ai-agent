@@ -24,8 +24,8 @@ Before using voice features, make sure you have:
 The `~/.exelyn/` directory and default `config.yaml` are created automatically the first time you run `exelyn`. You only need to create `~/.exelyn/.env` manually for API keys.
 :::
 
-:::tip Hermes Portal covers both
-A paid [Hermes Portal](./tool-gateway.md) subscription supplies the LLM (step 2) **and** OpenAI TTS via the Tool Gateway — no separate OpenAI key needed. On a fresh install, `exelyn setup --portal` wires both up at once.
+:::tip EXELYN Portal covers both
+A paid [EXELYN Portal](./tool-gateway.md) subscription supplies the LLM (step 2) **and** OpenAI TTS via the Tool Gateway — no separate OpenAI key needed. On a fresh install, `exelyn setup --portal` wires both up at once.
 :::
 
 ## Overview

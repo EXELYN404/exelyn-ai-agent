@@ -14,15 +14,15 @@ def build_model_parser(subparsers, *, cmd_model: Callable) -> None:
         "--refresh", action="store_true",
         help="Wipe the model picker disk cache and re-fetch every provider's live /v1/models list.")
     model_parser.add_argument(
-        "--portal", help="Portal id to use for login (hermes, exelyn, kilocode, opencode)")
+        "--portal", help="Portal id to use for login (exelyn, kilocode, opencode)")
     model_parser.add_argument(
-        "--portal-url", help="Portal base URL for login (default: Hermes production portal)")
+        "--portal-url", help="Portal base URL for login (default: EXELYN production portal)")
     model_parser.add_argument(
         "--inference-url",
-        help="Inference API base URL for login (default: Hermes production inference API)")
+        help="Inference API base URL for login (default: EXELYN production inference API)")
     model_parser.add_argument(
         "--client-id", default=None,
-        help="OAuth client id for login (default: hermes-cli)")
+        help="OAuth client id for login (default: exelyn-agent)")
     model_parser.add_argument("--scope", default=None, help="OAuth scope to request for portal login")
     model_parser.add_argument(
         "--no-browser", action="store_true",

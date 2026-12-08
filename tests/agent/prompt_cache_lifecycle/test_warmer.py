@@ -202,7 +202,7 @@ def test_timer_delay_keeps_a_ten_second_margin():
 
 
 def test_chat_completions_gateway_is_warmed_on_the_tier_it_keeps(priced, tmp_path, monkeypatch):
-    """A Claude request through a Chat Completions gateway (Hermes Portal, OpenRouter) is replayed on
+    """A Claude request through a Chat Completions gateway (EXELYN Portal, OpenRouter) is replayed on
     that wire on the ``1h`` schedule it asked for: the Portal keeps 1h like Anthropic."""
     monkeypatch.setenv("EXELYN_HOME", str(tmp_path))
     agent = _agent(api_mode="chat_completions", provider="exelyn", _cache_ttl="1h", client=_Client())

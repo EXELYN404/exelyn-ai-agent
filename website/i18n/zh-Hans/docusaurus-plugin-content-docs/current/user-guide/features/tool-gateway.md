@@ -8,10 +8,10 @@ sidebar_position: 2
 # Exelyn Tool Gateway（工具网关）
 
 :::tip 快速开始
-Tool Gateway 包含在付费 Hermes Portal 订阅中。**[管理订阅 →](https://portal.nousresearch.com/manage-subscription)**
+Tool Gateway 包含在付费 EXELYN Portal 订阅中。**[管理订阅 →](https://exelyn-ai-cloud.vercel.app/manage-subscription)**
 :::
 
-**Tool Gateway** 让已付费的 [Hermes Portal](https://exelyn404.github.io/exelyn-ai-agent) 用户通过同一份订阅，直接使用网页搜索、文生图、语音合成（TTS）与浏览器自动化，而**不必**再分别注册网页搜索、FAL、OpenAI、Browser Use 等服务的 API Key。
+**Tool Gateway** 让已付费的 [EXELYN Portal](https://exelyn404.github.io/exelyn-ai-agent) 用户通过同一份订阅，直接使用网页搜索、文生图、语音合成（TTS）与浏览器自动化，而**不必**再分别注册网页搜索、FAL、OpenAI、Browser Use 等服务的 API Key。
 
 ## 包含能力
 
@@ -26,7 +26,7 @@ Tool Gateway 包含在付费 Hermes Portal 订阅中。**[管理订阅 →](http
 
 ## 资格与账号
 
-Tool Gateway 仅对 **[付费](https://portal.nousresearch.com/manage-subscription)** Hermes Portal 订阅开放；免费档不可用——请 [升级订阅](https://portal.nousresearch.com/manage-subscription) 后解锁。
+Tool Gateway 仅对 **[付费](https://exelyn-ai-cloud.vercel.app/manage-subscription)** EXELYN Portal 订阅开放；免费档不可用——请 [升级订阅](https://exelyn-ai-cloud.vercel.app/manage-subscription) 后解锁。
 
 检查当前状态：
 
@@ -40,7 +40,7 @@ exelyn status
 
 ### 在模型配置流程中
 
-运行 `exelyn model` 并选择 Hermes Portal 作为提供商时，Exelyn 会主动询问是否启用 Tool Gateway：
+运行 `exelyn model` 并选择 EXELYN Portal 作为提供商时，Exelyn 会主动询问是否启用 Tool Gateway：
 
 ```
 Your Exelyn subscription includes the Tool Gateway.
@@ -102,7 +102,7 @@ browser:
 3. **TTS** — `text_to_speech` 走网关的 OpenAI Audio 端点  
 4. **浏览器** — `browser_exec` 等浏览器工具驱动网关 Browser Use 端点提供的云端浏览器会话  
 
-网关使用 Hermes Portal 凭据认证（在 `exelyn model` 完成后写入 `~/.exelyn/auth.json`）。
+网关使用 EXELYN Portal 凭据认证（在 `exelyn model` 完成后写入 `~/.exelyn/auth.json`）。
 
 ### 优先级
 
@@ -141,7 +141,7 @@ exelyn status
 
 ```
 ◆ Exelyn Tool Gateway
-  Hermes Portal   ✓ managed tools available
+  EXELYN Portal   ✓ managed tools available
   Web tools       ✓ active via Exelyn subscription
   Image gen       ✓ active via Exelyn subscription
   TTS             ✓ active via Exelyn subscription
@@ -176,7 +176,7 @@ FIRECRAWL_GATEWAY_URL=https://...         # 单独覆盖 Firecrawl 端点
 
 ### 订阅到期会怎样？
 
-经网关路由的工具会停止工作，直到你 [续订](https://portal.nousresearch.com/manage-subscription) 或通过 `exelyn tools` 改回直连 Key。
+经网关路由的工具会停止工作，直到你 [续订](https://exelyn-ai-cloud.vercel.app/manage-subscription) 或通过 `exelyn tools` 改回直连 Key。
 
 ### 与「消息网关」（各聊天平台）是否冲突？
 

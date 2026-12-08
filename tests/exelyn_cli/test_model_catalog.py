@@ -43,7 +43,7 @@ def _valid_manifest() -> dict:
                 ],
             },
             "exelyn": {
-                "metadata": {"display_name": "Hermes Portal"},
+                "metadata": {"display_name": "EXELYN Portal"},
                 "models": [
                     {"id": "anthropic/claude-opus-4.7"},
                     {"id": "moonshotai/kimi-k2.6"},

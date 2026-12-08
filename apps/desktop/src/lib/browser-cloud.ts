@@ -12,7 +12,7 @@ type Api = <T>(request: ExelynApiRequest) => Promise<T>
 
 /**
  * Exelyn Cloud for the Webapp. Native Desktop lists cloud agents through its own portal browser
- * session; a browser tab has none, so the gateway serving it asks Hermes Portal with its own sign-in
+ * session; a browser tab has none, so the gateway serving it asks EXELYN Portal with its own sign-in
  * (`GET /api/cloud/agents`). Signing in to one agent is the serving gateway's saved-connection
  * OAuth, the flow Settings ▸ Gateway already runs here. `machines` is the renderer's REST client
  * over the serving gateway, which holds the Exelyn accounts and saves their machines.
@@ -33,7 +33,7 @@ export function createBrowserCloudBridge({
   return {
     machines: createCloudMachinesClient({ api }),
     status,
-    // The install signs in to Hermes Portal from Settings ▸ Providers; a browser tab cannot run it here.
+    // The install signs in to EXELYN Portal from Settings ▸ Providers; a browser tab cannot run it here.
     login: async () => ({ ...(await status()), ok: false }),
     logout: async () => ({ ...(await status()), ok: false }),
     // No browser sign-in runs from a tab, so there is none to cancel or link to.

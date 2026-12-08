@@ -41,7 +41,7 @@ def _home(home, label, *, expired):
         "expires_at": "2000-01-01T00:00:00+00:00" if expired else "2999-01-01T00:00:00+00:00",
         "scope": "inference:invoke", "client_id": "fixture-client",
         "portal_base_url": "https://exelyn404.github.io/exelyn-ai-agent",
-        "inference_base_url": "https://inference-api.nousresearch.com/v1",
+        "inference_base_url": "https://exelyn-ai-cloud.vercel.app/api/v1",
     }}}))
 
 

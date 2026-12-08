@@ -3,7 +3,7 @@
 Every account a sign-in admits acts as the owner (same chats, memory, agent, terminal), so a
 provider that cannot promise a single account (self-hosted OIDC, whose IdP decides who gets in, or
 any third-party provider) is warned about at serve startup and in the gateway's ``webapp-status``
-answer Desktop's Web Access pane reads. Single-account providers (username/password, Hermes Portal,
+answer Desktop's Web Access pane reads. Single-account providers (username/password, EXELYN Portal,
 the deployment session token) stay quiet.
 """
 from __future__ import annotations

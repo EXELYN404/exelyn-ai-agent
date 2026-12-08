@@ -10,7 +10,7 @@ Exelyn can optionally hand `openai/*`, `openai-codex/*` and [named custom provid
 This is **opt-in only**. Default Exelyn behavior is unchanged unless you flip the flag. Exelyn never auto-routes you onto this runtime. Weighing the two? [Exelyn Agent vs Codex](https://exelynagent.com/compare/codex) compares model choice, platforms and pricing with sources.
 
 :::tip
-Not using OpenAI Codex? `exelyn setup --portal` configures a non-Codex backend with Claude/Gemini/etc. in one step. See [Hermes Portal](../../integrations/exelyn-portal.md).
+Not using OpenAI Codex? `exelyn setup --portal` configures a non-Codex backend with Claude/Gemini/etc. in one step. See [EXELYN Portal](../../integrations/exelyn-portal.md).
 :::
 
 ## Why

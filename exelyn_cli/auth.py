@@ -176,9 +176,9 @@ def _api_key_provider(
 # [, auth_type]])``; OAuth / bespoke rows are full ``ProviderConfig`` objects.
 _REGISTRY_ROWS: tuple[Any, ...] = (
     ProviderConfig(
-        "exelyn", "Hermes Portal", "oauth_device_code", portal_base_url=DEFAULT_EXELYN_PORTAL_URL,
+        "exelyn", "EXELYN Portal", "oauth_device_code", portal_base_url=DEFAULT_EXELYN_PORTAL_URL,
         inference_base_url=DEFAULT_EXELYN_INFERENCE_URL, client_id=DEFAULT_EXELYN_CLIENT_ID,
-        scope=DEFAULT_EXELYN_SCOPE, api_key_env_vars=("EXELYN_API_KEY", "HERMES_API_KEY"),
+        scope=DEFAULT_EXELYN_SCOPE, api_key_env_vars=("EXELYN_API_KEY",),
         base_url_env_var="EXELYN_PORTAL_BASE_URL"),
     ProviderConfig("openai-codex", "OpenAI Codex", "oauth_external", inference_base_url=DEFAULT_CODEX_BASE_URL),
     ("openai-api", "OpenAI API", "https://api.openai.com/v1", ("OPENAI_API_KEY",), "OPENAI_BASE_URL"),
@@ -1771,10 +1771,10 @@ def _optional_base_url(value: Any) -> Optional[str]:
     return cleaned or None
 
 
-# Valid Hermes Portal hosts; a stored portal_base_url outside this set is a misconfiguration and falls
+# Valid EXELYN Portal hosts; a stored portal_base_url outside this set is a misconfiguration and falls
 # back to the default. localhost / 127.0.0.1 are for local development and testing.
 _EXELYN_PORTAL_ALLOWED_HOSTS: frozenset[str] = frozenset({
-    "portal.nousresearch.com", "localhost", "127.0.0.1"})
+    "exelyn-ai-cloud.vercel.app", "localhost", "127.0.0.1"})
 
 # Per-process memo for resolve_exelyn_access_token: startup runs one check_fn per managed tool and
 # each would trigger its own ~15s blocking refresh of an expired token; a short-TTL memo collapses
@@ -1793,7 +1793,7 @@ def resolve_exelyn_access_token(
     insecure: Optional[bool] = None,
     ca_bundle: Optional[str] = None,
     refresh_skew_seconds: int = ACCESS_TOKEN_REFRESH_SKEW_SECONDS) -> str:
-    """Refresh-aware Hermes Portal token for managed tool gateways, connectors and account reads, never
+    """Refresh-aware EXELYN Portal token for managed tool gateways, connectors and account reads, never
     the free model: a guest gets a live held token, else a connectors-only mint NAS never challenges.
     Only a NAS from before exelyn-portal#1516 challenges that mint; it is worked here as before."""
     from exelyn_cli.anon_challenge import run_with_challenge
@@ -1825,7 +1825,7 @@ def _resolve_exelyn_access_token(
 
     with _provider_state_transaction("exelyn") as (auth_store, state, state_source_path):
         if not state:
-            raise _exelyn_err("Hermes Portal is not connected.", "exelyn_auth_missing", relogin=True)
+            raise _exelyn_err("EXELYN Portal is not connected.", "exelyn_auth_missing", relogin=True)
         portal_base_url = _exelyn_portal_base_url(state)
         client_id = str(state.get("client_id") or DEFAULT_EXELYN_CLIENT_ID)
         verify = _resolve_verify(insecure=insecure, ca_bundle=ca_bundle, auth_state=state)
@@ -1851,7 +1851,7 @@ def _resolve_exelyn_access_token(
             refresh_token = state.get("refresh_token")
             if not isinstance(access_token, str) or not access_token:
                 raise _exelyn_err(
-                    "No access token found for Hermes Portal login.", "exelyn_auth_missing_access_token", relogin=True)
+                    "No access token found for EXELYN Portal login.", "exelyn_auth_missing_access_token", relogin=True)
 
             if not _is_expiring(state.get("expires_at"), refresh_skew_seconds):
                 if merged_shared:

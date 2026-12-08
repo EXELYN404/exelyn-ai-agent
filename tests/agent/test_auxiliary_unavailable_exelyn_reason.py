@@ -32,7 +32,7 @@ def test_goal_judge_reason_names_exelyn_auth_failure_and_still_fails_open(tmp_pa
         "ship the fix", "edited the file and ran the tests", timeout=5)
 
     assert (verdict, parse_failed, wait_directive, judge_errored) == ("continue", False, None, True)
-    assert reason.startswith("goal_judge auxiliary client unavailable: Hermes Portal runtime credentials unavailable:")
+    assert reason.startswith("goal_judge auxiliary client unavailable: EXELYN Portal runtime credentials unavailable:")
     assert "exelyn model" in reason, reason
     assert "judge error" not in reason
 
@@ -44,7 +44,7 @@ def test_exelyn_credential_failure_is_remembered_and_warned_once(caplog, monkeyp
         detail = unavailable.record_exelyn_credential_failure(exc)
         unavailable.record_exelyn_credential_failure(exc)
 
-    assert detail.startswith("Hermes Portal runtime credentials unavailable: ")
+    assert detail.startswith("EXELYN Portal runtime credentials unavailable: ")
     assert "invalid_grant" in detail and "exelyn model" in detail
     assert unavailable.exelyn_credential_failure_detail() == detail
     assert sum(detail in rec.getMessage() for rec in caplog.records) == 1
@@ -56,7 +56,7 @@ def test_never_logged_in_is_debug_but_a_dead_credential_warns(caplog, monkeypatc
     """The auto-route walk resolves Exelyn on every pass; users who never chose Exelyn must not be nagged."""
     _reset(monkeypatch)
     monkeypatch.setenv("EXELYN_HOME", str(tmp_path))
-    not_logged_in = AuthError("Exelyn is not logged into Hermes Portal.", provider="exelyn", relogin_required=True)
+    not_logged_in = AuthError("Exelyn is not logged into EXELYN Portal.", provider="exelyn", relogin_required=True)
     dead = AuthError("Invalid refresh token", provider="exelyn", code="invalid_grant", relogin_required=True)
     with caplog.at_level(logging.DEBUG, logger="agent.auxiliary_unavailable"):
         quiet = unavailable.record_exelyn_credential_failure(not_logged_in)
@@ -77,7 +77,7 @@ def test_never_logged_in_exelyn_resolve_logs_no_exelyn_warning(caplog, monkeypat
     with caplog.at_level(logging.DEBUG):
         assert resolve_provider_client("exelyn", None, is_vision=True) == (None, None)
 
-    assert "not logged into Hermes Portal" in (unavailable.exelyn_credential_failure_detail() or "")
+    assert "not logged into EXELYN Portal" in (unavailable.exelyn_credential_failure_detail() or "")
     warned = [rec.getMessage() for rec in caplog.records if rec.levelno >= logging.WARNING and "Exelyn" in rec.getMessage()]
     assert warned == []
 
@@ -106,7 +106,7 @@ def test_dead_credential_with_missing_code_still_warns(caplog, monkeypatch, stat
 
 def test_debug_for_a_message_does_not_hide_a_later_warning(caplog, monkeypatch):
     _reset(monkeypatch)
-    missing = AuthError("Exelyn is not logged into Hermes Portal.", provider="exelyn", code="exelyn_auth_missing",
+    missing = AuthError("Exelyn is not logged into EXELYN Portal.", provider="exelyn", code="exelyn_auth_missing",
                         relogin_required=True)
     states = iter([{}, {"tokens": {"access_token": "stale"}}])
     monkeypatch.setattr("exelyn_cli.auth.get_provider_auth_state", lambda provider: next(states))

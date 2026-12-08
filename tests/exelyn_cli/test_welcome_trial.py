@@ -188,7 +188,7 @@ def test_a_leftover_guest_pool_row_is_not_reported_as_a_exelyn_login(portal, mon
     store["providers"].pop("exelyn")  # the claim is lost; only the pool row is left
     _save_auth_store(store)
 
-    # Provider setup would otherwise tag Hermes Portal "Connected" for a credential that runs nothing.
+    # Provider setup would otherwise tag EXELYN Portal "Connected" for a credential that runs nothing.
     assert get_exelyn_auth_status_local()["logged_in"] is False
 
 

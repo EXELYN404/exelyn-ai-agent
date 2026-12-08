@@ -586,7 +586,7 @@ gateway:
     unknown_subcommand: "Неизвестная подкоманда /usage: `{args}`. Попробуйте `/usage` или `/usage reset [--force]`."
     reset_wrong_provider: "Накопленные сбросы лимитов доступны только с провайдером openai-codex. Сначала переключитесь через `/model`."
   credits:
-    not_logged_in: "Вы не вошли в Hermes Portal. Войдите, чтобы увидеть баланс кредитов и пополнить его."
+    not_logged_in: "Вы не вошли в EXELYN Portal. Войдите, чтобы увидеть баланс кредитов и пополнить его."
   verbose:
     not_enabled: "Команда `/verbose` не включена для платформ обмена сообщениями.\n\nВключите в `config.yaml`:\n```yaml\ndisplay:\n  tool_progress_command: true\n```"
     mode_off: "⚙️ Прогресс инструментов: **OFF** — активность инструментов не показывается."
@@ -899,7 +899,7 @@ gateway:
     db_then_restart: "{action} Затем `exelyn {profile_arg}gateway restart`."
     db_unavailable: "⚠️ База данных сеансов недоступна — сообщения могут не сохраняться, а /resume будет пуст. Причина: {cause}. {action}"
   exelyn_grant:
-    expiring: "⚠️ Вход этого шлюза в Hermes Portal истекает {when} (примерно через {days} дн.). После этого модели Exelyn и инструменты Tool Gateway здесь перестанут работать. Чтобы продлить вход, отправь мне /login в личном сообщении или выполни `exelyn auth add exelyn --type oauth` на хосте."
+    expiring: "⚠️ Вход этого шлюза в EXELYN Portal истекает {when} (примерно через {days} дн.). После этого модели Exelyn и инструменты Tool Gateway здесь перестанут работать. Чтобы продлить вход, отправь мне /login в личном сообщении или выполни `exelyn auth add exelyn --type oauth` на хосте."
   cron_store:
     unwritable: "⚠️ Хранилище cron {store} недоступно для записи ({error}) с {since}. Запланированные задания пропускаются, пока запись снова не станет возможной. Исправление: {fix}."
     recovered: "✅ Хранилище cron {store} снова доступно для записи; пропущено запусков: {skipped}, каждое задание будет выполнено один раз."
@@ -1727,7 +1727,7 @@ cli:
     subcommand_usage: "Использование: /billing [topup|upgrade]"
     load_failed: "{label}: {error}"
     load_failed_label: "Не удалось загрузить данные биллинга"
-    not_logged_in: "Вы не вошли в Hermes Portal."
+    not_logged_in: "Вы не вошли в EXELYN Portal."
     run_portal_then: "Выполните `exelyn portal`, чтобы войти, затем {cmd}."
     org_line: "Организация: {org}"
     org_line_role: "Организация: {org} · {role}"
@@ -2494,7 +2494,7 @@ cli:
     empty_base_url: "⚠️  Резолвер провайдера вернул пустой базовый URL. Проверьте конфигурацию провайдера или выполните: exelyn setup"
     switching_to_fallback: "⚠️  {reason} — переключаемся на резервный вариант: {provider} / {model}"
     first_run_no_provider: "◆ Провайдер инференса ещё не настроен — давайте это исправим."
-    first_run_pick_provider: "Вы выберете провайдера (Hermes Portal OAuth — самый быстрый способ; API-ключ не нужен) и модель."
+    first_run_pick_provider: "Вы выберете провайдера (EXELYN Portal OAuth — самый быстрый способ; API-ключ не нужен) и модель."
     first_run_prompt: "Настроить провайдера сейчас? [Y/n]:"
     first_run_skipped: "Пропущено. Выполните 'exelyn model' или 'exelyn setup' в любое время."
     first_run_cancelled: "Настройка отменена. Выполните 'exelyn model' в любое время."

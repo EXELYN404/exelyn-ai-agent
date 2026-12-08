@@ -1,6 +1,6 @@
 """Portal credential storage and active-portal switching.
 
-EXELYN Portal and Hermes Portal credentials live in the auth store under
+EXELYN Portal credentials live in the auth store under
 ``providers.exelyn`` for backward compatibility and are mirrored under
 ``portal_states.<portal>``.  OpenCode is an ordinary API-key provider: its
 secret lives in ``~/.exelyn/.env`` and its routing in ``config.yaml``.
@@ -131,14 +131,6 @@ def portal_is_logged_in(portal_id: str) -> bool:
     if spec.provider_id == "exelyn":
         if state.get("access_token") or state.get("refresh_token"):
             return True
-        if spec.id == "hermes":
-            try:
-                from exelyn_cli.auth import get_exelyn_auth_status_local
-
-                if get_exelyn_auth_status_local().get("logged_in"):
-                    return True
-            except Exception:
-                pass
         return any(_env_has(name) for name in spec.all_env_vars)
     try:
         from exelyn_cli.auth import get_api_key_provider_status

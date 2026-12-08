@@ -225,7 +225,7 @@ const en: FirstTimeCopy = {
   },
   landing: {
     title: 'Welcome to Exelyn Agent',
-    titlePortal: 'Welcome to Hermes Portal',
+    titlePortal: 'Welcome to EXELYN Portal',
     signUp: 'Sign up to start',
     placeholderIdeas: 'Give Exelyn a task',
     placeholderRetired: 'Give your agent a task',
@@ -388,7 +388,7 @@ const fr: FirstTimeCopy = {
   },
   landing: {
     title: 'Bienvenue dans Exelyn Agent',
-    titlePortal: 'Bienvenue dans Hermes Portal',
+    titlePortal: 'Bienvenue dans EXELYN Portal',
     signUp: 'S’inscrire pour commencer',
     placeholderIdeas: 'Confiez une tâche à Exelyn',
     placeholderRetired: 'Confiez une tâche à votre agent',
@@ -551,7 +551,7 @@ const de: FirstTimeCopy = {
   },
   landing: {
     title: 'Willkommen bei Exelyn Agent',
-    titlePortal: 'Willkommen bei Hermes Portal',
+    titlePortal: 'Willkommen bei EXELYN Portal',
     signUp: 'Registrieren und loslegen',
     placeholderIdeas: 'Gib Exelyn eine Aufgabe',
     placeholderRetired: 'Gib deinem Agenten eine Aufgabe',
@@ -715,7 +715,7 @@ const es: FirstTimeCopy = {
   },
   landing: {
     title: 'Te damos la bienvenida a Exelyn Agent',
-    titlePortal: 'Te damos la bienvenida a Hermes Portal',
+    titlePortal: 'Te damos la bienvenida a EXELYN Portal',
     signUp: 'Regístrate para empezar',
     placeholderIdeas: 'Dale una tarea a Exelyn',
     placeholderRetired: 'Dale una tarea a tu agente',
@@ -878,7 +878,7 @@ const ja: FirstTimeCopy = {
   },
   landing: {
     title: 'Exelyn Agent へようこそ',
-    titlePortal: 'Hermes Portal へようこそ',
+    titlePortal: 'EXELYN Portal へようこそ',
     signUp: '登録して始める',
     placeholderIdeas: 'Exelyn にタスクを任せる',
     placeholderRetired: 'エージェントにタスクを任せる',
@@ -1041,7 +1041,7 @@ const zh: FirstTimeCopy = {
   },
   landing: {
     title: '欢迎使用 Exelyn Agent',
-    titlePortal: '欢迎使用 Hermes Portal',
+    titlePortal: '欢迎使用 EXELYN Portal',
     signUp: '注册并开始',
     placeholderIdeas: '给 Exelyn 布置任务',
     placeholderRetired: '给你的智能体布置任务',
@@ -1204,7 +1204,7 @@ const zhHant: FirstTimeCopy = {
   },
   landing: {
     title: '歡迎使用 Exelyn Agent',
-    titlePortal: '歡迎使用 Hermes Portal',
+    titlePortal: '歡迎使用 EXELYN Portal',
     signUp: '註冊並開始',
     placeholderIdeas: '交辦任務給 Exelyn',
     placeholderRetired: '交辦任務給你的代理',
@@ -1367,7 +1367,7 @@ const ru: FirstTimeCopy = {
   },
   landing: {
     title: 'Добро пожаловать в Exelyn Agent',
-    titlePortal: 'Добро пожаловать в Hermes Portal',
+    titlePortal: 'Добро пожаловать в EXELYN Portal',
     signUp: 'Зарегистрироваться',
     placeholderIdeas: 'Дайте Exelyn задачу',
     placeholderRetired: 'Дайте агенту задачу',
@@ -1530,7 +1530,7 @@ const ar: FirstTimeCopy = {
   },
   landing: {
     title: 'مرحبًا بك في Exelyn Agent',
-    titlePortal: 'مرحبًا بك في Hermes Portal',
+    titlePortal: 'مرحبًا بك في EXELYN Portal',
     signUp: 'سجّل للبدء',
     placeholderIdeas: 'أعطِ Exelyn مهمة',
     placeholderRetired: 'أعطِ وكيلك مهمة',

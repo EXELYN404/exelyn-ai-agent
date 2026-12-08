@@ -74,12 +74,12 @@ describe('KeepGoingOnCreditsRow', () => {
 
     act(() => {
       gatewayMock.emit('billing.step_up.verification', {
-        payload: { user_code: 'ABCD-1234', verification_url: 'https://portal.nousresearch.com/device' }
+        payload: { user_code: 'ABCD-1234', verification_url: 'https://exelyn-ai-cloud.vercel.app/device' }
       })
     })
 
     // The browser opens on its own (no second "Verify" click).
-    expect(window.exelynDesktop?.openExternal).toHaveBeenCalledWith('https://portal.nousresearch.com/device')
+    expect(window.exelynDesktop?.openExternal).toHaveBeenCalledWith('https://exelyn-ai-cloud.vercel.app/device')
     expect(screen.getByText('ABCD-1234')).toBeTruthy()
 
     await act(async () => resolveStepUp({ data: { granted: true, ok: true }, ok: true }))

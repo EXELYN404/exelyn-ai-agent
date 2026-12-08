@@ -14,7 +14,7 @@ sidebar_position: 1
 
 | 提供商 | 配置方式 |
 |----------|-------|
-| **Hermes Portal** | `exelyn model`（OAuth，订阅制） |
+| **EXELYN Portal** | `exelyn model`（OAuth，订阅制） |
 | **OpenAI Codex** | `exelyn model` → **ChatGPT or Codex Subscription**（ChatGPT OAuth，使用 Codex 模型） |
 | **Anthropic** | `exelyn model`（Claude Max + 额外用量积分，通过 OAuth；也支持 Anthropic API key 或手动 setup-token——见下方说明） |
 | **OpenRouter** | `~/.exelyn/.env` 中的 `OPENROUTER_API_KEY` |
@@ -49,19 +49,19 @@ sidebar_position: 1
 :::
 
 
-### Hermes Portal
+### EXELYN Portal
 
-[Hermes Portal](https://exelyn404.github.io/exelyn-ai-agent) 是 EXELYN404 的统一订阅网关，也是**运行 Exelyn Agent 的推荐方式**。一次 OAuth 登录即可访问 300+ 前沿智能体模型（Claude、GPT、Gemini、DeepSeek、Qwen、Kimi、GLM、MiniMax、Grok 等）以及 [Tool Gateway](../user-guide/features/tool-gateway.md)（网页搜索、图像生成、TTS、浏览器自动化）——费用从你的 Exelyn 订阅中扣除，无需单独管理各提供商账户。
+[EXELYN Portal](https://exelyn404.github.io/exelyn-ai-agent) 是 EXELYN404 的统一订阅网关，也是**运行 Exelyn Agent 的推荐方式**。一次 OAuth 登录即可访问 300+ 前沿智能体模型（Claude、GPT、Gemini、DeepSeek、Qwen、Kimi、GLM、MiniMax、Grok 等）以及 [Tool Gateway](../user-guide/features/tool-gateway.md)（网页搜索、图像生成、TTS、浏览器自动化）——费用从你的 Exelyn 订阅中扣除，无需单独管理各提供商账户。
 
 ```bash
 exelyn setup --portal     # 全新安装——一条命令完成 OAuth + 提供商 + 网关配置
-exelyn model              # 已有安装——从列表中选择"Hermes Portal"
+exelyn model              # 已有安装——从列表中选择"EXELYN Portal"
 exelyn portal info        # 随时查看登录状态和路由信息
 ```
 
-还没有订阅？前往 [exelyn404.github.io/exelyn-ai-agent/manage-subscription](https://portal.nousresearch.com/manage-subscription) 购买。
+还没有订阅？前往 [exelyn404.github.io/exelyn-ai-agent/manage-subscription](https://exelyn-ai-cloud.vercel.app/manage-subscription) 购买。
 
-**完整详情：** 参见专属的 [Hermes Portal 集成页面](./exelyn-portal.md)（订阅内容、模型目录、故障排查）以及分步指南[使用 Hermes Portal 运行 Exelyn Agent](../guides/run-exelyn-with-exelyn-portal.md)。
+**完整详情：** 参见专属的 [EXELYN Portal 集成页面](./exelyn-portal.md)（订阅内容、模型目录、故障排查）以及分步指南[使用 EXELYN Portal 运行 Exelyn Agent](../guides/run-exelyn-with-exelyn-portal.md)。
 
 
 :::info Codex 说明
@@ -86,11 +86,11 @@ Groups = x25519:secp256r1:secp384r1:x448
 :::
 
 :::warning
-即使使用 Hermes Portal、Codex 或自定义端点，某些功能（视觉、压缩、MoA）仍会使用单独的"辅助"模型。默认情况下（`auxiliary.*.provider: "auto"`），Exelyn 将这些任务路由到你的**主聊天模型**——即你在 `exelyn model` 中选择的同一模型。你可以单独覆盖每个任务，将其路由到更便宜/更快的模型（例如 OpenRouter 上的 Gemini Flash）——参见[辅助模型](../user-guide/configuration.md#auxiliary-models)。
+即使使用 EXELYN Portal、Codex 或自定义端点，某些功能（视觉、压缩、MoA）仍会使用单独的"辅助"模型。默认情况下（`auxiliary.*.provider: "auto"`），Exelyn 将这些任务路由到你的**主聊天模型**——即你在 `exelyn model` 中选择的同一模型。你可以单独覆盖每个任务，将其路由到更便宜/更快的模型（例如 OpenRouter 上的 Gemini Flash）——参见[辅助模型](../user-guide/configuration.md#auxiliary-models)。
 :::
 
 :::tip Exelyn Tool Gateway
-付费 Hermes Portal 订阅者还可访问 **[Tool Gateway](../user-guide/features/tool-gateway.md)**——网页搜索、图像生成、TTS 和浏览器自动化，均通过你的订阅路由。无需额外 API key。全新安装时，`exelyn setup --portal` 一条命令即可完成登录、设置 Exelyn 为提供商并开启网关。现有用户可通过 `exelyn model` 或 `exelyn tools` 按工具启用。随时使用 `exelyn portal info` 查看路由状态。
+付费 EXELYN Portal 订阅者还可访问 **[Tool Gateway](../user-guide/features/tool-gateway.md)**——网页搜索、图像生成、TTS 和浏览器自动化，均通过你的订阅路由。无需额外 API key。全新安装时，`exelyn setup --portal` 一条命令即可完成登录、设置 Exelyn 为提供商并开启网关。现有用户可通过 `exelyn model` 或 `exelyn tools` 按工具启用。随时使用 `exelyn portal info` 查看路由状态。
 :::
 
 ### 模型管理的两个命令
@@ -1046,7 +1046,7 @@ Exelyn 使用多源解析链来检测模型和提供商的正确上下文窗口�
 4. **端点 `/models`** — 查询服务器 API（本地/自定义端点）
 5. **Anthropic `/v1/models`** — 查询 Anthropic API 获取 `max_input_tokens`（仅 API key 用户）
 6. **OpenRouter API** — 来自 OpenRouter 的实时模型元数据
-7. **Hermes Portal** — 将 Exelyn 模型 ID 后缀匹配到 OpenRouter 元数据
+7. **EXELYN Portal** — 将 Exelyn 模型 ID 后缀匹配到 OpenRouter 元数据
 8. **[models.dev](https://models.dev)** — 社区维护的注册表，包含 100+ 提供商 3800+ 模型的提供商特定上下文长度
 9. **回退默认值** — 广泛的模型系列模式（默认 128K）
 
@@ -1248,7 +1248,7 @@ model:
 
 | 使用场景 | 推荐方案 |
 |----------|-------------|
-| **只想让它工作** | OpenRouter（默认）或 Hermes Portal |
+| **只想让它工作** | OpenRouter（默认）或 EXELYN Portal |
 | **本地模型，简单配置** | Ollama |
 | **生产 GPU 服务** | vLLM 或 SGLang |
 | **Mac / 无 GPU** | Ollama 或 llama.cpp |

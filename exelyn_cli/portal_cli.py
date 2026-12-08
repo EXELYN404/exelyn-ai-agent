@@ -1,4 +1,4 @@
-"""``exelyn portal`` and ``exelyn connect`` — connect Hermes, EXELYN, Kilo Code, and OpenCode."""
+"""``exelyn portal`` and ``exelyn connect`` — connect EXELYN Portal, Kilo Code, and OpenCode."""
 from __future__ import annotations
 
 import sys
@@ -221,10 +221,10 @@ def add_parser(subparsers) -> None:
     """Register `exelyn portal` on the given argparse subparsers object."""
     portal_parser = subparsers.add_parser(
         "portal",
-        help="Connect and switch Hermes Portal, EXELYN Portal, Kilo Code, or OpenCode",
+        help="Connect and switch EXELYN Portal, Kilo Code, or OpenCode",
         description=(
-            "Hermes Portal is the recommended default and keeps the existing device-code "
-            "login. EXELYN Portal is optional; Kilo Code and OpenCode are API-key gateways. "
+            "EXELYN Portal is the recommended default and supports browser device "
+            "approval or a sk-exelyn- API key. Kilo Code and OpenCode are API-key gateways. "
             "Run `exelyn portal` to connect interactively, or use "
             "`exelyn portal list`, `use`, `login`, `info`, `open`, and `tools`."
         ),
@@ -233,11 +233,11 @@ def add_parser(subparsers) -> None:
 
     portal_sub.add_parser("menu", help="Connect a portal interactively (default)")
     login = portal_sub.add_parser("login", help="Connect a portal and pick a model")
-    login.add_argument("portal_id", nargs="?", help="Portal id (exelyn, hermes, kilocode, opencode)")
-    login.add_argument("--portal", dest="portal_opt", help="Portal id (exelyn, hermes, kilocode, opencode)")
+    login.add_argument("portal_id", nargs="?", help="Portal id (exelyn, kilocode, opencode)")
+    login.add_argument("--portal", dest="portal_opt", help="Portal id (exelyn, kilocode, opencode)")
     portal_sub.add_parser("list", help="List portals and connection status")
     use = portal_sub.add_parser("use", help="Select the active portal without deleting other keys")
-    use.add_argument("portal_id", help="Portal id (exelyn, hermes, kilocode, opencode)")
+    use.add_argument("portal_id", help="Portal id (exelyn, kilocode, opencode)")
     portal_sub.add_parser("info", help="Show active portal, provider, and model")
     portal_sub.add_parser("status", help=None)
     portal_sub.add_parser("open", help="Open the active portal dashboard")

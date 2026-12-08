@@ -37,7 +37,7 @@ High-level categories:
 For the authoritative code-derived registry, see [Built-in Tools Reference](../../reference/tools-reference.md) and [Toolsets Reference](../../reference/toolsets-reference.md).
 
 :::tip Exelyn Tool Gateway
-Paid [Hermes Portal](https://exelyn404.github.io/exelyn-ai-agent) subscribers can use web search, image generation, TTS, and browser automation through the **[Tool Gateway](tool-gateway.md)** — no separate API keys needed. Run `exelyn model` to enable it, or configure individual tools with `exelyn tools`.
+Paid [EXELYN Portal](https://exelyn404.github.io/exelyn-ai-agent) subscribers can use web search, image generation, TTS, and browser automation through the **[Tool Gateway](tool-gateway.md)** — no separate API keys needed. Run `exelyn model` to enable it, or configure individual tools with `exelyn tools`.
 :::
 
 ## Using Toolsets

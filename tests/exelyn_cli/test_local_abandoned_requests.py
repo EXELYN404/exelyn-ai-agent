@@ -65,7 +65,7 @@ def test_no_state_file_means_no_managed_endpoint(tmp_path, monkeypatch):
 
 def test_remote_providers_unaffected(managed_state):
     assert aux._provider_requires_stream("exelyn",
-                                         "https://inference-api.nousresearch.com/v1/") is False
+                                         "https://exelyn-ai-cloud.vercel.app/api/v1/") is False
 
 
 # ── 2. explicit caps reach the managed endpoint ──────────────
