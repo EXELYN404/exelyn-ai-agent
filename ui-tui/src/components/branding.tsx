@@ -4,7 +4,7 @@ import type { SessionInfo } from '@exelyn/shared/gateway-types'
 import { useEffect, useState } from 'react'
 import unicodeSpinners from 'unicode-animations'
 
-import { artWidth, heroArt, HERO_WIDTH, logo, LOGO_WIDTH } from '../banner.js'
+import { artWidth, HERO_WIDTH, heroArt, logo, LOGO_WIDTH } from '../banner.js'
 import { useT } from '../i18n/useT.js'
 import { flat } from '../lib/text.js'
 import type { Theme } from '../theme.js'
@@ -130,12 +130,21 @@ export function Banner({ maxWidth, t }: { maxWidth?: number; t: Theme }) {
           paddingY={0}
           rowGap={0}
           widgets={[
-            { children: <ArtLines lines={logoLines} />, id: 'banner-art' },
             {
-              children: (
-                <Text color={t.color.muted} wrap="truncate-end">
-                  {t.brand.icon} {T.tagFull}
-                </Text>
+              render: width => (
+                <Box justifyContent="center" width={width}>
+                  <ArtLines lines={logoLines} />
+                </Box>
+              ),
+              id: 'banner-art'
+            },
+            {
+              render: width => (
+                <Box justifyContent="center" width={width}>
+                  <Text color={t.color.muted} wrap="truncate-end">
+                    {t.brand.icon} {T.tagFull}
+                  </Text>
+                </Box>
               ),
               id: 'banner-tagline'
             }

@@ -91433,71 +91433,15 @@ var init_agentsOverlay = __esm({
   }
 });
 
-// src/components/multiAgentPanel.tsx
-function MultiAgentPanel({ cols }) {
-  const { theme: t2 } = useStore($uiState);
-  const roster = useAgentRoster();
-  const { stdout } = useStdout();
-  const active = roster.filter((agent) => agent.status === "running" || agent.status === "queued").length;
-  const rows = Math.max(0, (stdout?.rows ?? 30) - 14);
-  return /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)(
-    Box_default,
-    {
-      borderColor: t2.color.border,
-      borderStyle: "round",
-      flexDirection: "column",
-      flexShrink: 0,
-      marginRight: 1,
-      paddingX: 1,
-      width: cols,
-      children: [
-        /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(Text, { bold: true, color: t2.color.accent, children: "MULTI AGENT" }),
-        /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(Text, { color: t2.color.muted, children: active ? `${active} active` : "no active swarm" }),
-        /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(Box_default, { flexDirection: "column", marginTop: 1, children: CATS.map((cat) => /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)(Box_default, { flexDirection: "column", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)(Text, { wrap: "truncate-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(Text, { color: t2.color[cat.color], children: "\u25CF " }),
-            /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(Text, { color: active ? t2.color.text : t2.color.muted, children: cat.role })
-          ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(Text, { color: t2.color.muted, wrap: "truncate-end", children: `  ${cat.breed}` })
-        ] }, cat.role)) }),
-        active ? /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)(Box_default, { flexDirection: "column", marginTop: 1, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(Text, { bold: true, color: t2.color.accent, children: "LIVE" }),
-          roster.filter((agent) => agent.status === "running" || agent.status === "queued").slice(0, Math.max(0, rows)).map((agent) => /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(Text, { color: t2.color.muted, wrap: "truncate-end", children: `\u21B3 ${compactPreview(agent.goal, cols - 4)}` }, agent.id))
-        ] }) : /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(Box_default, { marginTop: 1, children: /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(Text, { color: t2.color.muted, wrap: "truncate-end", children: "/swarm to launch" }) })
-      ]
-    }
-  );
-}
-var import_jsx_runtime36, CATS;
-var init_multiAgentPanel = __esm({
-  "src/components/multiAgentPanel.tsx"() {
-    "use strict";
-    init_entry_exports();
-    init_react();
-    init_agentRoster();
-    init_uiStore();
-    init_text();
-    import_jsx_runtime36 = __toESM(require_jsx_runtime(), 1);
-    CATS = [
-      { role: "Lead", breed: "Tuxedo", color: "primary" },
-      { role: "Architect", breed: "Siamese", color: "accent" },
-      { role: "Frontend", breed: "Calico", color: "prompt" },
-      { role: "Backend", breed: "Russian Blue", color: "ok" },
-      { role: "Researcher", breed: "Ginger Tabby", color: "warn" },
-      { role: "QA", breed: "Void", color: "statusBad" }
-    ];
-  }
-});
-
 // src/hooks/useSessionDelete.ts
 function useSessionDelete(gw2, onDeleted, onError, keepView) {
-  const [deleting, setDeleting] = (0, import_react85.useState)(false);
-  const deletingRef = (0, import_react85.useRef)(false);
+  const [deleting, setDeleting] = (0, import_react84.useState)(false);
+  const deletingRef = (0, import_react84.useRef)(false);
   const settle = () => {
     deletingRef.current = false;
     setDeleting(false);
   };
-  const performDelete = (0, import_react85.useCallback)(
+  const performDelete = (0, import_react84.useCallback)(
     (target) => {
       if (!target || deletingRef.current) {
         return;
@@ -91527,14 +91471,14 @@ function useSessionDelete(gw2, onDeleted, onError, keepView) {
     },
     [gw2, keepView, onDeleted, onError]
   );
-  const pending2 = (0, import_react85.useCallback)(() => deleting || deletingRef.current, [deleting]);
+  const pending2 = (0, import_react84.useCallback)(() => deleting || deletingRef.current, [deleting]);
   return { deletePending: pending2, deleting, performDelete };
 }
-var import_react85;
+var import_react84;
 var init_useSessionDelete = __esm({
   "src/hooks/useSessionDelete.ts"() {
     "use strict";
-    import_react85 = __toESM(require_react(), 1);
+    import_react84 = __toESM(require_react(), 1);
     init_canonicalSessionControls();
     init_runtime();
     init_rpc();
@@ -91859,7 +91803,7 @@ function useOverlayKeys({ disabled = false, onBack, onClose }) {
   });
 }
 function OverlayHint({ children, t: t2 }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(Text, { color: t2.color.muted, wrap: "truncate-end", children });
+  return /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(Text, { color: t2.color.muted, wrap: "truncate-end", children });
 }
 function windowItems(items, selected, visible) {
   const offset = windowOffset(items.length, selected, visible);
@@ -91868,12 +91812,12 @@ function windowItems(items, selected, visible) {
     offset
   };
 }
-var import_jsx_runtime37, windowOffset;
+var import_jsx_runtime36, windowOffset;
 var init_overlayControls = __esm({
   "src/components/overlayControls.tsx"() {
     "use strict";
     init_entry_exports();
-    import_jsx_runtime37 = __toESM(require_jsx_runtime(), 1);
+    import_jsx_runtime36 = __toESM(require_jsx_runtime(), 1);
     windowOffset = (count2, selected, visible) => Math.max(0, Math.min(selected - Math.floor(visible / 2), count2 - visible));
   }
 });
@@ -91924,20 +91868,20 @@ function ModelPicker({
   sessionId,
   t: t2
 }) {
-  const [providers, setProviders] = (0, import_react86.useState)([]);
-  const [currentModel, setCurrentModel] = (0, import_react86.useState)("");
-  const [err, setErr] = (0, import_react86.useState)("");
-  const [loading, setLoading] = (0, import_react86.useState)(true);
-  const [persistGlobal, setPersistGlobal] = (0, import_react86.useState)(false);
-  const [providerIdx, setProviderIdx] = (0, import_react86.useState)(0);
-  const [modelIdx, setModelIdx] = (0, import_react86.useState)(0);
-  const [reasoningIdx, setReasoningIdx] = (0, import_react86.useState)(0);
-  const [pendingModel, setPendingModel] = (0, import_react86.useState)("");
-  const [stage, setStage] = (0, import_react86.useState)("provider");
-  const [keyInput, setKeyInput] = (0, import_react86.useState)("");
-  const [keySaving, setKeySaving] = (0, import_react86.useState)(false);
-  const [keyError, setKeyError] = (0, import_react86.useState)("");
-  const [filter, setFilter] = (0, import_react86.useState)("");
+  const [providers, setProviders] = (0, import_react85.useState)([]);
+  const [currentModel, setCurrentModel] = (0, import_react85.useState)("");
+  const [err, setErr] = (0, import_react85.useState)("");
+  const [loading, setLoading] = (0, import_react85.useState)(true);
+  const [persistGlobal, setPersistGlobal] = (0, import_react85.useState)(false);
+  const [providerIdx, setProviderIdx] = (0, import_react85.useState)(0);
+  const [modelIdx, setModelIdx] = (0, import_react85.useState)(0);
+  const [reasoningIdx, setReasoningIdx] = (0, import_react85.useState)(0);
+  const [pendingModel, setPendingModel] = (0, import_react85.useState)("");
+  const [stage, setStage] = (0, import_react85.useState)("provider");
+  const [keyInput, setKeyInput] = (0, import_react85.useState)("");
+  const [keySaving, setKeySaving] = (0, import_react85.useState)(false);
+  const [keyError, setKeyError] = (0, import_react85.useState)("");
+  const [filter, setFilter] = (0, import_react85.useState)("");
   const T = useT();
   const M = T.pickers.model;
   const C = T.pickers.common;
@@ -91946,7 +91890,7 @@ function ModelPicker({
   const preferredWidth = Math.max(MIN_WIDTH, Math.min(MAX_WIDTH, (stdout?.columns ?? 80) - 6));
   const width = clampOverlayWidth(preferredWidth, maxWidth);
   const persistLine = M.persist.label(allowPersistGlobal && persistGlobal ? M.persist.scopeGlobal : M.persist.scopeSession) + (allowPersistGlobal ? M.persist.toggleHint : M.persist.onlySuffix);
-  (0, import_react86.useEffect)(() => {
+  (0, import_react85.useEffect)(() => {
     gw2.request("model.options", {
       ...sessionId ? { session_id: sessionId } : {},
       ...initialRefresh ? { refresh: true } : {},
@@ -91980,12 +91924,12 @@ function ModelPicker({
       setLoading(false);
     });
   }, [gw2, initialRefresh, sessionId]);
-  const names = (0, import_react86.useMemo)(() => providerDisplayNames(providers), [providers]);
-  const providerRows = (0, import_react86.useMemo)(
+  const names = (0, import_react85.useMemo)(() => providerDisplayNames(providers), [providers]);
+  const providerRows = (0, import_react85.useMemo)(
     () => providers.map((p, i) => ({ provider: p, name: names[i] ?? p.name ?? p.slug })),
     [providers, names]
   );
-  const filteredProviderRows = (0, import_react86.useMemo)(() => {
+  const filteredProviderRows = (0, import_react85.useMemo)(() => {
     if (stage !== "provider" || !filter.trim()) {
       return providerRows;
     }
@@ -91996,20 +91940,20 @@ function ModelPicker({
     ).map((r) => r.item);
   }, [providerRows, filter, stage]);
   const provider = filteredProviderRows[providerIdx]?.provider;
-  const allModels = (0, import_react86.useMemo)(() => provider?.models ?? [], [provider]);
-  const filteredModels = (0, import_react86.useMemo)(() => {
+  const allModels = (0, import_react85.useMemo)(() => provider?.models ?? [], [provider]);
+  const filteredModels = (0, import_react85.useMemo)(() => {
     if (stage !== "model" || !filter.trim()) {
       return allModels;
     }
     return fuzzyRank(allModels, filter, modelSearchText).map((r) => r.item);
   }, [allModels, filter, stage]);
   const models = filteredModels;
-  (0, import_react86.useEffect)(() => {
+  (0, import_react85.useEffect)(() => {
     if (providerIdx >= filteredProviderRows.length && filteredProviderRows.length > 0) {
       setProviderIdx(0);
     }
   }, [filteredProviderRows.length, providerIdx]);
-  (0, import_react86.useEffect)(() => {
+  (0, import_react85.useEffect)(() => {
     if (modelIdx >= models.length && models.length > 0) {
       setModelIdx(0);
     }
@@ -92254,48 +92198,48 @@ function ModelPicker({
     }
   });
   if (loading) {
-    return /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(Text, { color: t2.color.muted, children: M.loading });
+    return /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(Text, { color: t2.color.muted, children: M.loading });
   }
   if (err) {
-    return /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)(Box_default, { flexDirection: "column", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(Text, { color: t2.color.label, children: C.error(err) }),
-      /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(OverlayHint, { t: t2, children: M.escQCancelHint })
+    return /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)(Box_default, { flexDirection: "column", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(Text, { color: t2.color.label, children: C.error(err) }),
+      /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(OverlayHint, { t: t2, children: M.escQCancelHint })
     ] });
   }
   if (!providers.length) {
-    return /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)(Box_default, { flexDirection: "column", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(Text, { color: t2.color.muted, children: M.noProviders }),
-      /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(OverlayHint, { t: t2, children: M.escQCancelHint })
+    return /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)(Box_default, { flexDirection: "column", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(Text, { color: t2.color.muted, children: M.noProviders }),
+      /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(OverlayHint, { t: t2, children: M.escQCancelHint })
     ] });
   }
   if (stage === "key" && provider) {
     const masked = keyInput ? "\u2022".repeat(Math.min(keyInput.length, 40)) : "";
-    return /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)(Box_default, { flexDirection: "column", width, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(Text, { bold: true, color: t2.color.accent, wrap: "truncate-end", children: M.key.title(provider.name) }),
-      /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(Text, { color: t2.color.muted, wrap: "truncate-end", children: M.key.pasteBelow }),
-      /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(Text, { color: t2.color.muted, wrap: "truncate-end", children: " " }),
-      /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)(Text, { color: t2.color.muted, wrap: "truncate-end", children: [
+    return /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)(Box_default, { flexDirection: "column", width, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(Text, { bold: true, color: t2.color.accent, wrap: "truncate-end", children: M.key.title(provider.name) }),
+      /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(Text, { color: t2.color.muted, wrap: "truncate-end", children: M.key.pasteBelow }),
+      /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(Text, { color: t2.color.muted, wrap: "truncate-end", children: " " }),
+      /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)(Text, { color: t2.color.muted, wrap: "truncate-end", children: [
         provider.key_env,
         ":"
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)(Text, { color: t2.color.accent, wrap: "truncate-end", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)(Text, { color: t2.color.accent, wrap: "truncate-end", children: [
         "  ",
         masked || M.key.empty,
         keySaving ? "" : "\u258E"
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(Text, { color: t2.color.muted, wrap: "truncate-end", children: " " }),
-      keyError ? /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(Text, { color: t2.color.label, wrap: "truncate-end", children: C.error(keyError) }) : keySaving ? /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(Text, { color: t2.color.muted, wrap: "truncate-end", children: M.key.saving }) : /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(Text, { color: t2.color.muted, wrap: "truncate-end", children: " " }),
-      /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(OverlayHint, { t: t2, children: M.key.hint })
+      /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(Text, { color: t2.color.muted, wrap: "truncate-end", children: " " }),
+      keyError ? /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(Text, { color: t2.color.label, wrap: "truncate-end", children: C.error(keyError) }) : keySaving ? /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(Text, { color: t2.color.muted, wrap: "truncate-end", children: M.key.saving }) : /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(Text, { color: t2.color.muted, wrap: "truncate-end", children: " " }),
+      /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(OverlayHint, { t: t2, children: M.key.hint })
     ] });
   }
   if (stage === "disconnect" && provider) {
-    return /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)(Box_default, { flexDirection: "column", width, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(Text, { bold: true, color: t2.color.accent, wrap: "truncate-end", children: M.disconnect.title(provider.name) }),
-      /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(Text, { color: t2.color.muted, wrap: "truncate-end", children: " " }),
-      /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(Text, { color: t2.color.muted, wrap: "truncate-end", children: M.disconnect.removesCredentials(provider.name) }),
-      /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(Text, { color: t2.color.muted, wrap: "truncate-end", children: M.disconnect.reauthLater }),
-      /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(Text, { color: t2.color.muted, wrap: "truncate-end", children: " " }),
-      keySaving ? /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(Text, { color: t2.color.muted, wrap: "truncate-end", children: M.disconnect.disconnecting }) : /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(OverlayHint, { t: t2, children: M.disconnect.hint })
+    return /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)(Box_default, { flexDirection: "column", width, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(Text, { bold: true, color: t2.color.accent, wrap: "truncate-end", children: M.disconnect.title(provider.name) }),
+      /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(Text, { color: t2.color.muted, wrap: "truncate-end", children: " " }),
+      /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(Text, { color: t2.color.muted, wrap: "truncate-end", children: M.disconnect.removesCredentials(provider.name) }),
+      /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(Text, { color: t2.color.muted, wrap: "truncate-end", children: M.disconnect.reauthLater }),
+      /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(Text, { color: t2.color.muted, wrap: "truncate-end", children: " " }),
+      keySaving ? /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(Text, { color: t2.color.muted, wrap: "truncate-end", children: M.disconnect.disconnecting }) : /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(OverlayHint, { t: t2, children: M.disconnect.hint })
     ] });
   }
   if (stage === "provider") {
@@ -92307,19 +92251,19 @@ function ModelPicker({
     });
     const { items: items2, offset: offset2 } = windowItems(rows, providerIdx, VISIBLE);
     const noMatches = !!filter.trim() && rows.length === 0;
-    return /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)(Box_default, { flexDirection: "column", width, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(Text, { bold: true, color: t2.color.accent, wrap: "truncate-end", children: M.provider.title }),
-      /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(Text, { color: t2.color.muted, wrap: "truncate-end", children: M.provider.subtitle }),
-      /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(Text, { color: t2.color.muted, wrap: "truncate-end", children: M.provider.current(currentModel || M.provider.unknown) }),
-      /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(Text, { color: filter ? t2.color.accent : t2.color.muted, wrap: "truncate-end", children: filter ? `${C.filter(filter)}\u258E` : M.provider.filterHint }),
-      /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(Text, { color: t2.color.label, wrap: "truncate-end", children: provider?.warning ? M.provider.warning(provider.warning) : " " }),
-      /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(Text, { color: t2.color.muted, wrap: "truncate-end", children: offset2 > 0 ? C.moreAbove(offset2) : " " }),
-      noMatches ? /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(Text, { color: t2.color.muted, wrap: "truncate-end", children: M.provider.noMatches }) : Array.from({ length: VISIBLE }, (_, i) => {
+    return /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)(Box_default, { flexDirection: "column", width, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(Text, { bold: true, color: t2.color.accent, wrap: "truncate-end", children: M.provider.title }),
+      /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(Text, { color: t2.color.muted, wrap: "truncate-end", children: M.provider.subtitle }),
+      /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(Text, { color: t2.color.muted, wrap: "truncate-end", children: M.provider.current(currentModel || M.provider.unknown) }),
+      /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(Text, { color: filter ? t2.color.accent : t2.color.muted, wrap: "truncate-end", children: filter ? `${C.filter(filter)}\u258E` : M.provider.filterHint }),
+      /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(Text, { color: t2.color.label, wrap: "truncate-end", children: provider?.warning ? M.provider.warning(provider.warning) : " " }),
+      /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(Text, { color: t2.color.muted, wrap: "truncate-end", children: offset2 > 0 ? C.moreAbove(offset2) : " " }),
+      noMatches ? /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(Text, { color: t2.color.muted, wrap: "truncate-end", children: M.provider.noMatches }) : Array.from({ length: VISIBLE }, (_, i) => {
         const row = items2[i];
         const idx = offset2 + i;
         const p = filteredProviderRows[idx]?.provider;
         const dimmed = p?.authenticated === false;
-        return row ? /* @__PURE__ */ (0, import_react87.createElement)(
+        return row ? /* @__PURE__ */ (0, import_react86.createElement)(
           Text,
           {
             color: dimmed ? t2.color.label : t2.color.muted,
@@ -92331,18 +92275,18 @@ function ModelPicker({
           idx + 1,
           ". ",
           row
-        ) : /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(Text, { color: t2.color.muted, wrap: "truncate-end", children: " " }, `pad-${i}`);
+        ) : /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(Text, { color: t2.color.muted, wrap: "truncate-end", children: " " }, `pad-${i}`);
       }),
-      /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(Text, { color: t2.color.muted, wrap: "truncate-end", children: offset2 + VISIBLE < rows.length ? C.moreBelow(rows.length - offset2 - VISIBLE) : " " }),
-      /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(Text, { color: t2.color.muted, wrap: "truncate-end", children: persistLine }),
-      /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(OverlayHint, { t: t2, children: M.provider.hint })
+      /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(Text, { color: t2.color.muted, wrap: "truncate-end", children: offset2 + VISIBLE < rows.length ? C.moreBelow(rows.length - offset2 - VISIBLE) : " " }),
+      /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(Text, { color: t2.color.muted, wrap: "truncate-end", children: persistLine }),
+      /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(OverlayHint, { t: t2, children: M.provider.hint })
     ] });
   }
   if (stage === "reasoning") {
-    return /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)(Box_default, { flexDirection: "column", width, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(Text, { bold: true, color: t2.color.accent, wrap: "truncate-end", children: M.effort.title }),
-      /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(Text, { color: t2.color.muted, wrap: "truncate-end", children: M.effort.subtitle(pendingModel) }),
-      reasoningRows.map((row, idx) => /* @__PURE__ */ (0, import_react87.createElement)(
+    return /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)(Box_default, { flexDirection: "column", width, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(Text, { bold: true, color: t2.color.accent, wrap: "truncate-end", children: M.effort.title }),
+      /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(Text, { color: t2.color.muted, wrap: "truncate-end", children: M.effort.subtitle(pendingModel) }),
+      reasoningRows.map((row, idx) => /* @__PURE__ */ (0, import_react86.createElement)(
         Text,
         {
           color: t2.color.muted,
@@ -92355,8 +92299,8 @@ function ModelPicker({
         ". ",
         row.label
       )),
-      /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(Text, { color: t2.color.muted, wrap: "truncate-end", children: persistLine }),
-      /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(OverlayHint, { t: t2, children: M.effort.hint })
+      /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(Text, { color: t2.color.muted, wrap: "truncate-end", children: persistLine }),
+      /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(OverlayHint, { t: t2, children: M.effort.hint })
     ] });
   }
   const filtering = !!filter.trim();
@@ -92370,17 +92314,17 @@ function ModelPicker({
   const { items, offset } = windowItems(models, modelIdx, visibleModels);
   const noModelMatches = filtering && models.length === 0;
   let sectionLines = 0;
-  return /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)(Box_default, { flexDirection: "column", width, children: [
-    /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(Text, { bold: true, color: t2.color.accent, wrap: "truncate-end", children: M.modelStage.title }),
-    /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(Text, { color: t2.color.muted, wrap: "truncate-end", children: M.modelStage.subtitle(filteredProviderRows[providerIdx]?.name || M.modelStage.unknownProvider) }),
-    /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(Text, { color: filter ? t2.color.accent : t2.color.muted, wrap: "truncate-end", children: filter ? `${C.filter(filter)}\u258E` : M.provider.filterHint }),
-    /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(Text, { color: t2.color.label, wrap: "truncate-end", children: provider?.warning ? M.provider.warning(provider.warning) : footnote || " " }),
-    /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(Text, { color: t2.color.muted, wrap: "truncate-end", children: offset > 0 ? C.moreAbove(offset) : " " }),
+  return /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)(Box_default, { flexDirection: "column", width, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(Text, { bold: true, color: t2.color.accent, wrap: "truncate-end", children: M.modelStage.title }),
+    /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(Text, { color: t2.color.muted, wrap: "truncate-end", children: M.modelStage.subtitle(filteredProviderRows[providerIdx]?.name || M.modelStage.unknownProvider) }),
+    /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(Text, { color: filter ? t2.color.accent : t2.color.muted, wrap: "truncate-end", children: filter ? `${C.filter(filter)}\u258E` : M.provider.filterHint }),
+    /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(Text, { color: t2.color.label, wrap: "truncate-end", children: provider?.warning ? M.provider.warning(provider.warning) : footnote || " " }),
+    /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(Text, { color: t2.color.muted, wrap: "truncate-end", children: offset > 0 ? C.moreAbove(offset) : " " }),
     Array.from({ length: visibleModels }, (_, i) => {
       const row = items[i];
       const idx = offset + i;
       if (!row) {
-        return (!allModels.length || noModelMatches) && i === 0 ? /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(Text, { color: t2.color.muted, wrap: "truncate-end", children: noModelMatches ? M.modelStage.noMatches : M.modelStage.noneListed }, "empty") : /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(Text, { color: t2.color.muted, wrap: "truncate-end", children: " " }, `pad-${i}`);
+        return (!allModels.length || noModelMatches) && i === 0 ? /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(Text, { color: t2.color.muted, wrap: "truncate-end", children: noModelMatches ? M.modelStage.noMatches : M.modelStage.noneListed }, "empty") : /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(Text, { color: t2.color.muted, wrap: "truncate-end", children: " " }, `pad-${i}`);
       }
       const prefix = modelIdx === idx ? "\u25B8 " : row === currentModel ? "* " : "  ";
       const section = sectioned ? sectionAt(provider, models, idx) : null;
@@ -92390,9 +92334,9 @@ function ModelPicker({
       if (section) {
         sectionLines += 1;
       }
-      return /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)(Box_default, { flexDirection: "column", children: [
-        section && /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(Text, { bold: true, color: t2.color.muted, wrap: "truncate-end", children: section === "recommended" ? M.plan.sectionRecommended : M.plan.sectionOther }),
-        /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)(Text, { color: t2.color.muted, dimColor: blocked, ...chipRowProps(t2, modelIdx === idx), wrap: "truncate-end", children: [
+      return /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)(Box_default, { flexDirection: "column", children: [
+        section && /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(Text, { bold: true, color: t2.color.muted, wrap: "truncate-end", children: section === "recommended" ? M.plan.sectionRecommended : M.plan.sectionOther }),
+        /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)(Text, { color: t2.color.muted, dimColor: blocked, ...chipRowProps(t2, modelIdx === idx), wrap: "truncate-end", children: [
           prefix,
           idx + 1,
           ". ",
@@ -92400,13 +92344,13 @@ function ModelPicker({
         ] })
       ] }, `${provider?.slug ?? "prov"}:${idx}:${row}`);
     }),
-    sectioned && Array.from({ length: 2 - sectionLines }, (_, i) => /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(Text, { color: t2.color.muted, wrap: "truncate-end", children: " " }, `section-pad-${i}`)),
-    /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(Text, { color: t2.color.muted, wrap: "truncate-end", children: offset + visibleModels < models.length ? C.moreBelow(models.length - offset - visibleModels) : " " }),
-    /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(Text, { color: t2.color.muted, wrap: "truncate-end", children: persistLine }),
-    /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(OverlayHint, { t: t2, children: models.length ? M.modelStage.hint : M.modelStage.emptyHint })
+    sectioned && Array.from({ length: 2 - sectionLines }, (_, i) => /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(Text, { color: t2.color.muted, wrap: "truncate-end", children: " " }, `section-pad-${i}`)),
+    /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(Text, { color: t2.color.muted, wrap: "truncate-end", children: offset + visibleModels < models.length ? C.moreBelow(models.length - offset - visibleModels) : " " }),
+    /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(Text, { color: t2.color.muted, wrap: "truncate-end", children: persistLine }),
+    /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(OverlayHint, { t: t2, children: models.length ? M.modelStage.hint : M.modelStage.emptyHint })
   ] });
 }
-var import_react86, import_jsx_runtime38, import_react87, VISIBLE, MIN_WIDTH, MAX_WIDTH;
+var import_react85, import_jsx_runtime37, import_react86, VISIBLE, MIN_WIDTH, MAX_WIDTH;
 var init_modelPicker = __esm({
   "src/components/modelPicker.tsx"() {
     "use strict";
@@ -92417,14 +92361,14 @@ var init_modelPicker = __esm({
     init_provider_names();
     init_reasoning_effort();
     init_slash_input();
-    import_react86 = __toESM(require_react(), 1);
+    import_react85 = __toESM(require_react(), 1);
     init_runtime();
     init_useT();
     init_rpc();
     init_overlayControls();
     init_overlayPrimitives();
-    import_jsx_runtime38 = __toESM(require_jsx_runtime(), 1);
-    import_react87 = __toESM(require_react(), 1);
+    import_jsx_runtime37 = __toESM(require_jsx_runtime(), 1);
+    import_react86 = __toESM(require_react(), 1);
     VISIBLE = 12;
     MIN_WIDTH = 40;
     MAX_WIDTH = 90;
@@ -92433,10 +92377,10 @@ var init_modelPicker = __esm({
 
 // src/components/activeSessionSwitcher.tsx
 function OrchestratorHintSegments({ segments, t: t2 }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(import_jsx_runtime39.Fragment, { children: segments.map((segment, index) => /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Text, { color: orchestratorHintSegmentColor(t2, segment.role), children: segment.text }, `${segment.role}-${index}`)) });
+  return /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(import_jsx_runtime38.Fragment, { children: segments.map((segment, index) => /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(Text, { color: orchestratorHintSegmentColor(t2, segment.role), children: segment.text }, `${segment.role}-${index}`)) });
 }
 function OrchestratorHintText({ segments, t: t2 }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Text, { color: orchestratorHintSegmentColor(t2, "text"), wrap: "truncate-end", children: /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(OrchestratorHintSegments, { segments, t: t2 }) });
+  return /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(Text, { color: orchestratorHintSegmentColor(t2, "text"), wrap: "truncate-end", children: /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(OrchestratorHintSegments, { segments, t: t2 }) });
 }
 function ActiveSessionSwitcher({
   currentSessionId,
@@ -92450,24 +92394,24 @@ function ActiveSessionSwitcher({
   onSelect,
   t: t2
 }) {
-  const [items, setItems] = (0, import_react88.useState)([]);
-  const [history, setHistory] = (0, import_react88.useState)([]);
-  const [err, setErr] = (0, import_react88.useState)("");
-  const [actionErr, setActionErr] = (0, import_react88.useState)("");
-  const [sel, setSel] = (0, import_react88.useState)(0);
-  const [loading, setLoading] = (0, import_react88.useState)(true);
-  const [draft, setDraft] = (0, import_react88.useState)("");
-  const [draftModel, setDraftModel] = (0, import_react88.useState)("");
-  const [pickingModel, setPickingModel] = (0, import_react88.useState)(false);
-  const [closingId, setClosingId] = (0, import_react88.useState)("");
-  const [confirmDelete, setConfirmDelete] = (0, import_react88.useState)(null);
+  const [items, setItems] = (0, import_react87.useState)([]);
+  const [history, setHistory] = (0, import_react87.useState)([]);
+  const [err, setErr] = (0, import_react87.useState)("");
+  const [actionErr, setActionErr] = (0, import_react87.useState)("");
+  const [sel, setSel] = (0, import_react87.useState)(0);
+  const [loading, setLoading] = (0, import_react87.useState)(true);
+  const [draft, setDraft] = (0, import_react87.useState)("");
+  const [draftModel, setDraftModel] = (0, import_react87.useState)("");
+  const [pickingModel, setPickingModel] = (0, import_react87.useState)(false);
+  const [closingId, setClosingId] = (0, import_react87.useState)("");
+  const [confirmDelete, setConfirmDelete] = (0, import_react87.useState)(null);
   const T = useT();
   const S = T.pickers.session;
   const C = T.pickers.common;
-  const initialSelectionAppliedRef = (0, import_react88.useRef)(false);
-  const rawHistoryRef = (0, import_react88.useRef)([]);
-  const itemsRef = (0, import_react88.useRef)([]);
-  const historyDisplayRef = (0, import_react88.useRef)([]);
+  const initialSelectionAppliedRef = (0, import_react87.useRef)(false);
+  const rawHistoryRef = (0, import_react87.useRef)([]);
+  const itemsRef = (0, import_react87.useRef)([]);
+  const historyDisplayRef = (0, import_react87.useRef)([]);
   const { stdout } = useStdout();
   const preferredWidth = Math.max(MIN_WIDTH2, Math.min(MAX_WIDTH2, (stdout?.columns ?? 80) - 6));
   const width = clampOverlayWidth(preferredWidth, maxWidth);
@@ -92476,8 +92420,8 @@ function ActiveSessionSwitcher({
   const histCount = history.length;
   const listLen = liveCount + histCount;
   const total = listLen + 1;
-  const rowKind = (0, import_react88.useCallback)((index) => sessionRowKindAt(index, liveCount), [liveCount]);
-  const load4 = (0, import_react88.useCallback)(
+  const rowKind = (0, import_react87.useCallback)((index) => sessionRowKindAt(index, liveCount), [liveCount]);
+  const load4 = (0, import_react87.useCallback)(
     // `quiet` skips the loading spinner (used by the live-status poll);
     // `includeHistory` re-queries the resumable DB list (skipped on the 1.5s
     // poll, which only needs fresh live-session status).
@@ -92558,16 +92502,16 @@ function ActiveSessionSwitcher({
     },
     [currentSessionId, gw2]
   );
-  (0, import_react88.useEffect)(() => {
+  (0, import_react87.useEffect)(() => {
     itemsRef.current = items;
     historyDisplayRef.current = history;
   }, [items, history]);
-  (0, import_react88.useEffect)(() => {
+  (0, import_react87.useEffect)(() => {
     void load4();
     const timer = setInterval(() => void load4(true, false), 1500);
     return () => clearInterval(timer);
   }, [load4]);
-  const submitDraft = (0, import_react88.useCallback)(
+  const submitDraft = (0, import_react87.useCallback)(
     (value) => {
       const prompt = value.trim();
       if (!prompt) {
@@ -92578,7 +92522,7 @@ function ActiveSessionSwitcher({
     },
     [draftModel, onNewPrompt]
   );
-  const closeSelected = (0, import_react88.useCallback)(async () => {
+  const closeSelected = (0, import_react87.useCallback)(async () => {
     const target = items[sel - 1];
     if (!target || rowKind(sel) !== "live" || closingId) {
       return;
@@ -92609,7 +92553,7 @@ function ActiveSessionSwitcher({
       setClosingId("");
     }
   }, [closingId, currentSessionId, gw2.isCanonical, history.length, items, load4, onClose, onNew, onSelect, rowKind, sel]);
-  const removeDeleted = (0, import_react88.useCallback)(
+  const removeDeleted = (0, import_react87.useCallback)(
     (id) => {
       rawHistoryRef.current = rawHistoryRef.current.filter((h) => h.id !== id);
       setHistory((prev) => prev.filter((h) => h.id !== id));
@@ -92617,9 +92561,9 @@ function ActiveSessionSwitcher({
     },
     [history.length, items.length]
   );
-  const keepView = (0, import_react88.useCallback)((resolved) => resolved === currentSessionId, [currentSessionId]);
+  const keepView = (0, import_react87.useCallback)((resolved) => resolved === currentSessionId, [currentSessionId]);
   const { deletePending, deleting, performDelete } = useSessionDelete(gw2, removeDeleted, setActionErr, keepView);
-  const handleRowClick = (0, import_react88.useCallback)(
+  const handleRowClick = (0, import_react87.useCallback)(
     (index) => (event) => {
       event.stopImmediatePropagation?.();
       if (deletePending()) {
@@ -92710,7 +92654,7 @@ function ActiveSessionSwitcher({
     }
   });
   if (pickingModel) {
-    return /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(
       ModelPicker,
       {
         allowPersistGlobal: false,
@@ -92726,7 +92670,7 @@ function ActiveSessionSwitcher({
     );
   }
   if (loading) {
-    return /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Text, { color: t2.color.muted, children: S.loading });
+    return /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(Text, { color: t2.color.muted, children: S.loading });
   }
   const listSel = sel > 0 ? sel - 1 : 0;
   const offset = windowOffset(listLen, listSel, VISIBLE2);
@@ -92737,20 +92681,20 @@ function ActiveSessionSwitcher({
   const newRowTextColor = newRowStyle?.color;
   const newRowMarkerColor = newSessionMarkerColor(t2, newSelectedRow);
   const promptTitle = draftTitleFromPrompt(draft) || S.row.startNew;
-  return /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)(Box_default, { flexDirection: "column", width, children: [
-    /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Text, { bold: true, color: t2.color.accent, children: S.title }),
-    /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Text, { color: t2.color.muted, children: sessionsCountLabel(items.length, history.length) }),
-    (actionErr || err) && /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Text, { color: t2.color.label, children: C.error(actionErr || err) }),
-    /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)(Box_default, { backgroundColor: newRowStyle?.backgroundColor, flexDirection: "row", onClick: handleRowClick(0), width: "100%", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Text, { bold: newSelectedRow, color: newRowTextColor ?? t2.color.muted, children: newSelectedRow ? "\u25B8 " : "  " }),
-      /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Box_default, { ...fixedSessionColumnStyle(), width: 5, children: /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Text, { bold: newSelectedRow, color: newRowMarkerColor, children: "+".padStart(2) }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Box_default, { ...fixedSessionColumnStyle(), width: 11, children: /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Text, { bold: newSelectedRow, color: newRowMarkerColor, wrap: "truncate-end", children: S.row.new }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Box_default, { ...fixedSessionColumnStyle(), width: 11, children: /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Text, { color: newRowTextColor ?? t2.color.muted, wrap: "truncate-end", children: S.row.draft }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Box_default, { ...fixedSessionColumnStyle(), width: 18, children: /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Text, { color: newRowTextColor ?? t2.color.muted, wrap: "truncate-end", children: draftModelDisplayLabel(draftModel) }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Box_default, { flexGrow: 1, flexShrink: 1, minWidth: 0, children: /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Text, { bold: newSelectedRow, color: newRowTextColor ?? t2.color.muted, wrap: "truncate-end", children: promptTitle }) })
+  return /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)(Box_default, { flexDirection: "column", width, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(Text, { bold: true, color: t2.color.accent, children: S.title }),
+    /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(Text, { color: t2.color.muted, children: sessionsCountLabel(items.length, history.length) }),
+    (actionErr || err) && /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(Text, { color: t2.color.label, children: C.error(actionErr || err) }),
+    /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)(Box_default, { backgroundColor: newRowStyle?.backgroundColor, flexDirection: "row", onClick: handleRowClick(0), width: "100%", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(Text, { bold: newSelectedRow, color: newRowTextColor ?? t2.color.muted, children: newSelectedRow ? "\u25B8 " : "  " }),
+      /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(Box_default, { ...fixedSessionColumnStyle(), width: 5, children: /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(Text, { bold: newSelectedRow, color: newRowMarkerColor, children: "+".padStart(2) }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(Box_default, { ...fixedSessionColumnStyle(), width: 11, children: /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(Text, { bold: newSelectedRow, color: newRowMarkerColor, wrap: "truncate-end", children: S.row.new }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(Box_default, { ...fixedSessionColumnStyle(), width: 11, children: /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(Text, { color: newRowTextColor ?? t2.color.muted, wrap: "truncate-end", children: S.row.draft }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(Box_default, { ...fixedSessionColumnStyle(), width: 18, children: /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(Text, { color: newRowTextColor ?? t2.color.muted, wrap: "truncate-end", children: draftModelDisplayLabel(draftModel) }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(Box_default, { flexGrow: 1, flexShrink: 1, minWidth: 0, children: /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(Text, { bold: newSelectedRow, color: newRowTextColor ?? t2.color.muted, wrap: "truncate-end", children: promptTitle }) })
     ] }),
-    offset > 0 && /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Text, { color: t2.color.muted, children: C.moreAbove(offset) }),
-    !listLen && /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Text, { color: t2.color.muted, children: S.noOtherSessions }),
+    offset > 0 && /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(Text, { color: t2.color.muted, children: C.moreAbove(offset) }),
+    !listLen && /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(Text, { color: t2.color.muted, children: S.noOtherSessions }),
     visibleRows.map((i) => {
       const selected = sel === i;
       const selectedStyle = selected ? selectedSessionRowStyle(t2) : null;
@@ -92760,7 +92704,7 @@ function ActiveSessionSwitcher({
         const h = history[i - 1 - items.length];
         const pendingDelete = confirmDelete === h.id;
         const title2 = pendingDelete ? S.row.pressDAgain : deleting && selected ? S.row.deleting : h.title || h.preview || S.row.untitled;
-        return /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)(
+        return /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)(
           Box_default,
           {
             backgroundColor: selectedStyle?.backgroundColor,
@@ -92768,15 +92712,15 @@ function ActiveSessionSwitcher({
             onClick: handleRowClick(i),
             width: "100%",
             children: [
-              /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Text, { bold: selected, color: rowTextColor ?? t2.color.muted, children: selected ? "\u25B8 " : "  " }),
-              /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Box_default, { ...fixedSessionColumnStyle(), width: 5, children: /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)(Text, { bold: selected, color: rowTextColor ?? t2.color.muted, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(Text, { bold: selected, color: rowTextColor ?? t2.color.muted, children: selected ? "\u25B8 " : "  " }),
+              /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(Box_default, { ...fixedSessionColumnStyle(), width: 5, children: /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)(Text, { bold: selected, color: rowTextColor ?? t2.color.muted, children: [
                 String(i).padStart(2),
                 "."
               ] }) }),
-              /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Box_default, { ...fixedSessionColumnStyle(), width: 11, children: /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Text, { bold: selected, color: rowTextColor ?? t2.color.muted, wrap: "truncate-end", children: h.id }) }),
-              /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Box_default, { ...fixedSessionColumnStyle(), width: 11, children: /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Text, { color: rowTextColor ?? t2.color.muted, wrap: "truncate-end", children: relativeSessionAge(h.started_at) }) }),
-              /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Box_default, { ...fixedSessionColumnStyle(), width: 18, children: /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Text, { color: rowTextColor ?? t2.color.muted, wrap: "truncate-end", children: S.row.messageCount(h.message_count ?? 0) }) }),
-              /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Box_default, { flexGrow: 1, flexShrink: 1, minWidth: 0, children: /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(
+              /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(Box_default, { ...fixedSessionColumnStyle(), width: 11, children: /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(Text, { bold: selected, color: rowTextColor ?? t2.color.muted, wrap: "truncate-end", children: h.id }) }),
+              /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(Box_default, { ...fixedSessionColumnStyle(), width: 11, children: /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(Text, { color: rowTextColor ?? t2.color.muted, wrap: "truncate-end", children: relativeSessionAge(h.started_at) }) }),
+              /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(Box_default, { ...fixedSessionColumnStyle(), width: 18, children: /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(Text, { color: rowTextColor ?? t2.color.muted, wrap: "truncate-end", children: S.row.messageCount(h.message_count ?? 0) }) }),
+              /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(Box_default, { flexGrow: 1, flexShrink: 1, minWidth: 0, children: /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(
                 Text,
                 {
                   bold: selected,
@@ -92794,7 +92738,7 @@ function ActiveSessionSwitcher({
       const status = s.status ?? "idle";
       const current = s.current || s.id === currentSessionId;
       const title = closingId === s.id ? S.row.closing : s.title || s.preview || S.row.untitled;
-      return /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)(
+      return /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)(
         Box_default,
         {
           backgroundColor: selectedStyle?.backgroundColor,
@@ -92802,12 +92746,12 @@ function ActiveSessionSwitcher({
           onClick: handleRowClick(i),
           width: "100%",
           children: [
-            /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Text, { bold: selected, color: rowTextColor ?? t2.color.muted, children: selected ? "\u25B8 " : "  " }),
-            /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Box_default, { ...fixedSessionColumnStyle(), width: 5, children: /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)(Text, { bold: selected, color: rowTextColor ?? t2.color.muted, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(Text, { bold: selected, color: rowTextColor ?? t2.color.muted, children: selected ? "\u25B8 " : "  " }),
+            /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(Box_default, { ...fixedSessionColumnStyle(), width: 5, children: /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)(Text, { bold: selected, color: rowTextColor ?? t2.color.muted, children: [
               String(i).padStart(2),
               "."
             ] }) }),
-            /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Box_default, { ...fixedSessionColumnStyle(), width: 11, children: /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(
+            /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(Box_default, { ...fixedSessionColumnStyle(), width: 11, children: /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(
               Text,
               {
                 bold: selected,
@@ -92816,7 +92760,7 @@ function ActiveSessionSwitcher({
                 children: current ? S.row.current : s.id
               }
             ) }),
-            /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Box_default, { ...fixedSessionColumnStyle(), width: 11, children: /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)(
+            /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(Box_default, { ...fixedSessionColumnStyle(), width: 11, children: /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)(
               Text,
               {
                 color: rowTextColor ?? (status === "working" ? t2.color.ok : status === "waiting" ? t2.color.label : t2.color.muted),
@@ -92828,18 +92772,18 @@ function ActiveSessionSwitcher({
                 ]
               }
             ) }),
-            /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Box_default, { ...fixedSessionColumnStyle(), width: 18, children: /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Text, { color: rowTextColor ?? t2.color.muted, wrap: "truncate-end", children: shortModel(s.model) }) }),
-            /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Box_default, { flexGrow: 1, flexShrink: 1, minWidth: 0, children: /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Text, { bold: selected, color: rowTextColor ?? t2.color.muted, wrap: "truncate-end", children: title }) })
+            /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(Box_default, { ...fixedSessionColumnStyle(), width: 18, children: /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(Text, { color: rowTextColor ?? t2.color.muted, wrap: "truncate-end", children: shortModel(s.model) }) }),
+            /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(Box_default, { flexGrow: 1, flexShrink: 1, minWidth: 0, children: /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(Text, { bold: selected, color: rowTextColor ?? t2.color.muted, wrap: "truncate-end", children: title }) })
           ]
         },
         s.id
       );
     }),
-    offset + VISIBLE2 < listLen && /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Text, { color: t2.color.muted, children: C.moreBelow(listLen - offset - VISIBLE2) }),
-    newSelected ? /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)(import_jsx_runtime39.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)(Box_default, { marginTop: 1, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Text, { color: t2.color.label, children: S.promptLabel }),
-        /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(
+    offset + VISIBLE2 < listLen && /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(Text, { color: t2.color.muted, children: C.moreBelow(listLen - offset - VISIBLE2) }),
+    newSelected ? /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)(import_jsx_runtime38.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)(Box_default, { marginTop: 1, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(Text, { color: t2.color.label, children: S.promptLabel }),
+        /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(
           TextInput,
           {
             color: t2.color.text,
@@ -92850,32 +92794,32 @@ function ActiveSessionSwitcher({
           }
         )
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(OrchestratorHintText, { segments: orchestratorContextHintSegments(true), t: t2 }),
-      /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Text, { color: t2.color.muted, wrap: "truncate-end", children: S.draftModel(draftModelDisplayLabel(draftModel)) })
-    ] }) : /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)(Box_default, { flexDirection: "column", marginTop: 1, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(OrchestratorHintText, { segments: orchestratorContextHintSegments(true), t: t2 }),
+      /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(Text, { color: t2.color.muted, wrap: "truncate-end", children: S.draftModel(draftModelDisplayLabel(draftModel)) })
+    ] }) : /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)(Box_default, { flexDirection: "column", marginTop: 1, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(
         OrchestratorHintText,
         {
           segments: selectedKind === "history" ? resumeRowContextHintSegments() : orchestratorContextHintSegments(false),
           t: t2
         }
       ),
-      /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)(Text, { color: t2.color.muted, wrap: "truncate-end", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)(Text, { color: t2.color.muted, wrap: "truncate-end", children: [
         S.selectNewPrefix,
-        /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Text, { color: newSessionMarkerColor(t2, false), children: S.newRowMarker }),
+        /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(Text, { color: newSessionMarkerColor(t2, false), children: S.newRowMarker }),
         S.selectNewSuffix
       ] })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(OrchestratorHintText, { segments: orchestratorGlobalHotkeyHintSegments(), t: t2 })
+    /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(OrchestratorHintText, { segments: orchestratorGlobalHotkeyHintSegments(), t: t2 })
   ] });
 }
-var import_react88, import_jsx_runtime39, VISIBLE2, MIN_WIDTH2, MAX_WIDTH2, TITLE_MAX, STATUS_GLYPH2, sessionStatusLabel, CTRL_OFFSET, shortModel, ctrlChar, fixedSessionColumnStyle, sessionsCountLabel, sessionRowKindAt, relativeSessionAge, resumableHistory, resumeRowContextHintSegments, orchestratorContextHintSegments, orchestratorGlobalHotkeyHintSegments, orchestratorHintSegmentColor, selectedSessionRowStyle, newSessionMarkerColor, currentSessionSelectionIndex, closeFallbackAfterClose, draftModelArgFromPickerValue, draftModelNameFromArg, draftModelDisplayLabel, draftTitleFromPrompt;
+var import_react87, import_jsx_runtime38, VISIBLE2, MIN_WIDTH2, MAX_WIDTH2, TITLE_MAX, STATUS_GLYPH2, sessionStatusLabel, CTRL_OFFSET, shortModel, ctrlChar, fixedSessionColumnStyle, sessionsCountLabel, sessionRowKindAt, relativeSessionAge, resumableHistory, resumeRowContextHintSegments, orchestratorContextHintSegments, orchestratorGlobalHotkeyHintSegments, orchestratorHintSegmentColor, selectedSessionRowStyle, newSessionMarkerColor, currentSessionSelectionIndex, closeFallbackAfterClose, draftModelArgFromPickerValue, draftModelNameFromArg, draftModelDisplayLabel, draftTitleFromPrompt;
 var init_activeSessionSwitcher = __esm({
   "src/components/activeSessionSwitcher.tsx"() {
     "use strict";
     init_entry_exports();
     init_slash_input();
-    import_react88 = __toESM(require_react(), 1);
+    import_react87 = __toESM(require_react(), 1);
     init_useSessionDelete();
     init_runtime();
     init_useT();
@@ -92884,7 +92828,7 @@ var init_activeSessionSwitcher = __esm({
     init_overlayControls();
     init_overlayPrimitives();
     init_textInput();
-    import_jsx_runtime39 = __toESM(require_jsx_runtime(), 1);
+    import_jsx_runtime38 = __toESM(require_jsx_runtime(), 1);
     VISIBLE2 = 12;
     MIN_WIDTH2 = 64;
     MAX_WIDTH2 = 128;
@@ -93038,10 +92982,10 @@ function autoReloadLine(B, s) {
 }
 function BillingOverlay({ onClose, onPatch, overlay, t: t2 }) {
   const { ctx, screen, state: s } = overlay;
-  return /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)(Box_default, { borderColor: t2.color.accent, borderStyle: "round", flexDirection: "column", paddingX: 1, children: [
-    screen === "overview" && /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(OverviewScreen, { ctx, onClose, onPatch, s, t: t2 }),
-    screen === "buy" && /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(BuyScreen, { ctx, onClose, onPatch, s, t: t2 }),
-    screen === "confirm" && /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)(Box_default, { borderColor: t2.color.accent, borderStyle: "round", flexDirection: "column", paddingX: 1, children: [
+    screen === "overview" && /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(OverviewScreen, { ctx, onClose, onPatch, s, t: t2 }),
+    screen === "buy" && /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(BuyScreen, { ctx, onClose, onPatch, s, t: t2 }),
+    screen === "confirm" && /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(
       ConfirmScreen,
       {
         amount: overlay.pendingCharge?.amount ?? "",
@@ -93054,10 +92998,10 @@ function BillingOverlay({ onClose, onPatch, overlay, t: t2 }) {
         t: t2
       }
     ),
-    screen === "autoreload" && /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(AutoReloadScreen, { ctx, onClose, onPatch, s, t: t2 }),
-    screen === "limit" && /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(LimitScreen, { ctx, onClose, onPatch, s, t: t2 }),
-    screen === "exelyn" && /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(KeepGoingOnCreditsScreen, { ctx, onClose, onPatch, s, t: t2 }),
-    screen === "stepup" && /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(
+    screen === "autoreload" && /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(AutoReloadScreen, { ctx, onClose, onPatch, s, t: t2 }),
+    screen === "limit" && /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(LimitScreen, { ctx, onClose, onPatch, s, t: t2 }),
+    screen === "exelyn" && /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(KeepGoingOnCreditsScreen, { ctx, onClose, onPatch, s, t: t2 }),
+    screen === "stepup" && /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(
       StepUpScreen,
       {
         amount: overlay.pendingCharge?.amount ?? "",
@@ -93108,20 +93052,20 @@ function OverviewScreen({ ctx, onClose, onPatch, s, t: t2 }) {
   const sel = useMenu(rows, onClose);
   const auto = autoReloadLine(B, s);
   const title = B.overview.title(s.balance_display);
-  return /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)(Box_default, { flexDirection: "column", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Text, { bold: true, color: t2.color.accent, children: title }),
-    s.org_name && /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)(Text, { color: t2.color.muted, children: [
+  return /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)(Box_default, { flexDirection: "column", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Text, { bold: true, color: t2.color.accent, children: title }),
+    s.org_name && /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)(Text, { color: t2.color.muted, children: [
       B.overview.org(s.org_name),
       s.role ? ` \xB7 ${s.role}` : ""
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(UsageBars, { model: s.usage, t: t2 }),
-    auto && /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Text, { color: t2.color.muted, children: auto }),
-    exelynLine && /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Text, { color: t2.color.muted, children: exelynLine }),
-    full && /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Text, { color: t2.color.muted, children: s.card ? B.overview.card(s.card.display ?? s.card.masked) : B.overview.noCardHint }),
-    note && /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Box_default, { marginTop: 1, children: /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Text, { color: t2.color.warn, children: note }) }),
-    /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Text, {}),
-    items.map((label2, i) => /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(MenuRow, { active: sel === i, index: i + 1, label: label2, t: t2 }, label2)),
-    /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Text, {}),
+    /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(UsageBars, { model: s.usage, t: t2 }),
+    auto && /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Text, { color: t2.color.muted, children: auto }),
+    exelynLine && /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Text, { color: t2.color.muted, children: exelynLine }),
+    full && /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Text, { color: t2.color.muted, children: s.card ? B.overview.card(s.card.display ?? s.card.masked) : B.overview.noCardHint }),
+    note && /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Box_default, { marginTop: 1, children: /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Text, { color: t2.color.warn, children: note }) }),
+    /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Text, {}),
+    items.map((label2, i) => /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(MenuRow, { active: sel === i, index: i + 1, label: label2, t: t2 }, label2)),
+    /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Text, {}),
     footer(B.overview.hint(items.length), t2)
   ] });
 }
@@ -93132,12 +93076,12 @@ function BuyScreen({ ctx, onPatch, s, t: t2 }) {
   const noCard = !s.card;
   const rows = noCard ? [B.buy.addCardOnPortal, B.buy.checkAgain, B.common.back] : [...presets, B.buy.customAmount, B.common.cancel];
   const customIdx = presets.length;
-  const [sel, setSel] = (0, import_react89.useState)(0);
-  const [typing, setTyping] = (0, import_react89.useState)(false);
-  const [custom, setCustom] = (0, import_react89.useState)("");
-  const [error, setError] = (0, import_react89.useState)(null);
-  const [checking, setChecking] = (0, import_react89.useState)(false);
-  const checkingRef = (0, import_react89.useRef)(false);
+  const [sel, setSel] = (0, import_react88.useState)(0);
+  const [typing, setTyping] = (0, import_react88.useState)(false);
+  const [custom, setCustom] = (0, import_react88.useState)("");
+  const [error, setError] = (0, import_react88.useState)(null);
+  const [checking, setChecking] = (0, import_react88.useState)(false);
+  const checkingRef = (0, import_react88.useRef)(false);
   const recheck = () => {
     if (checkingRef.current) {
       return;
@@ -93228,39 +93172,39 @@ function BuyScreen({ ctx, onPatch, s, t: t2 }) {
   const cSel = Math.min(sel, rows.length - 1);
   const payLine = s.card ? B.common.payment(s.card.display ?? s.card.masked) : B.common.noSavedCard;
   if (typing) {
-    return /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)(Box_default, { flexDirection: "column", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Text, { bold: true, color: t2.color.accent, children: B.buy.title }),
-      /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Text, { color: t2.color.muted, children: payLine }),
-      /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Text, {}),
-      /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Text, { color: t2.color.label, children: B.buy.enterCustomAmount }),
-      /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)(Box_default, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Text, { color: t2.color.label, children: "$" }),
-        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(TextInput, { color: t2.color.text, columns: 20, onChange: setCustom, onSubmit: submitCustom, value: custom })
+    return /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)(Box_default, { flexDirection: "column", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Text, { bold: true, color: t2.color.accent, children: B.buy.title }),
+      /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Text, { color: t2.color.muted, children: payLine }),
+      /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Text, {}),
+      /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Text, { color: t2.color.label, children: B.buy.enterCustomAmount }),
+      /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)(Box_default, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Text, { color: t2.color.label, children: "$" }),
+        /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(TextInput, { color: t2.color.text, columns: 20, onChange: setCustom, onSubmit: submitCustom, value: custom })
       ] }),
-      error && /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Text, { color: t2.color.error, children: error }),
-      /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Text, {}),
+      error && /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Text, { color: t2.color.error, children: error }),
+      /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Text, {}),
       footer(B.buy.typingHint, t2)
     ] });
   }
   if (noCard) {
-    return /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)(Box_default, { flexDirection: "column", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Text, { bold: true, color: t2.color.accent, children: B.buy.title }),
-      /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Text, { color: t2.color.text, children: B.buy.noSavedCardLine }),
-      /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Text, { color: t2.color.muted, children: B.buy.addCardOnce }),
-      /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Text, {}),
-      rows.map((label2, i) => /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(MenuRow, { active: cSel === i, index: i + 1, label: label2, t: t2 }, label2)),
-      error && /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Text, { color: t2.color.error, children: error }),
-      /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Text, {}),
+    return /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)(Box_default, { flexDirection: "column", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Text, { bold: true, color: t2.color.accent, children: B.buy.title }),
+      /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Text, { color: t2.color.text, children: B.buy.noSavedCardLine }),
+      /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Text, { color: t2.color.muted, children: B.buy.addCardOnce }),
+      /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Text, {}),
+      rows.map((label2, i) => /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(MenuRow, { active: cSel === i, index: i + 1, label: label2, t: t2 }, label2)),
+      error && /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Text, { color: t2.color.error, children: error }),
+      /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Text, {}),
       footer(checking ? B.buy.checkingForCard : B.buy.hint(rows.length), t2)
     ] });
   }
-  return /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)(Box_default, { flexDirection: "column", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Text, { bold: true, color: t2.color.accent, children: B.buy.title }),
-    /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Text, { color: t2.color.muted, children: payLine }),
-    /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Text, {}),
-    rows.map((label2, i) => /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(MenuRow, { active: cSel === i, index: i + 1, label: label2, t: t2 }, label2)),
-    error && /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Text, { color: t2.color.error, children: error }),
-    /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Text, {}),
+  return /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)(Box_default, { flexDirection: "column", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Text, { bold: true, color: t2.color.accent, children: B.buy.title }),
+    /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Text, { color: t2.color.muted, children: payLine }),
+    /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Text, {}),
+    rows.map((label2, i) => /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(MenuRow, { active: cSel === i, index: i + 1, label: label2, t: t2 }, label2)),
+    error && /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Text, { color: t2.color.error, children: error }),
+    /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Text, {}),
     footer(B.buy.hint(rows.length), t2)
   ] });
 }
@@ -93275,9 +93219,9 @@ function ConfirmScreen({
   t: t2
 }) {
   const B = useT().billing;
-  const [sel, setSel] = (0, import_react89.useState)(0);
-  const [submitting, setSubmitting] = (0, import_react89.useState)(false);
-  const submittingRef = (0, import_react89.useRef)(false);
+  const [sel, setSel] = (0, import_react88.useState)(0);
+  const [submitting, setSubmitting] = (0, import_react88.useState)(false);
+  const submittingRef = (0, import_react88.useRef)(false);
   const pay = () => {
     if (submittingRef.current || submitting) {
       return;
@@ -93315,16 +93259,16 @@ function ConfirmScreen({
     }
   });
   const payLine = s.card ? B.common.payment(s.card.display ?? s.card.masked) : B.common.noSavedCard;
-  return /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)(Box_default, { flexDirection: "column", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Text, { bold: true, color: t2.color.accent, children: B.confirm.title }),
-    /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Text, { color: t2.color.text, children: B.confirm.total(usd(amount)) }),
-    /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Text, { color: t2.color.muted, children: payLine }),
-    s.card && !s.card.resolved_via && /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Text, { color: t2.color.muted, children: B.confirm.portalCardCharged }),
-    /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Text, { color: t2.color.muted, children: B.confirm.authorization }),
-    /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Text, {}),
-    /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(ActionRow, { active: sel === 0, color: t2.color.ok, label: B.confirm.payNow(usd(amount)), t: t2 }),
-    /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(ActionRow, { active: sel === 1, label: B.common.cancel, t: t2 }),
-    /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Text, {}),
+  return /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)(Box_default, { flexDirection: "column", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Text, { bold: true, color: t2.color.accent, children: B.confirm.title }),
+    /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Text, { color: t2.color.text, children: B.confirm.total(usd(amount)) }),
+    /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Text, { color: t2.color.muted, children: payLine }),
+    s.card && !s.card.resolved_via && /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Text, { color: t2.color.muted, children: B.confirm.portalCardCharged }),
+    /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Text, { color: t2.color.muted, children: B.confirm.authorization }),
+    /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Text, {}),
+    /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(ActionRow, { active: sel === 0, color: t2.color.ok, label: B.confirm.payNow(usd(amount)), t: t2 }),
+    /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(ActionRow, { active: sel === 1, label: B.common.cancel, t: t2 }),
+    /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Text, {}),
     footer(B.confirm.hint, t2)
   ] });
 }
@@ -93336,8 +93280,8 @@ function StepUpScreen({
   t: t2
 }) {
   const B = useT().billing;
-  const [sel, setSel] = (0, import_react89.useState)(0);
-  const [phase, setPhase] = (0, import_react89.useState)("prompt");
+  const [sel, setSel] = (0, import_react88.useState)(0);
+  const [phase, setPhase] = (0, import_react88.useState)("prompt");
   const allow = () => {
     if (phase !== "prompt") {
       return;
@@ -93407,41 +93351,41 @@ function StepUpScreen({
     }
   });
   if (phase === "waiting") {
-    return /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)(Box_default, { flexDirection: "column", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Text, { bold: true, color: t2.color.accent, children: B.stepUp.title }),
-      /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Text, { color: t2.color.warn, children: B.stepUp.waitingForBrowser }),
-      /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Text, { color: t2.color.muted, children: B.stepUp.approveInPage }),
-      /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Text, { color: t2.color.muted, children: B.stepUp.heldHere(usd(amount)) }),
-      /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Text, {}),
+    return /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)(Box_default, { flexDirection: "column", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Text, { bold: true, color: t2.color.accent, children: B.stepUp.title }),
+      /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Text, { color: t2.color.warn, children: B.stepUp.waitingForBrowser }),
+      /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Text, { color: t2.color.muted, children: B.stepUp.approveInPage }),
+      /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Text, { color: t2.color.muted, children: B.stepUp.heldHere(usd(amount)) }),
+      /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Text, {}),
       footer(B.stepUp.escCancel, t2)
     ] });
   }
   if (phase === "granted") {
-    return /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)(Box_default, { flexDirection: "column", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Text, { bold: true, color: t2.color.ok, children: B.stepUp.grantedTitle }),
-      /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Text, { color: t2.color.text, children: B.stepUp.readyToFinish(usd(amount)) }),
-      /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Text, {}),
-      /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(ActionRow, { active: true, color: t2.color.ok, label: B.stepUp.pressEnterToResume, t: t2 }),
-      /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Text, {}),
+    return /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)(Box_default, { flexDirection: "column", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Text, { bold: true, color: t2.color.ok, children: B.stepUp.grantedTitle }),
+      /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Text, { color: t2.color.text, children: B.stepUp.readyToFinish(usd(amount)) }),
+      /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Text, {}),
+      /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(ActionRow, { active: true, color: t2.color.ok, label: B.stepUp.pressEnterToResume, t: t2 }),
+      /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Text, {}),
       footer(B.stepUp.grantedHint, t2)
     ] });
   }
   if (phase === "resuming") {
-    return /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)(Box_default, { flexDirection: "column", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Text, { bold: true, color: t2.color.accent, children: B.stepUp.title }),
-      /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Text, { color: t2.color.muted, children: B.stepUp.resuming(usd(amount)) }),
-      /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Text, {}),
+    return /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)(Box_default, { flexDirection: "column", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Text, { bold: true, color: t2.color.accent, children: B.stepUp.title }),
+      /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Text, { color: t2.color.muted, children: B.stepUp.resuming(usd(amount)) }),
+      /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Text, {}),
       footer(B.stepUp.escCancel, t2)
     ] });
   }
-  return /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)(Box_default, { flexDirection: "column", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Text, { bold: true, color: t2.color.warn, children: B.stepUp.promptTitle }),
-    /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Text, { color: t2.color.text, children: B.stepUp.promptBody }),
-    /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Text, { color: t2.color.muted, children: B.stepUp.promptDetail(usd(amount)) }),
-    /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Text, {}),
-    /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(ActionRow, { active: sel === 0, color: t2.color.ok, label: B.stepUp.allow, t: t2 }),
-    /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(ActionRow, { active: sel === 1, label: B.stepUp.notNow, t: t2 }),
-    /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Text, {}),
+  return /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)(Box_default, { flexDirection: "column", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Text, { bold: true, color: t2.color.warn, children: B.stepUp.promptTitle }),
+    /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Text, { color: t2.color.text, children: B.stepUp.promptBody }),
+    /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Text, { color: t2.color.muted, children: B.stepUp.promptDetail(usd(amount)) }),
+    /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Text, {}),
+    /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(ActionRow, { active: sel === 0, color: t2.color.ok, label: B.stepUp.allow, t: t2 }),
+    /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(ActionRow, { active: sel === 1, label: B.stepUp.notNow, t: t2 }),
+    /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Text, {}),
     footer(B.stepUp.promptHint, t2)
   ] });
 }
@@ -93452,10 +93396,10 @@ function AutoReloadScreen({ ctx, onClose, onPatch, s, t: t2 }) {
   const distinctCard = ar?.card?.kind === "distinct" ? ar.card : null;
   const distinctCardName = distinctCard ? [distinctCard.brand, distinctCard.last4 ? `\u2022\u2022${distinctCard.last4}` : null].filter(Boolean).join(" ") || B.autoReload.aDifferentCard : null;
   const prefill = (raw) => raw == null ? "" : String(raw).replace(/^\$/, "").trim();
-  const [threshold, setThreshold] = (0, import_react89.useState)(prefill(ar?.threshold_usd));
-  const [reloadTo, setReloadTo] = (0, import_react89.useState)(prefill(ar?.reload_to_usd));
-  const [field, setField] = (0, import_react89.useState)("threshold");
-  const [error, setError] = (0, import_react89.useState)(null);
+  const [threshold, setThreshold] = (0, import_react88.useState)(prefill(ar?.threshold_usd));
+  const [reloadTo, setReloadTo] = (0, import_react88.useState)(prefill(ar?.reload_to_usd));
+  const [field, setField] = (0, import_react88.useState)("threshold");
+  const [error, setError] = (0, import_react88.useState)(null);
   const manageCardRows = distinctCard && s.portal_url ? ["manageCard"] : [];
   const actionRows = enabled2 ? ["turnOn", "turnOff", ...manageCardRows, "cancel"] : ["turnOn", ...manageCardRows, "cancel"];
   const actionLabels = {
@@ -93471,7 +93415,7 @@ function AutoReloadScreen({ ctx, onClose, onPatch, s, t: t2 }) {
     turnOn: t2.color.ok
   };
   const FIELD_ROWS = 2;
-  const [row, setRow] = (0, import_react89.useState)(0);
+  const [row, setRow] = (0, import_react88.useState)(0);
   const noCard = !s.card;
   const validatePair = () => {
     const tv = ctx.validate(threshold);
@@ -93566,11 +93510,11 @@ function AutoReloadScreen({ ctx, onClose, onPatch, s, t: t2 }) {
   });
   const cardLine = s.card ? B.autoReload.cardOnFile(s.card.masked) : B.common.noSavedCard;
   const chargeCardName = distinctCardName ?? (s.card ? s.card.masked : B.autoReload.yourCard);
-  const fieldBox = (label2, value, onChange, focused, key) => /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)(Box_default, { flexDirection: "column", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Text, { color: focused ? t2.color.label : t2.color.muted, children: label2 }),
-    /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)(Box_default, { borderColor: focused ? t2.color.accent : t2.color.border, borderStyle: "round", paddingX: 1, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Text, { color: t2.color.label, children: "$" }),
-      /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(
+  const fieldBox = (label2, value, onChange, focused, key) => /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)(Box_default, { flexDirection: "column", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Text, { color: focused ? t2.color.label : t2.color.muted, children: label2 }),
+    /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)(Box_default, { borderColor: focused ? t2.color.accent : t2.color.border, borderStyle: "round", paddingX: 1, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Text, { color: t2.color.label, children: "$" }),
+      /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(
         TextInput,
         {
           color: t2.color.text,
@@ -93590,19 +93534,19 @@ function AutoReloadScreen({ ctx, onClose, onPatch, s, t: t2 }) {
       )
     ] })
   ] }, key);
-  return /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)(Box_default, { flexDirection: "column", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Text, { bold: true, color: t2.color.accent, children: B.autoReload.title }),
-    /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Text, { color: t2.color.muted, children: B.autoReload.description }),
-    /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Text, { color: t2.color.muted, children: cardLine }),
-    distinctCardName && /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Text, { color: t2.color.warn, children: B.autoReload.distinctCardWarning(distinctCardName) }),
-    /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Text, {}),
+  return /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)(Box_default, { flexDirection: "column", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Text, { bold: true, color: t2.color.accent, children: B.autoReload.title }),
+    /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Text, { color: t2.color.muted, children: B.autoReload.description }),
+    /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Text, { color: t2.color.muted, children: cardLine }),
+    distinctCardName && /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Text, { color: t2.color.warn, children: B.autoReload.distinctCardWarning(distinctCardName) }),
+    /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Text, {}),
     fieldBox(B.autoReload.thresholdLabel, threshold, setThreshold, row === 0, "threshold"),
     fieldBox(B.autoReload.reloadToLabel, reloadTo, setReloadTo, row === 1, "reloadTo"),
-    /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Text, {}),
-    /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Text, { color: t2.color.muted, children: B.autoReload.authorization(chargeCardName) }),
-    error && /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Text, { color: t2.color.error, children: error }),
-    /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Text, {}),
-    actionRows.map((action2, i) => /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Text, {}),
+    /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Text, { color: t2.color.muted, children: B.autoReload.authorization(chargeCardName) }),
+    error && /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Text, { color: t2.color.error, children: error }),
+    /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Text, {}),
+    actionRows.map((action2, i) => /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(
       ActionRow,
       {
         active: !editingField && row - FIELD_ROWS === i,
@@ -93612,7 +93556,7 @@ function AutoReloadScreen({ ctx, onClose, onPatch, s, t: t2 }) {
       },
       action2
     )),
-    /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Text, {}),
+    /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Text, {}),
     footer(B.autoReload.hint, t2)
   ] });
 }
@@ -93630,13 +93574,13 @@ function LimitScreen({ ctx, onClose, onPatch, s, t: t2 }) {
   const sel = useMenu(rows, () => onPatch({ screen: "overview" }));
   const cap = s.monthly_cap;
   const usageLine = cap && cap.limit_usd != null ? cap.is_default_ceiling ? B.limit.usageDefaultCeiling(cap.spent_display, cap.limit_display) : B.limit.usage(cap.spent_display, cap.limit_display) : B.limit.noCapVisible;
-  return /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)(Box_default, { flexDirection: "column", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Text, { bold: true, color: t2.color.accent, children: B.limit.title }),
-    /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Text, { color: t2.color.text, children: usageLine }),
-    /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Text, { color: t2.color.muted, children: B.limit.readOnly }),
-    /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Text, {}),
-    labels.map((label2, i) => /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(MenuRow, { active: sel === i, index: i + 1, label: label2, t: t2 }, label2)),
-    /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Text, {}),
+  return /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)(Box_default, { flexDirection: "column", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Text, { bold: true, color: t2.color.accent, children: B.limit.title }),
+    /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Text, { color: t2.color.text, children: usageLine }),
+    /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Text, { color: t2.color.muted, children: B.limit.readOnly }),
+    /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Text, {}),
+    labels.map((label2, i) => /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(MenuRow, { active: sel === i, index: i + 1, label: label2, t: t2 }, label2)),
+    /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Text, {}),
     footer(B.limit.hint(labels.length), t2)
   ] });
 }
@@ -93671,26 +93615,26 @@ function KeepGoingOnCreditsScreen({ ctx, onClose, onPatch, t: t2 }) {
   };
   const rows = labels.map((label2, i) => ({ label: label2, run: () => choose(i) }));
   const sel = useMenu(rows, back);
-  return /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)(Box_default, { flexDirection: "column", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Text, { bold: true, color: t2.color.accent, children: B.keepGoing.title }),
-    /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Text, { color: t2.color.text, children: B.keepGoing.body }),
-    /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Text, { color: t2.color.muted, children: B.keepGoing.offNote }),
-    /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Text, {}),
-    labels.map((label2, i) => /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(MenuRow, { active: sel === i, index: i + 1, label: label2, t: t2 }, label2)),
-    /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Text, {}),
+  return /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)(Box_default, { flexDirection: "column", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Text, { bold: true, color: t2.color.accent, children: B.keepGoing.title }),
+    /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Text, { color: t2.color.text, children: B.keepGoing.body }),
+    /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Text, { color: t2.color.muted, children: B.keepGoing.offNote }),
+    /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Text, {}),
+    labels.map((label2, i) => /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(MenuRow, { active: sel === i, index: i + 1, label: label2, t: t2 }, label2)),
+    /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Text, {}),
     footer(B.buy.hint(labels.length), t2)
   ] });
 }
-var import_react89, import_jsx_runtime40, usd;
+var import_react88, import_jsx_runtime39, usd;
 var init_billingOverlay = __esm({
   "src/components/billingOverlay.tsx"() {
     "use strict";
     init_entry_exports();
-    import_react89 = __toESM(require_react(), 1);
+    import_react88 = __toESM(require_react(), 1);
     init_useT();
     init_overlayPrimitives();
     init_textInput();
-    import_jsx_runtime40 = __toESM(require_jsx_runtime(), 1);
+    import_jsx_runtime39 = __toESM(require_jsx_runtime(), 1);
     usd = (amount) => `$${amount}`;
   }
 });
@@ -93698,21 +93642,21 @@ var init_billingOverlay = __esm({
 // src/components/connectionSetupOverlay.tsx
 function Header({ more, t: t2, target }) {
   const T = useT();
-  return /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)(Box_default, { flexDirection: "column", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(Text, { bold: true, color: t2.color.text, children: titleOf(T, target) }),
-    more > 0 ? /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(Text, { color: t2.color.muted, children: T.connection.header.moreToAnswer(more) }) : null,
-    target.instructions ? /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(Text, { color: t2.color.muted, wrap: "wrap", children: target.instructions }) : null
+  return /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)(Box_default, { flexDirection: "column", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Text, { bold: true, color: t2.color.text, children: titleOf(T, target) }),
+    more > 0 ? /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Text, { color: t2.color.muted, children: T.connection.header.moreToAnswer(more) }) : null,
+    target.instructions ? /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Text, { color: t2.color.muted, wrap: "wrap", children: target.instructions }) : null
   ] });
 }
 function FieldRow({ cols, draftValue, field, focused, onChange, onSubmit, sending, showSet, t: t2 }) {
   const T = useT();
-  return /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)(Box_default, { flexDirection: "column", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)(Text, { color: focused ? t2.color.accent : t2.color.label, children: [
+  return /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)(Box_default, { flexDirection: "column", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)(Text, { color: focused ? t2.color.accent : t2.color.label, children: [
       focused ? "\u25B8 " : "  ",
       fieldLabel(field),
       field.required ? " *" : ""
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(Box_default, { paddingLeft: 2, children: showSet ? /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(Text, { color: t2.color.ok, children: T.connection.field.set }) : /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Box_default, { paddingLeft: 2, children: showSet ? /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Text, { color: t2.color.ok, children: T.connection.field.set }) : /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(
       TextInput,
       {
         color: t2.color.text,
@@ -93746,7 +93690,7 @@ function handleNavKey(key, h) {
 }
 function Selector({ action: action2, focused, primary, t: t2 }) {
   const T = useT();
-  return /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)(Text, { color: focused ? t2.color.accent : t2.color.muted, children: [
+  return /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)(Text, { color: focused ? t2.color.accent : t2.color.muted, children: [
     action2 === 0 ? "\u25B8 " : "  ",
     primary,
     "   ",
@@ -93755,69 +93699,69 @@ function Selector({ action: action2, focused, primary, t: t2 }) {
   ] });
 }
 function DetailLine({ t: t2, text }) {
-  return text ? /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(Text, { color: t2.color.error, wrap: "wrap", children: text }) : null;
+  return text ? /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Text, { color: t2.color.error, wrap: "wrap", children: text }) : null;
 }
 function FinishingPhase({ t: t2 }) {
   const T = useT();
-  return /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)(Box_default, { flexDirection: "column", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(Text, { color: t2.color.muted, children: T.connection.status.finishing }),
-    /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(Text, { color: t2.color.muted, children: T.connection.hint.finishing })
+  return /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)(Box_default, { flexDirection: "column", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Text, { color: t2.color.muted, children: T.connection.status.finishing }),
+    /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Text, { color: t2.color.muted, children: T.connection.hint.finishing })
   ] });
 }
 function AuthorizedPhase({ t: t2, target }) {
   const T = useT();
-  return /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)(Box_default, { flexDirection: "column", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(Text, { bold: true, color: t2.color.ok, children: T.connection.authorized.title }),
-    target.alias ? /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(Text, { color: t2.color.muted, children: T.connection.namedAccount(target.name, target.alias) }) : null,
-    /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(Text, { color: t2.color.muted, children: target.discovery_error ?? "" }),
-    /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)(Text, { color: t2.color.accent, children: [
+  return /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)(Box_default, { flexDirection: "column", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Text, { bold: true, color: t2.color.ok, children: T.connection.authorized.title }),
+    target.alias ? /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Text, { color: t2.color.muted, children: T.connection.namedAccount(target.name, target.alias) }) : null,
+    /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Text, { color: t2.color.muted, children: target.discovery_error ?? "" }),
+    /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)(Text, { color: t2.color.accent, children: [
       "\u25B8 ",
       T.connection.authorized.continue
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(Text, { color: t2.color.muted, children: T.connection.authorized.hint })
+    /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Text, { color: t2.color.muted, children: T.connection.authorized.hint })
   ] });
 }
 function BrowserPhase({ more, notice, t: t2, target }) {
   const T = useT();
-  return /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)(Box_default, { flexDirection: "column", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(Header, { more, t: t2, target }),
-    /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(Text, { color: t2.color.accent, children: target.connect_url }),
-    /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(DetailLine, { t: t2, text: target.detail }),
-    /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(DetailLine, { t: t2, text: notice }),
-    /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(Text, { color: t2.color.muted, children: T.connection.hint.browser })
+  return /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)(Box_default, { flexDirection: "column", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Header, { more, t: t2, target }),
+    /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Text, { color: t2.color.accent, children: target.connect_url }),
+    /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(DetailLine, { t: t2, text: target.detail }),
+    /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(DetailLine, { t: t2, text: notice }),
+    /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Text, { color: t2.color.muted, children: T.connection.hint.browser })
   ] });
 }
 function WorkingPhase({ more, notice, t: t2, target }) {
   const T = useT();
-  return /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)(Box_default, { flexDirection: "column", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(Header, { more, t: t2, target }),
-    /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(Text, { color: t2.color.muted, children: T.connection.status.working }),
-    /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(DetailLine, { t: t2, text: target.detail }),
-    /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(DetailLine, { t: t2, text: notice }),
-    /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(Text, { color: t2.color.muted, children: T.connection.hint.working })
+  return /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)(Box_default, { flexDirection: "column", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Header, { more, t: t2, target }),
+    /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Text, { color: t2.color.muted, children: T.connection.status.working }),
+    /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(DetailLine, { t: t2, text: target.detail }),
+    /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(DetailLine, { t: t2, text: notice }),
+    /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Text, { color: t2.color.muted, children: T.connection.hint.working })
   ] });
 }
 function RetryPhase({ action: action2, more, notice, sending, t: t2, target }) {
   const T = useT();
-  return /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)(Box_default, { flexDirection: "column", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(Header, { more, t: t2, target }),
-    /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(Text, { color: t2.color.muted, children: failureLine(T, target) }),
-    /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(DetailLine, { t: t2, text: target.detail }),
-    /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(Selector, { action: action2, focused: true, primary: T.connection.selector.tryAgain, t: t2 }),
-    /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(DetailLine, { t: t2, text: notice }),
-    sending ? /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(Text, { color: t2.color.muted, children: T.connection.status.pending }) : null,
-    /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(Text, { color: t2.color.muted, children: T.connection.hint.retry })
+  return /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)(Box_default, { flexDirection: "column", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Header, { more, t: t2, target }),
+    /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Text, { color: t2.color.muted, children: failureLine(T, target) }),
+    /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(DetailLine, { t: t2, text: target.detail }),
+    /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Selector, { action: action2, focused: true, primary: T.connection.selector.tryAgain, t: t2 }),
+    /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(DetailLine, { t: t2, text: notice }),
+    sending ? /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Text, { color: t2.color.muted, children: T.connection.status.pending }) : null,
+    /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Text, { color: t2.color.muted, children: T.connection.hint.retry })
   ] });
 }
 function FormPhase(p) {
   const T = useT();
   const { t: t2, target } = p;
   const reopened = hasFailed(target);
-  return /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)(Box_default, { flexDirection: "column", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(Header, { more: p.more, t: t2, target }),
-    reopened ? /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(Text, { color: t2.color.muted, children: failureLine(T, target) }) : null,
-    reopened ? /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(DetailLine, { t: t2, text: target.detail }) : null,
-    p.fields.map((field, index) => /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)(Box_default, { flexDirection: "column", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Header, { more: p.more, t: t2, target }),
+    reopened ? /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Text, { color: t2.color.muted, children: failureLine(T, target) }) : null,
+    reopened ? /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(DetailLine, { t: t2, text: target.detail }) : null,
+    p.fields.map((field, index) => /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(
       FieldRow,
       {
         cols: p.cols,
@@ -93832,12 +93776,12 @@ function FormPhase(p) {
       },
       field.name
     )),
-    reopened ? null : /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(DetailLine, { t: t2, text: target.detail }),
-    /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(Selector, { action: p.action, focused: p.selectorFocused, primary: verbOf(T, target.action), t: t2 }),
-    p.missingRequired ? /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(Text, { color: t2.color.muted, children: T.connection.field.required(fieldLabel(p.missingRequired)) }) : null,
-    /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(DetailLine, { t: t2, text: p.notice }),
-    p.sending ? /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(Text, { color: t2.color.muted, children: T.connection.status.pending }) : null,
-    /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(Text, { color: t2.color.muted, children: T.connection.hint.form })
+    reopened ? null : /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(DetailLine, { t: t2, text: target.detail }),
+    /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Selector, { action: p.action, focused: p.selectorFocused, primary: verbOf(T, target.action), t: t2 }),
+    p.missingRequired ? /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Text, { color: t2.color.muted, children: T.connection.field.required(fieldLabel(p.missingRequired)) }) : null,
+    /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(DetailLine, { t: t2, text: p.notice }),
+    p.sending ? /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Text, { color: t2.color.muted, children: T.connection.status.pending }) : null,
+    /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Text, { color: t2.color.muted, children: T.connection.hint.form })
   ] });
 }
 function ConnectionSetupOverlay({ cols, t: t2 }) {
@@ -93847,16 +93791,16 @@ function ConnectionSetupOverlay({ cols, t: t2 }) {
   const { gw: gw2 } = useGateway();
   const unresolved = operation?.targets.filter(isUnresolved) ?? [];
   const target = unresolved[0] ?? null;
-  const fields = (0, import_react91.useMemo)(() => target?.required_env ?? [], [target?.required_env]);
+  const fields = (0, import_react90.useMemo)(() => target?.required_env ?? [], [target?.required_env]);
   const targetKey = `${operation?.opId ?? ""}:${target?.name ?? ""}`;
-  const [draft, setDraft] = (0, import_react91.useState)(() => initialDraft(fields));
-  const [focus, setFocus] = (0, import_react91.useState)(0);
-  const [action2, setAction] = (0, import_react91.useState)(0);
-  const [answered, setAnswered] = (0, import_react91.useState)(null);
-  const [submittedSecrets, setSubmittedSecrets] = (0, import_react91.useState)(() => /* @__PURE__ */ new Set());
-  const [notice, setNotice] = (0, import_react91.useState)("");
-  const inFlight2 = (0, import_react91.useRef)(false);
-  (0, import_react91.useEffect)(() => {
+  const [draft, setDraft] = (0, import_react90.useState)(() => initialDraft(fields));
+  const [focus, setFocus] = (0, import_react90.useState)(0);
+  const [action2, setAction] = (0, import_react90.useState)(0);
+  const [answered, setAnswered] = (0, import_react90.useState)(null);
+  const [submittedSecrets, setSubmittedSecrets] = (0, import_react90.useState)(() => /* @__PURE__ */ new Set());
+  const [notice, setNotice] = (0, import_react90.useState)("");
+  const inFlight2 = (0, import_react90.useRef)(false);
+  (0, import_react90.useEffect)(() => {
     setDraft({});
     setFocus(0);
     setAction(0);
@@ -93864,17 +93808,17 @@ function ConnectionSetupOverlay({ cols, t: t2 }) {
     setSubmittedSecrets(/* @__PURE__ */ new Set());
     setNotice("");
   }, [targetKey]);
-  (0, import_react91.useEffect)(() => {
+  (0, import_react90.useEffect)(() => {
     setDraft((current) => ({ ...initialDraft(fields), ...current }));
   }, [fields]);
-  (0, import_react91.useEffect)(() => {
+  (0, import_react90.useEffect)(() => {
     if (!answered) {
       return;
     }
     const timer = setTimeout(() => setAnswered(null), SENDING_TIMEOUT_MS);
     return () => clearTimeout(timer);
   }, [answered]);
-  (0, import_react91.useEffect)(() => {
+  (0, import_react90.useEffect)(() => {
     if (target?.state === "connected") {
       setDraft(
         (current) => Object.fromEntries(fields.map((field) => [field.name, field.secret ? "" : current[field.name] ?? ""]))
@@ -93988,22 +93932,22 @@ function ConnectionSetupOverlay({ cols, t: t2 }) {
     return null;
   }
   if (!target) {
-    return /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(FinishingPhase, { t: t2 });
+    return /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(FinishingPhase, { t: t2 });
   }
   if (phase === "authorized") {
-    return /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(AuthorizedPhase, { t: t2, target });
+    return /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(AuthorizedPhase, { t: t2, target });
   }
   const shared = { more: unresolved.length - 1, notice, t: t2, target };
   if (phase === "browser") {
-    return /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(BrowserPhase, { ...shared });
+    return /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(BrowserPhase, { ...shared });
   }
   if (phase === "working") {
-    return /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(WorkingPhase, { ...shared });
+    return /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(WorkingPhase, { ...shared });
   }
   if (phase === "retry") {
-    return /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(RetryPhase, { ...shared, action: action2, sending });
+    return /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(RetryPhase, { ...shared, action: action2, sending });
   }
-  return /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(
     FormPhase,
     {
       ...shared,
@@ -94021,20 +93965,20 @@ function ConnectionSetupOverlay({ cols, t: t2 }) {
     }
   );
 }
-var import_react91, import_jsx_runtime41, SENDING_TIMEOUT_MS, mayAnswer, isSending, RESOLVED_STATES, isUnresolved, verbOf, titleOf, phaseOf2, failureLine, hasFailed, initialDraft, fieldLabel;
+var import_react90, import_jsx_runtime40, SENDING_TIMEOUT_MS, mayAnswer, isSending, RESOLVED_STATES, isUnresolved, verbOf, titleOf, phaseOf2, failureLine, hasFailed, initialDraft, fieldLabel;
 var init_connectionSetupOverlay = __esm({
   "src/components/connectionSetupOverlay.tsx"() {
     "use strict";
     init_entry_exports();
     init_react();
-    import_react91 = __toESM(require_react(), 1);
+    import_react90 = __toESM(require_react(), 1);
     init_connectionOperationStore();
     init_gatewayContext();
     init_uiStore();
     init_useT();
     init_openExternalUrl();
     init_textInput();
-    import_jsx_runtime41 = __toESM(require_jsx_runtime(), 1);
+    import_jsx_runtime40 = __toESM(require_jsx_runtime(), 1);
     SENDING_TIMEOUT_MS = 5e3;
     mayAnswer = (operation, sid, busy) => Boolean(operation) && Boolean(sid) && !busy && !isSettledOperation(operation?.opId ?? "");
     isSending = (operation, answered) => {
@@ -94118,14 +94062,14 @@ var init_connectorAccounts = __esm({
 // src/components/connectorsOverlay.tsx
 function ConnectorsOverlay({ gw: gw2, maxWidth, onClose, t: t2 }) {
   const T = useT();
-  const [rows, setRows] = (0, import_react93.useState)([]);
-  const [loading, setLoading] = (0, import_react93.useState)(true);
-  const [busy, setBusy] = (0, import_react93.useState)(false);
-  const [idx, setIdx] = (0, import_react93.useState)(0);
-  const [showRetired, setShowRetired] = (0, import_react93.useState)(false);
-  const [stage, setStage] = (0, import_react93.useState)({ kind: "list" });
-  const [notice, setNotice] = (0, import_react93.useState)("");
-  const [err, setErr] = (0, import_react93.useState)("");
+  const [rows, setRows] = (0, import_react92.useState)([]);
+  const [loading, setLoading] = (0, import_react92.useState)(true);
+  const [busy, setBusy] = (0, import_react92.useState)(false);
+  const [idx, setIdx] = (0, import_react92.useState)(0);
+  const [showRetired, setShowRetired] = (0, import_react92.useState)(false);
+  const [stage, setStage] = (0, import_react92.useState)({ kind: "list" });
+  const [notice, setNotice] = (0, import_react92.useState)("");
+  const [err, setErr] = (0, import_react92.useState)("");
   const promptOpen = hasPromptOpen(useStore($overlayState));
   const { stdout } = useStdout();
   const width = clampOverlayWidth(Math.max(MIN_WIDTH3, Math.min(MAX_WIDTH3, (stdout?.columns ?? 80) - 6)), maxWidth);
@@ -94133,7 +94077,7 @@ function ConnectorsOverlay({ gw: gw2, maxWidth, onClose, t: t2 }) {
     setRows(r?.accounts ?? []);
     setErr("");
   }).catch((e) => setErr(rpcErrorMessage(e))).finally(() => setLoading(false));
-  (0, import_react93.useEffect)(() => {
+  (0, import_react92.useEffect)(() => {
     void load4();
   }, [gw2]);
   const view = accountView(rows, showRetired);
@@ -94176,7 +94120,7 @@ function ConnectorsOverlay({ gw: gw2, maxWidth, onClose, t: t2 }) {
     void load4();
   };
   const { linkApp, linkDeadline, linkName, linkOp } = linkFields(stage);
-  (0, import_react93.useEffect)(() => {
+  (0, import_react92.useEffect)(() => {
     if (!linkOp) {
       return;
     }
@@ -94347,23 +94291,23 @@ function ConnectorsOverlay({ gw: gw2, maxWidth, onClose, t: t2 }) {
         return linkKey(stage, key);
     }
   });
-  const footer2 = /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)(import_jsx_runtime42.Fragment, { children: [
-    err ? /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(Text, { color: t2.color.error, children: T.connectors.errorLine(err) }) : null,
-    notice ? /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(Text, { color: t2.color.muted, wrap: "wrap", children: notice }) : null
+  const footer2 = /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)(import_jsx_runtime41.Fragment, { children: [
+    err ? /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(Text, { color: t2.color.error, children: T.connectors.errorLine(err) }) : null,
+    notice ? /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(Text, { color: t2.color.muted, wrap: "wrap", children: notice }) : null
   ] });
-  const title = /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(Text, { bold: true, color: t2.color.accent, children: T.connectors.title });
+  const title = /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(Text, { bold: true, color: t2.color.accent, children: T.connectors.title });
   if (promptOpen) {
     return null;
   }
   if (loading) {
-    return /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(Text, { color: t2.color.muted, children: T.connectors.loading });
+    return /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(Text, { color: t2.color.muted, children: T.connectors.loading });
   }
   if (stage.kind === "rename" || stage.kind === "addName") {
     const heading = stage.kind === "rename" ? T.connectors.rename.title(stage.row.connector, accountName(stage.row)) : T.connectors.add.name(stage.app);
-    return /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)(Box_default, { flexDirection: "column", width, children: [
+    return /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)(Box_default, { flexDirection: "column", width, children: [
       title,
-      /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(Text, { color: t2.color.text, children: heading }),
-      /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(Box_default, { paddingLeft: 2, children: /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(Text, { color: t2.color.text, children: heading }),
+      /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(Box_default, { paddingLeft: 2, children: /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(
         TextInput,
         {
           color: t2.color.text,
@@ -94377,24 +94321,24 @@ function ConnectorsOverlay({ gw: gw2, maxWidth, onClose, t: t2 }) {
         }
       ) }),
       footer2,
-      /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(OverlayHint, { t: t2, children: stage.kind === "rename" ? T.connectors.rename.hint : T.connectors.add.nameHint })
+      /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(OverlayHint, { t: t2, children: stage.kind === "rename" ? T.connectors.rename.hint : T.connectors.add.nameHint })
     ] });
   }
   if (stage.kind === "addApp") {
-    return /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(AppPicker, { footer: footer2, stage, t: t2, title, width });
+    return /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(AppPicker, { footer: footer2, stage, t: t2, title, width });
   }
   if (stage.kind === "link") {
-    return /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(LinkView, { footer: footer2, stage, t: t2, title, width });
+    return /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(LinkView, { footer: footer2, stage, t: t2, title, width });
   }
   const labels = view.rows.map((row) => accountRowText(row, statusLabel2(T, row), T.connectors.unnamedTag));
   const { items, offset } = windowItems(labels, selectedIdx, VISIBLE3);
-  return /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)(Box_default, { flexDirection: "column", width, children: [
+  return /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)(Box_default, { flexDirection: "column", width, children: [
     title,
-    !view.rows.length ? /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(Text, { color: t2.color.muted, children: T.connectors.empty }) : null,
+    !view.rows.length ? /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(Text, { color: t2.color.muted, children: T.connectors.empty }) : null,
     items.map((label2, i) => {
       const active = offset + i === selectedIdx;
       const row = view.rows[offset + i];
-      return /* @__PURE__ */ (0, import_react94.createElement)(
+      return /* @__PURE__ */ (0, import_react93.createElement)(
         Text,
         {
           color: isRetired(row) ? t2.color.muted : t2.color.text,
@@ -94406,43 +94350,43 @@ function ConnectorsOverlay({ gw: gw2, maxWidth, onClose, t: t2 }) {
         label2
       );
     }),
-    view.retired ? /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(Text, { color: t2.color.muted, children: showRetired ? T.connectors.retiredShown(view.retired) : T.connectors.retiredFolded(view.retired) }) : null,
+    view.retired ? /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(Text, { color: t2.color.muted, children: showRetired ? T.connectors.retiredShown(view.retired) : T.connectors.retiredFolded(view.retired) }) : null,
     footer2,
-    /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(OverlayHint, { t: t2, children: offersReconnect(selected) ? T.connectors.hint : T.connectors.hintHealthy })
+    /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(OverlayHint, { t: t2, children: offersReconnect(selected) ? T.connectors.hint : T.connectors.hintHealthy })
   ] });
 }
 function AppPicker({ footer: footer2, stage, t: t2, title, width }) {
   const T = useT();
   const { items, offset } = windowItems(stage.apps, stage.idx, VISIBLE3);
-  return /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)(Box_default, { flexDirection: "column", width, children: [
+  return /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)(Box_default, { flexDirection: "column", width, children: [
     title,
-    /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(Text, { color: t2.color.text, children: T.connectors.add.pickApp }),
-    items.map((app, i) => /* @__PURE__ */ (0, import_react94.createElement)(Text, { color: t2.color.muted, ...chipRowProps(t2, offset + i === stage.idx), key: app, wrap: "truncate-end" }, offset + i === stage.idx ? "\u25B8 " : "  ", app)),
+    /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(Text, { color: t2.color.text, children: T.connectors.add.pickApp }),
+    items.map((app, i) => /* @__PURE__ */ (0, import_react93.createElement)(Text, { color: t2.color.muted, ...chipRowProps(t2, offset + i === stage.idx), key: app, wrap: "truncate-end" }, offset + i === stage.idx ? "\u25B8 " : "  ", app)),
     footer2,
-    /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(OverlayHint, { t: t2, children: T.connectors.add.pickHint })
+    /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(OverlayHint, { t: t2, children: T.connectors.add.pickHint })
   ] });
 }
 function LinkView({ footer: footer2, stage, t: t2, title, width }) {
   const T = useT();
   const heading = stage.reconnect ? T.connectors.link.reconnectTitle(stage.app, stage.name) : T.connectors.link.title(stage.app, stage.name);
-  return /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)(Box_default, { flexDirection: "column", width, children: [
+  return /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)(Box_default, { flexDirection: "column", width, children: [
     title,
-    /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(Text, { color: t2.color.text, children: heading }),
-    stage.target?.connect_url ? /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(Text, { color: t2.color.accent, children: stage.target.connect_url }) : /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(Text, { color: t2.color.muted, children: T.connectors.link.starting }),
-    stage.target?.detail ? /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(Text, { color: t2.color.error, children: stage.target.detail }) : null,
-    /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(Text, { color: t2.color.muted, children: T.connectors.link.waiting }),
+    /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(Text, { color: t2.color.text, children: heading }),
+    stage.target?.connect_url ? /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(Text, { color: t2.color.accent, children: stage.target.connect_url }) : /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(Text, { color: t2.color.muted, children: T.connectors.link.starting }),
+    stage.target?.detail ? /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(Text, { color: t2.color.error, children: stage.target.detail }) : null,
+    /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(Text, { color: t2.color.muted, children: T.connectors.link.waiting }),
     footer2,
-    /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(OverlayHint, { t: t2, children: T.connectors.link.hint })
+    /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(OverlayHint, { t: t2, children: T.connectors.link.hint })
   ] });
 }
-var import_react93, import_jsx_runtime42, import_react94, VISIBLE3, MIN_WIDTH3, MAX_WIDTH3, POLL_MS2, ACCOUNT_OWNER, ALIAS_TAKEN, UNKNOWN_OPERATION, isRetryable, SETTLED_STATES, placeholderTarget, problemText, statusLabel2, errorText, linkFields;
+var import_react92, import_jsx_runtime41, import_react93, VISIBLE3, MIN_WIDTH3, MAX_WIDTH3, POLL_MS2, ACCOUNT_OWNER, ALIAS_TAKEN, UNKNOWN_OPERATION, isRetryable, SETTLED_STATES, placeholderTarget, problemText, statusLabel2, errorText, linkFields;
 var init_connectorsOverlay = __esm({
   "src/components/connectorsOverlay.tsx"() {
     "use strict";
     init_entry_exports();
     init_json_rpc_channel();
     init_react();
-    import_react93 = __toESM(require_react(), 1);
+    import_react92 = __toESM(require_react(), 1);
     init_overlayStore();
     init_connectorAccounts();
     init_useT();
@@ -94451,8 +94395,8 @@ var init_connectorsOverlay = __esm({
     init_overlayControls();
     init_overlayPrimitives();
     init_textInput();
-    import_jsx_runtime42 = __toESM(require_jsx_runtime(), 1);
-    import_react94 = __toESM(require_react(), 1);
+    import_jsx_runtime41 = __toESM(require_jsx_runtime(), 1);
+    import_react93 = __toESM(require_react(), 1);
     VISIBLE3 = 12;
     MIN_WIDTH3 = 44;
     MAX_WIDTH3 = 96;
@@ -94477,20 +94421,20 @@ var init_connectorsOverlay = __esm({
 
 // src/components/maskedPrompt.tsx
 function MaskedPrompt({ cols = 80, icon, label: label2, onSubmit, reveal, sub, t: t2 }) {
-  const [value, setValue] = (0, import_react95.useState)("");
-  return /* @__PURE__ */ (0, import_jsx_runtime43.jsxs)(Box_default, { flexDirection: "column", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime43.jsxs)(Text, { bold: true, color: t2.color.warn, children: [
+  const [value, setValue] = (0, import_react94.useState)("");
+  return /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)(Box_default, { flexDirection: "column", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)(Text, { bold: true, color: t2.color.warn, children: [
       icon,
       " ",
       label2
     ] }),
-    sub && /* @__PURE__ */ (0, import_jsx_runtime43.jsxs)(Text, { color: t2.color.muted, children: [
+    sub && /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)(Text, { color: t2.color.muted, children: [
       " ",
       sub
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime43.jsxs)(Box_default, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(Text, { color: t2.color.label, children: "> " }),
-      /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)(Box_default, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(Text, { color: t2.color.label, children: "> " }),
+      /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(
         TextInput,
         {
           color: t2.color.text,
@@ -94506,7 +94450,7 @@ function MaskedPrompt({ cols = 80, icon, label: label2, onSubmit, reveal, sub, t
 }
 function SudoPrompt({ cols, onSubmit, t: t2 }) {
   const T = useT();
-  return /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(MaskedPrompt, { cols, icon: "\u{1F510}", label: T.secure.sudo.title, onSubmit, t: t2 });
+  return /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(MaskedPrompt, { cols, icon: "\u{1F510}", label: T.secure.sudo.title, onSubmit, t: t2 });
 }
 function SecretPrompt({
   cols,
@@ -94516,7 +94460,7 @@ function SecretPrompt({
   t: t2
 }) {
   const T = useT();
-  return /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(
     MaskedPrompt,
     {
       cols,
@@ -94530,7 +94474,7 @@ function SecretPrompt({
 }
 function VaultUnlockPrompt({ cols, displayName, onSubmit, t: t2 }) {
   const T = useT();
-  return /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(
     MaskedPrompt,
     {
       cols,
@@ -94549,9 +94493,9 @@ function VaultSaveLoginPrompt({
   t: t2
 }) {
   const T = useT();
-  const [identifier, setIdentifier] = (0, import_react95.useState)("");
+  const [identifier, setIdentifier] = (0, import_react94.useState)("");
   if (identifier) {
-    return /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(
       MaskedPrompt,
       {
         cols,
@@ -94564,7 +94508,7 @@ function VaultSaveLoginPrompt({
       "password"
     );
   }
-  return /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(
     MaskedPrompt,
     {
       cols,
@@ -94580,7 +94524,7 @@ function VaultSaveLoginPrompt({
 }
 function VaultCodePrompt({ cols, hint, onSubmit, site, t: t2 }) {
   const T = useT();
-  return /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(
     MaskedPrompt,
     {
       cols,
@@ -94593,33 +94537,33 @@ function VaultCodePrompt({ cols, hint, onSubmit, site, t: t2 }) {
     }
   );
 }
-var import_react95, import_jsx_runtime43;
+var import_react94, import_jsx_runtime42;
 var init_maskedPrompt = __esm({
   "src/components/maskedPrompt.tsx"() {
     "use strict";
     init_entry_exports();
-    import_react95 = __toESM(require_react(), 1);
+    import_react94 = __toESM(require_react(), 1);
     init_useT();
     init_textInput();
-    import_jsx_runtime43 = __toESM(require_jsx_runtime(), 1);
+    import_jsx_runtime42 = __toESM(require_jsx_runtime(), 1);
   }
 });
 
 // src/components/petPicker.tsx
 function PetPicker({ gw: gw2, maxWidth, onClose, t: t2 }) {
-  const [gallery, setGallery] = (0, import_react96.useState)(null);
-  const [query, setQuery] = (0, import_react96.useState)("");
-  const [idx, setIdx] = (0, import_react96.useState)(0);
-  const [busy, setBusy] = (0, import_react96.useState)(false);
-  const [err, setErr] = (0, import_react96.useState)("");
-  const [loading, setLoading] = (0, import_react96.useState)(true);
+  const [gallery, setGallery] = (0, import_react95.useState)(null);
+  const [query, setQuery] = (0, import_react95.useState)("");
+  const [idx, setIdx] = (0, import_react95.useState)(0);
+  const [busy, setBusy] = (0, import_react95.useState)(false);
+  const [err, setErr] = (0, import_react95.useState)("");
+  const [loading, setLoading] = (0, import_react95.useState)(true);
   const T = useT();
   const P = T.pickers.pet;
   const C = T.pickers.common;
   const { stdout } = useStdout();
   const preferredWidth = Math.max(MIN_WIDTH4, Math.min(MAX_WIDTH4, (stdout?.columns ?? 80) - 6));
   const width = clampOverlayWidth(preferredWidth, maxWidth);
-  (0, import_react96.useEffect)(() => {
+  (0, import_react95.useEffect)(() => {
     gw2.request("pet.gallery").then((r) => {
       setGallery(r);
       setErr("");
@@ -94627,7 +94571,7 @@ function PetPicker({ gw: gw2, maxWidth, onClose, t: t2 }) {
   }, [gw2]);
   const enabled2 = gallery?.enabled ?? false;
   const active = gallery?.active ?? "";
-  const view = (0, import_react96.useMemo)(() => {
+  const view = (0, import_react95.useMemo)(() => {
     const pets = (gallery?.pets ?? []).filter((p) => !/^clawd(-|$)/i.test(p.slug));
     const needle = query.trim().toLowerCase();
     const matched = needle ? pets.filter((p) => p.slug.toLowerCase().includes(needle) || p.displayName.toLowerCase().includes(needle)) : pets;
@@ -94669,30 +94613,30 @@ function PetPicker({ gw: gw2, maxWidth, onClose, t: t2 }) {
     }
   });
   if (loading) {
-    return /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(Text, { color: t2.color.muted, children: P.loading });
+    return /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(Text, { color: t2.color.muted, children: P.loading });
   }
   if (err && !gallery) {
-    return /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)(Box_default, { flexDirection: "column", width, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(Text, { color: t2.color.label, children: C.error(err) }),
-      /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(OverlayHint, { t: t2, children: P.escCancelHint })
+    return /* @__PURE__ */ (0, import_jsx_runtime43.jsxs)(Box_default, { flexDirection: "column", width, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(Text, { color: t2.color.label, children: C.error(err) }),
+      /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(OverlayHint, { t: t2, children: P.escCancelHint })
     ] });
   }
   const { items, offset } = windowItems(view, idx, VISIBLE4);
-  return /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)(Box_default, { flexDirection: "column", width, children: [
-    /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(Text, { bold: true, color: t2.color.accent, children: P.title }),
-    /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)(Text, { color: t2.color.muted, wrap: "truncate-end", children: [
+  return /* @__PURE__ */ (0, import_jsx_runtime43.jsxs)(Box_default, { flexDirection: "column", width, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(Text, { bold: true, color: t2.color.accent, children: P.title }),
+    /* @__PURE__ */ (0, import_jsx_runtime43.jsxs)(Text, { color: t2.color.muted, wrap: "truncate-end", children: [
       query ? C.filter(query) : C.typeToFilter,
       " \xB7",
       " ",
       view.length === 1 ? P.petCountOne(1) : P.petCountOther(view.length)
     ] }),
-    offset > 0 && /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(Text, { color: t2.color.muted, children: C.moreAbove(offset) }),
-    view.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(Text, { color: t2.color.muted, children: query ? P.noMatches(query) : P.noneAvailable }) : items.map((pet, i) => {
+    offset > 0 && /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(Text, { color: t2.color.muted, children: C.moreAbove(offset) }),
+    view.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(Text, { color: t2.color.muted, children: query ? P.noMatches(query) : P.noneAvailable }) : items.map((pet, i) => {
       const at = offset + i === idx;
       const isActive = enabled2 && pet.slug === active;
       const mark = isActive ? "\u25CF" : pet.installed ? "\u2713" : " ";
       const tag = pet.installed ? "" : pet.curated ? P.officialTag : "";
-      return /* @__PURE__ */ (0, import_react97.createElement)(Text, { color: t2.color.muted, ...chipRowProps(t2, at), key: pet.slug, wrap: "truncate-end" }, at ? "\u25B8 " : "  ", mark, " ", pet.displayName, /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)(Text, { color: at ? t2.color.accent : t2.color.muted, children: [
+      return /* @__PURE__ */ (0, import_react96.createElement)(Text, { color: t2.color.muted, ...chipRowProps(t2, at), key: pet.slug, wrap: "truncate-end" }, at ? "\u25B8 " : "  ", mark, " ", pet.displayName, /* @__PURE__ */ (0, import_jsx_runtime43.jsxs)(Text, { color: at ? t2.color.accent : t2.color.muted, children: [
         " ",
         "(",
         pet.slug,
@@ -94700,24 +94644,24 @@ function PetPicker({ gw: gw2, maxWidth, onClose, t: t2 }) {
         ")"
       ] }));
     }),
-    offset + VISIBLE4 < view.length && /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(Text, { color: t2.color.muted, children: C.moreBelow(view.length - offset - VISIBLE4) }),
-    err ? /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(Text, { color: t2.color.label, children: C.error(err) }) : null,
-    busy ? /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(Text, { color: t2.color.accent, children: P.adopting }) : null,
-    /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(OverlayHint, { t: t2, children: P.hint })
+    offset + VISIBLE4 < view.length && /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(Text, { color: t2.color.muted, children: C.moreBelow(view.length - offset - VISIBLE4) }),
+    err ? /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(Text, { color: t2.color.label, children: C.error(err) }) : null,
+    busy ? /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(Text, { color: t2.color.accent, children: P.adopting }) : null,
+    /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(OverlayHint, { t: t2, children: P.hint })
   ] });
 }
-var import_react96, import_jsx_runtime44, import_react97, VISIBLE4, MIN_WIDTH4, MAX_WIDTH4;
+var import_react95, import_jsx_runtime43, import_react96, VISIBLE4, MIN_WIDTH4, MAX_WIDTH4;
 var init_petPicker = __esm({
   "src/components/petPicker.tsx"() {
     "use strict";
     init_entry_exports();
-    import_react96 = __toESM(require_react(), 1);
+    import_react95 = __toESM(require_react(), 1);
     init_useT();
     init_rpc();
     init_overlayControls();
     init_overlayPrimitives();
-    import_jsx_runtime44 = __toESM(require_jsx_runtime(), 1);
-    import_react97 = __toESM(require_react(), 1);
+    import_jsx_runtime43 = __toESM(require_jsx_runtime(), 1);
+    import_react96 = __toESM(require_react(), 1);
     VISIBLE4 = 10;
     MIN_WIDTH4 = 40;
     MAX_WIDTH4 = 90;
@@ -94727,14 +94671,14 @@ var init_petPicker = __esm({
 // src/components/pluginsHub.tsx
 function PluginsHub({ gw: gw2, maxWidth, onClose, t: t2 }) {
   const { list: L, plugins: T } = useT().hubs;
-  const [rows, setRows] = (0, import_react98.useState)([]);
-  const [bundledCount, setBundledCount] = (0, import_react98.useState)(0);
-  const [userCount, setUserCount] = (0, import_react98.useState)(0);
-  const [idx, setIdx] = (0, import_react98.useState)(0);
-  const [scope, setScope] = (0, import_react98.useState)("user");
-  const [busy, setBusy] = (0, import_react98.useState)(false);
-  const [err, setErr] = (0, import_react98.useState)("");
-  const [loading, setLoading] = (0, import_react98.useState)(true);
+  const [rows, setRows] = (0, import_react97.useState)([]);
+  const [bundledCount, setBundledCount] = (0, import_react97.useState)(0);
+  const [userCount, setUserCount] = (0, import_react97.useState)(0);
+  const [idx, setIdx] = (0, import_react97.useState)(0);
+  const [scope, setScope] = (0, import_react97.useState)("user");
+  const [busy, setBusy] = (0, import_react97.useState)(false);
+  const [err, setErr] = (0, import_react97.useState)("");
+  const [loading, setLoading] = (0, import_react97.useState)(true);
   const { stdout } = useStdout();
   const preferredWidth = Math.max(MIN_WIDTH5, Math.min(MAX_WIDTH5, (stdout?.columns ?? 80) - 6));
   const width = clampOverlayWidth(preferredWidth, maxWidth);
@@ -94750,7 +94694,7 @@ function PluginsHub({ gw: gw2, maxWidth, onClose, t: t2 }) {
       setLoading(false);
     });
   };
-  (0, import_react98.useEffect)(load4, [gw2]);
+  (0, import_react97.useEffect)(load4, [gw2]);
   const visibleRows = scope === "user" ? rows.filter((r) => r.source !== "bundled") : rows;
   const effectiveRows = scope === "user" && !visibleRows.length && rows.length ? rows : visibleRows;
   const effectiveScope = effectiveRows === visibleRows ? scope : "all";
@@ -94807,20 +94751,20 @@ function PluginsHub({ gw: gw2, maxWidth, onClose, t: t2 }) {
     }
   });
   if (loading) {
-    return /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Text, { color: t2.color.muted, children: T.loading });
+    return /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(Text, { color: t2.color.muted, children: T.loading });
   }
   if (err && !rows.length) {
-    return /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(Box_default, { flexDirection: "column", width, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Text, { color: t2.color.label, children: L.errorLine(err) }),
-      /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(OverlayHint, { t: t2, children: T.hintClose })
+    return /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)(Box_default, { flexDirection: "column", width, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(Text, { color: t2.color.label, children: L.errorLine(err) }),
+      /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(OverlayHint, { t: t2, children: T.hintClose })
     ] });
   }
   if (!rows.length) {
-    return /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(Box_default, { flexDirection: "column", width, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Text, { bold: true, color: t2.color.accent, children: T.title }),
-      /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Text, { color: t2.color.muted, children: T.empty }),
-      /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Text, { color: t2.color.muted, children: T.installHint }),
-      /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(OverlayHint, { t: t2, children: T.hintClose })
+    return /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)(Box_default, { flexDirection: "column", width, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(Text, { bold: true, color: t2.color.accent, children: T.title }),
+      /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(Text, { color: t2.color.muted, children: T.empty }),
+      /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(Text, { color: t2.color.muted, children: T.installHint }),
+      /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(OverlayHint, { t: t2, children: T.hintClose })
     ] });
   }
   const labels = effectiveRows.map((r) => {
@@ -94834,14 +94778,14 @@ function PluginsHub({ gw: gw2, maxWidth, onClose, t: t2 }) {
   });
   const { items, offset } = windowItems(labels, clampedIdx, VISIBLE5);
   const scopeLabel = effectiveScope === "user" ? `${T.userScope(userCount)}${bundledCount ? T.bundledSuffix(bundledCount) : ""}` : T.allScope(rows.length);
-  return /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(Box_default, { flexDirection: "column", width, children: [
-    /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Text, { bold: true, color: t2.color.accent, children: T.title }),
-    /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Text, { color: t2.color.muted, children: scopeLabel }),
-    offset > 0 && /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Text, { color: t2.color.muted, children: L.moreAbove(offset) }),
+  return /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)(Box_default, { flexDirection: "column", width, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(Text, { bold: true, color: t2.color.accent, children: T.title }),
+    /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(Text, { color: t2.color.muted, children: scopeLabel }),
+    offset > 0 && /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(Text, { color: t2.color.muted, children: L.moreAbove(offset) }),
     items.map((row, i) => {
       const lineIdx = offset + i;
       const active = clampedIdx === lineIdx;
-      return /* @__PURE__ */ (0, import_react99.createElement)(
+      return /* @__PURE__ */ (0, import_react98.createElement)(
         Text,
         {
           color: t2.color.muted,
@@ -94855,24 +94799,24 @@ function PluginsHub({ gw: gw2, maxWidth, onClose, t: t2 }) {
         row
       );
     }),
-    offset + VISIBLE5 < labels.length && /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Text, { color: t2.color.muted, children: L.moreBelow(labels.length - offset - VISIBLE5) }),
-    err ? /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Text, { color: t2.color.label, children: L.errorLine(err) }) : null,
-    busy ? /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Text, { color: t2.color.accent, children: T.updating }) : null,
-    /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(OverlayHint, { t: t2, children: T.hintList })
+    offset + VISIBLE5 < labels.length && /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(Text, { color: t2.color.muted, children: L.moreBelow(labels.length - offset - VISIBLE5) }),
+    err ? /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(Text, { color: t2.color.label, children: L.errorLine(err) }) : null,
+    busy ? /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(Text, { color: t2.color.accent, children: T.updating }) : null,
+    /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(OverlayHint, { t: t2, children: T.hintList })
   ] });
 }
-var import_react98, import_jsx_runtime45, import_react99, VISIBLE5, MIN_WIDTH5, MAX_WIDTH5, GLYPH;
+var import_react97, import_jsx_runtime44, import_react98, VISIBLE5, MIN_WIDTH5, MAX_WIDTH5, GLYPH;
 var init_pluginsHub = __esm({
   "src/components/pluginsHub.tsx"() {
     "use strict";
     init_entry_exports();
-    import_react98 = __toESM(require_react(), 1);
+    import_react97 = __toESM(require_react(), 1);
     init_useT();
     init_rpc();
     init_overlayControls();
     init_overlayPrimitives();
-    import_jsx_runtime45 = __toESM(require_jsx_runtime(), 1);
-    import_react99 = __toESM(require_react(), 1);
+    import_jsx_runtime44 = __toESM(require_jsx_runtime(), 1);
+    import_react98 = __toESM(require_react(), 1);
     VISIBLE5 = 12;
     MIN_WIDTH5 = 44;
     MAX_WIDTH5 = 96;
@@ -94926,12 +94870,12 @@ function approvalAction(ch, key, sel, opts = APPROVAL_OPTS) {
 }
 function ApprovalPrompt({ cols = 80, onChoice, onTell, req, t: t2 }) {
   const T = useT();
-  const [sel, setSel] = (0, import_react100.useState)(0);
-  const [page, setPage] = (0, import_react100.useState)(0);
-  const [telling, setTelling] = (0, import_react100.useState)(false);
-  const [instruction, setInstruction] = (0, import_react100.useState)("");
+  const [sel, setSel] = (0, import_react99.useState)(0);
+  const [page, setPage] = (0, import_react99.useState)(0);
+  const [telling, setTelling] = (0, import_react99.useState)(false);
+  const [instruction, setInstruction] = (0, import_react99.useState)("");
   const opts = approvalRows(req);
-  (0, import_react100.useEffect)(() => setPage(0), [req]);
+  (0, import_react99.useEffect)(() => setPage(0), [req]);
   use_input_default((ch, key) => {
     if (telling) {
       if (key.escape) {
@@ -94956,26 +94900,26 @@ function ApprovalPrompt({ cols = 80, onChoice, onTell, req, t: t2 }) {
   const { end, pages, start } = commandPage(rawLines.length, page);
   const shown2 = rawLines.slice(start, end);
   const pager = end < rawLines.length ? T.prompt.approval.pageMore : T.prompt.approval.pageEnd;
-  return /* @__PURE__ */ (0, import_jsx_runtime46.jsxs)(Box_default, { borderColor: t2.color.warn, borderStyle: "double", flexDirection: "column", paddingX: 1, children: [
-    /* @__PURE__ */ (0, import_jsx_runtime46.jsxs)(Text, { bold: true, color: t2.color.warn, children: [
+  return /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(Box_default, { borderColor: t2.color.warn, borderStyle: "double", flexDirection: "column", paddingX: 1, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(Text, { bold: true, color: t2.color.warn, children: [
       T.prompt.approval.title,
       " \xB7 ",
       req.description
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime46.jsxs)(Box_default, { flexDirection: "column", paddingLeft: 1, children: [
-      shown2.map((line, i) => /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(Text, { color: t2.color.text, wrap: "truncate-end", children: line || " " }, i)),
-      pages > 1 ? /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(Text, { color: t2.color.warn, children: pager(start + 1, end, rawLines.length) }) : null
+    /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(Box_default, { flexDirection: "column", paddingLeft: 1, children: [
+      shown2.map((line, i) => /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Text, { color: t2.color.text, wrap: "truncate-end", children: line || " " }, i)),
+      pages > 1 ? /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Text, { color: t2.color.warn, children: pager(start + 1, end, rawLines.length) }) : null
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(Text, {}),
-    opts.map((o, i) => /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(Text, { children: /* @__PURE__ */ (0, import_jsx_runtime46.jsxs)(Text, { color: t2.color.muted, ...chipRowProps(t2, sel === i), children: [
+    /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Text, {}),
+    opts.map((o, i) => /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Text, { children: /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(Text, { color: t2.color.muted, ...chipRowProps(t2, sel === i), children: [
       sel === i ? "\u25B8 " : "  ",
       i + 1,
       ". ",
       approvalLabels()[o]
     ] }) }, o)),
-    telling ? /* @__PURE__ */ (0, import_jsx_runtime46.jsxs)(Box_default, { paddingLeft: 2, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(Text, { color: t2.color.label, children: "> " }),
-      /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(
+    telling ? /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(Box_default, { paddingLeft: 2, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Text, { color: t2.color.label, children: "> " }),
+      /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(
         TextInput,
         {
           color: t2.color.text,
@@ -94986,19 +94930,19 @@ function ApprovalPrompt({ cols = 80, onChoice, onTell, req, t: t2 }) {
         }
       )
     ] }) : null,
-    /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(Text, { color: t2.color.muted, children: telling ? T.prompt.approval.tellHint : `\u2191/\u2193 select \xB7 Enter confirm \xB7 1-${opts.length} quick pick \xB7 Esc/Ctrl+C deny` })
+    /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Text, { color: t2.color.muted, children: telling ? T.prompt.approval.tellHint : `\u2191/\u2193 select \xB7 Enter confirm \xB7 1-${opts.length} quick pick \xB7 Esc/Ctrl+C deny` })
   ] });
 }
 function ClarifyPrompt({ cols = 80, onCancel, onQuestionAnswer, req, t: t2 }) {
   const T = useT();
-  const [sel, setSel] = (0, import_react100.useState)(0);
-  const [custom, setCustom] = (0, import_react100.useState)("");
-  const [typing, setTyping] = (0, import_react100.useState)(false);
-  const [picked, setPicked] = (0, import_react100.useState)([]);
+  const [sel, setSel] = (0, import_react99.useState)(0);
+  const [custom, setCustom] = (0, import_react99.useState)("");
+  const [typing, setTyping] = (0, import_react99.useState)(false);
+  const [picked, setPicked] = (0, import_react99.useState)([]);
   const questions = req.questions;
   const answers = req.answers ?? {};
   const firstUnanswered = questions.findIndex((q) => answers[q.qid] === void 0);
-  const [active, setActive] = (0, import_react100.useState)(Math.max(0, firstUnanswered));
+  const [active, setActive] = (0, import_react99.useState)(Math.max(0, firstUnanswered));
   const moveActive = (delta) => {
     const next = (active + delta + questions.length) % questions.length;
     const question = questions[next];
@@ -95013,7 +94957,7 @@ function ClarifyPrompt({ cols = 80, onCancel, onQuestionAnswer, req, t: t2 }) {
     setTyping(false);
     setPicked(restored.picked);
   };
-  (0, import_react100.useEffect)(() => {
+  (0, import_react99.useEffect)(() => {
     const current = questions[active];
     if (current && answers[current.qid] === void 0) {
       return;
@@ -95100,10 +95044,10 @@ function ClarifyPrompt({ cols = 80, onCancel, onQuestionAnswer, req, t: t2 }) {
   });
   const enterAction = remainingCount === 1 ? T.prompt.clarify.confirmAndContinue : T.prompt.clarify.lockAnswer;
   const hint = typing ? T.prompt.clarify.typingHint(enterAction) : multi ? `${T.prompt.clarify.toggle} \xB7 ${T.prompt.clarify.hint(enterAction)}` : T.prompt.clarify.hint(enterAction);
-  return /* @__PURE__ */ (0, import_jsx_runtime46.jsxs)(Box_default, { flexDirection: "column", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime46.jsxs)(Text, { bold: true, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(Text, { color: t2.color.accent, children: "ask" }),
-      /* @__PURE__ */ (0, import_jsx_runtime46.jsxs)(Text, { color: t2.color.text, children: [
+  return /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(Box_default, { flexDirection: "column", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(Text, { bold: true, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Text, { color: t2.color.accent, children: "ask" }),
+      /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(Text, { color: t2.color.text, children: [
         " ",
         questions.length === 1 ? T.session.main.clarifyQuestionsOne("1") : T.session.main.clarifyQuestionsOther(String(questions.length))
       ] })
@@ -95112,8 +95056,8 @@ function ClarifyPrompt({ cols = 80, onCancel, onQuestionAnswer, req, t: t2 }) {
       const answer = answers[q.qid];
       const isActive = i === active;
       const marker = answer !== void 0 ? "\u2713" : isActive ? "\u25B8" : "\xB7";
-      return /* @__PURE__ */ (0, import_jsx_runtime46.jsxs)(Box_default, { flexDirection: "column", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(Text, { children: /* @__PURE__ */ (0, import_jsx_runtime46.jsxs)(Text, { bold: isActive, color: isActive ? t2.color.text : t2.color.muted, children: [
+      return /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(Box_default, { flexDirection: "column", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Text, { children: /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(Text, { bold: isActive, color: isActive ? t2.color.text : t2.color.muted, children: [
           marker,
           " ",
           q.question
@@ -95121,11 +95065,11 @@ function ClarifyPrompt({ cols = 80, onCancel, onQuestionAnswer, req, t: t2 }) {
         answer !== void 0 ? (
           // The locked answer on its own line, in the ok color, so the
           // current answers stay readable while Tab walks the list.
-          /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(Box_default, { paddingLeft: 2, children: /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(Text, { color: answer ? t2.color.ok : t2.color.muted, italic: !answer, children: answer ? clarifyAnswerText(answer, q.multiSelect) : T.prompt.clarify.skipped }) })
+          /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Box_default, { paddingLeft: 2, children: /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Text, { color: answer ? t2.color.ok : t2.color.muted, italic: !answer, children: answer ? clarifyAnswerText(answer, q.multiSelect) : T.prompt.clarify.skipped }) })
         ) : null,
-        isActive ? typing || activeChoices.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime46.jsxs)(Box_default, { paddingLeft: 2, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(Text, { color: t2.color.label, children: "> " }),
-          /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(
+        isActive ? typing || activeChoices.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(Box_default, { paddingLeft: 2, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Text, { color: t2.color.label, children: "> " }),
+          /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(
             TextInput,
             {
               color: t2.color.text,
@@ -95135,7 +95079,7 @@ function ClarifyPrompt({ cols = 80, onCancel, onQuestionAnswer, req, t: t2 }) {
               value: custom
             }
           )
-        ] }) : /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(Box_default, { flexDirection: "column", paddingLeft: 2, children: [...activeChoices, T.prompt.clarify.other].map((c, ci) => /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(Text, { children: /* @__PURE__ */ (0, import_jsx_runtime46.jsxs)(Text, { color: t2.color.muted, ...chipRowProps(t2, sel === ci), children: [
+        ] }) : /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Box_default, { flexDirection: "column", paddingLeft: 2, children: [...activeChoices, T.prompt.clarify.other].map((c, ci) => /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Text, { children: /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(Text, { color: t2.color.muted, ...chipRowProps(t2, sel === ci), children: [
           sel === ci ? "\u25B8 " : "  ",
           multi && ci < activeChoices.length ? picked.includes(c) ? "[x] " : "[ ] " : "",
           ci + 1,
@@ -95144,7 +95088,7 @@ function ClarifyPrompt({ cols = 80, onCancel, onQuestionAnswer, req, t: t2 }) {
         ] }) }, ci)) }) : null
       ] }, q.qid);
     }),
-    /* @__PURE__ */ (0, import_jsx_runtime46.jsxs)(Text, { color: t2.color.muted, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(Text, { color: t2.color.muted, children: [
       answeredCount,
       "/",
       questions.length,
@@ -95155,7 +95099,7 @@ function ClarifyPrompt({ cols = 80, onCancel, onQuestionAnswer, req, t: t2 }) {
 }
 function ConfirmPrompt({ onCancel, onConfirm, req, t: t2 }) {
   const T = useT();
-  const [sel, setSel] = (0, import_react100.useState)(0);
+  const [sel, setSel] = (0, import_react99.useState)(0);
   use_input_default((ch, key) => {
     const lower2 = ch.toLowerCase();
     if (key.escape || key.ctrl && lower2 === "c" || lower2 === "n") {
@@ -95179,33 +95123,33 @@ function ConfirmPrompt({ onCancel, onConfirm, req, t: t2 }) {
     { color: t2.color.text, label: req.cancelLabel ?? T.prompt.confirm.cancel },
     { color: req.danger ? t2.color.error : t2.color.text, label: req.confirmLabel ?? T.prompt.confirm.confirm }
   ];
-  return /* @__PURE__ */ (0, import_jsx_runtime46.jsxs)(Box_default, { borderColor: accent, borderStyle: "double", flexDirection: "column", paddingX: 1, children: [
-    /* @__PURE__ */ (0, import_jsx_runtime46.jsxs)(Text, { bold: true, color: accent, children: [
+  return /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(Box_default, { borderColor: accent, borderStyle: "double", flexDirection: "column", paddingX: 1, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(Text, { bold: true, color: accent, children: [
       req.danger ? "\u26A0" : "?",
       " ",
       req.title
     ] }),
-    req.detail ? /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(Box_default, { paddingLeft: 1, children: /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(Text, { color: t2.color.text, wrap: "truncate-end", children: req.detail }) }) : null,
-    /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(Text, {}),
-    rows.map((row, i) => /* @__PURE__ */ (0, import_jsx_runtime46.jsxs)(Text, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(Text, { color: sel === i ? accent : t2.color.muted, children: sel === i ? "\u25B8 " : "  " }),
-      /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(Text, { color: sel === i ? row.color : t2.color.muted, children: row.label })
+    req.detail ? /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Box_default, { paddingLeft: 1, children: /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Text, { color: t2.color.text, wrap: "truncate-end", children: req.detail }) }) : null,
+    /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Text, {}),
+    rows.map((row, i) => /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(Text, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Text, { color: sel === i ? accent : t2.color.muted, children: sel === i ? "\u25B8 " : "  " }),
+      /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Text, { color: sel === i ? row.color : t2.color.muted, children: row.label })
     ] }, row.label)),
-    /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(Text, { color: t2.color.muted, children: T.prompt.confirm.hint })
+    /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Text, { color: t2.color.muted, children: T.prompt.confirm.hint })
   ] });
 }
-var import_react100, import_jsx_runtime46, APPROVAL_OPTS, APPROVAL_OPTS_NO_ALWAYS, APPROVAL_OPTS_SMART_DENY, approvalLabels, CMD_PREVIEW_LINES;
+var import_react99, import_jsx_runtime45, APPROVAL_OPTS, APPROVAL_OPTS_NO_ALWAYS, APPROVAL_OPTS_SMART_DENY, approvalLabels, CMD_PREVIEW_LINES;
 var init_prompts = __esm({
   "src/components/prompts.tsx"() {
     "use strict";
     init_entry_exports();
-    import_react100 = __toESM(require_react(), 1);
+    import_react99 = __toESM(require_react(), 1);
     init_runtime();
     init_useT();
     init_text();
     init_overlayPrimitives();
     init_textInput();
-    import_jsx_runtime46 = __toESM(require_jsx_runtime(), 1);
+    import_jsx_runtime45 = __toESM(require_jsx_runtime(), 1);
     APPROVAL_OPTS = ["once", "session", "always", "deny"];
     APPROVAL_OPTS_NO_ALWAYS = APPROVAL_OPTS.filter((o) => o !== "always");
     APPROVAL_OPTS_SMART_DENY = ["once", "deny"];
@@ -95335,21 +95279,21 @@ function RewindBrowse({
 }) {
   const T = useT();
   const { stdout } = useStdout();
-  const [idx, setIdx] = (0, import_react101.useState)(req.targets.length - 1);
+  const [idx, setIdx] = (0, import_react100.useState)(req.targets.length - 1);
   const target = req.targets[idx];
-  (0, import_react101.useEffect)(() => {
+  (0, import_react100.useEffect)(() => {
     $rewindFocus.set(target ? { rowId: target.rowId, text: target.text, turn: target.turn } : null);
   }, [target]);
-  (0, import_react101.useEffect)(() => () => $rewindFocus.set(null), []);
+  (0, import_react100.useEffect)(() => () => $rewindFocus.set(null), []);
   const rows = Math.max(4, (stdout?.rows ?? 24) - PAGER_RESERVED_ROWS);
-  const messages2 = (0, import_react101.useMemo)(() => pagerMessages(req.messages ?? []), [req.messages]);
-  const lines = (0, import_react101.useMemo)(() => native ? pagerLines(messages2, Math.max(20, cols - 4)) : [], [cols, messages2, native]);
-  const selectedMsg = (0, import_react101.useMemo)(
+  const messages2 = (0, import_react100.useMemo)(() => pagerMessages(req.messages ?? []), [req.messages]);
+  const lines = (0, import_react100.useMemo)(() => native ? pagerLines(messages2, Math.max(20, cols - 4)) : [], [cols, messages2, native]);
+  const selectedMsg = (0, import_react100.useMemo)(
     () => rewindFocusIndex(messages2, target ? { rowId: target.rowId, text: target.text, turn: target.turn } : null),
     [messages2, target]
   );
-  const [offset, setOffset] = (0, import_react101.useState)(Number.MAX_SAFE_INTEGER);
-  (0, import_react101.useEffect)(() => {
+  const [offset, setOffset] = (0, import_react100.useState)(Number.MAX_SAFE_INTEGER);
+  (0, import_react100.useEffect)(() => {
     setOffset((prev) => ensureVisible(prev, messageRange(lines, selectedMsg), rows, lines.length));
   }, [lines, rows, selectedMsg]);
   use_input_default((ch, key, event) => {
@@ -95378,13 +95322,13 @@ function RewindBrowse({
     };
     action2 && run[action2]();
   });
-  const hint = /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Text, { color: t2.color.muted, wrap: "truncate-end", children: fitBrowseHint(T.prompt.rewind.browse, Math.max(1, cols - 2)) });
+  const hint = /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(Text, { color: t2.color.muted, wrap: "truncate-end", children: fitBrowseHint(T.prompt.rewind.browse, Math.max(1, cols - 2)) });
   if (!native) {
     return hint;
   }
   const top = clampOffset(offset, lines.length, rows);
-  return /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)(Box_default, { flexDirection: "column", children: [
-    lines.slice(top, top + rows).map((line, i) => /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime46.jsxs)(Box_default, { flexDirection: "column", children: [
+    lines.slice(top, top + rows).map((line, i) => /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(
       Text,
       {
         color: line.user ? t2.color.text : t2.color.muted,
@@ -95414,16 +95358,16 @@ function browseAction(ch, key) {
   const named = { f: "fork", q: "close" };
   return named[ch] ?? (ch && !PRINTABLE_EXCLUDED.some((name) => key[name]) ? "type" : null);
 }
-var import_react101, import_jsx_runtime47, PAGER_RESERVED_ROWS, PRINTABLE_EXCLUDED;
+var import_react100, import_jsx_runtime46, PAGER_RESERVED_ROWS, PRINTABLE_EXCLUDED;
 var init_rewindBrowse = __esm({
   "src/components/rewindBrowse.tsx"() {
     "use strict";
     init_entry_exports();
-    import_react101 = __toESM(require_react(), 1);
+    import_react100 = __toESM(require_react(), 1);
     init_rewindFocusStore();
     init_useT();
     init_transcriptPager();
-    import_jsx_runtime47 = __toESM(require_jsx_runtime(), 1);
+    import_jsx_runtime46 = __toESM(require_jsx_runtime(), 1);
     PAGER_RESERVED_ROWS = 8;
     PRINTABLE_EXCLUDED = ["backspace", "delete", "return", "tab", "wheelDown", "wheelUp"];
   }
@@ -95432,20 +95376,20 @@ var init_rewindBrowse = __esm({
 // src/components/skillsHub.tsx
 function SkillsHub({ gw: gw2, maxWidth, onClose, t: t2 }) {
   const { list: L, skills: T } = useT().hubs;
-  const [skillsByCat, setSkillsByCat] = (0, import_react102.useState)({});
-  const [selectedCat, setSelectedCat] = (0, import_react102.useState)("");
-  const [catIdx, setCatIdx] = (0, import_react102.useState)(0);
-  const [skillIdx, setSkillIdx] = (0, import_react102.useState)(0);
-  const [stage, setStage] = (0, import_react102.useState)("category");
-  const [info, setInfo] = (0, import_react102.useState)(null);
-  const [installing, setInstalling] = (0, import_react102.useState)(false);
-  const [err, setErr] = (0, import_react102.useState)("");
-  const [loading, setLoading] = (0, import_react102.useState)(true);
+  const [skillsByCat, setSkillsByCat] = (0, import_react101.useState)({});
+  const [selectedCat, setSelectedCat] = (0, import_react101.useState)("");
+  const [catIdx, setCatIdx] = (0, import_react101.useState)(0);
+  const [skillIdx, setSkillIdx] = (0, import_react101.useState)(0);
+  const [stage, setStage] = (0, import_react101.useState)("category");
+  const [info, setInfo] = (0, import_react101.useState)(null);
+  const [installing, setInstalling] = (0, import_react101.useState)(false);
+  const [err, setErr] = (0, import_react101.useState)("");
+  const [loading, setLoading] = (0, import_react101.useState)(true);
   const { stdout } = useStdout();
   const terminalWidth = Math.max(1, (stdout?.columns ?? 80) - 6);
   const preferredWidth = Math.max(MIN_WIDTH6, Math.min(MAX_WIDTH6, terminalWidth));
   const width = clampOverlayWidth(preferredWidth, maxWidth);
-  (0, import_react102.useEffect)(() => {
+  (0, import_react101.useEffect)(() => {
     gw2.request("skills.manage", { action: "list" }).then((r) => {
       setSkillsByCat(r?.skills ?? {});
       setErr("");
@@ -95554,75 +95498,75 @@ function SkillsHub({ gw: gw2, maxWidth, onClose, t: t2 }) {
     }
   });
   if (loading) {
-    return /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(Text, { color: t2.color.muted, children: T.loading });
+    return /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Text, { color: t2.color.muted, children: T.loading });
   }
   if (err && stage === "category") {
-    return /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)(Box_default, { flexDirection: "column", width, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(Text, { color: t2.color.label, children: L.errorLine(err) }),
-      /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(OverlayHint, { t: t2, children: T.hintCancel })
+    return /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)(Box_default, { flexDirection: "column", width, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Text, { color: t2.color.label, children: L.errorLine(err) }),
+      /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(OverlayHint, { t: t2, children: T.hintCancel })
     ] });
   }
   if (!cats.length) {
-    return /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)(Box_default, { flexDirection: "column", width, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(Text, { color: t2.color.muted, children: noSkillsInstalled() }),
-      /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(OverlayHint, { t: t2, children: T.hintCancel })
+    return /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)(Box_default, { flexDirection: "column", width, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Text, { color: t2.color.muted, children: noSkillsInstalled() }),
+      /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(OverlayHint, { t: t2, children: T.hintCancel })
     ] });
   }
   if (stage === "category") {
     const rows = cats.map((c) => T.categoryRow(c, skillsByCat[c]?.length ?? 0));
     const { items, offset } = windowItems(rows, catIdx, VISIBLE6);
-    return /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)(Box_default, { flexDirection: "column", width, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(Text, { bold: true, color: t2.color.accent, children: T.title }),
-      /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(Text, { color: t2.color.muted, children: T.selectCategory }),
-      offset > 0 && /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(Text, { color: t2.color.muted, children: L.moreAbove(offset) }),
+    return /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)(Box_default, { flexDirection: "column", width, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Text, { bold: true, color: t2.color.accent, children: T.title }),
+      /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Text, { color: t2.color.muted, children: T.selectCategory }),
+      offset > 0 && /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Text, { color: t2.color.muted, children: L.moreAbove(offset) }),
       items.map((row, i) => {
         const idx = offset + i;
-        return /* @__PURE__ */ (0, import_react103.createElement)(Text, { color: t2.color.muted, ...chipRowProps(t2, catIdx === idx), key: row, wrap: "truncate-end" }, catIdx === idx ? "\u25B8 " : "  ", i + 1, ". ", row);
+        return /* @__PURE__ */ (0, import_react102.createElement)(Text, { color: t2.color.muted, ...chipRowProps(t2, catIdx === idx), key: row, wrap: "truncate-end" }, catIdx === idx ? "\u25B8 " : "  ", i + 1, ". ", row);
       }),
-      offset + VISIBLE6 < rows.length && /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(Text, { color: t2.color.muted, children: L.moreBelow(rows.length - offset - VISIBLE6) }),
-      /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(OverlayHint, { t: t2, children: T.hintCategory })
+      offset + VISIBLE6 < rows.length && /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Text, { color: t2.color.muted, children: L.moreBelow(rows.length - offset - VISIBLE6) }),
+      /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(OverlayHint, { t: t2, children: T.hintCategory })
     ] });
   }
   if (stage === "skill") {
     const { items, offset } = windowItems(skills, skillIdx, VISIBLE6);
-    return /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)(Box_default, { flexDirection: "column", width, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(Text, { bold: true, color: t2.color.accent, children: selectedCat }),
-      /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(Text, { color: t2.color.muted, children: T.skillCount(skills.length) }),
-      !skills.length ? /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(Text, { color: t2.color.muted, children: T.emptyCategory }) : null,
-      offset > 0 && /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(Text, { color: t2.color.muted, children: L.moreAbove(offset) }),
+    return /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)(Box_default, { flexDirection: "column", width, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Text, { bold: true, color: t2.color.accent, children: selectedCat }),
+      /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Text, { color: t2.color.muted, children: T.skillCount(skills.length) }),
+      !skills.length ? /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Text, { color: t2.color.muted, children: T.emptyCategory }) : null,
+      offset > 0 && /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Text, { color: t2.color.muted, children: L.moreAbove(offset) }),
       items.map((row, i) => {
         const idx = offset + i;
-        return /* @__PURE__ */ (0, import_react103.createElement)(Text, { color: t2.color.muted, ...chipRowProps(t2, skillIdx === idx), key: row, wrap: "truncate-end" }, skillIdx === idx ? "\u25B8 " : "  ", i + 1, ". ", row);
+        return /* @__PURE__ */ (0, import_react102.createElement)(Text, { color: t2.color.muted, ...chipRowProps(t2, skillIdx === idx), key: row, wrap: "truncate-end" }, skillIdx === idx ? "\u25B8 " : "  ", i + 1, ". ", row);
       }),
-      offset + VISIBLE6 < skills.length && /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(Text, { color: t2.color.muted, children: L.moreBelow(skills.length - offset - VISIBLE6) }),
-      /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(OverlayHint, { t: t2, children: skills.length ? T.hintSkill : T.hintSkillEmpty })
+      offset + VISIBLE6 < skills.length && /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Text, { color: t2.color.muted, children: L.moreBelow(skills.length - offset - VISIBLE6) }),
+      /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(OverlayHint, { t: t2, children: skills.length ? T.hintSkill : T.hintSkillEmpty })
     ] });
   }
-  return /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)(Box_default, { flexDirection: "column", width, children: [
-    /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(Text, { bold: true, color: t2.color.accent, children: info?.name ?? skillName }),
-    /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(Text, { color: t2.color.muted, children: info?.category ?? selectedCat }),
-    info?.description ? /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(Text, { color: t2.color.text, children: info.description }) : null,
-    info?.path ? /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(Text, { color: t2.color.muted, children: T.pathLine(info.path) }) : null,
-    !info && !err ? /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(Text, { color: t2.color.muted, children: T.loadingOne }) : null,
-    err ? /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(Text, { color: t2.color.label, children: L.errorLine(err) }) : null,
-    installing ? /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(Text, { color: t2.color.accent, children: T.installing }) : null,
-    /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(OverlayHint, { t: t2, children: T.hintActions })
+  return /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)(Box_default, { flexDirection: "column", width, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Text, { bold: true, color: t2.color.accent, children: info?.name ?? skillName }),
+    /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Text, { color: t2.color.muted, children: info?.category ?? selectedCat }),
+    info?.description ? /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Text, { color: t2.color.text, children: info.description }) : null,
+    info?.path ? /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Text, { color: t2.color.muted, children: T.pathLine(info.path) }) : null,
+    !info && !err ? /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Text, { color: t2.color.muted, children: T.loadingOne }) : null,
+    err ? /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Text, { color: t2.color.label, children: L.errorLine(err) }) : null,
+    installing ? /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Text, { color: t2.color.accent, children: T.installing }) : null,
+    /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(OverlayHint, { t: t2, children: T.hintActions })
   ] });
 }
-var import_react102, import_jsx_runtime48, import_react103, VISIBLE6, MIN_WIDTH6, MAX_WIDTH6;
+var import_react101, import_jsx_runtime47, import_react102, VISIBLE6, MIN_WIDTH6, MAX_WIDTH6;
 var init_skillsHub = __esm({
   "src/components/skillsHub.tsx"() {
     "use strict";
     init_entry_exports();
-    import_react102 = __toESM(require_react(), 1);
+    import_react101 = __toESM(require_react(), 1);
     init_userMessages2();
     init_useT();
     init_rpc();
     init_overlayControls();
     init_overlayPrimitives();
     init_overlayPrimitives();
-    import_jsx_runtime48 = __toESM(require_jsx_runtime(), 1);
-    import_react103 = __toESM(require_react(), 1);
+    import_jsx_runtime47 = __toESM(require_jsx_runtime(), 1);
+    import_react102 = __toESM(require_react(), 1);
     VISIBLE6 = 12;
     MIN_WIDTH6 = 40;
     MAX_WIDTH6 = 90;
@@ -95634,14 +95578,14 @@ import { randomUUID as randomUUID7 } from "node:crypto";
 function SubscriptionOverlay({ onClose, onPatch, overlay, t: t2 }) {
   const { screen, state: s } = overlay;
   if (s.context === "team") {
-    return /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Box_default, { borderColor: t2.color.accent, borderStyle: "round", flexDirection: "column", paddingX: 1, children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(TeamContextScreen, { onClose, s, t: t2 }) });
+    return /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(Box_default, { borderColor: t2.color.accent, borderStyle: "round", flexDirection: "column", paddingX: 1, children: /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(TeamContextScreen, { onClose, s, t: t2 }) });
   }
-  return /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(Box_default, { borderColor: t2.color.accent, borderStyle: "round", flexDirection: "column", paddingX: 1, children: [
-    screen === "picker" && /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(PickerScreen, { onClose, onPatch, overlay, t: t2 }),
-    screen === "confirm" && /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(ConfirmScreen2, { onClose, onPatch, overlay, t: t2 }),
-    screen === "result" && /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(ResultScreen, { onClose, overlay, t: t2 }),
-    screen === "stepup" && /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(StepUpScreen2, { onClose, onPatch, overlay, t: t2 }),
-    screen === "overview" && /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(OverviewScreen2, { onClose, onPatch, overlay, t: t2 })
+  return /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)(Box_default, { borderColor: t2.color.accent, borderStyle: "round", flexDirection: "column", paddingX: 1, children: [
+    screen === "picker" && /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(PickerScreen, { onClose, onPatch, overlay, t: t2 }),
+    screen === "confirm" && /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(ConfirmScreen2, { onClose, onPatch, overlay, t: t2 }),
+    screen === "result" && /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(ResultScreen, { onClose, overlay, t: t2 }),
+    screen === "stepup" && /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(StepUpScreen2, { onClose, onPatch, overlay, t: t2 }),
+    screen === "overview" && /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(OverviewScreen2, { onClose, onPatch, overlay, t: t2 })
   ] });
 }
 function shortDate(iso) {
@@ -95826,7 +95770,7 @@ function OverviewScreen2({ onClose, onPatch, overlay, t: t2 }) {
   const hasPendingChange = !!trans;
   const canChange = s.can_change_plan && !isFree;
   const freePlans = isFree ? s.tiers.filter((tier) => tier.is_enabled && tier.tier_order > 0).sort((a, b) => a.tier_order - b.tier_order) : [];
-  const busyRef = (0, import_react104.useRef)(false);
+  const busyRef = (0, import_react103.useRef)(false);
   const u = s.usage;
   const freeNudge = isFree ? T.overview.freeNudge : null;
   const lowNudge = u?.status === "low" ? T.overview.lowNudge(u.total_spendable_display ?? T.overview.lowNudgeAmountFallback) : null;
@@ -95878,40 +95822,40 @@ function OverviewScreen2({ onClose, onPatch, overlay, t: t2 }) {
   }
   rows.push({ label: T.shared.close, run: onClose });
   const sel = useMenu(rows, onClose);
-  return /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(Box_default, { flexDirection: "column", children: [
-    trans && /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(Box_default, { flexDirection: "column", marginBottom: 1, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Text, { bold: true, color: t2.color.warn, children: T.overview.scheduledChange }),
-      /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(Box_default, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(Text, { color: t2.color.text, children: [
+  return /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)(Box_default, { flexDirection: "column", children: [
+    trans && /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)(Box_default, { flexDirection: "column", marginBottom: 1, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(Text, { bold: true, color: t2.color.warn, children: T.overview.scheduledChange }),
+      /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)(Box_default, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)(Text, { color: t2.color.text, children: [
           currentName,
           " "
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Text, { color: t2.color.warn, children: "\u2500\u2500\u25B6 " }),
-        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Text, { color: t2.color.text, children: trans.to }),
-        /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(Text, { color: t2.color.muted, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(Text, { color: t2.color.warn, children: "\u2500\u2500\u25B6 " }),
+        /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(Text, { color: t2.color.text, children: trans.to }),
+        /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)(Text, { color: t2.color.muted, children: [
           " \xB7 ",
           trans.when
         ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Text, { color: t2.color.muted, children: T.overview.keepUntilThen(currentName) })
+      /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(Text, { color: t2.color.muted, children: T.overview.keepUntilThen(currentName) })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Text, { bold: true, color: t2.color.accent, children: statusLine2(s) }),
-    /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(UsageBars, { model: s.usage, t: t2 }),
-    freeNudge && /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Box_default, { marginTop: 1, children: /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(Text, { color: t2.color.warn, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(Text, { bold: true, color: t2.color.accent, children: statusLine2(s) }),
+    /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(UsageBars, { model: s.usage, t: t2 }),
+    freeNudge && /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(Box_default, { marginTop: 1, children: /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)(Text, { color: t2.color.warn, children: [
       "> ",
       freeNudge
     ] }) }),
-    lowNudge && /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Box_default, { marginTop: 1, children: /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(Text, { color: t2.color.warn, children: [
+    lowNudge && /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(Box_default, { marginTop: 1, children: /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)(Text, { color: t2.color.warn, children: [
       "! ",
       lowNudge
     ] }) }),
-    s.org_name && /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(Text, { color: t2.color.muted, children: [
+    s.org_name && /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)(Text, { color: t2.color.muted, children: [
       T.overview.org(s.org_name),
       s.role ? ` \xB7 ${s.role}` : ""
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Text, {}),
-    rows.map((row, i) => /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(MenuRow, { active: sel === i, index: i + 1, label: row.label, t: t2 }, row.label)),
-    /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Text, {}),
+    /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(Text, {}),
+    rows.map((row, i) => /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(MenuRow, { active: sel === i, index: i + 1, label: row.label, t: t2 }, row.label)),
+    /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(Text, {}),
     footer(T.overview.hint, t2)
   ] });
 }
@@ -95920,7 +95864,7 @@ function PickerScreen({ onPatch, overlay, t: t2 }) {
   const { ctx, state: s } = overlay;
   const currentOrder = s.tiers.find((tier) => tier.is_current)?.tier_order ?? 0;
   const choices = s.tiers.filter((tier) => tier.is_enabled && !tier.is_current && tier.tier_order > 0).sort((a, b) => a.tier_order - b.tier_order);
-  const busyRef = (0, import_react104.useRef)(false);
+  const busyRef = (0, import_react103.useRef)(false);
   const pick2 = (tier) => {
     if (busyRef.current) {
       return;
@@ -95938,13 +95882,13 @@ function PickerScreen({ onPatch, overlay, t: t2 }) {
   });
   rows.push({ label: T.shared.back, run: back });
   const sel = useMenu(rows, back);
-  return /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(Box_default, { flexDirection: "column", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Text, { bold: true, color: t2.color.accent, children: T.picker.title }),
-    /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Text, { color: t2.color.muted, children: T.picker.current(s.current?.tier_name ?? T.shared.freePlan) }),
-    /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Text, {}),
-    choices.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Text, { color: t2.color.muted, children: T.picker.noOtherPlans }),
-    rows.map((row, i) => /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(MenuRow, { active: sel === i, index: i + 1, label: row.label, t: t2 }, row.label)),
-    /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Text, {}),
+  return /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)(Box_default, { flexDirection: "column", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(Text, { bold: true, color: t2.color.accent, children: T.picker.title }),
+    /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(Text, { color: t2.color.muted, children: T.picker.current(s.current?.tier_name ?? T.shared.freePlan) }),
+    /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(Text, {}),
+    choices.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(Text, { color: t2.color.muted, children: T.picker.noOtherPlans }),
+    rows.map((row, i) => /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(MenuRow, { active: sel === i, index: i + 1, label: row.label, t: t2 }, row.label)),
+    /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(Text, {}),
     footer(T.picker.hint, t2)
   ] });
 }
@@ -95955,8 +95899,8 @@ function ConfirmScreen2({ onClose, onPatch, overlay, t: t2 }) {
   const preview = pending2?.preview ?? null;
   const isCancellation = pending2?.kind === "cancellation";
   const effect = isCancellation ? "scheduled" : preview?.effect ?? "blocked";
-  const [submitting, setSubmitting] = (0, import_react104.useState)(false);
-  const submittingRef = (0, import_react104.useRef)(false);
+  const [submitting, setSubmitting] = (0, import_react103.useState)(false);
+  const submittingRef = (0, import_react103.useRef)(false);
   const back = () => {
     if (submittingRef.current) {
       return;
@@ -95975,8 +95919,8 @@ function ConfirmScreen2({ onClose, onPatch, overlay, t: t2 }) {
     void ctx.openManageLink();
     return onClose();
   };
-  const [chargeCard, setChargeCard] = (0, import_react104.useState)(null);
-  (0, import_react104.useEffect)(() => {
+  const [chargeCard, setChargeCard] = (0, import_react103.useState)(null);
+  (0, import_react103.useEffect)(() => {
     if (isCancellation || effect !== "charge_now") {
       return;
     }
@@ -96010,37 +95954,37 @@ function ConfirmScreen2({ onClose, onPatch, overlay, t: t2 }) {
   const rows = primary ? [primary, backRow] : [backRow];
   const sel = useMenu(rows, back);
   const chip = effect === "charge_now" ? { color: t2.color.ok, label: T.confirm.chipChargedNow } : effect === "scheduled" ? { color: t2.color.warn, label: T.confirm.chipScheduled } : null;
-  return /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(Box_default, { flexDirection: "column", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(Box_default, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Text, { bold: true, color: t2.color.accent, children: isCancellation ? T.confirm.titleCancellation : T.confirm.titleChange }),
-      chip && /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(Text, { color: chip.color, children: [
+  return /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)(Box_default, { flexDirection: "column", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)(Box_default, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(Text, { bold: true, color: t2.color.accent, children: isCancellation ? T.confirm.titleCancellation : T.confirm.titleChange }),
+      chip && /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)(Text, { color: chip.color, children: [
         " \xB7 ",
         chip.label
       ] })
     ] }),
-    submitting && /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Text, { color: t2.color.muted, children: T.confirm.working }),
-    isCancellation && /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(import_jsx_runtime49.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Text, { color: t2.color.text, children: T.confirm.cancelBody(s.current?.tier_name ?? T.shared.yourPlan, shortDate(s.current?.cycle_ends_at)) }),
-      /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Text, { color: t2.color.muted, children: T.confirm.cancelKeepCredits })
+    submitting && /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(Text, { color: t2.color.muted, children: T.confirm.working }),
+    isCancellation && /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)(import_jsx_runtime48.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(Text, { color: t2.color.text, children: T.confirm.cancelBody(s.current?.tier_name ?? T.shared.yourPlan, shortDate(s.current?.cycle_ends_at)) }),
+      /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(Text, { color: t2.color.muted, children: T.confirm.cancelKeepCredits })
     ] }),
-    effect === "charge_now" && !isCancellation && /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(import_jsx_runtime49.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(Text, { color: t2.color.text, children: [
+    effect === "charge_now" && !isCancellation && /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)(import_jsx_runtime48.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)(Text, { color: t2.color.text, children: [
         T.confirm.upgradeTo(targetName),
         " ",
         amount ? T.confirm.chargedNow(amount) : T.confirm.chargedProrated
       ] }),
-      preview?.monthly_credits_delta && /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Text, { color: t2.color.muted, children: T.confirm.creditsDelta(preview.monthly_credits_delta) }),
-      /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Text, { color: t2.color.muted, children: chargeCard ? T.confirm.cardCharged(chargeCard) : T.confirm.cardChargedGeneric })
+      preview?.monthly_credits_delta && /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(Text, { color: t2.color.muted, children: T.confirm.creditsDelta(preview.monthly_credits_delta) }),
+      /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(Text, { color: t2.color.muted, children: chargeCard ? T.confirm.cardCharged(chargeCard) : T.confirm.cardChargedGeneric })
     ] }),
-    effect === "scheduled" && !isCancellation && /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(import_jsx_runtime49.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Text, { color: t2.color.text, children: T.confirm.scheduledBody(targetName, shortDate(preview?.effective_at)) }),
-      preview?.monthly_credits_delta && /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Text, { color: t2.color.muted, children: T.confirm.creditsDelta(preview.monthly_credits_delta) })
+    effect === "scheduled" && !isCancellation && /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)(import_jsx_runtime48.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(Text, { color: t2.color.text, children: T.confirm.scheduledBody(targetName, shortDate(preview?.effective_at)) }),
+      preview?.monthly_credits_delta && /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(Text, { color: t2.color.muted, children: T.confirm.creditsDelta(preview.monthly_credits_delta) })
     ] }),
-    effect === "no_op" && !isCancellation && /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Text, { color: t2.color.muted, children: T.confirm.noOp(targetName) }),
-    effect === "blocked" && !isCancellation && /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Text, { color: t2.color.warn, children: preview?.reason ?? T.confirm.blockedFallback }),
-    /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Text, {}),
-    rows.map((row, i) => /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(ActionRow, { active: sel === i, color: row.color, label: row.label, t: t2 }, row.label)),
-    /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Text, {}),
+    effect === "no_op" && !isCancellation && /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(Text, { color: t2.color.muted, children: T.confirm.noOp(targetName) }),
+    effect === "blocked" && !isCancellation && /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(Text, { color: t2.color.warn, children: preview?.reason ?? T.confirm.blockedFallback }),
+    /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(Text, {}),
+    rows.map((row, i) => /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(ActionRow, { active: sel === i, color: row.color, label: row.label, t: t2 }, row.label)),
+    /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(Text, {}),
     footer(T.confirm.hint, t2)
   ] });
 }
@@ -96050,10 +95994,10 @@ function ResultScreen({ onClose, overlay, t: t2 }) {
   const result = overlay.result ?? null;
   const recoveryUrl = result?.recoveryUrl ?? null;
   const pendingTierId = result?.pendingTierId ?? null;
-  const [applyState, setApplyState] = (0, import_react104.useState)(
+  const [applyState, setApplyState] = (0, import_react103.useState)(
     pendingTierId ? "applying" : "confirmed"
   );
-  (0, import_react104.useEffect)(() => {
+  (0, import_react103.useEffect)(() => {
     if (!pendingTierId) {
       return;
     }
@@ -96105,13 +96049,13 @@ function ResultScreen({ onClose, overlay, t: t2 }) {
     { label: T.shared.close, run: onClose }
   ] : [{ label: T.shared.close, run: onClose }];
   const sel = useMenu(rows, onClose);
-  return /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(Box_default, { flexDirection: "column", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Text, { bold: true, color: result?.ok ? t2.color.ok : t2.color.warn, children: applying ? T.resultScreen.titleApplying : timedOut ? T.resultScreen.titleStillApplying : result?.ok ? T.resultScreen.titleDone : T.resultScreen.titleFailed }),
-    /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Text, { color: t2.color.text, children: message }),
-    result?.ok && !applying && !timedOut && /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Text, { color: t2.color.muted, children: T.resultScreen.rerunHint }),
-    /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Text, {}),
-    rows.map((row, i) => /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(ActionRow, { active: sel === i, color: row.color, label: row.label, t: t2 }, row.label)),
-    /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Text, {}),
+  return /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)(Box_default, { flexDirection: "column", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(Text, { bold: true, color: result?.ok ? t2.color.ok : t2.color.warn, children: applying ? T.resultScreen.titleApplying : timedOut ? T.resultScreen.titleStillApplying : result?.ok ? T.resultScreen.titleDone : T.resultScreen.titleFailed }),
+    /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(Text, { color: t2.color.text, children: message }),
+    result?.ok && !applying && !timedOut && /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(Text, { color: t2.color.muted, children: T.resultScreen.rerunHint }),
+    /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(Text, {}),
+    rows.map((row, i) => /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(ActionRow, { active: sel === i, color: row.color, label: row.label, t: t2 }, row.label)),
+    /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(Text, {}),
     footer(T.resultScreen.hint, t2)
   ] });
 }
@@ -96119,10 +96063,10 @@ function StepUpScreen2({ onPatch, overlay, t: t2 }) {
   const T = useT().subscription;
   const { ctx } = overlay;
   const retry = overlay.stepUpRetry ?? null;
-  const [phase, setPhase] = (0, import_react104.useState)("prompt");
-  const startedRef = (0, import_react104.useRef)(false);
-  const abortedRef = (0, import_react104.useRef)(false);
-  const resumingRef = (0, import_react104.useRef)(false);
+  const [phase, setPhase] = (0, import_react103.useState)("prompt");
+  const startedRef = (0, import_react103.useRef)(false);
+  const abortedRef = (0, import_react103.useRef)(false);
+  const resumingRef = (0, import_react103.useRef)(false);
   const enable = () => {
     if (startedRef.current) {
       return;
@@ -96176,18 +96120,18 @@ function StepUpScreen2({ onPatch, overlay, t: t2 }) {
     { label: T.shared.cancel, run: back }
   ] : [];
   const sel = useMenu(rows, back);
-  return /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(Box_default, { flexDirection: "column", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Text, { bold: true, color: t2.color.accent, children: T.stepUp.title }),
-    phase === "prompt" && /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(import_jsx_runtime49.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Text, { color: t2.color.text, children: T.stepUp.promptBody }),
-      /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Text, { color: t2.color.muted, children: T.stepUp.promptNote })
+  return /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)(Box_default, { flexDirection: "column", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(Text, { bold: true, color: t2.color.accent, children: T.stepUp.title }),
+    phase === "prompt" && /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)(import_jsx_runtime48.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(Text, { color: t2.color.text, children: T.stepUp.promptBody }),
+      /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(Text, { color: t2.color.muted, children: T.stepUp.promptNote })
     ] }),
-    phase === "waiting" && /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Text, { color: t2.color.muted, children: T.stepUp.waiting }),
-    phase === "granted" && /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Text, { color: t2.color.ok, children: T.stepUp.granted }),
-    phase === "resuming" && /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Text, { color: t2.color.muted, children: T.stepUp.resuming }),
-    /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Text, {}),
-    rows.map((row, i) => /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(ActionRow, { active: sel === i, color: row.color, label: row.label, t: t2 }, row.label)),
-    /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Text, {}),
+    phase === "waiting" && /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(Text, { color: t2.color.muted, children: T.stepUp.waiting }),
+    phase === "granted" && /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(Text, { color: t2.color.ok, children: T.stepUp.granted }),
+    phase === "resuming" && /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(Text, { color: t2.color.muted, children: T.stepUp.resuming }),
+    /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(Text, {}),
+    rows.map((row, i) => /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(ActionRow, { active: sel === i, color: row.color, label: row.label, t: t2 }, row.label)),
+    /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(Text, {}),
     footer(
       phase === "waiting" ? T.stepUp.hintWaiting : phase === "resuming" ? T.stepUp.hintWorking : T.stepUp.hint,
       t2
@@ -96201,29 +96145,29 @@ function TeamContextScreen({ onClose, s, t: t2 }) {
       return onClose();
     }
   });
-  return /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(Box_default, { flexDirection: "column", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Text, { bold: true, color: t2.color.accent, children: T.team.title }),
-    s.org_name && /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(Text, { color: t2.color.muted, children: [
+  return /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)(Box_default, { flexDirection: "column", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(Text, { bold: true, color: t2.color.accent, children: T.team.title }),
+    s.org_name && /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)(Text, { color: t2.color.muted, children: [
       T.overview.org(s.org_name),
       s.role ? ` \xB7 ${s.role}` : ""
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Text, {}),
-    /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Text, { color: t2.color.text, children: T.team.body(s.org_name ?? T.team.orgFallback) }),
-    /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Text, { color: t2.color.muted, children: T.team.personalNote }),
-    /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Text, {}),
+    /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(Text, {}),
+    /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(Text, { color: t2.color.text, children: T.team.body(s.org_name ?? T.team.orgFallback) }),
+    /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(Text, { color: t2.color.muted, children: T.team.personalNote }),
+    /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(Text, {}),
     footer(T.team.hint, t2)
   ] });
 }
-var import_react104, import_jsx_runtime49, UPGRADE_CONFIRM_INTERVAL_MS, UPGRADE_CONFIRM_ATTEMPTS, scopeStillDeniedResult;
+var import_react103, import_jsx_runtime48, UPGRADE_CONFIRM_INTERVAL_MS, UPGRADE_CONFIRM_ATTEMPTS, scopeStillDeniedResult;
 var init_subscriptionOverlay = __esm({
   "src/components/subscriptionOverlay.tsx"() {
     "use strict";
     init_entry_exports();
-    import_react104 = __toESM(require_react(), 1);
+    import_react103 = __toESM(require_react(), 1);
     init_runtime();
     init_useT();
     init_overlayPrimitives();
-    import_jsx_runtime49 = __toESM(require_jsx_runtime(), 1);
+    import_jsx_runtime48 = __toESM(require_jsx_runtime(), 1);
     UPGRADE_CONFIRM_INTERVAL_MS = 2e3;
     UPGRADE_CONFIRM_ATTEMPTS = 15;
     scopeStillDeniedResult = () => ({
@@ -96235,7 +96179,7 @@ var init_subscriptionOverlay = __esm({
 
 // src/components/appOverlays.tsx
 function PromptCell({ children, cols, id }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Box_default, { flexDirection: "column", flexShrink: 0, children: /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Box_default, { flexDirection: "column", flexShrink: 0, children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(
     WidgetGrid,
     {
       cols,
@@ -96246,7 +96190,7 @@ function PromptCell({ children, cols, id }) {
       rowGap: 0,
       widgets: [
         {
-          children: /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Box_default, { flexDirection: "column", width: "100%", children }),
+          children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Box_default, { flexDirection: "column", width: "100%", children }),
           id
         }
       ]
@@ -96268,7 +96212,7 @@ function PromptZone({
   const overlay = useStore($overlayState);
   const theme = useStore($uiTheme);
   if (overlay.approval) {
-    return /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(PromptCell, { cols, id: "approval", children: /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(PromptCell, { cols, id: "approval", children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(
       ApprovalPrompt,
       {
         cols,
@@ -96283,7 +96227,7 @@ function PromptZone({
     const current = overlay.billing;
     const onPatch = (next) => patchOverlayState((prev) => prev.billing ? { ...prev, billing: { ...prev.billing, ...next } } : prev);
     const onClose = () => patchOverlayState({ billing: null });
-    return /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(PromptCell, { cols, id: "billing", children: /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(BillingOverlay, { onClose, onPatch, overlay: current, t: theme }) });
+    return /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(PromptCell, { cols, id: "billing", children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(BillingOverlay, { onClose, onPatch, overlay: current, t: theme }) });
   }
   if (overlay.subscription) {
     const current = overlay.subscription;
@@ -96291,10 +96235,10 @@ function PromptZone({
       (prev) => prev.subscription ? { ...prev, subscription: { ...prev.subscription, ...next } } : prev
     );
     const onClose = () => patchOverlayState({ subscription: null });
-    return /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(PromptCell, { cols, id: "subscription", children: /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(SubscriptionOverlay, { onClose, onPatch, overlay: current, t: theme }) });
+    return /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(PromptCell, { cols, id: "subscription", children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(SubscriptionOverlay, { onClose, onPatch, overlay: current, t: theme }) });
   }
   if (overlay.connection) {
-    return /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(PromptCell, { cols, id: "connection", children: /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(ConnectionSetupOverlay, { cols, t: theme }) });
+    return /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(PromptCell, { cols, id: "connection", children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(ConnectionSetupOverlay, { cols, t: theme }) });
   }
   if (overlay.rewind) {
     const req = overlay.rewind;
@@ -96303,7 +96247,7 @@ function PromptZone({
       close();
       fn(arg);
     };
-    return /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Box_default, { flexDirection: "column", flexShrink: 0, paddingX: 1, children: /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Box_default, { flexDirection: "column", flexShrink: 0, paddingX: 1, children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(
       RewindBrowse,
       {
         cols,
@@ -96326,10 +96270,10 @@ function PromptZone({
       req.onConfirm();
     };
     const onCancel = () => patchOverlayState({ confirm: null });
-    return /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(PromptCell, { cols, id: "confirm", children: /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(ConfirmPrompt, { onCancel, onConfirm, req, t: theme }) });
+    return /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(PromptCell, { cols, id: "confirm", children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(ConfirmPrompt, { onCancel, onConfirm, req, t: theme }) });
   }
   if (overlay.clarify) {
-    return /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(PromptCell, { cols, id: "clarify", children: /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(PromptCell, { cols, id: "clarify", children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(
       ClarifyPrompt,
       {
         cols,
@@ -96341,10 +96285,10 @@ function PromptZone({
     ) });
   }
   if (overlay.sudo) {
-    return /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(PromptCell, { cols, id: "sudo", children: /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(SudoPrompt, { cols, onSubmit: onSudoSubmit, t: theme }) });
+    return /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(PromptCell, { cols, id: "sudo", children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(SudoPrompt, { cols, onSubmit: onSudoSubmit, t: theme }) });
   }
   if (overlay.secret) {
-    return /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(PromptCell, { cols, id: "secret", children: /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(PromptCell, { cols, id: "secret", children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(
       SecretPrompt,
       {
         cols,
@@ -96356,7 +96300,7 @@ function PromptZone({
     ) });
   }
   if (overlay.vaultUnlock) {
-    return /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(PromptCell, { cols, id: "vault-unlock", children: /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(PromptCell, { cols, id: "vault-unlock", children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(
       VaultUnlockPrompt,
       {
         cols,
@@ -96367,7 +96311,7 @@ function PromptZone({
     ) });
   }
   if (overlay.vaultSaveLogin) {
-    return /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(PromptCell, { cols, id: "vault-save-login", children: /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(PromptCell, { cols, id: "vault-save-login", children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(
       VaultSaveLoginPrompt,
       {
         cols,
@@ -96378,7 +96322,7 @@ function PromptZone({
     ) });
   }
   if (overlay.vaultCode) {
-    return /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(PromptCell, { cols, id: "vault-code", children: /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(PromptCell, { cols, id: "vault-code", children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(
       VaultCodePrompt,
       {
         cols,
@@ -96418,7 +96362,7 @@ function FloatingOverlays({
   if (overlay.sessions) {
     widgets.push({
       id: "sessions",
-      render: (width) => /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(FloatBox, { color: theme.color.border, children: /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(
+      render: (width) => /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(FloatBox, { color: theme.color.border, children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(
         ActiveSessionSwitcher,
         {
           currentSessionId: sid,
@@ -96439,7 +96383,7 @@ function FloatingOverlays({
     const initialRefresh = typeof overlay.modelPicker === "object" && overlay.modelPicker.refresh === true;
     widgets.push({
       id: "model-picker",
-      render: (width) => /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(FloatBox, { color: theme.color.border, children: /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(
+      render: (width) => /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(FloatBox, { color: theme.color.border, children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(
         ModelPicker,
         {
           gw: gw2,
@@ -96456,25 +96400,25 @@ function FloatingOverlays({
   if (overlay.petPicker) {
     widgets.push({
       id: "pet-picker",
-      render: (width) => /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(FloatBox, { color: theme.color.border, children: /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(PetPicker, { gw: gw2, maxWidth: width, onClose: () => patchOverlayState({ petPicker: false }), t: theme }) })
+      render: (width) => /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(FloatBox, { color: theme.color.border, children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(PetPicker, { gw: gw2, maxWidth: width, onClose: () => patchOverlayState({ petPicker: false }), t: theme }) })
     });
   }
   if (overlay.skillsHub) {
     widgets.push({
       id: "skills-hub",
-      render: (width) => /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(FloatBox, { color: theme.color.border, children: /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(SkillsHub, { gw: gw2, maxWidth: width, onClose: () => patchOverlayState({ skillsHub: false }), t: theme }) })
+      render: (width) => /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(FloatBox, { color: theme.color.border, children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(SkillsHub, { gw: gw2, maxWidth: width, onClose: () => patchOverlayState({ skillsHub: false }), t: theme }) })
     });
   }
   if (overlay.pluginsHub) {
     widgets.push({
       id: "plugins-hub",
-      render: (width) => /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(FloatBox, { color: theme.color.border, children: /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(PluginsHub, { gw: gw2, maxWidth: width, onClose: () => patchOverlayState({ pluginsHub: false }), t: theme }) })
+      render: (width) => /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(FloatBox, { color: theme.color.border, children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(PluginsHub, { gw: gw2, maxWidth: width, onClose: () => patchOverlayState({ pluginsHub: false }), t: theme }) })
     });
   }
   if (overlay.connectors) {
     widgets.push({
       id: "connectors",
-      render: (width) => /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(FloatBox, { color: theme.color.border, children: /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(
+      render: (width) => /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(FloatBox, { color: theme.color.border, children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(
         ConnectorsOverlay,
         {
           gw: gw2,
@@ -96489,30 +96433,30 @@ function FloatingOverlays({
   if (pager) {
     widgets.push({
       id: "pager",
-      render: () => /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(FloatBox, { color: theme.color.border, children: /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)(Box_default, { flexDirection: "column", paddingX: 1, paddingY: 1, children: [
-        pager.title && /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Box_default, { justifyContent: "center", marginBottom: 1, children: /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Text, { bold: true, color: theme.color.primary, children: pager.title }) }),
-        pager.lines.slice(pager.offset, pager.offset + pagerPageSize).map((line, i) => /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Text, { children: line }, i)),
-        /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Box_default, { marginTop: 1, children: /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(OverlayHint, { t: theme, children: pager.offset + pagerPageSize < pager.lines.length ? `\u2191\u2193/jk line \xB7 Enter/Space/PgDn page \xB7 b/PgUp back \xB7 g/G top/bottom \xB7 Esc/q close (${Math.min(pager.offset + pagerPageSize, pager.lines.length)}/${pager.lines.length})` : `end \xB7 \u2191\u2193/jk \xB7 b/PgUp back \xB7 g top \xB7 Esc/q close (${pager.lines.length} lines)` }) })
+      render: () => /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(FloatBox, { color: theme.color.border, children: /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(Box_default, { flexDirection: "column", paddingX: 1, paddingY: 1, children: [
+        pager.title && /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Box_default, { justifyContent: "center", marginBottom: 1, children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Text, { bold: true, color: theme.color.primary, children: pager.title }) }),
+        pager.lines.slice(pager.offset, pager.offset + pagerPageSize).map((line, i) => /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Text, { children: line }, i)),
+        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Box_default, { marginTop: 1, children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(OverlayHint, { t: theme, children: pager.offset + pagerPageSize < pager.lines.length ? `\u2191\u2193/jk line \xB7 Enter/Space/PgDn page \xB7 b/PgUp back \xB7 g/G top/bottom \xB7 Esc/q close (${Math.min(pager.offset + pagerPageSize, pager.lines.length)}/${pager.lines.length})` : `end \xB7 \u2191\u2193/jk \xB7 b/PgUp back \xB7 g top \xB7 Esc/q close (${pager.lines.length} lines)` }) })
       ] }) })
     });
   }
   if (completions.length) {
     widgets.push({
       id: "completions",
-      render: () => /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(FloatBox, { color: theme.color.primary, children: /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Box_default, { flexDirection: "column", width: Math.max(28, cols - 6), children: (() => {
+      render: () => /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(FloatBox, { color: theme.color.primary, children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Box_default, { flexDirection: "column", width: Math.max(28, cols - 6), children: (() => {
         const visible = completions.slice(start, start + viewportSize);
         const nameW = Math.max(...visible.map((item) => stringWidth(item.display))) + 2;
         return visible.map((item, i) => {
           const active = start + i === compIdx;
           const row = listRowStyle(theme, active);
-          return /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)(
+          return /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(
             Box_default,
             {
               backgroundColor: row.backgroundColor,
               flexDirection: "row",
               width: "100%",
               children: [
-                /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Box_default, { flexShrink: 0, width: nameW, children: /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)(Text, { bold: true, color: theme.color.label, children: [
+                /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Box_default, { flexShrink: 0, width: nameW, children: /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(Text, { bold: true, color: theme.color.label, children: [
                   " ",
                   item.display
                 ] }) }),
@@ -96521,7 +96465,7 @@ function FloatingOverlays({
                   // tone — label vs muted are near-twins on some skins,
                   // which made command and description read as one run.
                   // Active row: meta rides the chip, so it uses row ink.
-                  /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Text, { backgroundColor: row.backgroundColor, color: active ? row.color : theme.color.statusFg, children: item.meta })
+                  /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Text, { backgroundColor: row.backgroundColor, color: active ? row.color : theme.color.statusFg, children: item.meta })
                 ) : null
               ]
             },
@@ -96531,10 +96475,10 @@ function FloatingOverlays({
       })() }) })
     });
   }
-  const grid = /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(WidgetGrid, { cols, columns: 1, gap: 0, paddingX: 0, paddingY: 0, rowGap: 0, widgets });
-  return nativeMode ? /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Box_default, { alignItems: "flex-start", flexDirection: "column", marginBottom: 1, width: "100%", children: grid }) : /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Box_default, { alignItems: "flex-start", bottom: "100%", flexDirection: "column", left: 0, position: "absolute", right: 0, children: grid });
+  const grid = /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(WidgetGrid, { cols, columns: 1, gap: 0, paddingX: 0, paddingY: 0, rowGap: 0, widgets });
+  return nativeMode ? /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Box_default, { alignItems: "flex-start", flexDirection: "column", marginBottom: 1, width: "100%", children: grid }) : /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Box_default, { alignItems: "flex-start", bottom: "100%", flexDirection: "column", left: 0, position: "absolute", right: 0, children: grid });
 }
-var import_jsx_runtime50, COMPLETION_WINDOW;
+var import_jsx_runtime49, COMPLETION_WINDOW;
 var init_appOverlays = __esm({
   "src/components/appOverlays.tsx"() {
     "use strict";
@@ -96560,7 +96504,7 @@ var init_appOverlays = __esm({
     init_skillsHub();
     init_subscriptionOverlay();
     init_widgetGrid2();
-    import_jsx_runtime50 = __toESM(require_jsx_runtime(), 1);
+    import_jsx_runtime49 = __toESM(require_jsx_runtime(), 1);
     COMPLETION_WINDOW = 16;
   }
 });
@@ -96621,29 +96565,29 @@ var init_banner = __esm({
 
 // src/components/branding.tsx
 function InlineLoader({ label: label2, t: t2 }) {
-  const [tick, setTick] = (0, import_react106.useState)(0);
+  const [tick, setTick] = (0, import_react105.useState)(0);
   const spinner = braille_default.braille;
   const frame = spinner.frames[tick % spinner.frames.length] ?? "\u280B";
-  (0, import_react106.useEffect)(() => {
+  (0, import_react105.useEffect)(() => {
     const id = setInterval(() => setTick((n) => n + 1), Math.max(LOADER_TICK_MS, spinner.interval));
     return () => clearInterval(id);
   }, [spinner.interval]);
-  return /* @__PURE__ */ (0, import_jsx_runtime51.jsxs)(Text, { color: t2.color.muted, wrap: "truncate", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(Text, { color: t2.color.accent, children: frame }),
+  return /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)(Text, { color: t2.color.muted, wrap: "truncate", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Text, { color: t2.color.accent, children: frame }),
     " ",
     label2
   ] });
 }
 function ArtLines({ lines }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(Box_default, { flexDirection: "column", height: lines.length, width: artWidth(lines), children: lines.map(([c, text], i) => /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(Text, { color: c, wrap: "truncate-end", children: text }, i)) });
+  return /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Box_default, { flexDirection: "column", height: lines.length, width: artWidth(lines), children: lines.map(([c, text], i) => /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Text, { color: c, wrap: "truncate-end", children: text }, i)) });
 }
 function CompactBanner({ cols, t: t2 }) {
   const T = useT().chatBits.branding;
   const w = Math.max(28, cols - 4);
-  return /* @__PURE__ */ (0, import_jsx_runtime51.jsxs)(Box_default, { flexDirection: "column", height: 3, marginBottom: 1, width: w, children: [
-    /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(Text, { color: t2.color.primary, children: ruleIn(t2.brand.name, w) }),
-    /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(Text, { color: t2.color.muted, children: centerIn(T.tagFull, w) }),
-    /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(Text, { color: t2.color.primary, children: "\u2500".repeat(w) })
+  return /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)(Box_default, { flexDirection: "column", height: 3, marginBottom: 1, width: w, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Text, { color: t2.color.primary, children: ruleIn(t2.brand.name, w) }),
+    /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Text, { color: t2.color.muted, children: centerIn(T.tagFull, w) }),
+    /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Text, { color: t2.color.primary, children: "\u2500".repeat(w) })
   ] });
 }
 function Banner({ maxWidth, t: t2 }) {
@@ -96656,7 +96600,7 @@ function Banner({ maxWidth, t: t2 }) {
   const logoLines = logo(t2.color, t2.bannerLogo || void 0);
   const logoW = t2.bannerLogo ? artWidth(logoLines) : LOGO_WIDTH;
   if (cols >= logoW + 2) {
-    return /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(Box_default, { flexDirection: "column", marginBottom: 1, children: /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Box_default, { flexDirection: "column", marginBottom: 1, children: /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(
       WidgetGrid,
       {
         cols,
@@ -96666,13 +96610,16 @@ function Banner({ maxWidth, t: t2 }) {
         paddingY: 0,
         rowGap: 0,
         widgets: [
-          { children: /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(ArtLines, { lines: logoLines }), id: "banner-art" },
           {
-            children: /* @__PURE__ */ (0, import_jsx_runtime51.jsxs)(Text, { color: t2.color.muted, wrap: "truncate-end", children: [
+            render: (width) => /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Box_default, { justifyContent: "center", width, children: /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(ArtLines, { lines: logoLines }) }),
+            id: "banner-art"
+          },
+          {
+            render: (width) => /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Box_default, { justifyContent: "center", width, children: /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)(Text, { color: t2.color.muted, wrap: "truncate-end", children: [
               t2.brand.icon,
               " ",
               T.tagFull
-            ] }),
+            ] }) }),
             id: "banner-tagline"
           }
         ]
@@ -96680,7 +96627,7 @@ function Banner({ maxWidth, t: t2 }) {
     ) });
   }
   if (cols >= COMPACT_FROM) {
-    return /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(
       WidgetGrid,
       {
         cols,
@@ -96689,13 +96636,13 @@ function Banner({ maxWidth, t: t2 }) {
         paddingX: 0,
         paddingY: 0,
         rowGap: 0,
-        widgets: [{ children: /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(CompactBanner, { cols, t: t2 }), id: "banner-compact" }]
+        widgets: [{ children: /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(CompactBanner, { cols, t: t2 }), id: "banner-compact" }]
       }
     );
   }
   const name = cols >= 52 ? t2.brand.name : t2.brand.name.split(" ")[0] ?? t2.brand.name;
   const tag = cols >= 64 ? T.tagFull : cols >= 46 ? T.tagMid : TAG_TINY;
-  return /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(Box_default, { flexDirection: "column", marginBottom: 1, children: /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Box_default, { flexDirection: "column", marginBottom: 1, children: /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(
     WidgetGrid,
     {
       cols,
@@ -96706,7 +96653,7 @@ function Banner({ maxWidth, t: t2 }) {
       rowGap: 0,
       widgets: [
         {
-          children: /* @__PURE__ */ (0, import_jsx_runtime51.jsxs)(Text, { bold: true, color: t2.color.primary, wrap: "truncate-end", children: [
+          children: /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)(Text, { bold: true, color: t2.color.primary, wrap: "truncate-end", children: [
             t2.brand.icon,
             " ",
             name
@@ -96714,7 +96661,7 @@ function Banner({ maxWidth, t: t2 }) {
           id: "banner-name"
         },
         {
-          children: /* @__PURE__ */ (0, import_jsx_runtime51.jsxs)(Text, { color: t2.color.muted, wrap: "truncate-end", children: [
+          children: /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)(Text, { color: t2.color.muted, wrap: "truncate-end", children: [
             t2.brand.icon,
             " ",
             tag
@@ -96736,10 +96683,10 @@ function SessionPanel({ info, maxWidth, sid, t: t2 }) {
   const lineBudget = Math.max(12, w - 2);
   const strip = (s) => s.endsWith("_tools") ? s.slice(0, -6) : s;
   const listFade = mix(t2.color.muted, t2.color.text, 0.5);
-  const [toolsOpen, setToolsOpen] = (0, import_react106.useState)(true);
-  const [skillsOpen, setSkillsOpen] = (0, import_react106.useState)(false);
-  const [systemOpen, setSystemOpen] = (0, import_react106.useState)(false);
-  const [mcpOpen, setMcpOpen] = (0, import_react106.useState)(false);
+  const [toolsOpen, setToolsOpen] = (0, import_react105.useState)(true);
+  const [skillsOpen, setSkillsOpen] = (0, import_react105.useState)(false);
+  const [systemOpen, setSystemOpen] = (0, import_react105.useState)(false);
+  const [mcpOpen, setMcpOpen] = (0, import_react105.useState)(false);
   const truncLine = (pfx, items) => {
     let line = "";
     let shown2 = 0;
@@ -96759,19 +96706,19 @@ function SessionPanel({ info, maxWidth, sid, t: t2 }) {
   const skillsCatCount = skillEntries.length;
   const skillsBody = () => {
     if (info.lazy && skillEntries.length === 0) {
-      return /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(InlineLoader, { label: T.scanningSkills, t: t2 });
+      return /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(InlineLoader, { label: T.scanningSkills, t: t2 });
     }
     const shown2 = skillEntries.slice(0, SKILLS_MAX);
     const overflow = skillEntries.length - SKILLS_MAX;
-    return /* @__PURE__ */ (0, import_jsx_runtime51.jsxs)(import_jsx_runtime51.Fragment, { children: [
-      shown2.map(([k, vs]) => /* @__PURE__ */ (0, import_jsx_runtime51.jsxs)(Text, { wrap: "truncate", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime51.jsxs)(Text, { color: t2.color.label, children: [
+    return /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)(import_jsx_runtime50.Fragment, { children: [
+      shown2.map(([k, vs]) => /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)(Text, { wrap: "truncate", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)(Text, { color: t2.color.label, children: [
           strip(k),
           ": "
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(Text, { color: listFade, children: truncLine(strip(k) + ": ", vs) })
+        /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Text, { color: listFade, children: truncLine(strip(k) + ": ", vs) })
       ] }, k)),
-      overflow > 0 && /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(Text, { color: t2.color.muted, children: T.moreCategories(overflow) })
+      overflow > 0 && /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Text, { color: t2.color.muted, children: T.moreCategories(overflow) })
     ] });
   };
   const tools = info.tools ?? {};
@@ -96781,80 +96728,80 @@ function SessionPanel({ info, maxWidth, sid, t: t2 }) {
   const mcpConnected = mcpServers.filter((s) => s.connected).length;
   const toolsBody = () => {
     if (info.lazy && toolEntries.length === 0) {
-      return /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(ShimmerRows, { color: listFade, highlight: t2.color.label, rows: SKELETON_ROWS });
+      return /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(ShimmerRows, { color: listFade, highlight: t2.color.label, rows: SKELETON_ROWS });
     }
     const shown2 = toolEntries.slice(0, TOOLSETS_MAX);
     const overflow = toolEntries.length - TOOLSETS_MAX;
-    return /* @__PURE__ */ (0, import_jsx_runtime51.jsxs)(import_jsx_runtime51.Fragment, { children: [
-      shown2.map(([k, vs]) => /* @__PURE__ */ (0, import_jsx_runtime51.jsxs)(Text, { wrap: "truncate", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime51.jsxs)(Text, { color: t2.color.label, children: [
+    return /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)(import_jsx_runtime50.Fragment, { children: [
+      shown2.map(([k, vs]) => /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)(Text, { wrap: "truncate", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)(Text, { color: t2.color.label, children: [
           strip(k),
           ": "
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(Text, { color: listFade, children: truncLine(strip(k) + ": ", vs) })
+        /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Text, { color: listFade, children: truncLine(strip(k) + ": ", vs) })
       ] }, k)),
-      overflow > 0 && /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(Text, { color: t2.color.muted, children: T.moreToolsets(overflow) })
+      overflow > 0 && /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Text, { color: t2.color.muted, children: T.moreToolsets(overflow) })
     ] });
   };
   const toolCount = (raw) => {
     const n = Number(raw ?? 0);
     return n === 1 ? T.toolsOne(n) : T.toolsOther(n);
   };
-  const mcpBody = () => /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(import_jsx_runtime51.Fragment, { children: (info.mcp_servers ?? []).map((s) => /* @__PURE__ */ (0, import_jsx_runtime51.jsxs)(Text, { wrap: "truncate", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(Text, { color: t2.color.muted, children: `  ${s.name} ` }),
-    /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(Text, { color: t2.color.muted, children: `[${s.transport}]` }),
-    /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(Text, { color: t2.color.muted, children: ": " }),
-    s.connected ? /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(Text, { color: t2.color.text, children: toolCount(s.tools) }) : s.disabled || s.status === "disabled" ? /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(Text, { color: t2.color.muted, children: T.disabled }) : s.status === "connecting" ? /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(Text, { color: t2.color.warn, children: T.connecting }) : s.status === "lazy" ? (
+  const mcpBody = () => /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(import_jsx_runtime50.Fragment, { children: (info.mcp_servers ?? []).map((s) => /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)(Text, { wrap: "truncate", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Text, { color: t2.color.muted, children: `  ${s.name} ` }),
+    /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Text, { color: t2.color.muted, children: `[${s.transport}]` }),
+    /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Text, { color: t2.color.muted, children: ": " }),
+    s.connected ? /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Text, { color: t2.color.text, children: toolCount(s.tools) }) : s.disabled || s.status === "disabled" ? /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Text, { color: t2.color.muted, children: T.disabled }) : s.status === "connecting" ? /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Text, { color: t2.color.warn, children: T.connecting }) : s.status === "lazy" ? (
       // Registered from the schema cache, process not spawned yet: its tools are callable.
-      /* @__PURE__ */ (0, import_jsx_runtime51.jsxs)(Text, { color: t2.color.text, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)(Text, { color: t2.color.text, children: [
         toolCount(s.tools),
         " ",
-        /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(Text, { color: t2.color.muted, children: T.lazy })
+        /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Text, { color: t2.color.muted, children: T.lazy })
       ] })
-    ) : s.status === "configured" ? /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(Text, { color: t2.color.muted, children: T.configured }) : /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(Text, { color: t2.color.error, children: T.failed })
+    ) : s.status === "configured" ? /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Text, { color: t2.color.muted, children: T.configured }) : /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Text, { color: t2.color.error, children: T.failed })
   ] }, s.name)) });
   const sysPromptLen = (info.system_prompt ?? "").length;
   const systemBody = () => {
     if (sysPromptLen === 0) {
-      return /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(Text, { color: t2.color.muted, children: T.noSystemPrompt });
+      return /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Text, { color: t2.color.muted, children: T.noSystemPrompt });
     }
-    return /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(Text, { color: t2.color.muted, children: info.system_prompt });
+    return /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Text, { color: t2.color.muted, children: info.system_prompt });
   };
-  const heroColumn = wide ? /* @__PURE__ */ (0, import_jsx_runtime51.jsxs)(Box_default, { flexDirection: "column", width: "100%", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(ArtLines, { lines: heroLines }),
-    /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(Text, {}),
-    /* @__PURE__ */ (0, import_jsx_runtime51.jsxs)(Text, { color: t2.color.accent, children: [
+  const heroColumn = wide ? /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)(Box_default, { flexDirection: "column", width: "100%", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(ArtLines, { lines: heroLines }),
+    /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Text, {}),
+    /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)(Text, { color: t2.color.accent, children: [
       (info.model ?? "").split("/").pop(),
-      /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(Text, { color: t2.color.muted, children: " \xB7 EXELYN404" })
+      /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Text, { color: t2.color.muted, children: " \xB7 EXELYN404" })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(Text, { color: t2.color.muted, wrap: "truncate-end", children: info.cwd || process.cwd() }),
-    sid && /* @__PURE__ */ (0, import_jsx_runtime51.jsxs)(Text, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(Text, { color: t2.color.sessionLabel, children: T.sessionLabel }),
-      /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(Text, { color: t2.color.sessionBorder, children: sid })
+    /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Text, { color: t2.color.muted, wrap: "truncate-end", children: info.cwd || process.cwd() }),
+    sid && /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)(Text, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Text, { color: t2.color.sessionLabel, children: T.sessionLabel }),
+      /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Text, { color: t2.color.sessionBorder, children: sid })
     ] })
   ] }) : null;
-  const infoColumn = /* @__PURE__ */ (0, import_jsx_runtime51.jsxs)(Box_default, { flexDirection: "column", width: "100%", children: [
-    wide ? /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(Box_default, { justifyContent: "center", marginBottom: 1, children: /* @__PURE__ */ (0, import_jsx_runtime51.jsxs)(Text, { bold: true, color: t2.color.primary, children: [
+  const infoColumn = /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)(Box_default, { flexDirection: "column", width: "100%", children: [
+    wide ? /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Box_default, { justifyContent: "center", marginBottom: 1, children: /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)(Text, { bold: true, color: t2.color.primary, children: [
       t2.brand.name,
       info.version ? ` v${info.version}` : "",
       info.release_date ? ` (${info.release_date})` : ""
     ] }) }) : (
       // Narrow layout hides the hero column; surface model/cwd/session
       // here so they aren't lost.
-      /* @__PURE__ */ (0, import_jsx_runtime51.jsxs)(Box_default, { flexDirection: "column", marginBottom: 1, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime51.jsxs)(Text, { color: t2.color.accent, wrap: "truncate-end", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)(Box_default, { flexDirection: "column", marginBottom: 1, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)(Text, { color: t2.color.accent, wrap: "truncate-end", children: [
           (info.model ?? "").split("/").pop(),
-          /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(Text, { color: t2.color.muted, children: " \xB7 EXELYN404" })
+          /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Text, { color: t2.color.muted, children: " \xB7 EXELYN404" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(Text, { color: t2.color.muted, wrap: "truncate-end", children: info.cwd || process.cwd() }),
-        sid && /* @__PURE__ */ (0, import_jsx_runtime51.jsxs)(Text, { wrap: "truncate-end", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(Text, { color: t2.color.sessionLabel, children: T.sessionLabel }),
-          /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(Text, { color: t2.color.sessionBorder, children: sid })
+        /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Text, { color: t2.color.muted, wrap: "truncate-end", children: info.cwd || process.cwd() }),
+        sid && /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)(Text, { wrap: "truncate-end", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Text, { color: t2.color.sessionLabel, children: T.sessionLabel }),
+          /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Text, { color: t2.color.sessionBorder, children: sid })
         ] })
       ] })
     ),
-    /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(Box_default, { flexDirection: "column", marginTop: 1, children: /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(Accordion, { onToggle: () => setToolsOpen((v) => !v), open: toolsOpen, t: t2, title: T.availableTools, children: toolsBody() }) }),
-    /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(Box_default, { flexDirection: "column", marginTop: 1, children: /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Box_default, { flexDirection: "column", marginTop: 1, children: /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Accordion, { onToggle: () => setToolsOpen((v) => !v), open: toolsOpen, t: t2, title: T.availableTools, children: toolsBody() }) }),
+    /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Box_default, { flexDirection: "column", marginTop: 1, children: /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(
       Accordion,
       {
         count: skillsTotal,
@@ -96866,7 +96813,7 @@ function SessionPanel({ info, maxWidth, sid, t: t2 }) {
         children: skillsBody()
       }
     ) }),
-    sysPromptLen > 0 && /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(Box_default, { flexDirection: "column", marginTop: 1, children: /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(
+    sysPromptLen > 0 && /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Box_default, { flexDirection: "column", marginTop: 1, children: /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(
       Accordion,
       {
         onToggle: () => setSystemOpen((v) => !v),
@@ -96877,7 +96824,7 @@ function SessionPanel({ info, maxWidth, sid, t: t2 }) {
         children: systemBody()
       }
     ) }),
-    mcpServers.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(Box_default, { flexDirection: "column", marginTop: 1, children: /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(
+    mcpServers.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Box_default, { flexDirection: "column", marginTop: 1, children: /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(
       Accordion,
       {
         count: mcpConnected,
@@ -96889,27 +96836,27 @@ function SessionPanel({ info, maxWidth, sid, t: t2 }) {
         children: mcpBody()
       }
     ) }),
-    /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(Text, {}),
-    /* @__PURE__ */ (0, import_jsx_runtime51.jsxs)(Text, { color: t2.color.text, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Text, {}),
+    /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)(Text, { color: t2.color.text, children: [
       T.toolsSummary(info.lazy && !toolsTotal ? "\u2026" : toolsTotal),
       " \xB7 ",
       T.skillsSummary(info.lazy && !skillsTotal ? "\u2026" : skillsTotal),
       mcpConnected ? ` \xB7 ${T.mcpSummary(mcpConnected)}` : "",
       " \xB7 ",
-      /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(Text, { color: t2.color.muted, children: T.helpHint })
+      /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Text, { color: t2.color.muted, children: T.helpHint })
     ] }),
-    typeof info.update_behind === "number" && info.update_behind > 0 && /* @__PURE__ */ (0, import_jsx_runtime51.jsxs)(Text, { bold: true, color: t2.color.warn, children: [
+    typeof info.update_behind === "number" && info.update_behind > 0 && /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)(Text, { bold: true, color: t2.color.warn, children: [
       info.update_behind === 1 ? T.commitsBehindOne(info.update_behind) : T.commitsBehindOther(info.update_behind),
-      /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(Text, { bold: false, color: t2.color.warn, dimColor: true, children: T.runPrefix }),
-      /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(Text, { bold: true, color: t2.color.warn, children: info.update_command || "exelyn update" }),
-      /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(Text, { bold: false, color: t2.color.warn, dimColor: true, children: T.toUpdate })
+      /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Text, { bold: false, color: t2.color.warn, dimColor: true, children: T.runPrefix }),
+      /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Text, { bold: true, color: t2.color.warn, children: info.update_command || "exelyn update" }),
+      /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Text, { bold: false, color: t2.color.warn, dimColor: true, children: T.toUpdate })
     ] }),
-    info.install_warning && /* @__PURE__ */ (0, import_jsx_runtime51.jsxs)(Text, { bold: true, color: t2.color.warn, wrap: "wrap", children: [
+    info.install_warning && /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)(Text, { bold: true, color: t2.color.warn, wrap: "wrap", children: [
       "! ",
       info.install_warning
     ] })
   ] });
-  return /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(Box_default, { borderColor: t2.color.border, borderStyle: "round", marginBottom: 1, paddingX: 2, paddingY: 1, children: /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Box_default, { borderColor: t2.color.border, borderStyle: "round", marginBottom: 1, paddingX: 2, paddingY: 1, children: /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(
     WidgetGrid,
     {
       cols: wide ? leftW + 2 + w : w,
@@ -96926,26 +96873,26 @@ function SessionPanel({ info, maxWidth, sid, t: t2 }) {
   ) });
 }
 function Panel({ sections, t: t2, title }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime51.jsxs)(Box_default, { borderColor: t2.color.border, borderStyle: "round", flexDirection: "column", paddingX: 2, paddingY: 1, children: [
-    /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(Box_default, { justifyContent: "center", marginBottom: 1, children: /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(Text, { bold: true, color: t2.color.primary, children: title }) }),
-    sections.map((sec, si) => /* @__PURE__ */ (0, import_jsx_runtime51.jsxs)(Box_default, { flexDirection: "column", marginTop: si > 0 ? 1 : 0, children: [
-      sec.title && /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(Text, { bold: true, color: t2.color.accent, children: sec.title }),
-      sec.rows?.map(([k, v], ri) => /* @__PURE__ */ (0, import_jsx_runtime51.jsxs)(Text, { wrap: "truncate", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(Text, { color: t2.color.muted, children: k.padEnd(20) }),
-        /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(Text, { color: t2.color.text, children: v })
+  return /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)(Box_default, { borderColor: t2.color.border, borderStyle: "round", flexDirection: "column", paddingX: 2, paddingY: 1, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Box_default, { justifyContent: "center", marginBottom: 1, children: /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Text, { bold: true, color: t2.color.primary, children: title }) }),
+    sections.map((sec, si) => /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)(Box_default, { flexDirection: "column", marginTop: si > 0 ? 1 : 0, children: [
+      sec.title && /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Text, { bold: true, color: t2.color.accent, children: sec.title }),
+      sec.rows?.map(([k, v], ri) => /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)(Text, { wrap: "truncate", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Text, { color: t2.color.muted, children: k.padEnd(20) }),
+        /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Text, { color: t2.color.text, children: v })
       ] }, ri)),
-      sec.items?.map((item, ii) => /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(Text, { color: t2.color.text, wrap: "truncate", children: item }, ii)),
-      sec.text && /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(Text, { color: t2.color.muted, children: sec.text })
+      sec.items?.map((item, ii) => /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Text, { color: t2.color.text, wrap: "truncate", children: item }, ii)),
+      sec.text && /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Text, { color: t2.color.muted, children: sec.text })
     ] }, si))
   ] });
 }
-var import_react106, import_jsx_runtime51, LOADER_TICK_MS, TAG_TINY, HIDE_BELOW, COMPACT_FROM, clip2, centerIn, ruleIn, SKELETON_ROWS, SKILLS_MAX, TOOLSETS_MAX;
+var import_react105, import_jsx_runtime50, LOADER_TICK_MS, TAG_TINY, HIDE_BELOW, COMPACT_FROM, clip2, centerIn, ruleIn, SKELETON_ROWS, SKILLS_MAX, TOOLSETS_MAX;
 var init_branding = __esm({
   "src/components/branding.tsx"() {
     "use strict";
     init_entry_exports();
     init_color();
-    import_react106 = __toESM(require_react(), 1);
+    import_react105 = __toESM(require_react(), 1);
     init_dist4();
     init_banner();
     init_useT();
@@ -96953,7 +96900,7 @@ var init_branding = __esm({
     init_accordion();
     init_loaders();
     init_widgetGrid2();
-    import_jsx_runtime51 = __toESM(require_jsx_runtime(), 1);
+    import_jsx_runtime50 = __toESM(require_jsx_runtime(), 1);
     LOADER_TICK_MS = 120;
     TAG_TINY = "EXELYN404";
     HIDE_BELOW = 34;
@@ -96985,40 +96932,40 @@ var init_branding = __esm({
 });
 
 // src/components/cellImage.tsx
-var import_react107, import_jsx_runtime52, UPPER_HALF, LOWER_HALF, hex, HalfBlockImage, KittyImage;
+var import_react106, import_jsx_runtime51, UPPER_HALF, LOWER_HALF, hex, HalfBlockImage, KittyImage;
 var init_cellImage = __esm({
   "src/components/cellImage.tsx"() {
     "use strict";
     init_entry_exports();
-    import_react107 = __toESM(require_react(), 1);
-    import_jsx_runtime52 = __toESM(require_jsx_runtime(), 1);
+    import_react106 = __toESM(require_react(), 1);
+    import_jsx_runtime51 = __toESM(require_jsx_runtime(), 1);
     UPPER_HALF = "\u2580";
     LOWER_HALF = "\u2584";
     hex = (r, g, b) => `#${[r, g, b].map(
       (v) => Math.max(0, Math.min(255, v | 0)).toString(16).padStart(2, "0")
     ).join("")}`;
-    HalfBlockImage = (0, import_react107.memo)(function HalfBlockImage2({ grid }) {
+    HalfBlockImage = (0, import_react106.memo)(function HalfBlockImage2({ grid }) {
       if (!grid.length) {
         return null;
       }
-      return /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(Box_default, { flexDirection: "column", children: grid.map((row, y) => /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(Box_default, { children: row.map((cell, x) => {
+      return /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(Box_default, { flexDirection: "column", children: grid.map((row, y) => /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(Box_default, { children: row.map((cell, x) => {
         const [tr, tg, tb, ta, br, bg, bb, ba] = cell;
         const top = (ta ?? 0) >= 32;
         const bot = (ba ?? 0) >= 32;
         if (!top && !bot) {
-          return /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(Text, { children: " " }, x);
+          return /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(Text, { children: " " }, x);
         }
         if (top && bot) {
-          return /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(Text, { backgroundColor: hex(br, bg, bb), color: hex(tr, tg, tb), children: UPPER_HALF }, x);
+          return /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(Text, { backgroundColor: hex(br, bg, bb), color: hex(tr, tg, tb), children: UPPER_HALF }, x);
         }
-        return top ? /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(Text, { color: hex(tr, tg, tb), children: UPPER_HALF }, x) : /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(Text, { color: hex(br, bg, bb), children: LOWER_HALF }, x);
+        return top ? /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(Text, { color: hex(tr, tg, tb), children: UPPER_HALF }, x) : /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(Text, { color: hex(br, bg, bb), children: LOWER_HALF }, x);
       }) }, y)) });
     });
-    KittyImage = (0, import_react107.memo)(function KittyImage2({ color, placeholder: placeholder2 }) {
+    KittyImage = (0, import_react106.memo)(function KittyImage2({ color, placeholder: placeholder2 }) {
       if (!placeholder2.length) {
         return null;
       }
-      return /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(Box_default, { flexDirection: "column", children: placeholder2.map((row, y) => /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(Text, { color, children: row }, y)) });
+      return /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(Box_default, { flexDirection: "column", children: placeholder2.map((row, y) => /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(Text, { color, children: row }, y)) });
     });
   }
 });
@@ -97065,11 +97012,11 @@ function FpsOverlay({ t: t2 }) {
   if (!SHOW_FPS) {
     return null;
   }
-  return /* @__PURE__ */ (0, import_jsx_runtime53.jsx)(FpsOverlayInner, { t: t2 });
+  return /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(FpsOverlayInner, { t: t2 });
 }
 function FpsOverlayInner({ t: t2 }) {
   const { fps, lastDurationMs, totalFrames: totalFrames2 } = useStore($fpsState);
-  return /* @__PURE__ */ (0, import_jsx_runtime53.jsxs)(Text, { color: fpsColor(fps, t2), children: [
+  return /* @__PURE__ */ (0, import_jsx_runtime52.jsxs)(Text, { color: fpsColor(fps, t2), children: [
     fps.toFixed(1).padStart(5),
     "fps \xB7 ",
     lastDurationMs.toFixed(1).padStart(5),
@@ -97077,7 +97024,7 @@ function FpsOverlayInner({ t: t2 }) {
     totalFrames2
   ] });
 }
-var import_jsx_runtime53, fpsColor;
+var import_jsx_runtime52, fpsColor;
 var init_fpsOverlay = __esm({
   "src/components/fpsOverlay.tsx"() {
     "use strict";
@@ -97085,7 +97032,7 @@ var init_fpsOverlay = __esm({
     init_react();
     init_env();
     init_fpsStore();
-    import_jsx_runtime53 = __toESM(require_jsx_runtime(), 1);
+    import_jsx_runtime52 = __toESM(require_jsx_runtime(), 1);
     fpsColor = (fps, t2) => fps >= 50 ? t2.color.statusGood : fps >= 30 ? t2.color.statusWarn : t2.color.error;
   }
 });
@@ -97096,17 +97043,17 @@ function GoalBarView({ cols, line, t: t2 }) {
     return null;
   }
   const head = `${line.glyph} ${line.label} \xB7 ${line.detail} \xB7 `;
-  return /* @__PURE__ */ (0, import_jsx_runtime54.jsxs)(Text, { wrap: "truncate-end", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(Text, { color: line.glyph === "\u2299" ? t2.color.accent : t2.color.warn, children: `${line.glyph} ${line.label}` }),
-    /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(Text, { color: t2.color.muted, children: ` \xB7 ${line.detail} \xB7 ` }),
-    /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(Text, { color: t2.color.text, children: compactPreview(line.title, Math.max(8, cols - stringWidth(head))) })
+  return /* @__PURE__ */ (0, import_jsx_runtime53.jsxs)(Text, { wrap: "truncate-end", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime53.jsx)(Text, { color: line.glyph === "\u2299" ? t2.color.accent : t2.color.warn, children: `${line.glyph} ${line.label}` }),
+    /* @__PURE__ */ (0, import_jsx_runtime53.jsx)(Text, { color: t2.color.muted, children: ` \xB7 ${line.detail} \xB7 ` }),
+    /* @__PURE__ */ (0, import_jsx_runtime53.jsx)(Text, { color: t2.color.text, children: compactPreview(line.title, Math.max(8, cols - stringWidth(head))) })
   ] });
 }
 function GoalBar({ cols }) {
   const { theme } = useStore($uiState);
-  return /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(GoalBarView, { cols, line: useGoalLine(), t: theme });
+  return /* @__PURE__ */ (0, import_jsx_runtime53.jsx)(GoalBarView, { cols, line: useGoalLine(), t: theme });
 }
-var import_jsx_runtime54;
+var import_jsx_runtime53;
 var init_goalBar = __esm({
   "src/components/goalBar.tsx"() {
     "use strict";
@@ -97115,7 +97062,7 @@ var init_goalBar = __esm({
     init_goalStatus();
     init_uiStore();
     init_text();
-    import_jsx_runtime54 = __toESM(require_jsx_runtime(), 1);
+    import_jsx_runtime53 = __toESM(require_jsx_runtime(), 1);
   }
 });
 
@@ -97133,13 +97080,13 @@ function HelpHint({ nativeMode = false, t: t2 }) {
   const hotkeyPreview = hotkeys().slice(0, 8);
   const labelW = Math.max(...commands.map(([k]) => k.length), ...hotkeyPreview.map(([k]) => k.length));
   const pad2 = (s) => s + " ".repeat(Math.max(0, labelW - s.length + 2));
-  return /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(
     Box_default,
     {
       alignItems: "flex-start",
       ...nativeMode ? {} : { bottom: "100%", left: 0, position: "absolute", right: 0 },
       flexDirection: "column",
-      children: /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)(
+      children: /* @__PURE__ */ (0, import_jsx_runtime54.jsxs)(
         Box_default,
         {
           alignSelf: "flex-start",
@@ -97150,19 +97097,19 @@ function HelpHint({ nativeMode = false, t: t2 }) {
           opaque: true,
           paddingX: 1,
           children: [
-            /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)(Text, { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(Text, { bold: true, color: t2.color.primary, children: T.help.quickHelp }),
-              /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(Text, { color: t2.color.muted, children: T.help.quickHelpTail })
+            /* @__PURE__ */ (0, import_jsx_runtime54.jsxs)(Text, { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(Text, { bold: true, color: t2.color.primary, children: T.help.quickHelp }),
+              /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(Text, { color: t2.color.muted, children: T.help.quickHelpTail })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(Box_default, { marginTop: 1, children: /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(Text, { bold: true, color: t2.color.accent, children: T.help.commonCommands }) }),
-            commands.map(([k, v]) => /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)(Text, { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(Text, { color: t2.color.label, children: pad2(k) }),
-              /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(Text, { color: t2.color.muted, children: v })
+            /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(Box_default, { marginTop: 1, children: /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(Text, { bold: true, color: t2.color.accent, children: T.help.commonCommands }) }),
+            commands.map(([k, v]) => /* @__PURE__ */ (0, import_jsx_runtime54.jsxs)(Text, { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(Text, { color: t2.color.label, children: pad2(k) }),
+              /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(Text, { color: t2.color.muted, children: v })
             ] }, k)),
-            /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(Box_default, { marginTop: 1, children: /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(Text, { bold: true, color: t2.color.accent, children: T.help.hotkeys }) }),
-            hotkeyPreview.map(([k, v]) => /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)(Text, { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(Text, { color: t2.color.label, children: pad2(k) }),
-              /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(Text, { color: t2.color.muted, children: v })
+            /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(Box_default, { marginTop: 1, children: /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(Text, { bold: true, color: t2.color.accent, children: T.help.hotkeys }) }),
+            hotkeyPreview.map(([k, v]) => /* @__PURE__ */ (0, import_jsx_runtime54.jsxs)(Text, { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(Text, { color: t2.color.label, children: pad2(k) }),
+              /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(Text, { color: t2.color.muted, children: v })
             ] }, k))
           ]
         }
@@ -97170,14 +97117,14 @@ function HelpHint({ nativeMode = false, t: t2 }) {
     }
   );
 }
-var import_jsx_runtime55;
+var import_jsx_runtime54;
 var init_helpHint = __esm({
   "src/components/helpHint.tsx"() {
     "use strict";
     init_entry_exports();
     init_hotkeys();
     init_useT();
-    import_jsx_runtime55 = __toESM(require_jsx_runtime(), 1);
+    import_jsx_runtime54 = __toESM(require_jsx_runtime(), 1);
   }
 });
 
@@ -97266,14 +97213,14 @@ var init_starmapPalette = __esm({
 // src/components/journey.tsx
 function ChartRow({ palette, row }) {
   if (!row.length) {
-    return /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(Text, { children: " " });
+    return /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(Text, { children: " " });
   }
-  return /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(Text, { children: row.map((run, i) => /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(Text, { color: run[3] ? fadeHex(palette, run[3], run[2] ?? 1) : fadeInk(palette, run[1], run[2] ?? 1), children: run[0] }, i)) });
+  return /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(Text, { children: row.map((run, i) => /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(Text, { color: run[3] ? fadeHex(palette, run[3], run[2] ?? 1) : fadeInk(palette, run[1], run[2] ?? 1), children: run[0] }, i)) });
 }
 function ListRow2({ active, cells, t: t2 }) {
   const row = listRowStyle(t2, active);
   const fg = active ? row.color ?? t2.color.accent : t2.color.text;
-  return /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(Text, { backgroundColor: row.backgroundColor, bold: active, color: fg, wrap: "truncate-end", children: cells.map((c, i) => /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(Text, { color: active ? fg : c.color ?? t2.color.text, children: c.text }, i)) });
+  return /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(Text, { backgroundColor: row.backgroundColor, bold: active, color: fg, wrap: "truncate-end", children: cells.map((c, i) => /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(Text, { color: active ? fg : c.color ?? t2.color.text, children: c.text }, i)) });
 }
 function Journey({ gw: gw2, onClose, t: t2 }) {
   const T = useT();
@@ -97283,17 +97230,17 @@ function Journey({ gw: gw2, onClose, t: t2 }) {
   const chartRows = Math.max(5, Math.min(MAX_CHART_ROWS, Math.floor(rows * 0.32)));
   const page = Math.max(4, rows - 6);
   const palette = deriveStarmapPalette(t2.color.primary, t2.color.text);
-  const [data, setData] = (0, import_react110.useState)(null);
-  const [err, setErr] = (0, import_react110.useState)("");
-  const [cursor, setCursor] = (0, import_react110.useState)(0);
-  const [mode, setMode] = (0, import_react110.useState)("timeline");
-  const [tick, setTick] = (0, import_react110.useState)(0);
-  const [reloadKey, setReloadKey] = (0, import_react110.useState)(0);
-  const [confirmDelete, setConfirmDelete] = (0, import_react110.useState)(false);
-  const [busy, setBusy] = (0, import_react110.useState)(false);
-  const [notice, setNotice] = (0, import_react110.useState)("");
-  const itemScroll = (0, import_react110.useRef)(null);
-  (0, import_react110.useEffect)(() => {
+  const [data, setData] = (0, import_react109.useState)(null);
+  const [err, setErr] = (0, import_react109.useState)("");
+  const [cursor, setCursor] = (0, import_react109.useState)(0);
+  const [mode, setMode] = (0, import_react109.useState)("timeline");
+  const [tick, setTick] = (0, import_react109.useState)(0);
+  const [reloadKey, setReloadKey] = (0, import_react109.useState)(0);
+  const [confirmDelete, setConfirmDelete] = (0, import_react109.useState)(false);
+  const [busy, setBusy] = (0, import_react109.useState)(false);
+  const [notice, setNotice] = (0, import_react109.useState)("");
+  const itemScroll = (0, import_react109.useRef)(null);
+  (0, import_react109.useEffect)(() => {
     let alive = true;
     setData(null);
     setErr("");
@@ -97356,7 +97303,7 @@ function Journey({ gw: gw2, onClose, t: t2 }) {
       setBusy(false);
     }
   };
-  (0, import_react110.useEffect)(() => {
+  (0, import_react109.useEffect)(() => {
     if (mode === "item") {
       itemScroll.current?.scrollTo(0);
       setTick((x) => x + 1);
@@ -97454,36 +97401,36 @@ function Journey({ gw: gw2, onClose, t: t2 }) {
     }
   });
   if (err) {
-    return /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(Shell, { t: t2, children: /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(Text, { color: t2.color.error, children: T.journey.error(err) }) });
+    return /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(Shell, { t: t2, children: /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(Text, { color: t2.color.error, children: T.journey.error(err) }) });
   }
   if (!data) {
-    return /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(Shell, { t: t2, children: /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(Text, { color: t2.color.muted, children: T.journey.loading }) });
+    return /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(Shell, { t: t2, children: /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(Text, { color: t2.color.muted, children: T.journey.loading }) });
   }
   if (!data.count) {
-    return /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(Shell, { t: t2, children: /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(Text, { color: t2.color.muted, children: T.journey.empty }) });
+    return /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(Shell, { t: t2, children: /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(Text, { color: t2.color.muted, children: T.journey.empty }) });
   }
   if (mode === "item" && activeBucket && activeNode) {
     const body = activeNode.body ? activeNode.body.split(/\r?\n/) : [T.journey.noDetail];
-    return /* @__PURE__ */ (0, import_jsx_runtime56.jsxs)(Box_default, { alignItems: "stretch", flexDirection: "column", flexGrow: 1, paddingX: 1, paddingY: 1, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime56.jsxs)(Box_default, { flexDirection: "column", marginBottom: 1, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(Text, { wrap: "truncate-end", children: /* @__PURE__ */ (0, import_jsx_runtime56.jsxs)(Text, { bold: true, color: fadeInk(palette, activeNode.style, 1), children: [
+    return /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)(Box_default, { alignItems: "stretch", flexDirection: "column", flexGrow: 1, paddingX: 1, paddingY: 1, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)(Box_default, { flexDirection: "column", marginBottom: 1, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(Text, { wrap: "truncate-end", children: /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)(Text, { bold: true, color: fadeInk(palette, activeNode.style, 1), children: [
           activeNode.glyph,
           " ",
           activeNode.fullLabel || activeNode.label
         ] }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime56.jsxs)(Text, { color: t2.color.muted, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)(Text, { color: t2.color.muted, children: [
           activeBucket.label,
           " \xB7 ",
           activeNode.meta
         ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime56.jsxs)(Box_default, { flexDirection: "row", flexGrow: 1, flexShrink: 1, minHeight: 0, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(ScrollBox_default, { flexDirection: "column", flexGrow: 1, flexShrink: 1, ref: itemScroll, children: /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(Box_default, { flexDirection: "column", paddingBottom: 2, paddingRight: 1, children: body.map((line, i) => /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(Text, { color: t2.color.text, wrap: "wrap", children: line || " " }, i)) }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(NoSelect, { flexShrink: 0, marginLeft: 1, children: /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(OverlayScrollbar, { scrollRef: itemScroll, t: t2, tick }) })
+      /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)(Box_default, { flexDirection: "row", flexGrow: 1, flexShrink: 1, minHeight: 0, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(ScrollBox_default, { flexDirection: "column", flexGrow: 1, flexShrink: 1, ref: itemScroll, children: /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(Box_default, { flexDirection: "column", paddingBottom: 2, paddingRight: 1, children: body.map((line, i) => /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(Text, { color: t2.color.text, wrap: "wrap", children: line || " " }, i)) }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(NoSelect, { flexShrink: 0, marginLeft: 1, children: /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(OverlayScrollbar, { scrollRef: itemScroll, t: t2, tick }) })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime56.jsxs)(Footer, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(StatusLines, { confirm: confirmDelete, label: activeNode.fullLabel || activeNode.label, notice, t: t2 }),
-        /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(Hint, { t: t2, children: T.journey.hint.item })
+      /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)(Footer, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(StatusLines, { confirm: confirmDelete, label: activeNode.fullLabel || activeNode.label, notice, t: t2 }),
+        /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(Hint, { t: t2, children: T.journey.hint.item })
       ] })
     ] });
   }
@@ -97492,46 +97439,46 @@ function Journey({ gw: gw2, onClose, t: t2 }) {
   const chartGrid = dataGrid.slice(-MAX_CHART_ROWS);
   const listH = Math.max(3, rows - chartGrid.length - (data.categories?.length ? 11 : 10));
   const start = windowStart(cursor, tree.length, listH);
-  return /* @__PURE__ */ (0, import_jsx_runtime56.jsxs)(Box_default, { alignItems: "stretch", flexDirection: "column", flexGrow: 1, paddingX: 1, paddingY: 1, children: [
-    /* @__PURE__ */ (0, import_jsx_runtime56.jsxs)(Box_default, { flexDirection: "column", marginBottom: 1, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime56.jsxs)(Text, { wrap: "truncate-end", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime56.jsxs)(Text, { bold: true, color: t2.color.primary, children: [
+  return /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)(Box_default, { alignItems: "stretch", flexDirection: "column", flexGrow: 1, paddingX: 1, paddingY: 1, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)(Box_default, { flexDirection: "column", marginBottom: 1, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)(Text, { wrap: "truncate-end", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)(Text, { bold: true, color: t2.color.primary, children: [
           "\u2726 ",
           T.journey.title
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime56.jsxs)(Text, { color: t2.color.muted, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)(Text, { color: t2.color.muted, children: [
           " ",
           T.journey.subtitle
         ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(Text, { wrap: "wrap", children: data.legend.map((item, i) => /* @__PURE__ */ (0, import_jsx_runtime56.jsxs)(Text, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(Text, { wrap: "wrap", children: data.legend.map((item, i) => /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)(Text, { children: [
         i ? "   " : "",
-        /* @__PURE__ */ (0, import_jsx_runtime56.jsxs)(Text, { color: fadeInk(palette, item.style ?? "dim", 1), children: [
+        /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)(Text, { color: fadeInk(palette, item.style ?? "dim", 1), children: [
           item.glyph,
           " "
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(Text, { color: t2.color.muted, children: item.label })
+        /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(Text, { color: t2.color.muted, children: item.label })
       ] }, item.label)) }),
-      data.categories?.length ? /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(Text, { wrap: "wrap", children: data.categories.map((item, i) => /* @__PURE__ */ (0, import_jsx_runtime56.jsxs)(Text, { children: [
+      data.categories?.length ? /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(Text, { wrap: "wrap", children: data.categories.map((item, i) => /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)(Text, { children: [
         i ? "  " : "",
-        /* @__PURE__ */ (0, import_jsx_runtime56.jsxs)(Text, { color: item.color ? fadeHex(palette, item.color, 1) : t2.color.muted, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)(Text, { color: item.color ? fadeHex(palette, item.color, 1) : t2.color.muted, children: [
           item.glyph,
           " "
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(Text, { color: t2.color.muted, children: item.label })
+        /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(Text, { color: t2.color.muted, children: item.label })
       ] }, item.label)) }) : null
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime56.jsxs)(Box_default, { flexDirection: "column", marginBottom: 1, children: [
-      chartGrid.map((row, i) => /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(ChartRow, { palette, row }, i)),
-      /* @__PURE__ */ (0, import_jsx_runtime56.jsxs)(Text, { color: t2.color.muted, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)(Box_default, { flexDirection: "column", marginBottom: 1, children: [
+      chartGrid.map((row, i) => /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(ChartRow, { palette, row }, i)),
+      /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)(Text, { color: t2.color.muted, children: [
         data.axis.start,
         " ".repeat(axisGap),
         data.axis.end
       ] })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(Box_default, { flexDirection: "column", flexGrow: 1, flexShrink: 1, minHeight: 0, overflow: "hidden", children: tree.slice(start, start + listH).map((row, i) => /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(TreeLine, { active: start + i === cursor, palette, row, t: t2 }, start + i)) }),
-    /* @__PURE__ */ (0, import_jsx_runtime56.jsxs)(Footer, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(Box_default, { flexDirection: "column", flexGrow: 1, flexShrink: 1, minHeight: 0, overflow: "hidden", children: tree.slice(start, start + listH).map((row, i) => /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(TreeLine, { active: start + i === cursor, palette, row, t: t2 }, start + i)) }),
+    /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)(Footer, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(
         StatusLines,
         {
           confirm: confirmDelete,
@@ -97540,8 +97487,8 @@ function Journey({ gw: gw2, onClose, t: t2 }) {
           t: t2
         }
       ),
-      !confirmDelete && !notice && data.summary.length ? /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(Hint, { t: t2, children: data.summary.join(" \xB7 ") }) : null,
-      /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(Hint, { t: t2, children: [
+      !confirmDelete && !notice && data.summary.length ? /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(Hint, { t: t2, children: data.summary.join(" \xB7 ") }) : null,
+      /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(Hint, { t: t2, children: [
         T.journey.hint.move,
         activeNode?.body ? T.journey.hint.open : "",
         activeNode ? T.journey.hint.edit : "",
@@ -97555,11 +97502,11 @@ function Journey({ gw: gw2, onClose, t: t2 }) {
 function TreeLine({ active, palette, row, t: t2 }) {
   const T = useT();
   if (row.kind === "gap") {
-    return /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(Text, { children: " " });
+    return /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(Text, { children: " " });
   }
   if (row.kind === "slice") {
     const { bucket } = row;
-    return /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(
       ListRow2,
       {
         active,
@@ -97572,7 +97519,7 @@ function TreeLine({ active, palette, row, t: t2 }) {
     );
   }
   const { last, node } = row;
-  return /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(
     ListRow2,
     {
       active,
@@ -97587,44 +97534,44 @@ function TreeLine({ active, palette, row, t: t2 }) {
 }
 function Shell({ children, t: t2 }) {
   const T = useT();
-  return /* @__PURE__ */ (0, import_jsx_runtime56.jsxs)(Box_default, { flexDirection: "column", paddingX: 1, paddingY: 1, children: [
-    /* @__PURE__ */ (0, import_jsx_runtime56.jsxs)(Text, { bold: true, color: t2.color.primary, children: [
+  return /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)(Box_default, { flexDirection: "column", paddingX: 1, paddingY: 1, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)(Text, { bold: true, color: t2.color.primary, children: [
       "\u2726 ",
       T.journey.title
     ] }),
     children,
-    /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(Text, { color: t2.color.muted, children: T.journey.closeHint })
+    /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(Text, { color: t2.color.muted, children: T.journey.closeHint })
   ] });
 }
 function StatusLines({ confirm, label: label2, notice, t: t2 }) {
   const T = useT();
   if (confirm) {
-    return /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(Text, { color: t2.color.error, children: T.journey.confirmDelete(label2) });
+    return /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(Text, { color: t2.color.error, children: T.journey.confirmDelete(label2) });
   }
   if (notice) {
-    return /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(Text, { color: t2.color.accent, children: notice });
+    return /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(Text, { color: t2.color.accent, children: notice });
   }
   return null;
 }
 function Footer({ children }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(Box_default, { flexDirection: "column", marginTop: 1, children });
+  return /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(Box_default, { flexDirection: "column", marginTop: 1, children });
 }
 function Hint({ children, t: t2 }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(Text, { color: t2.color.muted, wrap: "truncate-end", children });
+  return /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(Text, { color: t2.color.muted, wrap: "truncate-end", children });
 }
-var import_react110, import_jsx_runtime56, MAX_CHART_ROWS, rowText2, buildTree, windowStart, countLabel, sliceMeta;
+var import_react109, import_jsx_runtime55, MAX_CHART_ROWS, rowText2, buildTree, windowStart, countLabel, sliceMeta;
 var init_journey = __esm({
   "src/components/journey.tsx"() {
     "use strict";
     init_entry_exports();
-    import_react110 = __toESM(require_react(), 1);
+    import_react109 = __toESM(require_react(), 1);
     init_useT();
     init_editor();
     init_rpc();
     init_starmapPalette();
     init_overlayPrimitives();
     init_overlayScrollbar();
-    import_jsx_runtime56 = __toESM(require_jsx_runtime(), 1);
+    import_jsx_runtime55 = __toESM(require_jsx_runtime(), 1);
     MAX_CHART_ROWS = 8;
     rowText2 = (row) => row.map((run) => run[0]).join("");
     buildTree = (buckets) => {
@@ -97655,17 +97602,17 @@ function LoopBarView({ cols, line, t: t2 }) {
     return null;
   }
   const head = `${line.glyph} ${line.label} \xB7 ${line.detail} \xB7 `;
-  return /* @__PURE__ */ (0, import_jsx_runtime57.jsxs)(Text, { wrap: "truncate-end", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime57.jsx)(Text, { color: line.glyph === "\u21BB" ? t2.color.accent : t2.color.warn, children: `${line.glyph} ${line.label}` }),
-    /* @__PURE__ */ (0, import_jsx_runtime57.jsx)(Text, { color: t2.color.muted, children: ` \xB7 ${line.detail} \xB7 ` }),
-    /* @__PURE__ */ (0, import_jsx_runtime57.jsx)(Text, { color: t2.color.text, children: compactPreview(line.prompt, Math.max(8, cols - stringWidth(head))) })
+  return /* @__PURE__ */ (0, import_jsx_runtime56.jsxs)(Text, { wrap: "truncate-end", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(Text, { color: line.glyph === "\u21BB" ? t2.color.accent : t2.color.warn, children: `${line.glyph} ${line.label}` }),
+    /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(Text, { color: t2.color.muted, children: ` \xB7 ${line.detail} \xB7 ` }),
+    /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(Text, { color: t2.color.text, children: compactPreview(line.prompt, Math.max(8, cols - stringWidth(head))) })
   ] });
 }
 function LoopBar({ cols }) {
   const { theme } = useStore($uiState);
-  return /* @__PURE__ */ (0, import_jsx_runtime57.jsx)(LoopBarView, { cols, line: useLoopLine(), t: theme });
+  return /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(LoopBarView, { cols, line: useLoopLine(), t: theme });
 }
-var import_jsx_runtime57;
+var import_jsx_runtime56;
 var init_loopBar = __esm({
   "src/components/loopBar.tsx"() {
     "use strict";
@@ -97674,7 +97621,7 @@ var init_loopBar = __esm({
     init_loopStatus();
     init_uiStore();
     init_text();
-    import_jsx_runtime57 = __toESM(require_jsx_runtime(), 1);
+    import_jsx_runtime56 = __toESM(require_jsx_runtime(), 1);
   }
 });
 
@@ -97742,13 +97689,13 @@ var init_usageGauge = __esm({
 });
 
 // src/components/inlineImage.tsx
-var import_react113, import_jsx_runtime58, IS_TTY2, TERMINAL2, RENDER_CACHE_MAX, renders, placed2, sizeOf, renderKey, usableRender, remember2, requestRender, InlineImage, MessageImages;
+var import_react112, import_jsx_runtime57, IS_TTY2, TERMINAL2, RENDER_CACHE_MAX, renders, placed2, sizeOf, renderKey, usableRender, remember2, requestRender, InlineImage, MessageImages;
 var init_inlineImage = __esm({
   "src/components/inlineImage.tsx"() {
     "use strict";
     init_entry_exports();
     init_react();
-    import_react113 = __toESM(require_react(), 1);
+    import_react112 = __toESM(require_react(), 1);
     init_gatewayContext();
     init_uiStore();
     init_env();
@@ -97757,7 +97704,7 @@ var init_inlineImage = __esm({
     init_rpc();
     init_terminalGraphics();
     init_cellImage();
-    import_jsx_runtime58 = __toESM(require_jsx_runtime(), 1);
+    import_jsx_runtime57 = __toESM(require_jsx_runtime(), 1);
     IS_TTY2 = Boolean(process.stdout?.isTTY);
     TERMINAL2 = detectTerminalGraphics();
     RENDER_CACHE_MAX = 48;
@@ -97812,13 +97759,13 @@ var init_inlineImage = __esm({
       remember2(key, entry);
       return entry.pending;
     };
-    InlineImage = (0, import_react113.memo)(function InlineImage2({ cols, path, revision }) {
+    InlineImage = (0, import_react112.memo)(function InlineImage2({ cols, path, revision }) {
       const { gw: gw2 } = useGateway();
       const { write } = useStdout();
       const budget = Math.max(1, Math.min(INLINE_IMAGE_MAX_COLS, cols));
       const key = renderKey(path, revision, budget);
-      const [image, setImage] = (0, import_react113.useState)(() => usableRender(key));
-      (0, import_react113.useEffect)(() => {
+      const [image, setImage] = (0, import_react112.useState)(() => usableRender(key));
+      (0, import_react112.useEffect)(() => {
         let live = true;
         void requestRender(gw2, write, path, revision, budget).then((res) => {
           if (live && res) {
@@ -97830,16 +97777,16 @@ var init_inlineImage = __esm({
         };
       }, [budget, gw2, path, revision, write]);
       if (image?.mode === "kitty" && image.color && image.placeholder?.length) {
-        return /* @__PURE__ */ (0, import_jsx_runtime58.jsx)(KittyImage, { color: image.color, placeholder: image.placeholder });
+        return /* @__PURE__ */ (0, import_jsx_runtime57.jsx)(KittyImage, { color: image.color, placeholder: image.placeholder });
       }
       if (image?.mode === "unicode" && image.cells?.length) {
-        return /* @__PURE__ */ (0, import_jsx_runtime58.jsx)(HalfBlockImage, { grid: image.cells });
+        return /* @__PURE__ */ (0, import_jsx_runtime57.jsx)(HalfBlockImage, { grid: image.cells });
       }
       return null;
     });
     MessageImages = ({ cols, msg, spaced = false, t: t2 }) => {
       const enabled2 = useStore($uiInlineImages);
-      return enabled2 && msg.images?.length ? /* @__PURE__ */ (0, import_jsx_runtime58.jsx)(Box_default, { flexDirection: "column", marginLeft: transcriptGutterWidth(msg.role, t2.brand.prompt), marginTop: spaced ? 1 : 0, children: msg.images.map((path) => /* @__PURE__ */ (0, import_jsx_runtime58.jsx)(
+      return enabled2 && msg.images?.length ? /* @__PURE__ */ (0, import_jsx_runtime57.jsx)(Box_default, { flexDirection: "column", marginLeft: transcriptGutterWidth(msg.role, t2.brand.prompt), marginTop: spaced ? 1 : 0, children: msg.images.map((path) => /* @__PURE__ */ (0, import_jsx_runtime57.jsx)(
         InlineImage,
         {
           cols: transcriptBodyWidth(cols, msg.role, t2.brand.prompt, TERMUX_TUI_MODE),
@@ -98006,11 +97953,11 @@ function normalizeExternalUrl(value) {
   }
   return DOMAIN_RE.test(trimmed) ? `https://${trimmed}` : trimmed;
 }
-var import_react114, TITLE_BYTE_BUDGET, DOMAIN_RE;
+var import_react113, TITLE_BYTE_BUDGET, DOMAIN_RE;
 var init_externalLink = __esm({
   "src/lib/externalLink.ts"() {
     "use strict";
-    import_react114 = __toESM(require_react(), 1);
+    import_react113 = __toESM(require_react(), 1);
     TITLE_BYTE_BUDGET = 96 * 1024;
     DOMAIN_RE = /^(?:www\.)?[a-z0-9](?:[a-z0-9-]*\.)+[a-z]{2,}(?::\d+)?(?:[/?#][^\s]*)?$/i;
   }
@@ -98692,11 +98639,11 @@ function MdInline({ color, t: t2, text }) {
     const i = m.index ?? 0;
     const k = parts.length;
     if (i > last) {
-      parts.push(/* @__PURE__ */ (0, import_jsx_runtime59.jsx)(Text, { children: text.slice(last, i) }, k));
+      parts.push(/* @__PURE__ */ (0, import_jsx_runtime58.jsx)(Text, { children: text.slice(last, i) }, k));
     }
     if (m[1] && m[2]) {
       parts.push(
-        /* @__PURE__ */ (0, import_jsx_runtime59.jsxs)(Text, { color: t2.color.muted, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime58.jsxs)(Text, { color: t2.color.muted, children: [
           "[image: ",
           m[1],
           "] ",
@@ -98709,27 +98656,27 @@ function MdInline({ color, t: t2, text }) {
       parts.push(renderLink(parts.length, t2, autolinkUrl(m[5]), m[5].replace(/^mailto:/, "")));
     } else if (m[6]) {
       parts.push(
-        /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(Text, { strikethrough: true, children: /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(MdInline, { t: t2, text: m[6] }) }, parts.length)
+        /* @__PURE__ */ (0, import_jsx_runtime58.jsx)(Text, { strikethrough: true, children: /* @__PURE__ */ (0, import_jsx_runtime58.jsx)(MdInline, { t: t2, text: m[6] }) }, parts.length)
       );
     } else if (m[7]) {
       parts.push(
-        /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(Text, { color: t2.color.accent, dimColor: true, children: m[7] }, parts.length)
+        /* @__PURE__ */ (0, import_jsx_runtime58.jsx)(Text, { color: t2.color.accent, dimColor: true, children: m[7] }, parts.length)
       );
     } else if (m[8] ?? m[9]) {
       parts.push(
-        /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(Text, { bold: true, children: /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(MdInline, { t: t2, text: m[8] ?? m[9] }) }, parts.length)
+        /* @__PURE__ */ (0, import_jsx_runtime58.jsx)(Text, { bold: true, children: /* @__PURE__ */ (0, import_jsx_runtime58.jsx)(MdInline, { t: t2, text: m[8] ?? m[9] }) }, parts.length)
       );
     } else if (m[10] ?? m[11]) {
       parts.push(
-        /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(Text, { italic: true, children: /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(MdInline, { t: t2, text: m[10] ?? m[11] }) }, parts.length)
+        /* @__PURE__ */ (0, import_jsx_runtime58.jsx)(Text, { italic: true, children: /* @__PURE__ */ (0, import_jsx_runtime58.jsx)(MdInline, { t: t2, text: m[10] ?? m[11] }) }, parts.length)
       );
     } else if (m[12]) {
       parts.push(
-        /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(Text, { backgroundColor: t2.color.diffAdded, color: t2.color.diffAddedWord, children: /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(MdInline, { t: t2, text: m[12] }) }, parts.length)
+        /* @__PURE__ */ (0, import_jsx_runtime58.jsx)(Text, { backgroundColor: t2.color.diffAdded, color: t2.color.diffAddedWord, children: /* @__PURE__ */ (0, import_jsx_runtime58.jsx)(MdInline, { t: t2, text: m[12] }) }, parts.length)
       );
     } else if (m[13]) {
       parts.push(
-        /* @__PURE__ */ (0, import_jsx_runtime59.jsxs)(Text, { color: t2.color.muted, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime58.jsxs)(Text, { color: t2.color.muted, children: [
           "[",
           m[13],
           "]"
@@ -98737,14 +98684,14 @@ function MdInline({ color, t: t2, text }) {
       );
     } else if (m[14]) {
       parts.push(
-        /* @__PURE__ */ (0, import_jsx_runtime59.jsxs)(Text, { color: t2.color.muted, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime58.jsxs)(Text, { color: t2.color.muted, children: [
           "^",
           m[14]
         ] }, parts.length)
       );
     } else if (m[15]) {
       parts.push(
-        /* @__PURE__ */ (0, import_jsx_runtime59.jsxs)(Text, { color: t2.color.muted, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime58.jsxs)(Text, { color: t2.color.muted, children: [
           "_",
           m[15]
         ] }, parts.length)
@@ -98753,22 +98700,22 @@ function MdInline({ color, t: t2, text }) {
       const url = m[16].replace(/[),.;:!?]+$/g, "");
       parts.push(renderLink(parts.length, t2, url));
       if (url.length < m[16].length) {
-        parts.push(/* @__PURE__ */ (0, import_jsx_runtime59.jsx)(Text, { children: m[16].slice(url.length) }, parts.length));
+        parts.push(/* @__PURE__ */ (0, import_jsx_runtime58.jsx)(Text, { children: m[16].slice(url.length) }, parts.length));
       }
     } else if (m[17] ?? m[18]) {
       parts.push(
-        /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(Text, { color: t2.color.accent, italic: true, children: renderMath(texToUnicode(m[17] ?? m[18])) }, parts.length)
+        /* @__PURE__ */ (0, import_jsx_runtime58.jsx)(Text, { color: t2.color.accent, italic: true, children: renderMath(texToUnicode(m[17] ?? m[18])) }, parts.length)
       );
     }
     last = i + m[0].length;
   }
   if (last < text.length) {
-    parts.push(/* @__PURE__ */ (0, import_jsx_runtime59.jsx)(Text, { children: text.slice(last) }, parts.length));
+    parts.push(/* @__PURE__ */ (0, import_jsx_runtime58.jsx)(Text, { children: text.slice(last) }, parts.length));
   }
-  return /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(Text, { ...color ? { color } : {}, wrap: "wrap-trim", children: parts.length ? parts : text });
+  return /* @__PURE__ */ (0, import_jsx_runtime58.jsx)(Text, { ...color ? { color } : {}, wrap: "wrap-trim", children: parts.length ? parts : text });
 }
 function MdImpl({ cols, compact, t: t2, text }) {
-  const nodes = (0, import_react115.useMemo)(() => {
+  const nodes = (0, import_react114.useMemo)(() => {
     const bucket = cacheBucket(t2);
     const cacheKey = `${compact ? "1" : "0"}|${cols ?? ""}|${text}`;
     const cached = cacheGet(bucket, cacheKey);
@@ -98781,7 +98728,7 @@ function MdImpl({ cols, compact, t: t2, text }) {
     let i = 0;
     const gap = () => {
       if (nodes2.length && prevKind !== "blank") {
-        nodes2.push(/* @__PURE__ */ (0, import_jsx_runtime59.jsx)(Text, { children: " " }, `gap-${nodes2.length}`));
+        nodes2.push(/* @__PURE__ */ (0, import_jsx_runtime58.jsx)(Text, { children: " " }, `gap-${nodes2.length}`));
         prevKind = "blank";
       }
     };
@@ -98809,9 +98756,9 @@ function MdImpl({ cols, compact, t: t2, text }) {
       if (media) {
         start("paragraph");
         nodes2.push(
-          /* @__PURE__ */ (0, import_jsx_runtime59.jsxs)(Text, { color: t2.color.muted, wrap: "wrap-trim", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime58.jsxs)(Text, { color: t2.color.muted, wrap: "wrap-trim", children: [
             "\u25B8 ",
-            /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(Link, { url: /^(?:\/|[a-z]:[\\/])/i.test(media) ? `file://${media}` : media, children: /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(Text, { color: t2.color.accent, underline: true, children: media }) })
+            /* @__PURE__ */ (0, import_jsx_runtime58.jsx)(Link, { url: /^(?:\/|[a-z]:[\\/])/i.test(media) ? `file://${media}` : media, children: /* @__PURE__ */ (0, import_jsx_runtime58.jsx)(Text, { color: t2.color.accent, underline: true, children: media }) })
           ] }, key)
         );
         i++;
@@ -98835,25 +98782,25 @@ function MdImpl({ cols, compact, t: t2, text }) {
         }
         if (["md", "markdown"].includes(lang)) {
           start("paragraph");
-          nodes2.push(/* @__PURE__ */ (0, import_jsx_runtime59.jsx)(Md, { cols, compact, t: t2, text: block.join("\n") }, key));
+          nodes2.push(/* @__PURE__ */ (0, import_jsx_runtime58.jsx)(Md, { cols, compact, t: t2, text: block.join("\n") }, key));
           continue;
         }
         start("code");
         const isDiff = lang === "diff";
         const highlighted = !isDiff && isHighlightable(lang);
         nodes2.push(
-          /* @__PURE__ */ (0, import_jsx_runtime59.jsxs)(Box_default, { flexDirection: "column", paddingLeft: 2, children: [
-            lang && !isDiff && /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(Text, { color: t2.color.muted, children: "\u2500 " + lang }),
+          /* @__PURE__ */ (0, import_jsx_runtime58.jsxs)(Box_default, { flexDirection: "column", paddingLeft: 2, children: [
+            lang && !isDiff && /* @__PURE__ */ (0, import_jsx_runtime58.jsx)(Text, { color: t2.color.muted, children: "\u2500 " + lang }),
             block.map((l, j) => {
               if (highlighted) {
-                return /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(Text, { children: highlightLine(l, lang, t2).map(
-                  ([color, text2], kk) => color ? /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(Text, { color, children: text2 }, kk) : /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(Text, { children: text2 }, kk)
+                return /* @__PURE__ */ (0, import_jsx_runtime58.jsx)(Text, { children: highlightLine(l, lang, t2).map(
+                  ([color, text2], kk) => color ? /* @__PURE__ */ (0, import_jsx_runtime58.jsx)(Text, { color, children: text2 }, kk) : /* @__PURE__ */ (0, import_jsx_runtime58.jsx)(Text, { children: text2 }, kk)
                 ) }, j);
               }
               const add = isDiff && l.startsWith("+");
               const del = isDiff && l.startsWith("-");
               const hunk = isDiff && l.startsWith("@@");
-              return /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(
+              return /* @__PURE__ */ (0, import_jsx_runtime58.jsx)(
                 Text,
                 {
                   backgroundColor: add ? t2.color.diffAdded : del ? t2.color.diffRemoved : void 0,
@@ -98879,7 +98826,7 @@ function MdImpl({ cols, compact, t: t2, text }) {
           const inner = sameLineClose[1].trim();
           start("code");
           nodes2.push(
-            /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(Box_default, { flexDirection: "column", paddingLeft: 2, children: inner ? /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(Text, { color: t2.color.accent, children: renderMath(texToUnicode(inner)) }) : null }, key)
+            /* @__PURE__ */ (0, import_jsx_runtime58.jsx)(Box_default, { flexDirection: "column", paddingLeft: 2, children: inner ? /* @__PURE__ */ (0, import_jsx_runtime58.jsx)(Text, { color: t2.color.accent, children: renderMath(texToUnicode(inner)) }) : null }, key)
           );
           i++;
           continue;
@@ -98893,7 +98840,7 @@ function MdImpl({ cols, compact, t: t2, text }) {
         }
         if (closeIdx < 0) {
           start("paragraph");
-          nodes2.push(/* @__PURE__ */ (0, import_jsx_runtime59.jsx)(MdInline, { color: t2.color.text, t: t2, text: line }, key));
+          nodes2.push(/* @__PURE__ */ (0, import_jsx_runtime58.jsx)(MdInline, { color: t2.color.text, t: t2, text: line }, key));
           i++;
           continue;
         }
@@ -98909,7 +98856,7 @@ function MdImpl({ cols, compact, t: t2, text }) {
         }
         start("code");
         nodes2.push(
-          /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(Box_default, { flexDirection: "column", paddingLeft: 2, children: block.map((l, j) => /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(Text, { color: t2.color.accent, children: renderMath(texToUnicode(l)) }, j)) }, key)
+          /* @__PURE__ */ (0, import_jsx_runtime58.jsx)(Box_default, { flexDirection: "column", paddingLeft: 2, children: block.map((l, j) => /* @__PURE__ */ (0, import_jsx_runtime58.jsx)(Text, { color: t2.color.accent, children: renderMath(texToUnicode(l)) }, j)) }, key)
         );
         i = closeIdx + 1;
         continue;
@@ -98918,7 +98865,7 @@ function MdImpl({ cols, compact, t: t2, text }) {
       if (heading) {
         start("heading");
         nodes2.push(
-          /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(Text, { bold: true, color: t2.color.accent, wrap: "wrap-trim", children: /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(MdInline, { t: t2, text: heading }) }, key)
+          /* @__PURE__ */ (0, import_jsx_runtime58.jsx)(Text, { bold: true, color: t2.color.accent, wrap: "wrap-trim", children: /* @__PURE__ */ (0, import_jsx_runtime58.jsx)(MdInline, { t: t2, text: heading }) }, key)
         );
         i++;
         continue;
@@ -98926,7 +98873,7 @@ function MdImpl({ cols, compact, t: t2, text }) {
       if (i + 1 < lines.length && SETEXT_RE.test(lines[i + 1])) {
         start("heading");
         nodes2.push(
-          /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(Text, { bold: true, color: t2.color.accent, wrap: "wrap-trim", children: /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(MdInline, { t: t2, text: line.trim() }) }, key)
+          /* @__PURE__ */ (0, import_jsx_runtime58.jsx)(Text, { bold: true, color: t2.color.accent, wrap: "wrap-trim", children: /* @__PURE__ */ (0, import_jsx_runtime58.jsx)(MdInline, { t: t2, text: line.trim() }) }, key)
         );
         i += 2;
         continue;
@@ -98934,7 +98881,7 @@ function MdImpl({ cols, compact, t: t2, text }) {
       if (HR_RE.test(line)) {
         start("rule");
         nodes2.push(
-          /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(Text, { color: t2.color.muted, children: "\u2500".repeat(36) }, key)
+          /* @__PURE__ */ (0, import_jsx_runtime58.jsx)(Text, { color: t2.color.muted, children: "\u2500".repeat(36) }, key)
         );
         i++;
         continue;
@@ -98943,17 +98890,17 @@ function MdImpl({ cols, compact, t: t2, text }) {
       if (footnote) {
         start("list");
         nodes2.push(
-          /* @__PURE__ */ (0, import_jsx_runtime59.jsxs)(Text, { color: t2.color.muted, wrap: "wrap-trim", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime58.jsxs)(Text, { color: t2.color.muted, wrap: "wrap-trim", children: [
             "[",
             footnote[1],
             "] ",
-            /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(MdInline, { t: t2, text: footnote[2] ?? "" })
+            /* @__PURE__ */ (0, import_jsx_runtime58.jsx)(MdInline, { t: t2, text: footnote[2] ?? "" })
           ] }, key)
         );
         i++;
         while (i < lines.length && /^\s{2,}\S/.test(lines[i])) {
           nodes2.push(
-            /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(Box_default, { paddingLeft: 2, children: /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(Text, { color: t2.color.muted, wrap: "wrap-trim", children: /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(MdInline, { t: t2, text: lines[i].trim() }) }) }, `${key}-cont-${i}`)
+            /* @__PURE__ */ (0, import_jsx_runtime58.jsx)(Box_default, { paddingLeft: 2, children: /* @__PURE__ */ (0, import_jsx_runtime58.jsx)(Text, { color: t2.color.muted, wrap: "wrap-trim", children: /* @__PURE__ */ (0, import_jsx_runtime58.jsx)(MdInline, { t: t2, text: lines[i].trim() }) }) }, `${key}-cont-${i}`)
           );
           i++;
         }
@@ -98962,7 +98909,7 @@ function MdImpl({ cols, compact, t: t2, text }) {
       if (i + 1 < lines.length && DEF_RE.test(lines[i + 1])) {
         start("list");
         nodes2.push(
-          /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(Text, { bold: true, wrap: "wrap-trim", children: line.trim() }, key)
+          /* @__PURE__ */ (0, import_jsx_runtime58.jsx)(Text, { bold: true, wrap: "wrap-trim", children: line.trim() }, key)
         );
         i++;
         while (i < lines.length) {
@@ -98971,9 +98918,9 @@ function MdImpl({ cols, compact, t: t2, text }) {
             break;
           }
           nodes2.push(
-            /* @__PURE__ */ (0, import_jsx_runtime59.jsxs)(Text, { wrap: "wrap-trim", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(Text, { color: t2.color.muted, children: " \xB7 " }),
-              /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(MdInline, { color: t2.color.text, t: t2, text: def })
+            /* @__PURE__ */ (0, import_jsx_runtime58.jsxs)(Text, { wrap: "wrap-trim", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime58.jsx)(Text, { color: t2.color.muted, children: " \xB7 " }),
+              /* @__PURE__ */ (0, import_jsx_runtime58.jsx)(MdInline, { color: t2.color.text, t: t2, text: def })
             ] }, `${key}-def-${i}`)
           );
           i++;
@@ -98986,12 +98933,12 @@ function MdImpl({ cols, compact, t: t2, text }) {
         const task = bullet[2].match(TASK_RE);
         const marker = task ? task[1].toLowerCase() === "x" ? "\u2611" : "\u2610" : "\u2022";
         nodes2.push(
-          /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(Box_default, { paddingLeft: indentDepth(bullet[1]) * 2, children: /* @__PURE__ */ (0, import_jsx_runtime59.jsxs)(Text, { wrap: "wrap-trim", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime59.jsxs)(Text, { color: t2.color.muted, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime58.jsx)(Box_default, { paddingLeft: indentDepth(bullet[1]) * 2, children: /* @__PURE__ */ (0, import_jsx_runtime58.jsxs)(Text, { wrap: "wrap-trim", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime58.jsxs)(Text, { color: t2.color.muted, children: [
               marker,
               " "
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(MdInline, { color: t2.color.text, t: t2, text: task ? task[2] : bullet[2] })
+            /* @__PURE__ */ (0, import_jsx_runtime58.jsx)(MdInline, { color: t2.color.text, t: t2, text: task ? task[2] : bullet[2] })
           ] }) }, key)
         );
         i++;
@@ -99001,12 +98948,12 @@ function MdImpl({ cols, compact, t: t2, text }) {
       if (numbered) {
         start("list");
         nodes2.push(
-          /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(Box_default, { paddingLeft: indentDepth(numbered[1]) * 2, children: /* @__PURE__ */ (0, import_jsx_runtime59.jsxs)(Text, { wrap: "wrap-trim", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime59.jsxs)(Text, { color: t2.color.muted, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime58.jsx)(Box_default, { paddingLeft: indentDepth(numbered[1]) * 2, children: /* @__PURE__ */ (0, import_jsx_runtime58.jsxs)(Text, { wrap: "wrap-trim", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime58.jsxs)(Text, { color: t2.color.muted, children: [
               numbered[2],
               ". "
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(MdInline, { color: t2.color.text, t: t2, text: numbered[3] })
+            /* @__PURE__ */ (0, import_jsx_runtime58.jsx)(MdInline, { color: t2.color.text, t: t2, text: numbered[3] })
           ] }) }, key)
         );
         i++;
@@ -99021,9 +98968,9 @@ function MdImpl({ cols, compact, t: t2, text }) {
           i++;
         }
         nodes2.push(
-          /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(Box_default, { flexDirection: "column", children: quoteLines.map((ql, qi) => /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(Box_default, { paddingLeft: Math.max(0, ql.depth - 1) * 2, children: /* @__PURE__ */ (0, import_jsx_runtime59.jsxs)(Text, { color: t2.color.muted, wrap: "wrap-trim", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime58.jsx)(Box_default, { flexDirection: "column", children: quoteLines.map((ql, qi) => /* @__PURE__ */ (0, import_jsx_runtime58.jsx)(Box_default, { paddingLeft: Math.max(0, ql.depth - 1) * 2, children: /* @__PURE__ */ (0, import_jsx_runtime58.jsxs)(Text, { color: t2.color.muted, wrap: "wrap-trim", children: [
             "\u2502 ",
-            /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(MdInline, { t: t2, text: ql.text })
+            /* @__PURE__ */ (0, import_jsx_runtime58.jsx)(MdInline, { t: t2, text: ql.text })
           ] }) }, qi)) }, key)
         );
         continue;
@@ -99045,7 +98992,7 @@ function MdImpl({ cols, compact, t: t2, text }) {
       if (summary) {
         start("paragraph");
         nodes2.push(
-          /* @__PURE__ */ (0, import_jsx_runtime59.jsxs)(Text, { color: t2.color.muted, wrap: "wrap-trim", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime58.jsxs)(Text, { color: t2.color.muted, wrap: "wrap-trim", children: [
             "\u25B6 ",
             summary
           ] }, key)
@@ -99056,7 +99003,7 @@ function MdImpl({ cols, compact, t: t2, text }) {
       if (/^<\/?[^>]+>$/.test(line.trim())) {
         start("paragraph");
         nodes2.push(
-          /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(Text, { color: t2.color.muted, wrap: "wrap-trim", children: line.trim() }, key)
+          /* @__PURE__ */ (0, import_jsx_runtime58.jsx)(Text, { color: t2.color.muted, wrap: "wrap-trim", children: line.trim() }, key)
         );
         i++;
         continue;
@@ -99077,25 +99024,25 @@ function MdImpl({ cols, compact, t: t2, text }) {
         continue;
       }
       start("paragraph");
-      nodes2.push(/* @__PURE__ */ (0, import_jsx_runtime59.jsx)(MdInline, { color: t2.color.text, t: t2, text: line }, key));
+      nodes2.push(/* @__PURE__ */ (0, import_jsx_runtime58.jsx)(MdInline, { color: t2.color.text, t: t2, text: line }, key));
       i++;
     }
     cacheSet(bucket, cacheKey, nodes2);
     return nodes2;
   }, [cols, compact, t2, text]);
-  return /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(Box_default, { flexDirection: "column", children: nodes });
+  return /* @__PURE__ */ (0, import_jsx_runtime58.jsx)(Box_default, { flexDirection: "column", children: nodes });
 }
-var import_react115, import_jsx_runtime59, renderMath, FENCE_RE, FENCE_CLOSE_RE, HR_RE, HEADING_RE, SETEXT_RE, FOOTNOTE_RE, DEF_RE, BULLET_RE, TASK_RE, NUMBERED_RE, QUOTE_RE, TABLE_DIVIDER_CELL_RE, MD_URL_RE, MD_IDENTIFIER_RE, MD_DUNDER_IDENTIFIER_RE, MD_UNDERSCORE_BOLD_RE, MD_UNDERSCORE_ITALIC_RE, STRIP_UNDERSCORE_BOLD_RE, STRIP_UNDERSCORE_ITALIC_RE, MATH_BLOCK_OPEN_RE, MATH_BLOCK_CLOSE_DOLLAR_RE, MATH_BLOCK_CLOSE_BRACKET_RE, MEDIA_LINE_RE, AUDIO_DIRECTIVE_RE, INLINE_RE, indentDepth, splitRow, isTableDivider, sanitizeTerminalText, autolinkUrl, urlAsText, authoredLabel, renderLink, stripInlineMarkup, SAFETY_MARGIN, MIN_COL_WIDTH, COL_GAP, TABLE_PADDING_LEFT, renderTable, MD_CACHE_LIMIT, mdCache, cacheBucket, cacheGet, cacheSet, Md;
+var import_react114, import_jsx_runtime58, renderMath, FENCE_RE, FENCE_CLOSE_RE, HR_RE, HEADING_RE, SETEXT_RE, FOOTNOTE_RE, DEF_RE, BULLET_RE, TASK_RE, NUMBERED_RE, QUOTE_RE, TABLE_DIVIDER_CELL_RE, MD_URL_RE, MD_IDENTIFIER_RE, MD_DUNDER_IDENTIFIER_RE, MD_UNDERSCORE_BOLD_RE, MD_UNDERSCORE_ITALIC_RE, STRIP_UNDERSCORE_BOLD_RE, STRIP_UNDERSCORE_ITALIC_RE, MATH_BLOCK_OPEN_RE, MATH_BLOCK_CLOSE_DOLLAR_RE, MATH_BLOCK_CLOSE_BRACKET_RE, MEDIA_LINE_RE, AUDIO_DIRECTIVE_RE, INLINE_RE, indentDepth, splitRow, isTableDivider, sanitizeTerminalText, autolinkUrl, urlAsText, authoredLabel, renderLink, stripInlineMarkup, SAFETY_MARGIN, MIN_COL_WIDTH, COL_GAP, TABLE_PADDING_LEFT, renderTable, MD_CACHE_LIMIT, mdCache, cacheBucket, cacheGet, cacheSet, Md;
 var init_markdown = __esm({
   "src/components/markdown.tsx"() {
     "use strict";
     init_entry_exports();
-    import_react115 = __toESM(require_react(), 1);
+    import_react114 = __toESM(require_react(), 1);
     init_emoji();
     init_externalLink();
     init_mathUnicode();
     init_syntax();
-    import_jsx_runtime59 = __toESM(require_jsx_runtime(), 1);
+    import_jsx_runtime58 = __toESM(require_jsx_runtime(), 1);
     renderMath = (text) => {
       if (!text.includes(BOX_OPEN)) {
         return text;
@@ -99118,7 +99065,7 @@ var init_markdown = __esm({
           break;
         }
         out.push(
-          /* @__PURE__ */ (0, import_jsx_runtime59.jsxs)(Text, { bold: true, inverse: true, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime58.jsxs)(Text, { bold: true, inverse: true, children: [
             " ",
             text.slice(start + 1, end),
             " "
@@ -99205,7 +99152,7 @@ var init_markdown = __esm({
     authoredLabel = (label2) => label2?.trim() || void 0;
     renderLink = (k, t2, rawUrl, label2) => {
       const target = sanitizeTerminalText(normalizeExternalUrl(rawUrl));
-      return /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(Link, { url: target, children: /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(Text, { color: t2.color.accent, underline: true, children: sanitizeTerminalText(authoredLabel(label2) ?? urlAsText(target)) }) }, k);
+      return /* @__PURE__ */ (0, import_jsx_runtime58.jsx)(Link, { url: target, children: /* @__PURE__ */ (0, import_jsx_runtime58.jsx)(Text, { color: t2.color.accent, underline: true, children: sanitizeTerminalText(authoredLabel(label2) ?? urlAsText(target)) }) }, k);
     };
     stripInlineMarkup = (v) => v.replace(/!\[(.*?)\]\(((?:[^\s()]|\([^\s()]*\))+?)\)/g, "[image: $1] $2").replace(/\[(.+?)\]\(((?:[^\s()]|\([^\s()]*\))+?)\)/g, "$1").replace(/<((?:https?:\/\/|mailto:)[^>\s]+|[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,})>/g, "$1").replace(/~~(.+?)~~/g, "$1").replace(/`([^`]+)`/g, "$1").replace(/\*\*(.+?)\*\*/g, "$1").replace(STRIP_UNDERSCORE_BOLD_RE, "$1").replace(/\*(.+?)\*/g, "$1").replace(STRIP_UNDERSCORE_ITALIC_RE, "$1").replace(/==(.+?)==/g, "$1").replace(/\[\^([^\]]+)\]/g, "[$1]").replace(/\^([^^\s][^^]*?)\^/g, "^$1").replace(/~([A-Za-z0-9]{1,8})~/g, "_$1").replace(/(?<!\$)\$([^\s$](?:[^$\n]*?[^\s$])?)\$(?!\$)/g, "$1").replace(/\\\(([^\n]+?)\\\)/g, "$1");
     SAFETY_MARGIN = 4;
@@ -99336,9 +99283,9 @@ var init_markdown = __esm({
           const gap = ci < numCols - 1 ? "  " : "";
           return text + pad2 + gap;
         }).join("");
-        return /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(Box_default, { flexDirection: "column", paddingLeft: TABLE_PADDING_LEFT, children: normalizedRows.map((row, ri) => /* @__PURE__ */ (0, import_jsx_runtime59.jsxs)(import_react115.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(Text, { bold: ri === 0, color: ri === 0 ? t2.color.accent : void 0, wrap: "truncate-end", children: buildRowString(row) }),
-          ri === 0 && normalizedRows.length > 1 ? /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(Text, { color: t2.color.muted, dimColor: true, wrap: "truncate-end", children: sep }) : null
+        return /* @__PURE__ */ (0, import_jsx_runtime58.jsx)(Box_default, { flexDirection: "column", paddingLeft: TABLE_PADDING_LEFT, children: normalizedRows.map((row, ri) => /* @__PURE__ */ (0, import_jsx_runtime58.jsxs)(import_react114.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime58.jsx)(Text, { bold: ri === 0, color: ri === 0 ? t2.color.accent : void 0, wrap: "truncate-end", children: buildRowString(row) }),
+          ri === 0 && normalizedRows.length > 1 ? /* @__PURE__ */ (0, import_jsx_runtime58.jsx)(Text, { color: t2.color.muted, dimColor: true, wrap: "truncate-end", children: sep }) : null
         ] }, ri)) }, k);
       }
       const buildRowLines = (row) => {
@@ -99379,18 +99326,18 @@ var init_markdown = __esm({
       const useVertical = tallestBodyRow > maxRowLinesThreshold || safetyOverflow;
       if (useVertical) {
         if (normalizedRows.length <= 1) {
-          return /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(Box_default, { flexDirection: "column", paddingLeft: TABLE_PADDING_LEFT, children: /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(Text, { bold: true, color: t2.color.accent, wrap: "wrap-trim", children: normalizedRows[0].map((h) => stripInlineMarkup(h)).join(" \xB7 ") }) }, k);
+          return /* @__PURE__ */ (0, import_jsx_runtime58.jsx)(Box_default, { flexDirection: "column", paddingLeft: TABLE_PADDING_LEFT, children: /* @__PURE__ */ (0, import_jsx_runtime58.jsx)(Text, { bold: true, color: t2.color.accent, wrap: "wrap-trim", children: normalizedRows[0].map((h) => stripInlineMarkup(h)).join(" \xB7 ") }) }, k);
         }
         const headers = normalizedRows[0];
         const dataRows = normalizedRows.slice(1);
         const sepWidth = Math.max(1, cols ? Math.min(cols - TABLE_PADDING_LEFT - 1, 40) : 40);
-        return /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(Box_default, { flexDirection: "column", paddingLeft: TABLE_PADDING_LEFT, children: dataRows.map((row, ri) => /* @__PURE__ */ (0, import_jsx_runtime59.jsxs)(import_react115.Fragment, { children: [
-          ri > 0 ? /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(Text, { color: t2.color.muted, dimColor: true, children: "\u2500".repeat(sepWidth) }) : null,
+        return /* @__PURE__ */ (0, import_jsx_runtime58.jsx)(Box_default, { flexDirection: "column", paddingLeft: TABLE_PADDING_LEFT, children: dataRows.map((row, ri) => /* @__PURE__ */ (0, import_jsx_runtime58.jsxs)(import_react114.Fragment, { children: [
+          ri > 0 ? /* @__PURE__ */ (0, import_jsx_runtime58.jsx)(Text, { color: t2.color.muted, dimColor: true, children: "\u2500".repeat(sepWidth) }) : null,
           headers.map((header, ci) => {
             const cell = row[ci] ?? "";
             const label2 = stripInlineMarkup(header) || `Col ${ci + 1}`;
-            return /* @__PURE__ */ (0, import_jsx_runtime59.jsxs)(Text, { wrap: "wrap-trim", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime59.jsxs)(Text, { bold: true, color: t2.color.accent, children: [
+            return /* @__PURE__ */ (0, import_jsx_runtime58.jsxs)(Text, { wrap: "wrap-trim", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime58.jsxs)(Text, { bold: true, color: t2.color.accent, children: [
                 label2,
                 ":"
               ] }),
@@ -99400,7 +99347,7 @@ var init_markdown = __esm({
           })
         ] }, ri)) }, k);
       }
-      return /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(Box_default, { flexDirection: "column", paddingLeft: TABLE_PADDING_LEFT, children: allEntries.map((entry, i) => /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(
+      return /* @__PURE__ */ (0, import_jsx_runtime58.jsx)(Box_default, { flexDirection: "column", paddingLeft: TABLE_PADDING_LEFT, children: allEntries.map((entry, i) => /* @__PURE__ */ (0, import_jsx_runtime58.jsx)(
         Text,
         {
           bold: entry.kind === "header",
@@ -99437,7 +99384,7 @@ var init_markdown = __esm({
         b.delete(b.keys().next().value);
       }
     };
-    Md = (0, import_react115.memo)(MdImpl);
+    Md = (0, import_react114.memo)(MdImpl);
   }
 });
 
@@ -99449,10 +99396,10 @@ function PasteSectionRow({
   title
 }) {
   const T = useT().chatBits.messageLine;
-  const [open3, setOpen] = (0, import_react117.useState)(allOpen);
-  (0, import_react117.useEffect)(() => setOpen(allOpen), [allOpen]);
+  const [open3, setOpen] = (0, import_react116.useState)(allOpen);
+  (0, import_react116.useEffect)(() => setOpen(allOpen), [allOpen]);
   const lines = paste2.text.split("\n").length;
-  return /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(
     Accordion,
     {
       onToggle: () => setOpen((v) => !v),
@@ -99460,7 +99407,7 @@ function PasteSectionRow({
       suffix: open3 ? T.pasteSectionHideHint(lines) : T.pasteSectionShowHint(lines),
       t: t2,
       title,
-      children: /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(
+      children: /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(
         Box_default,
         {
           borderBottom: false,
@@ -99470,7 +99417,7 @@ function PasteSectionRow({
           borderStyle: "single",
           borderTop: false,
           paddingLeft: 1,
-          children: /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Text, { color: t2.color.text, children: paste2.text })
+          children: /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(Text, { color: t2.color.text, children: paste2.text })
         }
       )
     }
@@ -99481,20 +99428,20 @@ function PasteHint({ hint, indent, t: t2 }) {
   if (!hint) {
     return null;
   }
-  return /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Box_default, { marginLeft: indent, children: /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Text, { color: t2.color.muted, children: hint === "collapse" ? T.pasteCollapseHint : T.pasteExpandHint }) });
+  return /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(Box_default, { marginLeft: indent, children: /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(Text, { color: t2.color.muted, children: hint === "collapse" ? T.pasteCollapseHint : T.pasteExpandHint }) });
 }
-var import_react117, import_jsx_runtime60, PasteSections;
+var import_react116, import_jsx_runtime59, PasteSections;
 var init_pasteSections = __esm({
   "src/components/pasteSections.tsx"() {
     "use strict";
     init_entry_exports();
     init_react();
-    import_react117 = __toESM(require_react(), 1);
+    import_react116 = __toESM(require_react(), 1);
     init_pasteStore();
     init_useT();
     init_accordion();
-    import_jsx_runtime60 = __toESM(require_jsx_runtime(), 1);
-    PasteSections = (0, import_react117.memo)(function PasteSections2({
+    import_jsx_runtime59 = __toESM(require_jsx_runtime(), 1);
+    PasteSections = (0, import_react116.memo)(function PasteSections2({
       marginLeft,
       pastes,
       t: t2,
@@ -99505,20 +99452,20 @@ var init_pasteSections = __esm({
       if (!pastes?.length) {
         return null;
       }
-      return /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Box_default, { flexDirection: "column", marginLeft, width, children: pastes.map((paste2, i) => /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(PasteSectionRow, { allOpen, paste: paste2, t: t2, title: T.pasteSection(i + 1) }, i)) });
+      return /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(Box_default, { flexDirection: "column", marginLeft, width, children: pastes.map((paste2, i) => /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(PasteSectionRow, { allOpen, paste: paste2, t: t2, title: T.pasteSection(i + 1) }, i)) });
     });
   }
 });
 
 // src/components/streamingMarkdown.tsx
-var import_react118, import_jsx_runtime61, createScanState, applyLine, advanceScan, StreamingMd;
+var import_react117, import_jsx_runtime60, createScanState, applyLine, advanceScan, StreamingMd;
 var init_streamingMarkdown = __esm({
   "src/components/streamingMarkdown.tsx"() {
     "use strict";
     init_entry_exports();
-    import_react118 = __toESM(require_react(), 1);
+    import_react117 = __toESM(require_react(), 1);
     init_markdown();
-    import_jsx_runtime61 = __toESM(require_jsx_runtime(), 1);
+    import_jsx_runtime60 = __toESM(require_jsx_runtime(), 1);
     createScanState = () => ({
       blocks: [],
       codeOpen: false,
@@ -99571,17 +99518,17 @@ var init_streamingMarkdown = __esm({
         state.scanned += text.slice(start, i);
       }
     };
-    StreamingMd = (0, import_react118.memo)(function StreamingMd2({ cols, compact, t: t2, text }) {
-      const scanRef = (0, import_react118.useRef)(createScanState());
+    StreamingMd = (0, import_react117.memo)(function StreamingMd2({ cols, compact, t: t2, text }) {
+      const scanRef = (0, import_react117.useRef)(createScanState());
       let state = scanRef.current;
       if (!text.startsWith(state.scanned)) {
         state = scanRef.current = createScanState();
       }
       advanceScan(text, state);
       const tail = text.slice(state.settledLen);
-      return /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(Box_default, { flexDirection: "column", children: [
-        state.blocks.map((block, i) => /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Md, { cols, compact, t: t2, text: block }, i)),
-        tail ? /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Md, { cols, compact, t: t2, text: tail }) : null
+      return /* @__PURE__ */ (0, import_jsx_runtime60.jsxs)(Box_default, { flexDirection: "column", children: [
+        state.blocks.map((block, i) => /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Md, { cols, compact, t: t2, text: block }, i)),
+        tail ? /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Md, { cols, compact, t: t2, text: tail }) : null
       ] });
     });
   }
@@ -99597,9 +99544,9 @@ function TreeRow({
   t: t2
 }) {
   const lead = treeLead(rails, branch);
-  return /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(Box_default, { children: [
-    /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(NoSelect, { flexShrink: 0, fromLeftEdge: true, width: lead.length, children: /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Text, { color: stemColor ?? t2.color.muted, dim: stemDim, children: lead }) }),
-    /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Box_default, { flexDirection: "column", flexGrow: 1, children })
+  return /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(Box_default, { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(NoSelect, { flexShrink: 0, fromLeftEdge: true, width: lead.length, children: /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { color: stemColor ?? t2.color.muted, dim: stemDim, children: lead }) }),
+    /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Box_default, { flexDirection: "column", flexGrow: 1, children })
   ] });
 }
 function TreeTextRow({
@@ -99611,8 +99558,8 @@ function TreeTextRow({
   t: t2,
   wrap = "wrap-trim"
 }) {
-  const text = dimColor ? /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Text, { color, dim: true, wrap, children: content }) : /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Text, { color, wrap, children: content });
-  return /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(TreeRow, { branch, rails, t: t2, children: text });
+  const text = dimColor ? /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { color, dim: true, wrap, children: content }) : /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { color, wrap, children: content });
+  return /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(TreeRow, { branch, rails, t: t2, children: text });
 }
 function TreeNode({
   branch,
@@ -99624,25 +99571,25 @@ function TreeNode({
   stemDim,
   t: t2
 }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(Box_default, { flexDirection: "column", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(TreeRow, { branch, rails, stemColor, stemDim, t: t2, children: header }),
+  return /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(Box_default, { flexDirection: "column", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(TreeRow, { branch, rails, stemColor, stemDim, t: t2, children: header }),
     open3 ? children?.(nextTreeRails(rails, branch)) : null
   ] });
 }
 function Spinner({ color, variant = "think" }) {
-  const spin = (0, import_react119.useMemo)(() => {
+  const spin = (0, import_react118.useMemo)(() => {
     const raw = braille_default[pick(variant === "tool" ? TOOL : THINK)];
     return { ...raw, frames: raw.frames.map((f) => [...f][0] ?? "\u2800") };
   }, [variant]);
-  const [frame, setFrame] = (0, import_react119.useState)(0);
-  (0, import_react119.useEffect)(() => {
+  const [frame, setFrame] = (0, import_react118.useState)(0);
+  (0, import_react118.useEffect)(() => {
     setFrame(0);
   }, [spin]);
-  (0, import_react119.useEffect)(() => {
+  (0, import_react118.useEffect)(() => {
     const id = setInterval(() => setFrame((f) => (f + 1) % spin.frames.length), spin.interval);
     return () => clearInterval(id);
   }, [spin]);
-  return /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Text, { color, children: spin.frames[frame] });
+  return /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { color, children: spin.frames[frame] });
 }
 function Detail2({
   branch = "last",
@@ -99652,7 +99599,7 @@ function Detail2({
   rails = [],
   t: t2
 }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(TreeTextRow, { branch, color, content, dimColor, rails, t: t2 });
+  return /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(TreeTextRow, { branch, color, content, dimColor, rails, t: t2 });
 }
 function StreamCursor({
   color,
@@ -99660,8 +99607,8 @@ function StreamCursor({
   streaming = false,
   visible = false
 }) {
-  const [on2, setOn] = (0, import_react119.useState)(true);
-  (0, import_react119.useEffect)(() => {
+  const [on2, setOn] = (0, import_react118.useState)(true);
+  (0, import_react118.useEffect)(() => {
     if (!visible || !streaming) {
       setOn(true);
       return;
@@ -99672,7 +99619,7 @@ function StreamCursor({
   if (!visible) {
     return null;
   }
-  return dimColor ? /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Text, { color, dim: true, children: streaming && on2 ? "\u258D" : " " }) : /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Text, { color, children: streaming && on2 ? "\u258D" : " " });
+  return dimColor ? /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { color, dim: true, children: streaming && on2 ? "\u258D" : " " }) : /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { color, children: streaming && on2 ? "\u258D" : " " });
 }
 function Chevron({
   count: count2,
@@ -99684,11 +99631,11 @@ function Chevron({
   tone = "dim"
 }) {
   const color = tone === "error" ? t2.color.error : tone === "warn" ? t2.color.warn : t2.color.muted;
-  return /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Box_default, { onClick: (e) => onClick(!!e?.shiftKey || !!e?.ctrlKey), children: /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(Text, { color, dim: tone === "dim", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Text, { color: t2.color.accent, children: open3 ? "\u25BE " : "\u25B8 " }),
+  return /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Box_default, { onClick: (e) => onClick(!!e?.shiftKey || !!e?.ctrlKey), children: /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(Text, { color, dim: tone === "dim", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { color: t2.color.accent, children: open3 ? "\u25BE " : "\u25B8 " }),
     title,
     typeof count2 === "number" ? ` (${count2})` : "",
-    suffix ? /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(Text, { color: t2.color.statusFg, dim: true, children: [
+    suffix ? /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(Text, { color: t2.color.statusFg, dim: true, children: [
       "  ",
       suffix
     ] }) : null
@@ -99711,13 +99658,13 @@ function SubagentAccordion({
   t: t2
 }) {
   const T = useT().chatBits.thinking;
-  const [open3, setOpen] = (0, import_react119.useState)(expanded);
-  const [deep, setDeep] = (0, import_react119.useState)(expanded);
-  const [openThinking, setOpenThinking] = (0, import_react119.useState)(expanded);
-  const [openTools, setOpenTools] = (0, import_react119.useState)(expanded);
-  const [openNotes, setOpenNotes] = (0, import_react119.useState)(expanded);
-  const [openKids, setOpenKids] = (0, import_react119.useState)(expanded);
-  (0, import_react119.useEffect)(() => {
+  const [open3, setOpen] = (0, import_react118.useState)(expanded);
+  const [deep, setDeep] = (0, import_react118.useState)(expanded);
+  const [openThinking, setOpenThinking] = (0, import_react118.useState)(expanded);
+  const [openTools, setOpenTools] = (0, import_react118.useState)(expanded);
+  const [openNotes, setOpenNotes] = (0, import_react118.useState)(expanded);
+  const [openKids, setOpenKids] = (0, import_react118.useState)(expanded);
+  (0, import_react118.useEffect)(() => {
     if (!expanded) {
       return;
     }
@@ -99782,7 +99729,7 @@ function SubagentAccordion({
   const sections = [];
   if (hasThinking) {
     sections.push({
-      header: /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(
+      header: /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(
         Chevron,
         {
           count: item.thinking.length,
@@ -99800,7 +99747,7 @@ function SubagentAccordion({
       ),
       key: "thinking",
       open: openThinking,
-      render: (childRails) => /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(
+      render: (childRails) => /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(
         Thinking,
         {
           active: item.status === "running",
@@ -99816,7 +99763,7 @@ function SubagentAccordion({
   }
   if (hasTools) {
     sections.push({
-      header: /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(
+      header: /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(
         Chevron,
         {
           count: item.tools.length,
@@ -99834,13 +99781,13 @@ function SubagentAccordion({
       ),
       key: "tools",
       open: openTools,
-      render: (childRails) => /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Box_default, { flexDirection: "column", children: item.tools.map((line, index) => /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(
+      render: (childRails) => /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Box_default, { flexDirection: "column", children: item.tools.map((line, index) => /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(
         TreeTextRow,
         {
           branch: index === item.tools.length - 1 ? "last" : "mid",
           color: t2.color.text,
-          content: /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(import_jsx_runtime62.Fragment, { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Text, { color: t2.color.tool, children: "\u25CF " }),
+          content: /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(import_jsx_runtime61.Fragment, { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { color: t2.color.tool, children: "\u25CF " }),
             line
           ] }),
           rails: childRails,
@@ -99852,7 +99799,7 @@ function SubagentAccordion({
   }
   if (hasNotes) {
     sections.push({
-      header: /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(
+      header: /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(
         Chevron,
         {
           count: noteRows.length,
@@ -99871,7 +99818,7 @@ function SubagentAccordion({
       ),
       key: "notes",
       open: openNotes,
-      render: (childRails) => /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Box_default, { flexDirection: "column", children: noteRows.map((line, index) => /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(
+      render: (childRails) => /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Box_default, { flexDirection: "column", children: noteRows.map((line, index) => /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(
         TreeTextRow,
         {
           branch: index === noteRows.length - 1 ? "last" : "mid",
@@ -99887,7 +99834,7 @@ function SubagentAccordion({
   }
   if (children.length > 0) {
     sections.push({
-      header: /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(
+      header: /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(
         Chevron,
         {
           count: children.length,
@@ -99906,7 +99853,7 @@ function SubagentAccordion({
       ),
       key: "subagents",
       open: openKids,
-      render: (childRails) => /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Box_default, { flexDirection: "column", children: children.map((child, i) => /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(
+      render: (childRails) => /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Box_default, { flexDirection: "column", children: children.map((child, i) => /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(
         SubagentAccordion,
         {
           branch: i === children.length - 1 ? "last" : "mid",
@@ -99921,11 +99868,11 @@ function SubagentAccordion({
     });
   }
   const stem = heatColor(node, peak, t2);
-  return /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(
     TreeNode,
     {
       branch,
-      header: /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(
+      header: /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(
         Chevron,
         {
           onClick: (shift) => {
@@ -99952,7 +99899,7 @@ function SubagentAccordion({
       stemColor: stem,
       stemDim: stem == null,
       t: t2,
-      children: (childRails) => /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Box_default, { flexDirection: "column", children: sections.map((section, index) => /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(
+      children: (childRails) => /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Box_default, { flexDirection: "column", children: sections.map((section, index) => /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(
         TreeNode,
         {
           branch: index === sections.length - 1 ? "last" : "mid",
@@ -99967,21 +99914,21 @@ function SubagentAccordion({
     }
   );
 }
-var import_react119, import_jsx_runtime62, import_react120, THINK, TOOL, fmtElapsed, nextTreeRails, treeLead, Thinking, ToolTrail;
+var import_react118, import_jsx_runtime61, import_react119, THINK, TOOL, fmtElapsed, nextTreeRails, treeLead, Thinking, ToolTrail;
 var init_thinking = __esm({
   "src/components/thinking.tsx"() {
     "use strict";
     init_entry_exports();
     init_format();
-    import_react119 = __toESM(require_react(), 1);
+    import_react118 = __toESM(require_react(), 1);
     init_dist4();
     init_limits();
     init_details();
     init_useT();
     init_subagentTree();
     init_text();
-    import_jsx_runtime62 = __toESM(require_jsx_runtime(), 1);
-    import_react120 = __toESM(require_react(), 1);
+    import_jsx_runtime61 = __toESM(require_jsx_runtime(), 1);
+    import_react119 = __toESM(require_react(), 1);
     THINK = ["helix", "breathe", "orbit", "dna", "waverows", "snake", "pulse"];
     TOOL = ["cascade", "scan", "diagswipe", "fillsweep", "rain", "columns", "sparkle"];
     fmtElapsed = (ms) => {
@@ -99990,7 +99937,7 @@ var init_thinking = __esm({
     };
     nextTreeRails = (rails, branch) => [...rails, branch === "mid"];
     treeLead = (rails, branch) => `${rails.map((on2) => on2 ? "\u2502 " : "  ").join("")}${branch === "mid" ? "\u251C\u2500 " : "\u2514\u2500 "}`;
-    Thinking = (0, import_react119.memo)(function Thinking2({
+    Thinking = (0, import_react118.memo)(function Thinking2({
       active = false,
       branch = "last",
       mode = "truncated",
@@ -99999,23 +99946,23 @@ var init_thinking = __esm({
       streaming = false,
       t: t2
     }) {
-      const preview = (0, import_react119.useMemo)(() => {
+      const preview = (0, import_react118.useMemo)(() => {
         const raw = thinkingPreview(reasoning, mode, THINKING_COT_MAX);
         return mode === "full" ? boundedLiveRenderText(raw) : raw;
       }, [mode, reasoning]);
-      const lines = (0, import_react119.useMemo)(() => preview.split("\n").map((line) => line.replace(/\t/g, "  ")), [preview]);
+      const lines = (0, import_react118.useMemo)(() => preview.split("\n").map((line) => line.replace(/\t/g, "  ")), [preview]);
       if (!preview && !active) {
         return null;
       }
-      return /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(TreeRow, { branch, rails, t: t2, children: /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Box_default, { flexDirection: "column", flexGrow: 1, children: preview ? mode === "full" ? lines.map((line, index) => /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(Text, { color: t2.color.thinking, wrap: "wrap-trim", children: [
+      return /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(TreeRow, { branch, rails, t: t2, children: /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Box_default, { flexDirection: "column", flexGrow: 1, children: preview ? mode === "full" ? lines.map((line, index) => /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(Text, { color: t2.color.thinking, wrap: "wrap-trim", children: [
         line || " ",
-        index === lines.length - 1 ? /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(StreamCursor, { color: t2.color.thinking, streaming, visible: active }) : null
-      ] }, index)) : /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(Text, { color: t2.color.thinking, wrap: "truncate-end", children: [
+        index === lines.length - 1 ? /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(StreamCursor, { color: t2.color.thinking, streaming, visible: active }) : null
+      ] }, index)) : /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(Text, { color: t2.color.thinking, wrap: "truncate-end", children: [
         preview,
-        /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(StreamCursor, { color: t2.color.thinking, streaming, visible: active })
-      ] }) : /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Text, { color: t2.color.thinking, children: /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(StreamCursor, { color: t2.color.thinking, streaming, visible: active }) }) }) });
+        /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(StreamCursor, { color: t2.color.thinking, streaming, visible: active })
+      ] }) : /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { color: t2.color.thinking, children: /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(StreamCursor, { color: t2.color.thinking, streaming, visible: active }) }) }) });
     });
-    ToolTrail = (0, import_react119.memo)(function ToolTrail2({
+    ToolTrail = (0, import_react118.memo)(function ToolTrail2({
       busy = false,
       commandOverride = false,
       detailsMode = "collapsed",
@@ -100035,7 +99982,7 @@ var init_thinking = __esm({
       activity = []
     }) {
       const T = useT().chatBits.thinking;
-      const visible = (0, import_react119.useMemo)(
+      const visible = (0, import_react118.useMemo)(
         () => ({
           thinking: sectionMode("thinking", detailsMode, sections, commandOverride),
           tools: sectionMode("tools", detailsMode, sections, commandOverride),
@@ -100045,21 +99992,21 @@ var init_thinking = __esm({
         [commandOverride, detailsMode, sections]
       );
       const thinkingDefaultExpanded = visible.thinking === "expanded" && (preferExpandedThinking || commandOverride || sections?.thinking === "expanded");
-      const [now2, setNow] = (0, import_react119.useState)(() => Date.now());
-      const [openThinking, setOpenThinking] = (0, import_react119.useState)(thinkingDefaultExpanded || reasoningAlwaysVisible);
-      const [openTools, setOpenTools] = (0, import_react119.useState)(visible.tools === "expanded");
-      const [openSubagents, setOpenSubagents] = (0, import_react119.useState)(visible.subagents === "expanded");
-      const [deepSubagents, setDeepSubagents] = (0, import_react119.useState)(visible.subagents === "expanded");
-      const [openMeta, setOpenMeta] = (0, import_react119.useState)(visible.activity === "expanded");
-      (0, import_react119.useEffect)(() => {
+      const [now2, setNow] = (0, import_react118.useState)(() => Date.now());
+      const [openThinking, setOpenThinking] = (0, import_react118.useState)(thinkingDefaultExpanded || reasoningAlwaysVisible);
+      const [openTools, setOpenTools] = (0, import_react118.useState)(visible.tools === "expanded");
+      const [openSubagents, setOpenSubagents] = (0, import_react118.useState)(visible.subagents === "expanded");
+      const [deepSubagents, setDeepSubagents] = (0, import_react118.useState)(visible.subagents === "expanded");
+      const [openMeta, setOpenMeta] = (0, import_react118.useState)(visible.activity === "expanded");
+      (0, import_react118.useEffect)(() => {
         if (!tools.length || visible.tools !== "expanded" && !openTools) {
           return;
         }
         const id = setInterval(() => setNow(Date.now()), 500);
         return () => clearInterval(id);
       }, [openTools, tools.length, visible.tools]);
-      const skippedInitialSync = (0, import_react119.useRef)(false);
-      (0, import_react119.useEffect)(() => {
+      const skippedInitialSync = (0, import_react118.useRef)(false);
+      (0, import_react118.useEffect)(() => {
         if (!skippedInitialSync.current) {
           skippedInitialSync.current = true;
           return;
@@ -100070,19 +100017,19 @@ var init_thinking = __esm({
         setOpenMeta(visible.activity === "expanded");
       }, [thinkingDefaultExpanded, visible]);
       const thinkingAuto = visible.thinking === "collapsed" && !reasoningAlwaysVisible;
-      (0, import_react119.useEffect)(() => {
+      (0, import_react118.useEffect)(() => {
         if (!thinkingAuto) {
           return;
         }
         setOpenThinking(reasoningActive);
       }, [thinkingAuto, reasoningActive]);
-      const cot = (0, import_react119.useMemo)(() => thinkingPreview(reasoning, "full", THINKING_COT_MAX), [reasoning]);
-      const spawnTree = (0, import_react119.useMemo)(() => buildSubagentTree(subagents), [subagents]);
-      const spawnPeak = (0, import_react119.useMemo)(() => peakHotness(spawnTree), [spawnTree]);
-      const spawnTotals = (0, import_react119.useMemo)(() => treeTotals(spawnTree), [spawnTree]);
-      const spawnWidths = (0, import_react119.useMemo)(() => widthByDepth(spawnTree), [spawnTree]);
-      const spawnSpark = (0, import_react119.useMemo)(() => sparkline2(spawnWidths), [spawnWidths]);
-      const spawnSummaryLabel = (0, import_react119.useMemo)(() => formatSummary(spawnTotals), [spawnTotals]);
+      const cot = (0, import_react118.useMemo)(() => thinkingPreview(reasoning, "full", THINKING_COT_MAX), [reasoning]);
+      const spawnTree = (0, import_react118.useMemo)(() => buildSubagentTree(subagents), [subagents]);
+      const spawnPeak = (0, import_react118.useMemo)(() => peakHotness(spawnTree), [spawnTree]);
+      const spawnTotals = (0, import_react118.useMemo)(() => treeTotals(spawnTree), [spawnTree]);
+      const spawnWidths = (0, import_react118.useMemo)(() => widthByDepth(spawnTree), [spawnTree]);
+      const spawnSpark = (0, import_react118.useMemo)(() => sparkline2(spawnWidths), [spawnWidths]);
+      const spawnSummaryLabel = (0, import_react118.useMemo)(() => formatSummary(spawnTotals), [spawnTotals]);
       if (!busy && !trail.length && !tools.length && !subagents.length && !activity.length && !cot && !reasoningActive && !outcome) {
         return null;
       }
@@ -100125,8 +100072,8 @@ var init_thinking = __esm({
             color: t2.color.muted,
             dimColor: true,
             key: `tr-${i}`,
-            content: groups.length ? /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(import_jsx_runtime62.Fragment, { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Spinner, { color: t2.color.accent, variant: "think" }),
+            content: groups.length ? /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(import_jsx_runtime61.Fragment, { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Spinner, { color: t2.color.accent, variant: "think" }),
               " ",
               T.analyzingToolOutput
             ] }) : T.analyzingToolOutput
@@ -100150,8 +100097,8 @@ ${boundedLiveRenderText(tool.verboseArgs)}`,
               key: `${tool.id}-args`
             }
           ] : [],
-          content: /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(import_jsx_runtime62.Fragment, { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Spinner, { color: t2.color.tool, variant: "tool" }),
+          content: /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(import_jsx_runtime61.Fragment, { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Spinner, { color: t2.color.tool, variant: "tool" }),
             " ",
             label2,
             tool.startedAt ? ` (${fmtElapsed(now2 - tool.startedAt)})` : ""
@@ -100178,15 +100125,15 @@ ${boundedLiveRenderText(tool.verboseArgs)}`,
       const inlineDelegateKey = hasSubagents && delegateGroups.length === 1 ? delegateGroups[0].key : null;
       const toolLabel = (group) => {
         const { duration, label: label2 } = splitToolDuration(String(group.content));
-        return duration ? /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(import_jsx_runtime62.Fragment, { children: [
+        return duration ? /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(import_jsx_runtime61.Fragment, { children: [
           label2,
-          /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Text, { color: t2.color.statusFg, dim: true, children: duration })
+          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { color: t2.color.statusFg, dim: true, children: duration })
         ] }) : group.content;
       };
       const allHidden = visible.thinking === "hidden" && !reasoningAlwaysVisible && visible.tools === "hidden" && visible.subagents === "hidden" && visible.activity === "hidden";
       if (allHidden) {
         const alerts = activity.filter((i) => i.tone !== "info").slice(-2);
-        return alerts.length ? /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Box_default, { flexDirection: "column", children: alerts.map((i) => /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(Text, { color: i.tone === "error" ? t2.color.error : t2.color.warn, children: [
+        return alerts.length ? /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Box_default, { flexDirection: "column", children: alerts.map((i) => /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(Text, { color: i.tone === "error" ? t2.color.error : t2.color.warn, children: [
           i.tone === "error" ? "\u2717" : "!",
           " ",
           i.text
@@ -100208,7 +100155,7 @@ ${boundedLiveRenderText(tool.verboseArgs)}`,
         }
       };
       const metaTone = activity.some((i) => i.tone === "error") ? "error" : activity.some((i) => i.tone === "warn") ? "warn" : "dim";
-      const renderSubagentList = (rails) => /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Box_default, { flexDirection: "column", children: spawnTree.map((node, index) => /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(
+      const renderSubagentList = (rails) => /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Box_default, { flexDirection: "column", children: spawnTree.map((node, index) => /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(
         SubagentAccordion,
         {
           branch: index === spawnTree.length - 1 ? "last" : "mid",
@@ -100223,7 +100170,7 @@ ${boundedLiveRenderText(tool.verboseArgs)}`,
       const panels = [];
       if (hasThinking && (visible.thinking !== "hidden" || reasoningAlwaysVisible)) {
         panels.push({
-          header: /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(
+          header: /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(
             Box_default,
             {
               onClick: (e) => {
@@ -100233,10 +100180,10 @@ ${boundedLiveRenderText(tool.verboseArgs)}`,
                   setOpenThinking((v) => !v);
                 }
               },
-              children: /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(Text, { color: t2.color.muted, dim: !thinkingLive, children: [
-                /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Text, { color: t2.color.accent, children: openThinking ? "\u25BE " : "\u25B8 " }),
-                thinkingLive ? /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Text, { bold: true, color: t2.color.text, children: T.thinking }) : /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Text, { color: t2.color.muted, dim: true, children: T.thinking }),
-                thinkingTokensLabel ? /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(Text, { color: t2.color.statusFg, dim: true, children: [
+              children: /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(Text, { color: t2.color.muted, dim: !thinkingLive, children: [
+                /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { color: t2.color.accent, children: openThinking ? "\u25BE " : "\u25B8 " }),
+                thinkingLive ? /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { bold: true, color: t2.color.text, children: T.thinking }) : /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { color: t2.color.muted, dim: true, children: T.thinking }),
+                thinkingTokensLabel ? /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(Text, { color: t2.color.statusFg, dim: true, children: [
                   "  ",
                   thinkingTokensLabel
                 ] }) : null
@@ -100245,7 +100192,7 @@ ${boundedLiveRenderText(tool.verboseArgs)}`,
           ),
           key: "thinking",
           open: openThinking,
-          render: (rails) => /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(
+          render: (rails) => /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(
             Thinking,
             {
               active: reasoningActive,
@@ -100261,7 +100208,7 @@ ${boundedLiveRenderText(tool.verboseArgs)}`,
       }
       if (hasTools && visible.tools !== "hidden") {
         panels.push({
-          header: /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(
+          header: /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(
             Chevron,
             {
               count: groups.length,
@@ -100280,21 +100227,21 @@ ${boundedLiveRenderText(tool.verboseArgs)}`,
           ),
           key: "tools",
           open: openTools,
-          render: (rails) => /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Box_default, { flexDirection: "column", children: groups.map((group, index) => {
+          render: (rails) => /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Box_default, { flexDirection: "column", children: groups.map((group, index) => {
             const branch = index === groups.length - 1 ? "last" : "mid";
             const childRails = nextTreeRails(rails, branch);
             const hasInlineSubagents = inlineDelegateKey === group.key;
             const isDelegateGroup = group.label.startsWith("Delegate Task");
-            return /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(Box_default, { flexDirection: "column", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(
+            return /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(Box_default, { flexDirection: "column", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(
                 TreeTextRow,
                 {
                   branch,
                   color: group.color,
-                  content: /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(import_jsx_runtime62.Fragment, { children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Text, { color: t2.color.tool, children: "\u25CF " }),
+                  content: /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(import_jsx_runtime61.Fragment, { children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { color: t2.color.tool, children: "\u25CF " }),
                     toolLabel(group),
-                    isDelegateGroup ? /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(Text, { color: t2.color.statusFg, dim: true, children: [
+                    isDelegateGroup ? /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(Text, { color: t2.color.statusFg, dim: true, children: [
                       "  ",
                       T.agentsToMonitor
                     ] }) : null
@@ -100303,7 +100250,7 @@ ${boundedLiveRenderText(tool.verboseArgs)}`,
                   t: t2
                 }
               ),
-              group.details.map((detail, detailIndex) => /* @__PURE__ */ (0, import_react120.createElement)(
+              group.details.map((detail, detailIndex) => /* @__PURE__ */ (0, import_react119.createElement)(
                 Detail2,
                 {
                   ...detail,
@@ -100321,7 +100268,7 @@ ${boundedLiveRenderText(tool.verboseArgs)}`,
       if (hasSubagents && !inlineDelegateKey && visible.subagents !== "hidden") {
         const suffix = spawnSpark ? `${spawnSummaryLabel}  ${spawnSpark}  ${T.agentsHint}` : `${spawnSummaryLabel}  ${T.agentsHint}`;
         panels.push({
-          header: /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(
+          header: /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(
             Chevron,
             {
               count: spawnTotals.descendantCount,
@@ -100347,7 +100294,7 @@ ${boundedLiveRenderText(tool.verboseArgs)}`,
       }
       if (hasMeta && visible.activity !== "hidden") {
         panels.push({
-          header: /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(
+          header: /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(
             Chevron,
             {
               count: meta.length,
@@ -100366,7 +100313,7 @@ ${boundedLiveRenderText(tool.verboseArgs)}`,
           ),
           key: "meta",
           open: openMeta,
-          render: (rails) => /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Box_default, { flexDirection: "column", children: meta.map((row, index) => /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(
+          render: (rails) => /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Box_default, { flexDirection: "column", children: meta.map((row, index) => /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(
             TreeTextRow,
             {
               branch: index === meta.length - 1 ? "last" : "mid",
@@ -100381,8 +100328,8 @@ ${boundedLiveRenderText(tool.verboseArgs)}`,
         });
       }
       const topCount = panels.length + (totalTokensLabel ? 1 : 0);
-      return /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(Box_default, { flexDirection: "column", children: [
-        panels.map((panel, index) => /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(
+      return /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(Box_default, { flexDirection: "column", children: [
+        panels.map((panel, index) => /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(
           TreeNode,
           {
             branch: index === topCount - 1 ? "last" : "mid",
@@ -100393,20 +100340,20 @@ ${boundedLiveRenderText(tool.verboseArgs)}`,
           },
           panel.key
         )),
-        totalTokensLabel ? /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(
+        totalTokensLabel ? /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(
           TreeTextRow,
           {
             branch: "last",
             color: t2.color.statusFg,
-            content: /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(import_jsx_runtime62.Fragment, { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Text, { color: t2.color.accent, children: "\u03A3 " }),
+            content: /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(import_jsx_runtime61.Fragment, { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { color: t2.color.accent, children: "\u03A3 " }),
               totalTokensLabel
             ] }),
             dimColor: true,
             t: t2
           }
         ) : null,
-        outcome ? /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Box_default, { marginTop: 1, children: /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(Text, { color: t2.color.muted, dim: true, children: [
+        outcome ? /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Box_default, { marginTop: 1, children: /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(Text, { color: t2.color.muted, dim: true, children: [
           "\xB7 ",
           outcome
         ] }) }) : null
@@ -100462,21 +100409,21 @@ var init_todo = __esm({
 });
 
 // src/components/todoPanel.tsx
-var import_react121, import_jsx_runtime63, rowColor, TodoPanel;
+var import_react120, import_jsx_runtime62, rowColor, TodoPanel;
 var init_todoPanel = __esm({
   "src/components/todoPanel.tsx"() {
     "use strict";
     init_entry_exports();
-    import_react121 = __toESM(require_react(), 1);
+    import_react120 = __toESM(require_react(), 1);
     init_useT();
     init_liveProgress();
     init_todo();
-    import_jsx_runtime63 = __toESM(require_jsx_runtime(), 1);
+    import_jsx_runtime62 = __toESM(require_jsx_runtime(), 1);
     rowColor = (t2, status) => {
       const tone = todoTone(status);
       return tone === "active" ? t2.color.text : tone === "body" ? t2.color.statusFg : t2.color.muted;
     };
-    TodoPanel = (0, import_react121.memo)(function TodoPanel2({
+    TodoPanel = (0, import_react120.memo)(function TodoPanel2({
       collapsed,
       defaultCollapsed = false,
       incomplete = false,
@@ -100484,7 +100431,7 @@ var init_todoPanel = __esm({
       t: t2,
       todos
     }) {
-      const [localCollapsed, setLocalCollapsed] = (0, import_react121.useState)(defaultCollapsed);
+      const [localCollapsed, setLocalCollapsed] = (0, import_react120.useState)(defaultCollapsed);
       const T = useT().chatBits.todo;
       const isControlled = typeof collapsed === "boolean";
       const effectiveCollapsed = isControlled ? collapsed : localCollapsed;
@@ -100502,28 +100449,28 @@ var init_todoPanel = __esm({
       }
       const done = todos.filter((todo) => todo.status === "completed").length;
       const pending2 = countPendingTodos(todos);
-      return /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)(Box_default, { flexDirection: "column", marginBottom: 1, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(Box_default, { onClick: handleToggle, children: /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)(Text, { color: t2.color.muted, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(Text, { color: t2.color.accent, children: effectiveCollapsed ? "\u25B8 " : "\u25BE " }),
-          /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(Text, { bold: true, color: t2.color.text, children: T.title }),
+      return /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(Box_default, { flexDirection: "column", marginBottom: 1, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Box_default, { onClick: handleToggle, children: /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(Text, { color: t2.color.muted, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Text, { color: t2.color.accent, children: effectiveCollapsed ? "\u25B8 " : "\u25BE " }),
+          /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Text, { bold: true, color: t2.color.text, children: T.title }),
           " ",
-          /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)(Text, { color: t2.color.statusFg, dim: true, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(Text, { color: t2.color.statusFg, dim: true, children: [
             "(",
             done,
             "/",
             todos.length,
             ")"
           ] }),
-          incomplete && pending2 > 0 && /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)(Text, { color: t2.color.muted, dim: true, children: [
+          incomplete && pending2 > 0 && /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(Text, { color: t2.color.muted, dim: true, children: [
             " ",
             pending2 === 1 ? T.incompleteOne(pending2) : T.incompleteOther(pending2)
           ] })
         ] }) }),
-        !effectiveCollapsed && /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(Box_default, { flexDirection: "column", marginLeft: 2, children: todoTree(todos).map(([todo, depth]) => {
+        !effectiveCollapsed && /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Box_default, { flexDirection: "column", marginLeft: 2, children: todoTree(todos).map(([todo, depth]) => {
           const tone = todoTone(todo.status);
           const color = rowColor(t2, todo.status);
-          return /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(Box_default, { marginLeft: Math.min(depth, 4) * 2, children: /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)(Text, { color, dim: tone === "dim", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)(Text, { color, children: [
+          return /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Box_default, { marginLeft: Math.min(depth, 4) * 2, children: /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(Text, { color, dim: tone === "dim", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(Text, { color, children: [
               todoGlyph(todo.status),
               " "
             ] }),
@@ -100537,15 +100484,15 @@ var init_todoPanel = __esm({
 
 // src/components/messageLine.tsx
 function UsageGaugeRow({ t: t2, text }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(Box_default, { children: splitUsageGaugeLine(stripAnsi2(text)).map((seg3, j) => /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(Text, { color: seg3.style ? gaugeThemeColor(t2, seg3.style) : t2.color.muted, children: seg3.text }, j)) });
+  return /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(Box_default, { children: splitUsageGaugeLine(stripAnsi2(text)).map((seg3, j) => /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(Text, { color: seg3.style ? gaugeThemeColor(t2, seg3.style) : t2.color.muted, children: seg3.text }, j)) });
 }
-var import_react122, import_jsx_runtime64, SYSTEM_COLLAPSE_CHARS, fmtMsgTimestamp, MessageLine, gaugeThemeColor, isUsageGaugeRow, messageStamp, shouldShowResponseSeparator, shouldShowThinkingTrail;
+var import_react121, import_jsx_runtime63, SYSTEM_COLLAPSE_CHARS, fmtMsgTimestamp, MessageLine, gaugeThemeColor, isUsageGaugeRow, messageStamp, shouldShowResponseSeparator, shouldShowThinkingTrail;
 var init_messageLine = __esm({
   "src/components/messageLine.tsx"() {
     "use strict";
     init_entry_exports();
     init_ansi2();
-    import_react122 = __toESM(require_react(), 1);
+    import_react121 = __toESM(require_react(), 1);
     init_env();
     init_limits();
     init_blockLayout();
@@ -100563,7 +100510,7 @@ var init_messageLine = __esm({
     init_streamingMarkdown();
     init_thinking();
     init_todoPanel();
-    import_jsx_runtime64 = __toESM(require_jsx_runtime(), 1);
+    import_jsx_runtime63 = __toESM(require_jsx_runtime(), 1);
     SYSTEM_COLLAPSE_CHARS = 400;
     fmtMsgTimestamp = (createdAt) => {
       if (typeof createdAt !== "number" || !Number.isFinite(createdAt) || createdAt <= 0) {
@@ -100577,7 +100524,7 @@ var init_messageLine = __esm({
       const mm = String(date.getMinutes()).padStart(2, "0");
       return `[${hh}:${mm}]`;
     };
-    MessageLine = (0, import_react122.memo)(function MessageLine2({
+    MessageLine = (0, import_react121.memo)(function MessageLine2({
       cols,
       compact,
       detailsMode = "collapsed",
@@ -100600,9 +100547,9 @@ var init_messageLine = __esm({
       const thinking = msg.thinking?.trim() ?? "";
       const leadGap = hasLeadGap(prev, msg);
       const systemIsLong = msg.role === "system" && msg.text.length > SYSTEM_COLLAPSE_CHARS;
-      const [systemOpen, setSystemOpen] = (0, import_react122.useState)(false);
+      const [systemOpen, setSystemOpen] = (0, import_react121.useState)(false);
       if (msg.kind === "trail" && msg.todos?.length) {
-        return /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(
+        return /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(
           TodoPanel,
           {
             defaultCollapsed: msg.todoCollapsedByDefault,
@@ -100613,7 +100560,7 @@ var init_messageLine = __esm({
         );
       }
       if (msg.kind === "trail" && (msg.tools?.length || tools.length || thinking)) {
-        return shouldShowThinkingTrail(msg, thinkingMode, toolsMode, activityMode) ? /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(Box_default, { flexDirection: "column", marginTop: leadGap ? 1 : 0, children: /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(
+        return shouldShowThinkingTrail(msg, thinkingMode, toolsMode, activityMode) ? /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(Box_default, { flexDirection: "column", marginTop: leadGap ? 1 : 0, children: /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(
           ToolTrail,
           {
             commandOverride: detailsModeCommandOverride,
@@ -100639,16 +100586,16 @@ var init_messageLine = __esm({
         const stripped = hasAnsi(msg.text) ? stripAnsi2(msg.text) : msg.text;
         const safeAnsi = hasAnsi(msg.text) ? sanitizeAnsiForRender(msg.text) : msg.text;
         const preview = compactPreview(stripped, maxChars) || T.emptyToolResult;
-        return /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(Box_default, { alignSelf: "flex-start", borderColor: t2.color.muted, borderStyle: "round", marginLeft: 3, paddingX: 1, children: hasAnsi(msg.text) ? /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(Text, { wrap: "truncate-end", children: /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(Ansi, { children: safeAnsi }) }) : /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(Text, { color: t2.color.muted, wrap: "truncate-end", children: preview }) });
+        return /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(Box_default, { alignSelf: "flex-start", borderColor: t2.color.muted, borderStyle: "round", marginLeft: 3, paddingX: 1, children: hasAnsi(msg.text) ? /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(Text, { wrap: "truncate-end", children: /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(Ansi, { children: safeAnsi }) }) : /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(Text, { color: t2.color.muted, wrap: "truncate-end", children: preview }) });
       }
       if (msg.kind === "image") {
-        return /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(MessageImages, { cols, msg, t: t2 });
+        return /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(MessageImages, { cols, msg, t: t2 });
       }
       if (msg.kind === "event") {
         const eventGutterWidth = transcriptGutterWidth("system", t2.brand.prompt);
-        return /* @__PURE__ */ (0, import_jsx_runtime64.jsxs)(Box_default, { marginBottom: 1, marginTop: leadGap ? 1 : 0, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(NoSelect, { flexShrink: 0, fromLeftEdge: true, width: eventGutterWidth, children: /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(Text, { children: " " }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime64.jsxs)(Text, { color: t2.color.muted, dimColor: true, children: [
+        return /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)(Box_default, { marginBottom: 1, marginTop: leadGap ? 1 : 0, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(NoSelect, { flexShrink: 0, fromLeftEdge: true, width: eventGutterWidth, children: /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(Text, { children: " " }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)(Text, { color: t2.color.muted, dimColor: true, children: [
             "\u25C8 ",
             msg.text
           ] })
@@ -100660,27 +100607,27 @@ var init_messageLine = __esm({
       const showResponseSeparator = shouldShowResponseSeparator(msg, showDetails);
       const content = (() => {
         if (msg.kind === "slash") {
-          return /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(Text, { color: t2.color.muted, children: msg.text });
+          return /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(Text, { color: t2.color.muted, children: msg.text });
         }
         if (isUsageGaugeRow(msg)) {
-          return /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(UsageGaugeRow, { t: t2, text: msg.text });
+          return /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(UsageGaugeRow, { t: t2, text: msg.text });
         }
         if (systemIsLong) {
           const firstLine = (msg.text.split("\n")[0] ?? "").trim().slice(0, 120) || T.systemMessage;
-          return /* @__PURE__ */ (0, import_jsx_runtime64.jsxs)(Box_default, { flexDirection: "column", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime64.jsxs)(Box_default, { onClick: () => setSystemOpen((v) => !v), children: [
-              /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(Text, { color: t2.color.accent, children: systemOpen ? "\u25BE " : "\u25B8 " }),
-              /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(Text, { color: t2.color.muted, children: firstLine }),
-              /* @__PURE__ */ (0, import_jsx_runtime64.jsxs)(Text, { color: t2.color.muted, dimColor: true, children: [
+          return /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)(Box_default, { flexDirection: "column", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)(Box_default, { onClick: () => setSystemOpen((v) => !v), children: [
+              /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(Text, { color: t2.color.accent, children: systemOpen ? "\u25BE " : "\u25B8 " }),
+              /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(Text, { color: t2.color.muted, children: firstLine }),
+              /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)(Text, { color: t2.color.muted, dimColor: true, children: [
                 " \u2014 ",
                 T.chars(msg.text.length.toLocaleString())
               ] })
             ] }),
-            systemOpen && /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(Ansi, { children: sanitizeAnsiForRender(msg.text) })
+            systemOpen && /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(Ansi, { children: sanitizeAnsiForRender(msg.text) })
           ] });
         }
         if (msg.role !== "user" && hasAnsi(msg.text)) {
-          return /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(Ansi, { children: sanitizeAnsiForRender(msg.text) });
+          return /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(Ansi, { children: sanitizeAnsiForRender(msg.text) });
         }
         if (msg.role === "assistant") {
           const bodyWidth = transcriptBodyWidth(cols, msg.role, t2.brand.prompt, TERMUX_TUI_MODE);
@@ -100688,35 +100635,35 @@ var init_messageLine = __esm({
             // Incremental markdown: split at the last stable block boundary so
             // only the in-flight tail re-tokenizes per delta. See
             // streamingMarkdown.tsx for the cost model.
-            /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(StreamingMd, { cols: bodyWidth, compact, t: t2, text: boundedLiveRenderText(msg.text) })
-          ) : /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(Md, { cols: bodyWidth, compact, t: t2, text: msg.text });
+            /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(StreamingMd, { cols: bodyWidth, compact, t: t2, text: boundedLiveRenderText(msg.text) })
+          ) : /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(Md, { cols: bodyWidth, compact, t: t2, text: msg.text });
         }
         if (msg.role === "user" && msg.text.length > LONG_MSG && isPasteBackedText(msg.text)) {
           const [head, ...rest] = userDisplay(msg.text).split("[long message]");
-          return /* @__PURE__ */ (0, import_jsx_runtime64.jsxs)(Text, { color: body, inverse: selected, children: [
+          return /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)(Text, { color: body, inverse: selected, children: [
             head,
-            /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(Text, { color: t2.color.muted, dimColor: true, children: T.longMessage }),
+            /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(Text, { color: t2.color.muted, dimColor: true, children: T.longMessage }),
             rest.join("")
           ] });
         }
         if (msg.role === "user") {
           const segments = splitComposerHighlights(msg.text);
-          return /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(Text, { ...body ? { color: body } : {}, inverse: selected, children: segments.map(
-            (segment, i) => segment.ref ? /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(Text, { color: t2.color.accent, children: segment.text }, i) : segment.text
+          return /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(Text, { ...body ? { color: body } : {}, inverse: selected, children: segments.map(
+            (segment, i) => segment.ref ? /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(Text, { color: t2.color.accent, children: segment.text }, i) : segment.text
           ) });
         }
-        return /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(Text, { ...body ? { color: body } : {}, children: msg.text });
+        return /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(Text, { ...body ? { color: body } : {}, children: msg.text });
       })();
       const isDiffSegment = msg.kind === "diff";
       const stamp = timestamps2 ? messageStamp(msg) : null;
-      return /* @__PURE__ */ (0, import_jsx_runtime64.jsxs)(
+      return /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)(
         Box_default,
         {
           flexDirection: "column",
           marginBottom: msg.role === "user" || isDiffSegment ? 1 : 0,
           marginTop: msg.role === "user" || msg.kind === "slash" || isDiffSegment || leadGap ? 1 : 0,
           children: [
-            showDetails && /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(Box_default, { flexDirection: "column", marginBottom: 1, children: /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(
+            showDetails && /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(Box_default, { flexDirection: "column", marginBottom: 1, children: /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(
               ToolTrail,
               {
                 commandOverride: detailsModeCommandOverride,
@@ -100731,23 +100678,23 @@ var init_messageLine = __esm({
                 trail: msg.tools
               }
             ) }),
-            showResponseSeparator && /* @__PURE__ */ (0, import_jsx_runtime64.jsxs)(Box_default, { marginBottom: 1, children: [
-              /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(NoSelect, { flexShrink: 0, fromLeftEdge: true, width: gutterWidth, children: /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(Text, { color: t2.color.border, children: "\u2514\u2500 " }) }),
-              /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(Text, { color: t2.color.muted, dim: true, children: T.response })
+            showResponseSeparator && /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)(Box_default, { marginBottom: 1, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(NoSelect, { flexShrink: 0, fromLeftEdge: true, width: gutterWidth, children: /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(Text, { color: t2.color.border, children: "\u2514\u2500 " }) }),
+              /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(Text, { color: t2.color.muted, dim: true, children: T.response })
             ] }),
-            stamp && /* @__PURE__ */ (0, import_jsx_runtime64.jsxs)(Box_default, { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(NoSelect, { flexShrink: 0, fromLeftEdge: true, width: gutterWidth, children: /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(Text, { children: " " }) }),
-              /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(Text, { color: t2.color.muted, dim: true, children: stamp })
+            stamp && /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)(Box_default, { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(NoSelect, { flexShrink: 0, fromLeftEdge: true, width: gutterWidth, children: /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(Text, { children: " " }) }),
+              /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(Text, { color: t2.color.muted, dim: true, children: stamp })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime64.jsxs)(Box_default, { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(NoSelect, { flexShrink: 0, fromLeftEdge: true, width: gutterWidth, children: /* @__PURE__ */ (0, import_jsx_runtime64.jsxs)(Text, { bold: msg.role === "user", color: prefix, inverse: selected, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)(Box_default, { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(NoSelect, { flexShrink: 0, fromLeftEdge: true, width: gutterWidth, children: /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)(Text, { bold: msg.role === "user", color: prefix, inverse: selected, children: [
                 glyph,
                 " "
               ] }) }),
-              /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(Box_default, { width: transcriptBodyWidth(cols, msg.role, t2.brand.prompt, TERMUX_TUI_MODE), children: content })
+              /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(Box_default, { width: transcriptBodyWidth(cols, msg.role, t2.brand.prompt, TERMUX_TUI_MODE), children: content })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(MessageImages, { cols, msg, spaced: true, t: t2 }),
-            /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(
+            /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(MessageImages, { cols, msg, spaced: true, t: t2 }),
+            /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(
               PasteSections,
               {
                 marginLeft: gutterWidth,
@@ -100765,6 +100712,62 @@ var init_messageLine = __esm({
     messageStamp = (msg) => (msg.role === "user" || msg.role === "assistant") && !msg.kind ? fmtMsgTimestamp(msg.createdAt) : null;
     shouldShowResponseSeparator = (msg, showDetails) => msg.role === "assistant" && showDetails && /\S/.test(msg.text);
     shouldShowThinkingTrail = (msg, thinkingMode, toolsMode, activityMode) => Boolean(msg.isMoaReference) || thinkingMode !== "hidden" || toolsMode !== "hidden" || activityMode !== "hidden";
+  }
+});
+
+// src/components/multiAgentPanel.tsx
+function MultiAgentPanel({ cols }) {
+  const { theme: t2 } = useStore($uiState);
+  const roster = useAgentRoster();
+  const { stdout } = useStdout();
+  const active = roster.filter((agent) => agent.status === "running" || agent.status === "queued").length;
+  const rows = Math.max(0, (stdout?.rows ?? 30) - 14);
+  return /* @__PURE__ */ (0, import_jsx_runtime64.jsxs)(
+    Box_default,
+    {
+      borderColor: t2.color.border,
+      borderStyle: "round",
+      flexDirection: "column",
+      flexShrink: 0,
+      marginRight: 1,
+      paddingX: 1,
+      width: cols,
+      children: [
+        /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(Text, { bold: true, color: t2.color.accent, children: "MULTI AGENT" }),
+        /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(Text, { color: t2.color.muted, children: active ? `${active} active` : "no active swarm" }),
+        /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(Box_default, { flexDirection: "column", marginTop: 1, children: CATS.map((cat) => /* @__PURE__ */ (0, import_jsx_runtime64.jsxs)(Box_default, { flexDirection: "column", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime64.jsxs)(Text, { wrap: "truncate-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(Text, { color: t2.color[cat.color], children: "\u25CF " }),
+            /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(Text, { color: active ? t2.color.text : t2.color.muted, children: cat.role })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(Text, { color: t2.color.muted, wrap: "truncate-end", children: `  ${cat.breed}` })
+        ] }, cat.role)) }),
+        active ? /* @__PURE__ */ (0, import_jsx_runtime64.jsxs)(Box_default, { flexDirection: "column", marginTop: 1, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(Text, { bold: true, color: t2.color.accent, children: "LIVE" }),
+          roster.filter((agent) => agent.status === "running" || agent.status === "queued").slice(0, Math.max(0, rows)).map((agent) => /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(Text, { color: t2.color.muted, wrap: "truncate-end", children: `\u21B3 ${compactPreview(agent.goal, cols - 4)}` }, agent.id))
+        ] }) : /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(Box_default, { marginTop: 1, children: /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(Text, { color: t2.color.muted, wrap: "truncate-end", children: "/swarm to launch" }) })
+      ]
+    }
+  );
+}
+var import_jsx_runtime64, CATS;
+var init_multiAgentPanel = __esm({
+  "src/components/multiAgentPanel.tsx"() {
+    "use strict";
+    init_entry_exports();
+    init_react();
+    init_agentRoster();
+    init_uiStore();
+    init_text();
+    import_jsx_runtime64 = __toESM(require_jsx_runtime(), 1);
+    CATS = [
+      { role: "Lead", breed: "Tuxedo", color: "primary" },
+      { role: "Architect", breed: "Siamese", color: "accent" },
+      { role: "Frontend", breed: "Calico", color: "prompt" },
+      { role: "Backend", breed: "Russian Blue", color: "ok" },
+      { role: "Researcher", breed: "Ginger Tabby", color: "warn" },
+      { role: "QA", breed: "Void", color: "statusBad" }
+    ];
   }
 });
 
@@ -100993,7 +100996,6 @@ var init_appLayout = __esm({
     init_host2();
     init_agentsOverlay();
     init_agentsPanel();
-    init_multiAgentPanel();
     init_appChrome();
     init_appOverlays();
     init_branding();
@@ -101004,6 +101006,7 @@ var init_appLayout = __esm({
     init_journey();
     init_loopBar();
     init_messageLine();
+    init_multiAgentPanel();
     init_pasteSections();
     init_queuedMessages();
     init_rewindFocus();
