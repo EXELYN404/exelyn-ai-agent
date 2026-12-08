@@ -52,6 +52,19 @@ exelyn setup      # choose a provider and paste an API key
 exelyn            # start the interactive CLI
 ```
 
+> **Linux (Debian/Ubuntu/ChromeOS):** if `python3 -m venv` fails with
+> `ensurepip is not available`, install the venv package for your Python
+> version first:
+>
+> ```bash
+> sudo apt update
+> sudo apt install -y python3-venv python3-pip
+> # If the error names a version, install that exact package instead:
+> # sudo apt install -y python3.13-venv python3.13-dev
+> ```
+>
+> Then remove the broken environment (`rm -rf .venv`) and rerun the steps above.
+
 ### With the installer
 
 ```bash
