@@ -40,30 +40,30 @@ It is built for people who live in a terminal but occasionally want a proper int
 
 ### From source
 
+The pinned dependency set targets **Python 3.14**. Use `uv` so the correct
+interpreter is provisioned automatically:
+
 ```bash
+curl -LsSf https://astral.sh/uv/install.sh | sh
+source ~/.local/bin/env
+
 git clone https://github.com/EXELYN404/exelyn-ai-agent.git
 cd exelyn-ai-agent
 
-python3 -m venv .venv
+uv venv --python 3.14
 source .venv/bin/activate
-pip install -e .
+uv pip install -e .
 
 exelyn setup      # choose a provider and paste an API key
 exelyn            # start the interactive CLI
 ```
 
-> **Linux (Debian/Ubuntu/ChromeOS):** if `python3 -m venv` fails with
-> `ensurepip is not available`, install the venv package for your Python
-> version first:
+> Python 3.11–3.13 can run the source, but `pip install -e .` will not install
+> the pinned core dependencies there. Use Python 3.14 or `bash scripts/install.sh`.
 >
-> ```bash
-> sudo apt update
-> sudo apt install -y python3-venv python3-pip
-> # If the error names a version, install that exact package instead:
-> # sudo apt install -y python3.13-venv python3.13-dev
-> ```
->
-> Then remove the broken environment (`rm -rf .venv`) and rerun the steps above.
+> **Debian/Ubuntu/ChromeOS:** if you create the environment manually with
+> `python3 -m venv` and see `ensurepip is not available`, install the matching
+> venv package first (for example `sudo apt install python3.13-venv`).
 
 ### With the installer
 
