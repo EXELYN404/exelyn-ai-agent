@@ -131,5 +131,9 @@ pub enum AgentEvent {
         agent: String,
     },
     Notice(String),
+    ProactiveReport {
+        text: String,
+        audio: Option<Vec<u8>>,
+    },
     Error(String),
 }

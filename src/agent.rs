@@ -9,11 +9,13 @@ use tokio::sync::{mpsc, RwLock};
 use crate::approvals::ApprovalCenter;
 use crate::config::{ApprovalMode, Config};
 use crate::cron::CronStore;
+use crate::daemon::living::SleepState;
 use crate::memory::MemoryStore;
 use crate::providers::{ModelInfo, ProviderClient};
 use crate::sessions::{Session, SessionStore};
 use crate::skills::SkillStore;
 use crate::tools::{tool_definitions, Toolbox};
+use crate::tts::VoiceEngine;
 use crate::types::{AgentEvent, Message};
 
 pub struct Runtime {
@@ -25,7 +27,9 @@ pub struct Runtime {
     pub cron: CronStore,
     pub approvals: Arc<ApprovalCenter>,
     pub toolbox: Toolbox,
-    events: mpsc::UnboundedSender<AgentEvent>,
+    pub voice: VoiceEngine,
+    pub sleep: SleepState,
+    pub(crate) events: mpsc::UnboundedSender<AgentEvent>,
 }
 
 impl Runtime {
@@ -37,6 +41,8 @@ impl Runtime {
         let cron = CronStore::new(&root);
         let sessions = SessionStore::new(&root);
         let approvals = Arc::new(ApprovalCenter::new(config.approval_mode, events.clone()));
+        let voice = VoiceEngine::new(config.auto_tts, config.tts_voice.clone());
+        let sleep = SleepState::new();
         let provider = if config.provider_ready() {
             ProviderClient::new(&config).ok()
         } else {
@@ -60,6 +66,8 @@ impl Runtime {
             cron,
             approvals,
             toolbox,
+            voice,
+            sleep,
             events,
         }))
     }
@@ -83,6 +91,34 @@ impl Runtime {
         let mut config = self.config.write().await;
         config.approval_mode = mode;
         let _ = config.save();
+    }
+
+    pub async fn set_auto_tts(&self, enabled: bool) -> Result<()> {
+        self.voice.set_enabled(enabled);
+        let mut config = self.config.write().await;
+        config.auto_tts = enabled;
+        config.save()?;
+        Ok(())
+    }
+
+    pub async fn set_tts_voice(&self, voice: &str) -> Result<()> {
+        self.voice.set_voice(voice).await;
+        let mut config = self.config.write().await;
+        config.tts_voice = voice.to_string();
+        config.save()?;
+        Ok(())
+    }
+
+    pub async fn set_sleeping(&self, sleeping: bool) {
+        self.sleep.set_manual(sleeping);
+    }
+
+    pub fn spawn_living_daemon(self: Arc<Self>) {
+        tokio::spawn(async move {
+            if let Err(error) = crate::daemon::living::run(self).await {
+                eprintln!("living daemon stopped: {error:#}");
+            }
+        });
     }
 
     pub async fn models(&self) -> Result<Vec<ModelInfo>> {
@@ -292,10 +328,28 @@ impl Runtime {
                 prompt.push('\n');
             }
         }
-        if let Ok(agents) = std::fs::read_to_string(config.workdir().join("AGENTS.md")) {
-            prompt.push_str("\nRepository instructions (AGENTS.md):\n");
-            prompt.push_str(&agents.chars().take(8000).collect::<String>());
-            prompt.push('\n');
+        for (name, label) in [
+            (".exelyn.md", "Project instructions"),
+            ("AGENTS.md", "Agent instructions"),
+            ("CLAUDE.md", "Project instructions"),
+            (".cursorrules", "Editor rules"),
+        ] {
+            if let Ok(text) = std::fs::read_to_string(config.workdir().join(name)) {
+                if !text.trim().is_empty() {
+                    prompt.push_str(&format!("\n{label} ({name}):\n"));
+                    prompt.push_str(&text.chars().take(8000).collect::<String>());
+                    prompt.push('\n');
+                }
+            }
+        }
+        for name in ["SOUL.md", "USER.md"] {
+            if let Ok(text) = std::fs::read_to_string(crate::config::home_root().join(name)) {
+                if !text.trim().is_empty() {
+                    prompt.push_str(&format!("\n{name}:\n"));
+                    prompt.push_str(&text.chars().take(5000).collect::<String>());
+                    prompt.push('\n');
+                }
+            }
         }
         let memories = self.memory.context(6000);
         if !memories.trim().is_empty() {

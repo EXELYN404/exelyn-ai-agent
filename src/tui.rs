@@ -45,6 +45,8 @@ const SLASHES: &[(&str, &str)] = &[
     ("/swarm", "delegate parallel sub-agents"),
     ("/cron", "scheduled jobs"),
     ("/memory", "search persistent memory"),
+    ("/voice", "auto-TTS on · off · status"),
+    ("/sleep", "pause proactive daemon"),
     ("/tools", "tool catalogue"),
     ("/new", "new session"),
     ("/clear", "clear transcript"),
@@ -121,6 +123,7 @@ struct App {
     approval_mode: ApprovalMode,
     cwd: String,
     agents: BTreeMap<String, AgentRow>,
+    voice_buffer: String,
     started: std::time::Instant,
 }
 
@@ -162,6 +165,7 @@ impl App {
             approval_mode: ApprovalMode::Smart,
             cwd: String::new(),
             agents,
+            voice_buffer: String::new(),
             started: std::time::Instant::now(),
         }
     }
@@ -240,6 +244,8 @@ impl App {
     fn handle_event(&mut self, event: AgentEvent) {
         match event {
             AgentEvent::TextDelta { agent, text } => {
+                self.voice_buffer.push_str(&text);
+                self.flush_voice_sentences();
                 if let Some(Block {
                     kind:
                         BlockKind::Assistant {
@@ -359,6 +365,9 @@ impl App {
                 }
             }
             AgentEvent::TurnDone { agent } => {
+                if agent == "main" || agent == "daemon" {
+                    self.flush_voice_all();
+                }
                 if agent == "main" {
                     self.busy = false;
                     if let Some(row) = self.agents.get_mut("main") {
@@ -366,6 +375,15 @@ impl App {
                     }
                     self.sessions = self.runtime.sessions.list().unwrap_or_default();
                 }
+            }
+            AgentEvent::ProactiveReport { text, .. } => {
+                // The report already streamed into the transcript and through
+                // auto-TTS; this event exists for channels that need a complete
+                // payload, such as Telegram voice notes.
+                self.notice(format!(
+                    "Living daemon report delivered ({} chars).",
+                    text.chars().count()
+                ));
             }
             AgentEvent::Notice(text) => self.notice(text),
             AgentEvent::Error(text) => self.error(text),
@@ -405,6 +423,22 @@ impl App {
         tokio::spawn(async move {
             let _ = runtime.run_turn(&session_id, &input, "main").await;
         });
+    }
+
+    fn flush_voice_sentences(&mut self) {
+        let (sentences, rest) = crate::tts::take_sentences(&self.voice_buffer);
+        self.voice_buffer = rest;
+        for sentence in sentences {
+            self.runtime.voice.say(&sentence);
+        }
+    }
+
+    fn flush_voice_all(&mut self) {
+        let text = std::mem::take(&mut self.voice_buffer);
+        let text = text.trim();
+        if !text.is_empty() {
+            self.runtime.voice.say(text);
+        }
     }
 
     async fn slash(&mut self, input: &str) {
@@ -454,13 +488,21 @@ impl App {
                 }
             }
             "/status" => {
+                let config = self.runtime.config().await;
+                let sleep = self
+                    .runtime
+                    .sleep
+                    .is_sleeping(&config.proactive.sleep_hours, chrono::Local::now());
                 let text = format!(
-                    "Provider  {}\nModel     {}\nApproval  {}\nWorkspace {}\nSession   {}\nUptime    {}s",
+                    "Provider  {}\nModel     {}\nApproval  {}\nWorkspace {}\nSession   {}\nAuto-TTS  {}\nVoice     {}\nSleep     {}\nUptime    {}s",
                     self.provider,
                     self.model,
                     self.approval_mode,
                     self.cwd,
                     &self.session_id[..8.min(self.session_id.len())],
+                    if config.auto_tts { "on" } else { "off" },
+                    config.tts_voice,
+                    if sleep { "on" } else { "off" },
                     self.started.elapsed().as_secs()
                 );
                 self.notice(text);
@@ -479,6 +521,69 @@ impl App {
                 self.runtime.set_approval_mode(mode).await;
                 self.approval_mode = mode;
                 self.notice(format!("Approval mode: {mode}"));
+            }
+            "/voice" => {
+                if rest.contains("Neural") || rest.starts_with("id-") {
+                    if let Err(error) = self.runtime.set_tts_voice(rest).await {
+                        self.error(error.to_string());
+                    } else {
+                        self.notice(format!("Voice set to {rest}."));
+                    }
+                    return;
+                }
+                let action = rest.to_ascii_lowercase();
+                match action.as_str() {
+                    "on" | "off" => {
+                        let enabled = action == "on";
+                        if let Err(error) = self.runtime.set_auto_tts(enabled).await {
+                            self.error(error.to_string());
+                        } else {
+                            self.notice(format!(
+                                "Auto-TTS {} ({}).",
+                                if enabled { "on" } else { "off" },
+                                self.runtime.config().await.tts_voice
+                            ));
+                        }
+                    }
+                    "" | "status" => {
+                        let config = self.runtime.config().await;
+                        self.notice(format!(
+                            "Auto-TTS: {}\nVoice: {}\nPlayers: mpv → ffplay → paplay → aplay",
+                            if config.auto_tts { "on" } else { "off" },
+                            config.tts_voice
+                        ));
+                    }
+                    _ => self.notice("Usage: /voice on | off | status"),
+                }
+            }
+            "/sleep" => {
+                let action = rest.to_ascii_lowercase();
+                let sleeping = match action.as_str() {
+                    "on" => true,
+                    "off" => false,
+                    "" => self.runtime.sleep.toggle_manual(),
+                    "status" => self.runtime.sleep.manual(),
+                    _ => {
+                        self.notice("Usage: /sleep [on|off|status]");
+                        return;
+                    }
+                };
+                self.runtime.set_sleeping(sleeping).await;
+                let config = self.runtime.config().await;
+                let window = if crate::daemon::living::in_sleep_window(
+                    &config.proactive.sleep_hours,
+                    chrono::Local::now(),
+                ) {
+                    " (inside scheduled sleep window)"
+                } else {
+                    ""
+                };
+                self.notice(format!(
+                    "Proactive daemon {} — manual sleep {}{}.",
+                    if sleeping { "sleeping" } else { "awake" },
+                    if sleeping { "on" } else { "off" },
+                    window
+                ));
             }
             "/model" => {
                 if !rest.is_empty() {

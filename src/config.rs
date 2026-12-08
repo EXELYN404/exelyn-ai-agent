@@ -162,6 +162,44 @@ pub struct TelegramConfig {
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct ProactiveConfig {
+    #[serde(default = "default_true")]
+    pub enabled: bool,
+    #[serde(default = "default_proactive_calls")]
+    pub max_proactive_calls_per_day: u32,
+    #[serde(default = "default_sleep_hours")]
+    pub sleep_hours: String,
+    #[serde(default)]
+    pub watch_paths: Vec<String>,
+    #[serde(default = "default_proactive_interval", alias = "interval_seconds")]
+    pub proactive_interval_seconds: u64,
+    #[serde(default = "default_proactive_debounce", alias = "debounce_seconds")]
+    pub proactive_debounce_seconds: u64,
+    #[serde(default, alias = "briefing")]
+    pub proactive_briefing: Option<String>,
+    #[serde(default = "default_true", alias = "local_check")]
+    pub proactive_local_check: bool,
+    #[serde(default)]
+    pub lab_root: Option<String>,
+}
+
+impl Default for ProactiveConfig {
+    fn default() -> Self {
+        Self {
+            enabled: true,
+            max_proactive_calls_per_day: default_proactive_calls(),
+            sleep_hours: default_sleep_hours(),
+            watch_paths: Vec::new(),
+            proactive_interval_seconds: default_proactive_interval(),
+            proactive_debounce_seconds: default_proactive_debounce(),
+            proactive_briefing: None,
+            proactive_local_check: true,
+            lab_root: None,
+        }
+    }
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct Config {
     #[serde(default = "default_schema")]
     pub schema: u32,
@@ -181,6 +219,12 @@ pub struct Config {
     pub max_iterations: usize,
     #[serde(default)]
     pub telegram: TelegramConfig,
+    #[serde(default)]
+    pub auto_tts: bool,
+    #[serde(default = "default_tts_voice")]
+    pub tts_voice: String,
+    #[serde(flatten, default)]
+    pub proactive: ProactiveConfig,
 }
 
 fn default_schema() -> u32 {
@@ -199,6 +243,30 @@ fn default_iterations() -> usize {
     16
 }
 
+fn default_true() -> bool {
+    true
+}
+
+fn default_proactive_calls() -> u32 {
+    8
+}
+
+fn default_sleep_hours() -> String {
+    "23:00-06:30".into()
+}
+
+fn default_proactive_interval() -> u64 {
+    30
+}
+
+fn default_proactive_debounce() -> u64 {
+    20
+}
+
+fn default_tts_voice() -> String {
+    crate::tts::default_voice().to_string()
+}
+
 impl Default for Config {
     fn default() -> Self {
         Self {
@@ -211,6 +279,9 @@ impl Default for Config {
             system_prompt: None,
             max_iterations: default_iterations(),
             telegram: TelegramConfig::default(),
+            auto_tts: false,
+            tts_voice: default_tts_voice(),
+            proactive: ProactiveConfig::default(),
         }
     }
 }
@@ -240,6 +311,23 @@ pub fn config_path(root: &Path) -> PathBuf {
     root.join("config.toml")
 }
 
+pub fn yaml_config_path(root: &Path) -> PathBuf {
+    root.join("config.yaml")
+}
+
+fn existing_config_path(root: &Path) -> Option<PathBuf> {
+    let yaml = yaml_config_path(root);
+    if yaml.exists() {
+        return Some(yaml);
+    }
+    let yml = root.join("config.yml");
+    if yml.exists() {
+        return Some(yml);
+    }
+    let toml = config_path(root);
+    toml.exists().then_some(toml)
+}
+
 pub fn auth_path(root: &Path) -> PathBuf {
     root.join("auth.json")
 }
@@ -250,14 +338,20 @@ impl Config {
     }
 
     pub fn load_from(root: &Path) -> Result<Self> {
-        let path = config_path(root);
-        if !path.exists() {
+        let Some(path) = existing_config_path(root) else {
             return Ok(Config::default());
-        }
+        };
         let text =
             fs::read_to_string(&path).with_context(|| format!("read config {}", path.display()))?;
-        let mut cfg: Config =
-            toml::from_str(&text).with_context(|| format!("parse config {}", path.display()))?;
+        let mut cfg: Config = if path.extension().and_then(|v| v.to_str()) == Some("yaml")
+            || path.extension().and_then(|v| v.to_str()) == Some("yml")
+        {
+            serde_yaml::from_str(&text)
+                .with_context(|| format!("parse YAML config {}", path.display()))?
+        } else {
+            toml::from_str(&text)
+                .with_context(|| format!("parse TOML config {}", path.display()))?
+        };
         if cfg.schema == 0 {
             cfg.schema = CONFIG_SCHEMA;
         }
@@ -270,8 +364,14 @@ impl Config {
 
     pub fn save_to(&self, root: &Path) -> Result<()> {
         fs::create_dir_all(root).with_context(|| format!("create {}", root.display()))?;
-        let text = toml::to_string_pretty(self).context("serialize config")?;
-        let path = config_path(root);
+        let path = existing_config_path(root).unwrap_or_else(|| config_path(root));
+        let text = if path.extension().and_then(|v| v.to_str()) == Some("yaml")
+            || path.extension().and_then(|v| v.to_str()) == Some("yml")
+        {
+            serde_yaml::to_string(self).context("serialize YAML config")?
+        } else {
+            toml::to_string_pretty(self).context("serialize TOML config")?
+        };
         fs::write(&path, text).with_context(|| format!("write {}", path.display()))?;
         #[cfg(unix)]
         {
@@ -354,6 +454,33 @@ mod tests {
         for mode in [ApprovalMode::Smart, ApprovalMode::Manual, ApprovalMode::Off] {
             assert_eq!(mode.to_string().parse::<ApprovalMode>().unwrap(), mode);
         }
+    }
+
+    #[test]
+    fn yaml_config_roundtrips_and_preserves_yaml() {
+        let root = env::temp_dir().join(format!("exelyn-yaml-test-{}", uuid::Uuid::new_v4()));
+        fs::create_dir_all(&root).unwrap();
+        fs::write(
+            yaml_config_path(&root),
+            "provider: openrouter\nmodel: openrouter/auto\nauto_tts: true\ntts_voice: id-ID-GadisNeural\nmax_proactive_calls_per_day: 4\nsleep_hours: \"22:30-06:00\"\nproactive_interval_seconds: 7\nproactive_debounce_seconds: 3\nproactive_briefing: \"0 8 * * *\"\nproactive_local_check: false\n",
+        )
+        .unwrap();
+        let cfg = Config::load_from(&root).unwrap();
+        assert_eq!(cfg.provider, ProviderKind::OpenRouter);
+        assert!(cfg.auto_tts);
+        assert_eq!(cfg.proactive.max_proactive_calls_per_day, 4);
+        assert_eq!(cfg.proactive.sleep_hours, "22:30-06:00");
+        assert_eq!(cfg.proactive.proactive_interval_seconds, 7);
+        assert_eq!(cfg.proactive.proactive_debounce_seconds, 3);
+        assert_eq!(
+            cfg.proactive.proactive_briefing.as_deref(),
+            Some("0 8 * * *")
+        );
+        assert!(!cfg.proactive.proactive_local_check);
+        cfg.save_to(&root).unwrap();
+        assert!(yaml_config_path(&root).exists());
+        assert!(!config_path(&root).exists());
+        let _ = fs::remove_dir_all(root);
     }
 
     #[test]

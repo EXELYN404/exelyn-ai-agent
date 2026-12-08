@@ -23,7 +23,9 @@ This is the Rust implementation in `exelyn-rs/`. It does not overwrite the exist
 - **Self-improving skills** — Markdown skills in `~/.exelyn/skills` are indexed automatically, read with `skill_view`, and created or improved with `skill_create` after reusable procedures.
 - **Cron** — schedule recurring agent prompts with `cron_add`; the runtime scheduler starts them while the TUI or gateway is running.
 - **Parallel sub-agents** — `delegate` or `/swarm <goal>` spawns independent workers and reports their progress in the agent panel.
-- **Workspace awareness** — reads `AGENTS.md` from the working directory as repository instructions.
+- **Proactive living daemon** — a zero-token file/compile gatekeeper watches the workspace. It wakes the model only after meaningful changes or on a cron briefing, respects a daily call budget and sleep window, and experiments in an isolated `~/.exelyn/lab` worktree.
+- **Auto-TTS voice notes** — streams replies as Indonesian sentences, synthesizes them with Edge TTS `id-ID-GadisNeural`, and plays them locally or sends OGG/Opus voice notes to Telegram.
+- **Context files** — loads `.exelyn.md`, `AGENTS.md`, `CLAUDE.md`, `.cursorrules`, plus global `SOUL.md` and `USER.md` into the system prompt.
 - **Web tools** — `web_search` and `web_fetch` for research without a separate API key.
 - **Telegram gateway** — long polling, per-chat sessions, approval buttons, streaming replies, and document upload/download.
 - **Four providers** — EXELYN Portal, OpenRouter, OpenCode Zen and Kilo Code. Switch provider or model without editing code.
@@ -94,8 +96,10 @@ exelyn gateway         # Telegram long polling
 | `Up` / `Down` | history, or scroll the transcript |
 | `PageUp` / `PageDown` | scroll the transcript |
 | `y` / `n` | approve or deny a pending tool action |
+| `/voice on` / `/voice off` | toggle streaming text-to-speech |
+| `/sleep` | pause or resume the proactive daemon |
 
-Slash commands: `/help`, `/model`, `/approvals`, `/skills`, `/sessions`, `/status`, `/swarm`, `/cron`, `/memory`, `/tools`, `/new`, `/clear`, `/quit`.
+Slash commands: `/help`, `/model`, `/approvals`, `/skills`, `/sessions`, `/status`, `/swarm`, `/cron`, `/memory`, `/tools`, `/voice`, `/sleep`, `/new`, `/clear`, `/quit`.
 
 ## Telegram gateway
 
@@ -119,9 +123,39 @@ exelyn gateway
 The gateway refuses to start with an empty allowlist. In chat:
 
 - Send any text to run a turn in a per-chat session.
-- `/new`, `/model`, `/status`, `/approvals`, `/skills`, `/sessions`, `/swarm <goal>`, `/send <path>`.
+- `/new`, `/model`, `/status`, `/approvals`, `/skills`, `/sessions`, `/swarm <goal>`, `/send <path>`, `/voice [on|off]`, `/sleep [on|off]`.
 - Dangerous tools arrive as an approval message with **Approve** / **Deny** buttons. Text replies `yes <id>` and `no <id>` also work.
 - Documents sent to the bot are downloaded to `~/.exelyn/downloads` and handed to the agent.
+
+## Proactive living daemon
+
+The daemon is a lightweight `tokio` loop. While nothing happens it makes **no model calls**:
+
+- `notify` watches source and config files, ignoring `target/`, `.git/` and `node_modules/`.
+- Changes are debounced before a run. A local `cargo check` result is included in the prompt when available.
+- A daily budget and a sleep window gate every call. Manual sleep is available from `/sleep`.
+- Proactive work runs inside `~/.exelyn/lab/run-<timestamp>`, created as a Git worktree on branch `exelyn-auto/<timestamp>` when the workspace is a committed repository. It must not edit the main tree.
+- Reports stream to the TUI and are sent to every Telegram allowlisted user, with a voice note when auto-TTS is enabled.
+
+Configuration is read from `~/.exelyn/config.yaml` when present, otherwise `~/.exelyn/config.toml`:
+
+```yaml
+max_proactive_calls_per_day: 8
+sleep_hours: "23:00-06:30"
+auto_tts: true
+tts_voice: id-ID-GadisNeural
+proactive_interval_seconds: 30
+proactive_debounce_seconds: 20
+proactive_briefing: "0 9 * * 1-5"
+```
+
+Set `max_proactive_calls_per_day: 0` to disable proactive calls. `proactive_briefing` is optional.
+
+## Voice notes
+
+`/voice on` enables streaming speech. Replies are cleaned of code fences, inline code, URLs and Markdown, split into sentences, synthesized through the Edge WebSocket protocol with `Sec-MS-GEC` v2, and played with `mpv`, `ffplay`, `paplay` or `aplay` when available.
+
+On Telegram, the same setting sends an OGG/Opus voice note via `sendVoice`; when `ffmpeg` is unavailable it falls back to `sendAudio` with the MP3. `id-ID-GadisNeural` is the default voice; `/voice <voice-id>` changes it.
 
 ## Approval modes
 
@@ -145,13 +179,16 @@ Tool output is capped, long output is truncated with a marker, and the transcrip
 
 ```text
 ~/.exelyn/
-├── config.toml          # provider, model, approvals, Telegram
+├── config.yaml          # preferred config (config.toml also supported)
 ├── auth.json            # EXELYN device-flow token (mode 0600)
 ├── sessions/            # one JSON file per session
 ├── memory/              # MEMORY.md and daily notes
 ├── skills/              # Markdown skills
 ├── cron.json            # scheduled jobs
 ├── downloads/           # Telegram documents
+├── lab/                 # isolated proactive worktrees
+├── voice/               # temporary TTS audio
+├── proactive_budget.json
 └── (target workspace)/.exelyn-todo.json
 ```
 
@@ -170,9 +207,12 @@ src/
 ├── memory.rs      persistent memory index
 ├── skills.rs      Markdown skill store
 ├── cron.rs        cron parsing and due-job selection
-├── telegram.rs    long polling, approvals, documents
-├── tui.rs         ratatui interface
-├── config.rs      config, auth and provider catalogue
+├── telegram.rs    long polling, approvals, documents, voice notes
+├── tui.rs         ratatui interface, streaming speech, /voice and /sleep
+├── tts.rs         Edge TTS WebSocket, text filter, MP3/OGG playback
+├── daemon/
+│   └── living.rs  file/compile gatekeeper, budget, sleep, lab worktrees
+├── config.rs      YAML/TOML config, auth and provider catalogue
 └── types.rs       messages, tool calls, runtime events
 ```
 
@@ -185,7 +225,7 @@ cargo test
 cargo build --release
 ```
 
-The suite covers configuration, provider URLs, model parsing, approval classification, memory, skills, sessions, cron, tool execution and TUI helpers.
+The suite covers configuration (YAML and TOML), provider URLs, model parsing, approval classification, memory, skills, sessions, cron, tool execution, TUI helpers, sleep windows, proactive budget accounting, Sec-MS-GEC v2 vectors and speech filtering. The live Edge TTS test is ignored by default; run it with `cargo test edge_network -- --ignored` when the network is available.
 
 ## Security
 

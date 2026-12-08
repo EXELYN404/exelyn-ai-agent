@@ -10,6 +10,7 @@ use tokio::sync::mpsc;
 
 use crate::agent::Runtime;
 use crate::config::{ApprovalMode, Config};
+use crate::daemon::living::ProactiveBudget;
 use crate::types::AgentEvent;
 
 pub async fn run(
@@ -227,7 +228,7 @@ impl Gateway {
             "/start" | "/help" => {
                 self.send(
                     chat_id,
-                    "EXELYN AGENT\n\nSend a task to run the agent.\n/new · /model [id] · /status · /approvals [mode] · /skills · /sessions · /swarm <goal> · /send <path>\n\nDangerous commands ask for approval here before running.",
+                    "EXELYN AGENT\n\nSend a task to run the agent.\n/new · /model [id] · /status · /approvals [mode] · /skills · /sessions · /swarm <goal> · /send <path> · /voice [on|off] · /sleep [on|off]\n\nDangerous commands ask for approval here before running.",
                 )
                 .await?;
             }
@@ -239,10 +240,11 @@ impl Gateway {
             }
             "/status" => {
                 let config = self.runtime.config().await;
+                let used = ProactiveBudget::new(&crate::config::home_root()).used_today();
                 self.send(
                     chat_id,
                     format!(
-                        "Provider: {}\nModel: {}\nApproval: {}\nWorkspace: {}",
+                        "Provider: {}\nModel: {}\nApproval: {}\nWorkspace: {}\nAuto-TTS: {}\nSleep: {}\nProactive budget: {}/{}",
                         config.provider.label(),
                         if config.model.is_empty() {
                             "(none)"
@@ -250,7 +252,11 @@ impl Gateway {
                             &config.model
                         },
                         config.approval_mode,
-                        config.workdir().display()
+                        config.workdir().display(),
+                        if config.auto_tts { "on" } else { "off" },
+                        if self.runtime.sleep.manual() { "on" } else { "off" },
+                        used,
+                        config.proactive.max_proactive_calls_per_day
                     ),
                 )
                 .await?;
@@ -353,6 +359,52 @@ impl Gateway {
                         .await?;
                 }
             }
+            "/voice" => {
+                let action = rest.to_ascii_lowercase();
+                let enabled = match action.as_str() {
+                    "on" => true,
+                    "off" => false,
+                    "" | "status" => self.runtime.config().await.auto_tts,
+                    _ => {
+                        self.send(chat_id, "Usage: /voice [on|off|status]").await?;
+                        return Ok(());
+                    }
+                };
+                if action == "on" || action == "off" {
+                    self.runtime.set_auto_tts(enabled).await?;
+                }
+                self.send(
+                    chat_id,
+                    format!(
+                        "Auto-TTS {} ({})",
+                        if enabled { "on" } else { "off" },
+                        self.runtime.config().await.tts_voice
+                    ),
+                )
+                .await?;
+            }
+            "/sleep" => {
+                let action = rest.to_ascii_lowercase();
+                let sleeping = match action.as_str() {
+                    "on" => true,
+                    "off" => false,
+                    "" => !self.runtime.sleep.manual(),
+                    "status" => self.runtime.sleep.manual(),
+                    _ => {
+                        self.send(chat_id, "Usage: /sleep [on|off|status]").await?;
+                        return Ok(());
+                    }
+                };
+                self.runtime.set_sleeping(sleeping).await;
+                self.send(
+                    chat_id,
+                    format!(
+                        "Proactive daemon {}.",
+                        if sleeping { "sleeping" } else { "awake" }
+                    ),
+                )
+                .await?;
+            }
             other => {
                 self.send(chat_id, format!("Unknown command {other}. Try /help."))
                     .await?;
@@ -435,7 +487,21 @@ impl Gateway {
                     if let Some(draft) = self.drafts.remove(&agent) {
                         if !draft.trim().is_empty() {
                             let _ = self.send_long(chat_id, draft.trim()).await;
+                            let _ = self.maybe_send_voice(chat_id, &draft).await;
                         }
+                    }
+                }
+            }
+            AgentEvent::ProactiveReport { text, audio } => {
+                for user in self.allowed.clone() {
+                    let Ok(chat_id) = user.parse::<i64>() else {
+                        continue;
+                    };
+                    let _ = self.send_long(chat_id, &text).await;
+                    if let Some(audio) = &audio {
+                        let _ = self.send_voice_note(chat_id, audio.clone()).await;
+                    } else {
+                        let _ = self.maybe_send_voice(chat_id, &text).await;
                     }
                 }
             }
@@ -553,6 +619,59 @@ impl Gateway {
 
     fn token_tail(&self) -> &str {
         self.base.rsplit("/bot").next().unwrap_or("")
+    }
+
+    async fn maybe_send_voice(&self, chat_id: i64, text: &str) -> Result<()> {
+        if !self.runtime.config().await.auto_tts || text.trim().is_empty() {
+            return Ok(());
+        }
+        let audio = self.runtime.voice.synthesize(text).await?;
+        self.send_voice_note(chat_id, audio).await
+    }
+
+    async fn send_voice_note(&self, chat_id: i64, audio: Vec<u8>) -> Result<()> {
+        let decoy = audio.clone();
+        let voice_bytes = crate::tts::to_voice_ogg(&audio).await;
+        let (body, name, mime) = match voice_bytes {
+            Some(ogg) => (ogg, "exelyn-voice.ogg", "audio/ogg"),
+            None => (decoy, "exelyn-voice.mp3", "audio/mpeg"),
+        };
+        let part = multipart::Part::bytes(body)
+            .file_name(name.to_string())
+            .mime_str(mime)?;
+        let form = multipart::Form::new()
+            .text("chat_id", chat_id.to_string())
+            .part("voice", part);
+        let response: Value = self
+            .http
+            .post(format!("{}/sendVoice", self.base))
+            .multipart(form)
+            .send()
+            .await?
+            .json()
+            .await?;
+        if response.get("ok") == Some(&json!(true)) {
+            return Ok(());
+        }
+        let part = multipart::Part::bytes(audio)
+            .file_name("exelyn-voice.mp3")
+            .mime_str("audio/mpeg")?;
+        let form = multipart::Form::new()
+            .text("chat_id", chat_id.to_string())
+            .text("title", "EXELYN report")
+            .part("audio", part);
+        let response: Value = self
+            .http
+            .post(format!("{}/sendAudio", self.base))
+            .multipart(form)
+            .send()
+            .await?
+            .json()
+            .await?;
+        if response.get("ok") != Some(&json!(true)) {
+            anyhow::bail!("sendVoice/sendAudio failed: {response}");
+        }
+        Ok(())
     }
 
     async fn send_document(&self, chat_id: i64, path: &str) -> Result<()> {

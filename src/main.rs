@@ -10,12 +10,14 @@ mod agent;
 mod approvals;
 mod config;
 mod cron;
+mod daemon;
 mod memory;
 mod providers;
 mod sessions;
 mod skills;
 mod telegram;
 mod tools;
+mod tts;
 mod tui;
 mod types;
 
@@ -109,6 +111,7 @@ async fn run_tui() -> Result<()> {
     let (tx, rx) = mpsc::unbounded_channel();
     let runtime = agent::Runtime::new(config, tx.clone())?;
     runtime.clone().spawn_cron_loop();
+    runtime.clone().spawn_living_daemon();
     tui::run_with(runtime, rx).await
 }
 
@@ -309,6 +312,7 @@ async fn gateway() -> Result<()> {
     let (tx, rx) = mpsc::unbounded_channel();
     let runtime = agent::Runtime::new(config, tx)?;
     runtime.clone().spawn_cron_loop();
+    runtime.clone().spawn_living_daemon();
     telegram::run(runtime, rx).await
 }
 
