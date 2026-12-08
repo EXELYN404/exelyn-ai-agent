@@ -343,8 +343,10 @@ The web GUI consumes the same events from `GET /api/swarm/stream` (Server-Sent E
 
 ### Web Cat Board
 
-Open `exelyn web`, choose **Swarm** in the sidebar, enter a mission, and click **Launch
-swarm**. The board shows:
+Open `exelyn web` and click the **Cat Board** card in the left sidebar, or send a complex
+mission in **Chat** — the router detects it, starts the swarm, and opens the **Swarm Room**
+automatically. You can also enter a mission in the room and click **Launch swarm**. The board
+shows:
 
 - a mission header with active cats, total progress, and elapsed time;
 - interactive breed cards with crisp 20×20 pixel-art SVG, breed and role labels, status pill,
@@ -370,7 +372,8 @@ exelyn web --no-open
 
 What you can do from the dashboard:
 
-- **Chat** with streaming assistant output and interactive tool-call cards.
+- **Chat** with streaming assistant output and interactive tool-call cards. Complex missions
+  automatically switch to the **Swarm Room** and stream the cat board.
 - **Sessions** — create, revisit, and delete conversations from the left sidebar.
 - **Portals** — connect Hermes Portal with browser approval, connect EXELYN Portal with browser
   approval or a key, connect Kilo Code or OpenCode, switch the active portal, and load the live

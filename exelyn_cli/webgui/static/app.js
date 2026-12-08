@@ -94,7 +94,7 @@
     state.view = view;
     $$(".nav-item").forEach((b) => b.classList.toggle("active", b.dataset.view === view));
     $$(".view").forEach((v) => v.classList.toggle("active", v.id === `view-${view}`));
-    $("#viewTitle").textContent = { chat: "Chat", swarm: "Swarm", skills: "Skills", cron: "Automation", settings: "Settings" }[view];
+    $("#viewTitle").textContent = { chat: "Chat", swarm: "Swarm Room", skills: "Skills", cron: "Automation", settings: "Settings" }[view];
     $("#app").classList.remove("sidebar-open");
     if (view === "swarm") { connectSwarmStream(); scheduleSwarmRender(); }
     if (view === "skills") loadSkills();
@@ -346,12 +346,18 @@
       $("#chatStatus").className = "chat-status error";
       $("#chatStatus").textContent = evt.message;
       turn.text.innerHTML += `<p style="color:var(--red)">${esc(evt.message)}</p>`;
+    } else if (evt.type === "swarm.started") {
+      state.swarmSelected = "";
+      renderSwarmRoom();
+      setView("swarm");
+      toast("Multi-agent mission detected — opening the Swarm Room");
     } else if (evt.type === "done") {
       $("#chatStatus").textContent = "";
       if (!pendingText && evt.text) {
         pendingText = evt.text;
         flushText(turn.text);
       }
+      if (evt.swarm) renderSwarmRoom();
     }
   }
 
@@ -750,6 +756,29 @@
     };
   }
 
+  function renderSwarmRoom() {
+    const card = $("#swarmRoom");
+    if (!card) return;
+    const swarm = state.swarm;
+    const agents = swarm?.agents || {};
+    const active = Object.values(agents).filter((agent) => SWARM_ACTIVE.has(agent.status)).length;
+    const total = Number(swarm?.total || 5);
+    const done = !!swarm?.done;
+    const live = !!swarm && !done;
+    card.classList.toggle("live", live);
+    $("#swarmRoomText").textContent = !swarm
+      ? "idle · waiting for a mission"
+      : done
+        ? (swarm.error ? "failed · open room" : `complete · ${total} cats`)
+        : `live · ${active} active · ${Number(swarm.progress || 0)}%`;
+    $("#swarmRoomCount").textContent = swarm ? `${Object.keys(agents).length}/${total}` : "0";
+    const badge = $("#swarmNavBadge");
+    if (badge) {
+      badge.hidden = !swarm;
+      badge.textContent = swarm ? (done ? String(total) : String(active)) : "0";
+    }
+  }
+
   function scheduleSwarmRender() {
     if (state.swarmRenderQueued) return;
     state.swarmRenderQueued = true;
@@ -910,6 +939,7 @@
     } else {
       summary.hidden = true;
     }
+    renderSwarmRoom();
   }
 
   function switchInspectorTab(panel) {
@@ -1162,6 +1192,7 @@
       }
     });
     $("#swarmToggle")?.addEventListener("click", () => setView("chat"));
+    $("#swarmRoom")?.addEventListener("click", () => setView("swarm"));
     $("#saveSwarmModels")?.addEventListener("click", saveSwarmModels);
     $("#portalRefresh")?.addEventListener("click", refreshPortals);
     $("#portalModalClose")?.addEventListener("click", hidePortalModal);

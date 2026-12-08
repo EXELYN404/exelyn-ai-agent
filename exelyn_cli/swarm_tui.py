@@ -199,7 +199,7 @@ def run_live(orchestrator, task: str, *, simulate: bool = False) -> dict[str, An
     from rich.live import Live
 
     bus = orchestrator.bus
-    subscriber, history = bus.subscribe(replay=True)
+    subscriber, _history = bus.subscribe(replay=True)
     state = BoardState()
     for event in history:
         _apply(state, event)
@@ -277,7 +277,7 @@ def run_plain(
     full-screen Rich Live board.
     """
     bus = orchestrator.bus
-    subscriber, history = bus.subscribe(replay=True)
+    subscriber, _history = bus.subscribe(replay=True)
     state = BoardState()
     result: dict[str, Any] = {}
     done = threading.Event()

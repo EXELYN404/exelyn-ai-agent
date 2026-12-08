@@ -26,11 +26,23 @@
 
       <nav class="nav" aria-label="Main">
         <button class="nav-item active" data-view="chat"><span class="ni">◈</span> Chat</button>
-        <button class="nav-item" data-view="swarm"><span class="ni">▦</span> Swarm</button>
+        <button class="nav-item" data-view="swarm"><span class="ni">▦</span> Swarm Room <span id="swarmNavBadge" class="nav-badge" hidden>0</span></button>
         <button class="nav-item" data-view="skills"><span class="ni">◇</span> Skills</button>
         <button class="nav-item" data-view="cron"><span class="ni">◷</span> Automation</button>
         <button class="nav-item" data-view="settings"><span class="ni">⚙</span> Settings</button>
       </nav>
+
+      <div class="swarm-room-wrap">
+        <div class="section-label">Multi-Agent Room</div>
+        <button id="swarmRoom" class="swarm-room-card" type="button">
+          <span id="swarmRoomDot" class="swarm-room-dot"></span>
+          <span class="swarm-room-copy">
+            <strong>Cat Board</strong>
+            <small id="swarmRoomText">idle · waiting for a mission</small>
+          </span>
+          <span id="swarmRoomCount" class="swarm-room-count">0</span>
+        </button>
+      </div>
 
       <div class="sidebar-section">
         <div class="section-label">Sessions</div>
@@ -76,7 +88,7 @@
         <div class="swarm-shell">
           <header class="swarm-head">
             <div class="swarm-title">
-              <span class="swarm-kicker">MULTI-AGENT SWARM</span>
+              <span class="swarm-kicker">EXELYN SWARM ROOM</span>
               <h1>Cat Board</h1>
               <p id="swarmTask">Five specialists, one mission. Launch a swarm and watch the cats work in parallel.</p>
             </div>

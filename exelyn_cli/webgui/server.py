@@ -745,6 +745,54 @@ def _build_agent(settings: dict[str, Any], queue: Any) -> Any:
     return agent
 
 
+def _run_auto_swarm(session: dict[str, Any], message: str, queue: Any, decision: Any) -> None:
+    """Run a web chat turn through the swarm and stream the existing cat board."""
+    queue.put({
+        "type": "swarm.started",
+        "task": message,
+        "roles": list(getattr(decision, "roles", ()) or ()),
+        "reason": getattr(decision, "reason", ""),
+        "score": getattr(decision, "score", 0.0),
+    })
+    queue.put({"type": "status", "status": "thinking"})
+    try:
+        _swarm_start({"task": message})
+    except Exception as exc:
+        queue.put({"type": "error", "message": f"Swarm could not start: {exc}"})
+        return
+    deadline = time.monotonic() + 1800
+    while time.monotonic() < deadline:
+        with _SWARM_LOCK:
+            state = dict(_SWARM_STATE)
+        if not state.get("running"):
+            break
+        time.sleep(0.2)
+    with _SWARM_LOCK:
+        state = dict(_SWARM_STATE)
+    if state.get("running"):
+        queue.put({"type": "error", "message": "Swarm is still running after 30 minutes."})
+        return
+    summary = str(state.get("summary") or state.get("error") or "Swarm finished without a summary.")
+    report = str(state.get("report_path") or "")
+    final = summary + (f"\n\nReport: `{report}`" if report else "")
+    session["messages"].append({"role": "user", "content": message})
+    session["messages"].append({"role": "assistant", "content": final})
+    if session["title"] in ("", "New session"):
+        session["title"] = message.strip().splitlines()[0][:60] or "New session"
+    _save_session(session)
+    _log("chat.swarm.done", session["id"])
+    queue.put({
+        "type": "done",
+        "text": final,
+        "session_id": session["id"],
+        "swarm": {
+            "run_id": state.get("run_id", ""),
+            "report_path": report,
+            "simulated": bool(state.get("simulated")),
+        },
+    })
+
+
 def _run_turn(session: dict[str, Any], message: str, queue: Any) -> None:
     try:
         settings = _settings()
@@ -755,6 +803,15 @@ def _run_turn(session: dict[str, Any], message: str, queue: Any) -> None:
                     "message": "No model configured. Open Settings, choose a provider and model, then save.",
                 }
             )
+            return
+        try:
+            from exelyn_cli.swarm_router import route_task
+
+            decision = route_task(message)
+        except Exception:
+            decision = None
+        if decision is not None and decision.use_swarm:
+            _run_auto_swarm(session, message, queue, decision)
             return
         queue.put({"type": "status", "status": "initializing"})
         with _AGENT_LOCK:
