@@ -13,3 +13,4 @@ apps/desktop/packaging/dmg-volume.icns
 
 # Prebuilt TUI bundle; lets a source install skip the TypeScript build.
 ui-tui/dist/entry.js
+exelyn_cli/web_dist/assets/i18n-_3TnOXzQ.js
