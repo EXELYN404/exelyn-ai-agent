@@ -1658,9 +1658,14 @@ def cmd_model(args):
     from exelyn_cli.observability.shared_metrics_setup import provider_setup_surface
     from exelyn_cli.setup import run_setup_action_with_navigation
 
+    # Normal `exelyn model` runs offer the four portals when the Exelyn/Hermes
+    # provider row is chosen. An explicit --portal already made the choice.
+    choose_portal = hasattr(args, "portal") and not getattr(args, "portal", None)
     with provider_setup_surface("cli_model"):
         run_setup_action_with_navigation(
-            "Model & Provider", lambda: select_provider_and_model(args=args), cancelled_message="No change.",
+            "Model & Provider",
+            lambda: select_provider_and_model(args=args, choose_portal=choose_portal),
+            cancelled_message="No change.",
         )
 
 
@@ -1740,7 +1745,7 @@ def _resolve_active_provider(config, model_cfg, effective_provider, custom_provi
             if exc.code == "no_provider_configured":
                 # The picker that is about to open IS the fix; a warning that says
                 # "run `exelyn model`" from inside `exelyn model` is circular.
-                print("No provider is set up yet — pick one below. (EXELYN Portal works with a browser approval or an sk-exelyn- key.)")
+                print("No provider is set up yet — pick one below. (Hermes Portal uses browser approval; EXELYN Portal also accepts an sk-exelyn- key.)")
             elif effective_provider == "auto":
                 print(f"Warning: {format_auth_error(exc)} Falling back to auto provider detection.")
             active = None  # no provider yet; default to first in list

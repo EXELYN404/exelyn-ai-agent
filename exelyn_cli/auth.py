@@ -176,9 +176,9 @@ def _api_key_provider(
 # [, auth_type]])``; OAuth / bespoke rows are full ``ProviderConfig`` objects.
 _REGISTRY_ROWS: tuple[Any, ...] = (
     ProviderConfig(
-        "exelyn", "EXELYN Portal", "oauth_device_code", portal_base_url=DEFAULT_EXELYN_PORTAL_URL,
+        "exelyn", "Hermes Portal", "oauth_device_code", portal_base_url=DEFAULT_EXELYN_PORTAL_URL,
         inference_base_url=DEFAULT_EXELYN_INFERENCE_URL, client_id=DEFAULT_EXELYN_CLIENT_ID,
-        scope=DEFAULT_EXELYN_SCOPE, api_key_env_vars=("EXELYN_API_KEY",),
+        scope=DEFAULT_EXELYN_SCOPE, api_key_env_vars=("EXELYN_API_KEY", "HERMES_API_KEY"),
         base_url_env_var="EXELYN_PORTAL_BASE_URL"),
     ProviderConfig("openai-codex", "OpenAI Codex", "oauth_external", inference_base_url=DEFAULT_CODEX_BASE_URL),
     ("openai-api", "OpenAI API", "https://api.openai.com/v1", ("OPENAI_API_KEY",), "OPENAI_BASE_URL"),
@@ -1825,7 +1825,7 @@ def _resolve_exelyn_access_token(
 
     with _provider_state_transaction("exelyn") as (auth_store, state, state_source_path):
         if not state:
-            raise _exelyn_err("EXELYN Portal is not connected.", "exelyn_auth_missing", relogin=True)
+            raise _exelyn_err("Hermes Portal is not connected.", "exelyn_auth_missing", relogin=True)
         portal_base_url = _exelyn_portal_base_url(state)
         client_id = str(state.get("client_id") or DEFAULT_EXELYN_CLIENT_ID)
         verify = _resolve_verify(insecure=insecure, ca_bundle=ca_bundle, auth_state=state)
@@ -1851,7 +1851,7 @@ def _resolve_exelyn_access_token(
             refresh_token = state.get("refresh_token")
             if not isinstance(access_token, str) or not access_token:
                 raise _exelyn_err(
-                    "No access token found for EXELYN Portal login.", "exelyn_auth_missing_access_token", relogin=True)
+                    "No access token found for Hermes Portal login.", "exelyn_auth_missing_access_token", relogin=True)
 
             if not _is_expiring(state.get("expires_at"), refresh_skew_seconds):
                 if merged_shared:

@@ -14,25 +14,25 @@ def build_model_parser(subparsers, *, cmd_model: Callable) -> None:
         "--refresh", action="store_true",
         help="Wipe the model picker disk cache and re-fetch every provider's live /v1/models list.")
     model_parser.add_argument(
-        "--portal", help="Portal id to use for Exelyn login (exelyn, hermes)")
+        "--portal", help="Portal id to use for login (hermes, exelyn, kilocode, opencode)")
     model_parser.add_argument(
-        "--portal-url", help="Portal base URL for Exelyn login (default: production portal)")
+        "--portal-url", help="Portal base URL for login (default: Hermes production portal)")
     model_parser.add_argument(
         "--inference-url",
-        help="Inference API base URL for Exelyn login (default: production inference API)")
+        help="Inference API base URL for login (default: Hermes production inference API)")
     model_parser.add_argument(
         "--client-id", default=None,
-        help="OAuth client id to use for Exelyn login (default: exelyn-cli)")
-    model_parser.add_argument("--scope", default=None, help="OAuth scope to request for Exelyn login")
+        help="OAuth client id for login (default: hermes-cli)")
+    model_parser.add_argument("--scope", default=None, help="OAuth scope to request for portal login")
     model_parser.add_argument(
         "--no-browser", action="store_true",
-        help="Do not attempt to open the browser automatically during Exelyn login")
+        help="Do not attempt to open the browser automatically during portal login")
     model_parser.add_argument(
         "--timeout", type=float, default=15.0,
-        help="HTTP request timeout in seconds for Exelyn login (default: 15)")
+        help="HTTP request timeout in seconds for portal login (default: 15)")
     model_parser.add_argument(
-        "--ca-bundle", help="Path to CA bundle PEM file for Exelyn TLS verification")
+        "--ca-bundle", help="Path to CA bundle PEM file for portal TLS verification")
     model_parser.add_argument(
         "--insecure", action="store_true",
-        help="Disable TLS verification for Exelyn login (testing only)")
+        help="Disable TLS verification for portal login (testing only)")
     model_parser.set_defaults(func=cmd_model)

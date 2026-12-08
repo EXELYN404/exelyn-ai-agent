@@ -1416,7 +1416,7 @@ def _resolve_exelyn_runtime_credentials(
         from exelyn_cli.anon_auth import guest_without_free_tier
         if guest_without_free_tier(state):
             # Not terminal (no relogin): the identity stays for connectors.
-            raise _exelyn_err("EXELYN Portal is not connected.", "exelyn_auth_missing")
+            raise _exelyn_err("Hermes Portal is not connected.", "exelyn_auth_missing")
         if _is_exelyn_api_key_state(state):
             api_key = state.get("access_token")
             if not isinstance(api_key, str) or not api_key:

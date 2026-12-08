@@ -32,8 +32,8 @@ def build_setup_parser(subparsers, *, cmd_setup: Callable) -> None:
         "or unset, instead of running the full reconfigure wizard.")
     setup_parser.add_argument(
         "--portal", nargs="?", const=True, default=False,
-        help="One-shot portal setup: connect EXELYN Portal (browser approval or "
-        "sk-exelyn- key), Hermes Portal, Kilo Code, or OpenCode, pick a live model, set the "
+        help="One-shot portal setup: connect Hermes Portal (browser approval), EXELYN Portal "
+        "(browser approval or sk-exelyn- key), Kilo Code, or OpenCode, pick a live model, set the "
         "portal as the inference provider, and opt into the Tool Gateway. "
         "Pass a portal id (exelyn, hermes, kilocode, opencode) to preselect it; skips "
         "the rest of the wizard.")

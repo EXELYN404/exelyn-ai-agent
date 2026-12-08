@@ -22,6 +22,8 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import parse_qs, unquote, urlparse
 
+from exelyn_cli.auth_constants import DEFAULT_EXELYN_INFERENCE_URL
+
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 STATIC_DIR = Path(__file__).resolve().parent / "static"
 APP_NAME = "EXELYN AGENT"
@@ -71,9 +73,9 @@ _MODEL_CATALOG: dict[str, dict[str, Any]] = {
         "models": ["llama-4-maverick-17b-128e-instruct", "qwen-3-32b"],
     },
     "exelyn": {
-        "label": "EXELYN Portal",
+        "label": "Hermes Portal",
         "env": "EXELYN_API_KEY",
-        "base_url": "https://exelyn-ai-cloud.vercel.app/api/v1",
+        "base_url": DEFAULT_EXELYN_INFERENCE_URL,
         "models": [],
     },
     "kilocode": {

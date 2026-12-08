@@ -1,10 +1,9 @@
-"""Connect EXELYN Portal, Kilo Code, and OpenCode from the CLI or web GUI.
+"""Connect Hermes Portal, EXELYN Portal, Kilo Code, and OpenCode.
 
-EXELYN Portal supports two routes: the browser device-authorization flow
-(``/api/auth/device/code`` + ``/api/auth/device/token``) and a direct
-``sk-exelyn-...`` API key.  Hermes Portal keeps its original device-code OAuth
-flow, and Kilo Code and OpenCode are API-key gateways.  Both API-key portals
-try keys already stored by their official local clients before prompting.
+Hermes Portal uses its original device-code OAuth flow.  EXELYN Portal supports
+the same browser approval plus a direct ``sk-exelyn-...`` API key.  Kilo Code and
+OpenCode are API-key gateways and try keys already stored by their official local
+clients before prompting.
 """
 
 from __future__ import annotations
@@ -368,6 +367,7 @@ def print_device_panel(info: dict[str, Any]) -> None:
     """Print a clean device-code panel; rich is used when available."""
     code = info["user_code"]
     url = info["verification_uri_complete"]
+    label = str(info.get("label") or "Portal")
     try:
         from rich.console import Console
         from rich.panel import Panel
@@ -379,11 +379,12 @@ def print_device_panel(info: dict[str, Any]) -> None:
         body.append("Verification code\n", style="dim")
         body.append(f"{code}\n", style="bold white")
         body.append(f"Waiting for approval… (expires in {info['expires_in']}s)", style="dim")
-        Console().print(Panel(body, title="[bold cyan]EXELYN Portal[/]", border_style="cyan", padding=(1, 2)))
+        Console().print(Panel(body, title=f"[bold cyan]{label}[/]", border_style="cyan", padding=(1, 2)))
     except Exception:
         line = "─" * 58
+        heading = f"{label} device authorization"
         print(f"\n┌{line}┐")
-        print(f"│  EXELYN Portal device authorization{' ' * 20}│")
+        print(f"│  {heading:<56}│")
         print(f"├{line}┤")
         print(f"│  URL:  {url[:70]:<70}│")
         print(f"│  Code: {code:<70}│")

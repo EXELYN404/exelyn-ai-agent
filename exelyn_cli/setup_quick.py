@@ -128,7 +128,7 @@ def _imported_model_label(config: dict) -> str:
 
 
 def _quick_setup_exelyn_portal(config: dict) -> None:
-    """Quick Setup's portal step: choose a portal, OAuth login + model selection."""
+    """Quick Setup's portal step: choose one of the four portals, then log in."""
     from exelyn_cli.portal_select import choose_portal
     from exelyn_cli.portal_store import set_active_portal
     from exelyn_cli.setup import _info, print_header, print_info, print_warning

@@ -1,8 +1,8 @@
 """Portal catalogue for EXELYN AGENT.
 
 A portal is an account/gateway system the agent can connect to.  The catalogue is
-deliberately small and ordered: EXELYN Portal is the recommended default, followed
-by Hermes Portal, Kilo Code, and OpenCode Zen.
+deliberately small and ordered: Hermes Portal is the recommended default, followed
+by the optional EXELYN Portal, Kilo Code, and OpenCode Zen.
 
 The module has no import-time dependency on :mod:`exelyn_cli.auth`; auth-store
 lookups are lazy so low-level modules can import the registry without a cycle.
@@ -16,7 +16,7 @@ from urllib.parse import urlparse
 
 from exelyn_cli.auth_constants import DEFAULT_EXELYN_SCOPE
 
-DEFAULT_PORTAL_ID = "exelyn"
+DEFAULT_PORTAL_ID = "hermes"
 AVAILABLE = "available"
 COMING_SOON = "coming_soon"
 
@@ -65,38 +65,16 @@ class PortalSpec:
         return tuple(dict.fromkeys((self.env_var, *self.env_aliases))) if self.env_var else self.env_aliases
 
 
-# Order is user-visible: EXELYN Portal, Hermes Portal, Kilo Code, then OpenCode.
+# Order is user-visible: Hermes Portal, optional EXELYN Portal, Kilo Code, then OpenCode.
 PORTALS: tuple[PortalSpec, ...] = (
-    PortalSpec(
-        id="exelyn",
-        label="EXELYN Portal",
-        status=AVAILABLE,
-        description="The recommended EXELYN account portal: browser approval or a sk-exelyn- API key.",
-        provider_id="exelyn",
-        auth_kind="device",
-        recommended=True,
-        env_var="EXELYN_API_KEY",
-        key_prefix="sk-exelyn-",
-        portal_url="https://exelyn-ai-cloud.vercel.app",
-        inference_url="https://exelyn-ai-cloud.vercel.app/api/v1",
-        models_url="https://exelyn-ai-cloud.vercel.app/api/v1/models",
-        dashboard_url="https://exelyn-ai-cloud.vercel.app/dashboard/portal",
-        welcome_url="https://exelyn-ai-cloud.vercel.app/api/v1",
-        client_id="exelyn-agent",
-        scope=DEFAULT_EXELYN_SCOPE,
-        signup_url="https://exelyn-ai-cloud.vercel.app/dashboard/portal",
-        docs_url="https://github.com/EXELYN404/exelyn-ai-agent#portals--quick-connect",
-        portal_hosts=("exelyn-ai-cloud.vercel.app", "vercel.app"),
-        inference_hosts=("exelyn-ai-cloud.vercel.app", "vercel.app"),
-        allow_custom_portal_url=True,
-    ),
     PortalSpec(
         id="hermes",
         label="Hermes Portal",
         status=AVAILABLE,
-        description="The existing Hermes account portal, using its device-code OAuth login.",
+        description="Sign in with your existing Hermes subscription using device-code OAuth.",
         provider_id="exelyn",
         auth_kind="legacy_device",
+        recommended=True,
         env_var="HERMES_API_KEY",
         portal_url="https://portal.nousresearch.com",
         inference_url="https://inference-api.nousresearch.com/v1",
@@ -113,6 +91,28 @@ PORTALS: tuple[PortalSpec, ...] = (
         docs_url="https://github.com/EXELYN404/exelyn-ai-agent#portals--quick-connect",
         portal_hosts=("portal.nousresearch.com", "nousresearch.com"),
         inference_hosts=("inference-api.nousresearch.com", "welcome-api.nousresearch.com"),
+        allow_custom_portal_url=True,
+    ),
+    PortalSpec(
+        id="exelyn",
+        label="EXELYN Portal",
+        status=AVAILABLE,
+        description="Optional EXELYN account portal: browser approval or a sk-exelyn- API key.",
+        provider_id="exelyn",
+        auth_kind="device",
+        env_var="EXELYN_API_KEY",
+        key_prefix="sk-exelyn-",
+        portal_url="https://exelyn-ai-cloud.vercel.app",
+        inference_url="https://exelyn-ai-cloud.vercel.app/api/v1",
+        models_url="https://exelyn-ai-cloud.vercel.app/api/v1/models",
+        dashboard_url="https://exelyn-ai-cloud.vercel.app/dashboard/portal",
+        welcome_url="https://exelyn-ai-cloud.vercel.app/api/v1",
+        client_id="exelyn-agent",
+        scope=DEFAULT_EXELYN_SCOPE,
+        signup_url="https://exelyn-ai-cloud.vercel.app/dashboard/portal",
+        docs_url="https://github.com/EXELYN404/exelyn-ai-agent#portals--quick-connect",
+        portal_hosts=("exelyn-ai-cloud.vercel.app", "vercel.app"),
+        inference_hosts=("exelyn-ai-cloud.vercel.app", "vercel.app"),
         allow_custom_portal_url=True,
     ),
     PortalSpec(
@@ -201,11 +201,6 @@ def infer_portal_id(state: dict | None) -> Optional[str]:
         portal = get_portal(explicit)
         if portal:
             return portal.id
-    provider = str(state.get("provider") or state.get("provider_id") or "").strip().lower()
-    if provider:
-        portal = portal_for_provider(provider)
-        if portal:
-            return portal.id
     host = urlparse(str(state.get("portal_base_url") or "")).hostname
     if host:
         for portal in PORTALS:
@@ -213,7 +208,12 @@ def infer_portal_id(state: dict | None) -> Optional[str]:
                 return portal.id
         # Credentials written before the portal catalogue was replaced.
         if host.endswith("nousresearch.com"):
-            return "exelyn"
+            return "hermes"
+    provider = str(state.get("provider") or state.get("provider_id") or "").strip().lower()
+    if provider:
+        portal = portal_for_provider(provider)
+        if portal:
+            return portal.id
     return None
 
 
@@ -237,8 +237,6 @@ def active_portal_id() -> str:
     provider_portal = portal_for_provider(active_provider)
     if provider_portal:
         return provider_portal.id
-    if state.get("access_token") or state.get("refresh_token"):
-        return "exelyn"
     return DEFAULT_PORTAL_ID
 
 

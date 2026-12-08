@@ -40,8 +40,6 @@ def active_portal_id_from_store(store: dict[str, Any] | None) -> str:
     provider_portal = portal_for_provider(active_provider)
     if provider_portal:
         return provider_portal.id
-    if state.get("access_token") or state.get("refresh_token"):
-        return "exelyn"
     return DEFAULT_PORTAL_ID
 
 

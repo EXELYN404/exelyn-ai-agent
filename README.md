@@ -37,8 +37,8 @@ The interface is built around three ideas:
   parallel, with a live terminal board and an interactive web workspace.
 - **Local web GUI** — chat, sessions, skills, automation, a file browser, a terminal, and
   live logs in one responsive dashboard.
-- **Four AI portals** — connect EXELYN Portal, Hermes Portal, Kilo Code, or OpenCode once and pull the
-  model catalogue directly from each gateway.
+- **Four AI portals** — connect Hermes Portal (recommended), EXELYN Portal, Kilo Code, or
+  OpenCode once and pull the model catalogue directly from each gateway.
 - **Persistent memory** — project notes, session history, and user preferences survive
   restarts.
 - **Terminal and file tools** — run commands, read and write files, search a repository, and
@@ -82,10 +82,16 @@ pip install -e .
 exelyn setup
 ```
 
-Choose one of the three portals, or pick **Other provider** if you already have an OpenAI,
+Choose one of the four portals, or pick **Other provider** if you already have an OpenAI,
 Anthropic, OpenRouter, or custom OpenAI-compatible endpoint.
 
-The fastest one-line route for EXELYN Portal:
+The fastest one-line route for Hermes Portal:
+
+```bash
+exelyn setup --portal hermes
+```
+
+EXELYN Portal also accepts a quick-connect key:
 
 ```bash
 exelyn connect sk-exelyn-your-key
@@ -119,14 +125,14 @@ optionally, managed tools. Every portal follows the same lifecycle: reuse an exi
 when possible, authenticate, validate the credential against `/models`, store it under
 `~/.exelyn`, mark the portal active, and load the model list.
 
-The authentication method differs by gateway: EXELYN Portal and Hermes Portal use
+The authentication method differs by gateway: Hermes Portal and EXELYN Portal use
 device-code browser approval, while Kilo Code and OpenCode use API keys. The CLI and the web
 GUI expose the same flow for both methods.
 
 | Portal | Provider id | Auth | Key environment variable |
 |---|---|---|---|
-| **EXELYN Portal** (recommended) | `exelyn` | Browser device approval or `sk-exelyn-...` key | `EXELYN_API_KEY` |
-| **Hermes Portal** | `hermes` | Device-code OAuth | `HERMES_API_KEY` |
+| **Hermes Portal** (recommended) | `hermes` | Device-code OAuth | `HERMES_API_KEY` |
+| **EXELYN Portal** (optional) | `exelyn` | Browser device approval or `sk-exelyn-...` key | `EXELYN_API_KEY` |
 | **Kilo Code** | `kilocode` | API key | `KILOCODE_API_KEY` |
 | **OpenCode** (OpenCode Zen) | `opencode` | API key | `OPENCODE_API_KEY` |
 
@@ -146,9 +152,19 @@ A candidate is imported only after it returns a non-empty model list from the ga
 browser and shows a masked prompt ready for a pasted key. In the web GUI, use **Auto-detect
 local key** or click **Save & connect** with an empty field to run the same check.
 
-### EXELYN Portal
+### Hermes Portal (recommended)
 
-EXELYN Portal is the primary route. It supports two connection styles:
+Hermes Portal is the primary route. The CLI prints a verification URL and code, waits for
+approval, and stores the OAuth state in `~/.exelyn/auth.json`. The web GUI shows the same
+**Approve in browser** action, starts the device flow, and polls until the approval completes.
+
+```bash
+exelyn portal login hermes
+```
+
+### EXELYN Portal (optional)
+
+EXELYN Portal is an optional route alongside Hermes Portal. It supports two connection styles:
 
 1. **Browser approval (device authorization).** The CLI prints a short code and opens the
    approval page. Sign in, click **Approve**, and the CLI receives a key automatically.
@@ -165,17 +181,6 @@ exelyn connect sk-exelyn-your-key
 
 The key is written to `~/.exelyn/.env` with `0600` permissions. The portal dashboard also
 shows your monthly quota and lets you revoke keys.
-
-### Hermes Portal
-
-Hermes Portal keeps the original device-code login. The CLI prints a verification URL and
-code, waits for approval, and stores the OAuth state in `~/.exelyn/auth.json`. The web GUI
-shows the same **Approve in browser** action, starts the device flow, and polls until the
-approval completes.
-
-```bash
-exelyn portal login hermes
-```
 
 ### Kilo Code
 
@@ -340,8 +345,9 @@ What you can do from the dashboard:
 
 - **Chat** with streaming assistant output and interactive tool-call cards.
 - **Sessions** — create, revisit, and delete conversations from the left sidebar.
-- **Portals** — connect EXELYN Portal with browser approval or a key, connect Hermes, Kilo Code, or
-  OpenCode, switch the active portal, and load the live model list.
+- **Portals** — connect Hermes Portal with browser approval, connect EXELYN Portal with browser
+  approval or a key, connect Kilo Code or OpenCode, switch the active portal, and load the live
+  model list.
 - **Settings** — choose a provider and model, save an API key, and override a base URL.
 - **Skills** — see every bundled and optional skill, and toggle it on or off.
 - **Automation** — create, pause, resume, run, and delete cron jobs.

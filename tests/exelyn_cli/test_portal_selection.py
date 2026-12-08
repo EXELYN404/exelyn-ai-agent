@@ -21,23 +21,23 @@ def home(tmp_path, monkeypatch):
     return home
 
 
-def test_catalogue_has_three_portals_in_order():
+def test_catalogue_has_four_portals_in_order():
     from exelyn_cli.portal_registry import PORTALS
 
-    assert [portal.id for portal in PORTALS] == ["exelyn", "hermes", "kilocode", "opencode"]
+    assert [portal.id for portal in PORTALS] == ["hermes", "exelyn", "kilocode", "opencode"]
     assert PORTALS[0].recommended is True
-    assert PORTALS[0].auth_kind == "device"
-    assert PORTALS[1].auth_kind == "legacy_device"
+    assert PORTALS[0].auth_kind == "legacy_device"
+    assert PORTALS[1].auth_kind == "device"
     assert PORTALS[2].provider_id == "kilocode"
     assert PORTALS[3].provider_id == "opencode-zen"
     assert all(portal.available for portal in PORTALS)
 
 
-def test_fresh_profile_defaults_to_exelyn_portal(home):
+def test_fresh_profile_defaults_to_hermes_portal(home):
     from exelyn_cli.portal_registry import active_portal, active_portal_id
 
-    assert active_portal_id() == "exelyn"
-    assert active_portal().label == "EXELYN Portal"
+    assert active_portal_id() == "hermes"
+    assert active_portal().label == "Hermes Portal"
 
 
 def test_switching_portals_preserves_both_logins(home, monkeypatch):

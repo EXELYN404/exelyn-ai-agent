@@ -1,4 +1,4 @@
-"""``exelyn portal`` and ``exelyn connect`` — connect EXELYN, Hermes, Kilo Code, and OpenCode."""
+"""``exelyn portal`` and ``exelyn connect`` — connect Hermes, EXELYN, Kilo Code, and OpenCode."""
 from __future__ import annotations
 
 import sys
@@ -221,11 +221,11 @@ def add_parser(subparsers) -> None:
     """Register `exelyn portal` on the given argparse subparsers object."""
     portal_parser = subparsers.add_parser(
         "portal",
-        help="Connect and switch EXELYN Portal, Hermes Portal, Kilo Code, or OpenCode",
+        help="Connect and switch Hermes Portal, EXELYN Portal, Kilo Code, or OpenCode",
         description=(
-            "EXELYN Portal is the recommended default. Hermes Portal keeps the existing "
-            "device-code login; Kilo Code and OpenCode are API-key gateways. Run "
-            "`exelyn portal` to connect interactively, or use "
+            "Hermes Portal is the recommended default and keeps the existing device-code "
+            "login. EXELYN Portal is optional; Kilo Code and OpenCode are API-key gateways. "
+            "Run `exelyn portal` to connect interactively, or use "
             "`exelyn portal list`, `use`, `login`, `info`, `open`, and `tools`."
         ),
     )
