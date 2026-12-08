@@ -53,8 +53,11 @@ After either installer:
 
 ```bash
 export PATH="$HOME/.local/bin:$PATH"
+exelyn setup
 exelyn --tui
 ```
+
+`exelyn setup` is required on the first run. It connects a portal or provider and picks a model; the TUI uses that model and its gateway for slash-command completion. If the TUI shows `completion unavailable` or `gateway absent: not ready`, exit it and run `exelyn setup`.
 
 ### Manual Python install (development)
 
