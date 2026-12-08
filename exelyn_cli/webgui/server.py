@@ -102,6 +102,20 @@ _AGENTS: dict[str, Any] = {}
 _EVENTS: list[dict[str, Any]] = []
 _EVENTS_LOCK = threading.Lock()
 
+_SWARM_LOCK = threading.Lock()
+_SWARM_THREAD: threading.Thread | None = None
+_SWARM_STATE: dict[str, Any] = {
+    "running": False,
+    "run_id": "",
+    "task": "",
+    "started": 0.0,
+    "finished": 0.0,
+    "summary": "",
+    "error": "",
+    "simulated": False,
+    "report_path": "",
+}
+
 
 # --------------------------------------------------------------------------- paths
 
@@ -172,6 +186,25 @@ def _save_config(update: dict[str, Any]) -> None:
         yaml.dump(data, handle)
 
 
+def _save_config_section(section: str, value: Any) -> None:
+    """Write one top-level config section without touching unrelated settings."""
+    from ruamel.yaml import YAML
+
+    path = _home() / "config.yaml"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    yaml = YAML()
+    yaml.preserve_quotes = True
+    data = {}
+    if path.exists():
+        try:
+            data = yaml.load(path.read_text(encoding="utf-8")) or {}
+        except Exception:
+            data = {}
+    data[section] = value
+    with path.open("w", encoding="utf-8") as handle:
+        yaml.dump(data, handle)
+
+
 def _write_env(name: str, value: str) -> None:
     if not name:
         return
@@ -231,6 +264,127 @@ def _settings() -> dict[str, Any]:
         "has_key": has_key,
         "env_var": env_name,
     }
+
+
+# --------------------------------------------------------------------------- swarm
+
+
+def _swarm_settings() -> dict[str, Any]:
+    from agent.swarm import ROLES, load_role_models
+    from exelyn_cli.cat_sprites import breed_for
+
+    saved = load_role_models()
+    roles = []
+    for role in ROLES:
+        entry = saved.get(role.id, {})
+        breed = breed_for(role.id)
+        roles.append({
+            "id": role.id,
+            "label": role.label,
+            "name": role.name,
+            "display": breed.display,
+            "breed": breed.breed,
+            "breed_role": breed.role,
+            "personality": breed.personality,
+            "color": role.color,
+            "badge": role.badge,
+            "focus": role.focus,
+            "worker": role.worker,
+            "model": entry.get("model", ""),
+            "provider": entry.get("provider", ""),
+        })
+    return {"roles": roles, "default_model": _settings().get("model", "")}
+
+
+def _swarm_save_settings(body: dict[str, Any]) -> dict[str, Any]:
+    from agent.swarm import ROLE_BY_ID
+
+    incoming = body.get("roles")
+    if not isinstance(incoming, dict):
+        raise ValueError("roles must be an object keyed by role id")
+    clean: dict[str, dict[str, str]] = {}
+    for role_id, value in incoming.items():
+        if role_id not in ROLE_BY_ID:
+            continue
+        if isinstance(value, str):
+            entry = {"model": value.strip()}
+        elif isinstance(value, dict):
+            entry = {k: str(value.get(k) or "").strip() for k in ("model", "provider") if str(value.get(k) or "").strip()}
+        else:
+            continue
+        if entry.get("model"):
+            clean[role_id] = entry
+    _save_config_section("swarm", {"roles": clean})
+    _log("swarm.settings.saved", f"{len(clean)} roles")
+    return _swarm_settings()
+
+
+def _swarm_state_payload() -> dict[str, Any]:
+    from agent.swarm_events import get_swarm_bus
+
+    with _SWARM_LOCK:
+        state = dict(_SWARM_STATE)
+    state["ok"] = True
+    state["events"] = get_swarm_bus().history(250)
+    return state
+
+
+def _swarm_start(body: dict[str, Any]) -> dict[str, Any]:
+    from agent.swarm import SwarmOrchestrator
+    from agent.swarm_events import get_swarm_bus
+
+    global _SWARM_THREAD
+    task = str(body.get("task") or "").strip()
+    if not task:
+        raise ValueError("task is required")
+    with _SWARM_LOCK:
+        if _SWARM_STATE.get("running"):
+            raise ValueError("A swarm run is already active.")
+        _SWARM_STATE.update({
+            "running": True,
+            "run_id": "",
+            "task": task,
+            "started": time.time(),
+            "finished": 0.0,
+            "summary": "",
+            "error": "",
+            "simulated": bool(body.get("simulate")),
+            "report_path": "",
+        })
+    bus = get_swarm_bus()
+    bus.clear()
+    try:
+        max_parallel = max(1, min(5, int(body.get("max_parallel") or 4)))
+    except (TypeError, ValueError):
+        max_parallel = 4
+    simulate = bool(body.get("simulate"))
+    orchestrator = SwarmOrchestrator(PROJECT_ROOT, bus=bus, max_parallel=max_parallel, step_delay=0.05 if simulate else 0.12)
+
+    def _worker() -> None:
+        import asyncio
+
+        try:
+            result = asyncio.run(orchestrator.run(task, simulate=simulate)) or {}
+            with _SWARM_LOCK:
+                _SWARM_STATE.update({
+                    "running": False,
+                    "run_id": str(result.get("run_id") or ""),
+                    "finished": time.time(),
+                    "summary": str(result.get("summary") or ""),
+                    "simulated": bool(result.get("simulated")),
+                    "report_path": str(result.get("report_path") or ""),
+                })
+            _log("swarm.done", str(result.get("run_id") or ""))
+        except Exception as exc:
+            message = f"{type(exc).__name__}: {exc}"
+            bus.publish({"type": "run.error", "message": message})
+            with _SWARM_LOCK:
+                _SWARM_STATE.update({"running": False, "finished": time.time(), "error": message})
+            _log("swarm.error", message)
+
+    _SWARM_THREAD = threading.Thread(target=_worker, name="exelyn-swarm-web", daemon=True)
+    _SWARM_THREAD.start()
+    return _swarm_state_payload()
 
 
 # --------------------------------------------------------------------------- sessions
@@ -738,6 +892,7 @@ class _Handler(BaseHTTPRequestHandler):
                     "settings": _settings(),
                     "providers": _providers(),
                     "portals": _portals_state(),
+                    "swarm": _swarm_settings(),
                     "auth_required": self.server.requires_token,  # type: ignore[attr-defined]
                 }
             )
@@ -762,6 +917,16 @@ class _Handler(BaseHTTPRequestHandler):
             with _EVENTS_LOCK:
                 events = list(_EVENTS[-120:])
             self._json({"ok": True, "events": events})
+        elif path == "/api/swarm/state":
+            self._json(_swarm_state_payload())
+        elif path == "/api/swarm/settings":
+            self._json({"ok": True, **_swarm_settings()})
+        elif path == "/api/swarm/sprites":
+            from exelyn_cli.cat_sprites import sprite_catalog
+
+            self._json({"ok": True, "roles": sprite_catalog()})
+        elif path == "/api/swarm/stream":
+            self._swarm_stream()
         elif path == "/api/health":
             self._json({"ok": True, "app": APP_NAME, "pid": os.getpid()})
         else:
@@ -801,6 +966,10 @@ class _Handler(BaseHTTPRequestHandler):
             self._json({"ok": True, **_cron_action(job_id, action)})
         elif path == "/api/terminal":
             self._json({"ok": True, **_run_terminal(str(body.get("command") or ""))})
+        elif path == "/api/swarm":
+            self._json(_swarm_start(body))
+        elif path == "/api/swarm/settings":
+            self._json({"ok": True, **_swarm_save_settings(body)})
         elif path == "/api/chat":
             self._chat(body)
         else:
@@ -871,6 +1040,47 @@ class _Handler(BaseHTTPRequestHandler):
         except (BrokenPipeError, ConnectionResetError):
             pass
         finally:
+            self.close_connection = True
+
+    def _swarm_stream(self) -> None:
+        """Server-Sent Events feed for the live cat board."""
+        from agent.swarm_events import get_swarm_bus
+
+        bus = get_swarm_bus()
+        subscriber, history = bus.subscribe(replay=True)
+        self.send_response(200)
+        self.send_header("Content-Type", "text/event-stream; charset=utf-8")
+        self.send_header("Cache-Control", "no-cache")
+        self.send_header("Connection", "close")
+        self.send_header("X-Accel-Buffering", "no")
+        self._security_headers()
+        self.end_headers()
+        self.wfile.flush()
+
+        def send(payload: dict[str, Any]) -> None:
+            self.wfile.write(f"data: {json.dumps(payload, ensure_ascii=False)}\n\n".encode("utf-8"))
+            self.wfile.flush()
+
+        try:
+            send({"type": "stream.open", "ok": True})
+            for event in history:
+                send(event)
+            last = time.time()
+            while True:
+                try:
+                    event = subscriber.get(timeout=1.0)
+                except Exception:
+                    if time.time() - last > 15:
+                        self.wfile.write(b": keep-alive\n\n")
+                        self.wfile.flush()
+                        last = time.time()
+                    continue
+                send(event)
+                last = time.time()
+        except (BrokenPipeError, ConnectionResetError):
+            pass
+        finally:
+            bus.unsubscribe(subscriber)
             self.close_connection = True
 
     def _static(self, name: str, content_type: str) -> None:

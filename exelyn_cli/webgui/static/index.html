@@ -26,6 +26,7 @@
 
       <nav class="nav" aria-label="Main">
         <button class="nav-item active" data-view="chat"><span class="ni">◈</span> Chat</button>
+        <button class="nav-item" data-view="swarm"><span class="ni">▦</span> Swarm</button>
         <button class="nav-item" data-view="skills"><span class="ni">◇</span> Skills</button>
         <button class="nav-item" data-view="cron"><span class="ni">◷</span> Automation</button>
         <button class="nav-item" data-view="settings"><span class="ni">⚙</span> Settings</button>
@@ -68,6 +69,32 @@
             </div>
           </div>
           <div id="chatStatus" class="chat-status"></div>
+        </div>
+      </section>
+
+      <section id="view-swarm" class="view">
+        <div class="swarm-shell">
+          <header class="swarm-head">
+            <div class="swarm-title">
+              <span class="swarm-kicker">MULTI-AGENT SWARM</span>
+              <h1>Cat Board</h1>
+              <p id="swarmTask">Five specialists, one mission. Launch a swarm and watch the cats work in parallel.</p>
+            </div>
+            <div class="swarm-stats">
+              <div><span id="swarmActive">0</span><small>cats working</small></div>
+              <div><span id="swarmProgress">0%</span><small>mission</small></div>
+              <div><span id="swarmElapsed">0.0s</span><small>elapsed</small></div>
+            </div>
+            <button id="swarmToggle" class="btn small" type="button">Chat View</button>
+          </header>
+          <div class="swarm-progress"><span id="swarmProgressBar"></span></div>
+          <form id="swarmForm" class="swarm-launch">
+            <input id="swarmInput" placeholder="Describe a mission, e.g. build a small REST API…" autocomplete="off" />
+            <label class="swarm-sim"><input id="swarmSimulate" type="checkbox" checked /> simulation</label>
+            <button class="btn primary" type="submit">Launch swarm</button>
+          </form>
+          <div id="swarmGrid" class="swarm-grid"></div>
+          <div id="swarmSummary" class="swarm-summary" hidden></div>
         </div>
       </section>
 
@@ -145,6 +172,17 @@
             <span id="settingsState" class="hint"></span>
           </div>
         </form>
+        <div class="panel-form swarm-model-panel">
+          <div class="panel-head" style="padding:0;border:0;">
+            <div>
+              <h2 style="margin:0;font-size:13px;font-family:var(--mono);">Swarm Role Models</h2>
+              <span class="hint">Pin a different model to each cat. Leave blank to inherit the main model.</span>
+            </div>
+            <button id="saveSwarmModels" class="btn" type="button">Save role models</button>
+          </div>
+          <div id="swarmRoleModels" class="swarm-role-models"></div>
+          <p id="swarmModelsState" class="hint"></p>
+        </div>
         <div class="info-grid">
           <div class="info-card"><span class="info-label">Workspace</span><code id="infoCwd"></code></div>
           <div class="info-card"><span class="info-label">Home</span><code id="infoHome"></code></div>
@@ -158,6 +196,17 @@
         <button class="tab active" data-panel="files">Files</button>
         <button class="tab" data-panel="terminal">Terminal</button>
         <button class="tab" data-panel="logs">Logs</button>
+        <button class="tab" data-panel="agent">Agent</button>
+      </div>
+
+      <div id="panel-agent" class="panel">
+        <div class="panel-head">
+          <code id="agentName">No cat selected</code>
+          <span id="agentStatus" class="hint"></span>
+        </div>
+        <div id="agentInspector" class="agent-inspector">
+          <p class="empty">Click a cat card to inspect its live thoughts, tools, and file preview.</p>
+        </div>
       </div>
 
       <div id="panel-files" class="panel active">

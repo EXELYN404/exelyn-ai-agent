@@ -308,6 +308,7 @@ from exelyn_cli.subcommands.mcp import build_mcp_parser
 from exelyn_cli.subcommands.connectors import build_connectors_parser
 from exelyn_cli.subcommands.vault import build_vault_parser
 from exelyn_cli.subcommands.moa import build_moa_parser
+from exelyn_cli.subcommands.swarm import build_swarm_parser
 from exelyn_cli.subcommands.fallback import build_fallback_parser
 from exelyn_cli.subcommands.worktree import build_worktree_parser
 from exelyn_cli.subcommands.browser import build_browser_parser
@@ -2538,7 +2539,7 @@ _BUILTIN_SUBCOMMANDS = frozenset(
     {
         "acp", "approvals", "auth", "backup", "bundles", "checkpoints", "cloud", "codex-runtime", "completion",
         "clipboard", "computer-use", "connectors",
-        "config", "console", "cron", "curator", "dashboard", "serve", "debug", "doctor",
+        "config", "console", "cron", "curator", "dashboard", "serve", "debug", "doctor", "swarm",
         "dump", "egress", "fallback", "gateway", "hooks", "import", "insights",
         "gui", "desktop", "kanban", "login", "logout", "logs", "lsp", "mcp", "memory", "migrate", "moa",
         "journey", "memory-graph", "learning",
@@ -3079,6 +3080,7 @@ def _build_cli_parser():
 
     build_model_parser(subparsers, cmd_model=cmd_model)
     build_moa_parser(subparsers)
+    build_swarm_parser(subparsers)
     build_fallback_parser(subparsers)
     build_worktree_parser(subparsers)
     build_browser_parser(subparsers)

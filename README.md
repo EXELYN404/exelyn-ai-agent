@@ -33,6 +33,8 @@ The interface is built around three ideas:
 
 - **Modern CLI/TUI** — a dark, minimal terminal surface with a live status bar, streaming
   assistant output, syntax-highlighted code, and compact tool-execution blocks.
+- **Multi-Agent Swarm** — split a mission across five specialist cat agents that work in
+  parallel, with a live terminal board and an interactive web workspace.
 - **Local web GUI** — chat, sessions, skills, automation, a file browser, a terminal, and
   live logs in one responsive dashboard.
 - **Four AI portals** — connect EXELYN Portal, Hermes Portal, Kilo Code, or OpenCode once and pull the
@@ -218,6 +220,8 @@ exelyn connect KEY     # EXELYN Portal quick connect
 exelyn doctor          # environment and credential checks
 exelyn cron            # manage scheduled runs
 exelyn skills          # inspect and manage skills
+exelyn swarm "build a small REST API"   # run the parallel cat swarm
+exelyn swarm --simulate "demo mission"  # deterministic board demo, no model calls
 ```
 
 Inside the TUI, the status bar shows the active portal/model, the current workspace, and the
@@ -230,6 +234,95 @@ Keyboard shortcuts:
 - `Shift+Enter` inserts a newline.
 - `Ctrl+C` interrupts the current turn.
 - `Ctrl+L` clears the screen.
+
+## Multi-Agent Swarm
+
+`exelyn swarm` turns one mission into a small parallel team. A **Lead** cat decomposes the
+work, five specialists execute in isolated directories, and the Lead merges their results
+into `SWARM_REPORT.md`.
+
+```bash
+exelyn swarm "buatkan contoh struktur proyek REST API sederhana"
+exelyn swarm --plain "audit the auth flow"      # line output for CI or non-TTY shells
+exelyn swarm --json "map the repository"        # one JSON event per line
+exelyn swarm --simulate "demo"                  # deterministic demo, no model calls
+exelyn swarm --max-parallel 3 "ship the feature"
+```
+
+If no model is configured, the command automatically falls back to the simulation so the
+board, event stream, and report are still usable.
+
+### The six cats
+
+Each role is a different breed with its own coat pattern, eye colour, silhouette, and
+accessory — not one cat recoloured six times.
+
+| Role | Breed | Coat & eyes | Personality |
+|---|---|---|---|
+| **Lead** | Exelyn Tuxedo Cat | Black `#18181B`, white bib `#F8FAFC`, gold eyes `#FACC15`, crown & bow tie | Decisive, orderly, keeps the team on mission |
+| **Architect** | Siamese Blueprint Cat | Cream `#FDE68A`, dark points `#78350F`, sapphire eyes `#06B6D4`, thin glasses | Precise, clever, designs the system |
+| **Frontend** | Calico Artist Cat | White with orange `#FB923C` and black patches, violet eyes `#A855F7`, beret | Creative, expressive, paints the interface |
+| **Backend** | Russian Blue Engineer Cat | Blue-silver `#64748B` / `#475569`, emerald eyes `#10B981`, technical visor | Calm, sturdy, builds servers and APIs |
+| **Researcher** | Ginger Tabby Explorer Cat | Warm orange `#F97316` with `#EA580C` stripes, sky eyes `#38BDF8`, magnifier | Curious, nimble, hunts documentation |
+| **QA** | Black Void Security Cat | Deep black with `#1E1B4B` contour, amber eyes `#F59E0B`, shield & check | Meticulous, watchful, hunts bugs |
+
+The CLI renders a responsive 1–3 column board with **TrueColor 20×20 half-block pixel art**
+(`▀` foreground over background), per-role accents, a live timer, a status pill, the current
+action, a short thought ticker, and a progress bar. Each breed has `idle`, `working`, and
+`done` frames: open eyes and a swaying tail, focused eyes with typing paws and particles, and
+happy eyes with a green check. `rich` is used when available; otherwise the command prints the
+same events as plain lines.
+
+The web board receives the same matrices from `GET /api/swarm/sprites` and renders them as
+crisp SVG rectangles (`shape-rendering="crispEdges"`) at 20×20. Thinking cards tilt with a
+glowing thought bubble, coding cards bounce while the keyboard glows, running-tool cards pulse
+their visor/eye glow, and completed cards bounce with confetti and a `COMPLETED` badge.
+
+### Event stream
+
+Every status change is a JSON event:
+
+```json
+{
+  "type": "agent",
+  "agent_id": "backend",
+  "role": "backend",
+  "name": "Russian Blue Backend",
+  "status": "running_tool",
+  "current_action": "write_file: backend/api.py",
+  "tool_name": "write_file",
+  "target_file": "backend/api.py",
+  "progress": 72,
+  "elapsed_sec": 12.4,
+  "thought_snippet": "Wiring validation and errors…"
+}
+```
+
+Statuses are `idle`, `thinking`, `coding`, `running_tool`, `waiting`, `done`, and `error`.
+The web GUI consumes the same events from `GET /api/swarm/stream` (Server-Sent Events), and
+`GET /api/swarm/state` returns the current board plus recent history.
+
+### Isolation and safety
+
+- Each worker writes under `.exelyn/swarm/<run-id>/<role>/` inside the workspace.
+- The Lead writes the merged report and `run.json` through a per-path file lock.
+- Worker results are separate, so two cats never write the same file at the same time.
+- `exelyn swarm --simulate` never calls a model and is safe for tests and demos.
+
+### Web Cat Board
+
+Open `exelyn web`, choose **Swarm** in the sidebar, enter a mission, and click **Launch
+swarm**. The board shows:
+
+- a mission header with active cats, total progress, and elapsed time;
+- interactive breed cards with crisp 20×20 pixel-art SVG, breed and role labels, status pill,
+  live action, target file/tool, thought preview, and progress bar;
+- a right-side **Agent** inspector: click any cat to see its full thought stream, tool history,
+  target file, and live file preview;
+- a **Chat View** toggle for the normal conversation surface.
+
+In **Settings → Swarm Role Models**, pin a different provider and model to each cat. Leave a
+row blank to inherit the main model.
 
 ## Local web GUI
 
@@ -252,8 +345,9 @@ What you can do from the dashboard:
 - **Settings** — choose a provider and model, save an API key, and override a base URL.
 - **Skills** — see every bundled and optional skill, and toggle it on or off.
 - **Automation** — create, pause, resume, run, and delete cron jobs.
-- **Inspector** — browse files, read a file, run a shell command in the workspace, and follow
-  recent server events.
+- **Swarm** — launch a parallel cat team and inspect every agent live.
+- **Inspector** — browse files, read a file, run a shell command in the workspace, follow
+  recent server events, and inspect a selected swarm agent.
 
 The dashboard is dark by default, uses `JetBrains Mono`/`Fira Code` for code and terminal
 surfaces, and collapses cleanly to a single column on phones.
@@ -276,6 +370,15 @@ Everything lives under `~/.exelyn`:
 ├── webgui/           # dashboard sessions, disabled skills, local state
 ├── logs/             # agent and tool logs
 └── sessions/         # conversation history
+
+<workspace>/.exelyn/swarm/<run-id>/
+├── architect/        # isolated worker output
+├── frontend/
+├── backend/
+├── researcher/
+├── qa/
+├── SWARM_REPORT.md   # merged Lead report
+└── run.json          # machine-readable run record
 ```
 
 Override the home directory with `EXELYN_HOME`:

@@ -20,6 +20,12 @@
     busy: false,
     filesPath: ".",
     filesParent: ".",
+    swarmRoles: [],
+    swarmSprites: null,
+    swarm: null,
+    swarmSelected: "",
+    swarmSource: null,
+    swarmRenderQueued: false,
   };
 
   // ------------------------------------------------------------------ utils
@@ -88,8 +94,9 @@
     state.view = view;
     $$(".nav-item").forEach((b) => b.classList.toggle("active", b.dataset.view === view));
     $$(".view").forEach((v) => v.classList.toggle("active", v.id === `view-${view}`));
-    $("#viewTitle").textContent = { chat: "Chat", skills: "Skills", cron: "Automation", settings: "Settings" }[view];
+    $("#viewTitle").textContent = { chat: "Chat", swarm: "Swarm", skills: "Skills", cron: "Automation", settings: "Settings" }[view];
     $("#app").classList.remove("sidebar-open");
+    if (view === "swarm") { connectSwarmStream(); scheduleSwarmRender(); }
     if (view === "skills") loadSkills();
     if (view === "cron") loadCron();
     if (view === "settings") loadSettings();
@@ -428,7 +435,9 @@
       const data = await api("/api/state");
       state.settings = data.settings || {};
       state.providers = data.providers || [];
+      state.swarmRoles = data.swarm?.roles || state.swarmRoles;
       renderPortals(data.portals);
+      renderSwarmModels();
       state.cwd = data.cwd || "";
       $("#modelChip").textContent = state.settings.model || "no model";
       $("#cwdChip").textContent = state.cwd.split("/").slice(-2).join("/");
@@ -708,6 +717,298 @@
     }
   }
 
+  // ------------------------------------------------------------------- swarm
+  const SWARM_ACTIVE = new Set(["thinking", "coding", "running_tool", "waiting"]);
+  const SWARM_LABELS = {
+    idle: "IDLE", waiting: "WAITING", thinking: "THINKING", coding: "CODING",
+    running_tool: "RUNNING TOOL", done: "COMPLETED", error: "ERROR",
+  };
+  const SWARM_ACCESSORY = { lead: "♛", architect: "⌁", frontend: "◈", backend: "⚙", researcher: "⌕", qa: "⚗" };
+  const SWARM_FALLBACK = [
+    { id: "lead", label: "Lead", name: "Tuxedo Lead", display: "Exelyn Tuxedo Cat", breed: "Tuxedo", breed_role: "Lead / Orchestrator", personality: "Decisive, orderly, keeps every cat on the mission.", color: "#E5E7EB", badge: "[LEAD]" },
+    { id: "architect", label: "Architect", name: "Siamese Architect", display: "Siamese Blueprint Cat", breed: "Siamese", breed_role: "Architect", personality: "Precise, clever, draws the system before the first line of code.", color: "#06B6D4", badge: "[ARCH]" },
+    { id: "frontend", label: "Frontend", name: "Calico Frontend", display: "Calico Artist Cat", breed: "Calico", breed_role: "Frontend", personality: "Creative, expressive, paints the interface with colour.", color: "#8B5CF6", badge: "[UI]" },
+    { id: "backend", label: "Backend", name: "Russian Blue Backend", display: "Russian Blue Engineer Cat", breed: "Russian Blue", breed_role: "Backend", personality: "Calm, sturdy, builds the server, database, and API.", color: "#10B981", badge: "[API]" },
+    { id: "researcher", label: "Researcher", name: "Ginger Tabby Researcher", display: "Ginger Tabby Explorer Cat", breed: "Ginger Tabby", breed_role: "Researcher", personality: "Curious, nimble, hunts documentation and signals in the noise.", color: "#38BDF8", badge: "[DOCS]" },
+    { id: "qa", label: "QA", name: "Void QA", display: "Black Void Security Cat", breed: "Void", breed_role: "QA / Tester", personality: "Meticulous, watchful, hunts bugs before they reach the user.", color: "#F59E0B", badge: "[TEST]" },
+  ];
+
+  function swarmRole(id) {
+    return state.swarmRoles.find((role) => role.id === id) || SWARM_FALLBACK.find((role) => role.id === id) || {
+      id, label: id, name: `Exelyn ${id}`, display: `Exelyn ${id} Cat`, breed: id, breed_role: id,
+      personality: "", color: "#A1A1AA", badge: `[${String(id).toUpperCase()}]`,
+    };
+  }
+
+  function connectSwarmStream() {
+    if (state.swarmSource) return;
+    const query = token ? `?token=${encodeURIComponent(token)}` : "";
+    const source = new EventSource(`/api/swarm/stream${query}`);
+    state.swarmSource = source;
+    source.onmessage = (event) => {
+      try { applySwarmEvent(JSON.parse(event.data)); } catch (_) { /* ignore malformed frame */ }
+    };
+  }
+
+  function scheduleSwarmRender() {
+    if (state.swarmRenderQueued) return;
+    state.swarmRenderQueued = true;
+    requestAnimationFrame(() => {
+      state.swarmRenderQueued = false;
+      renderSwarm();
+    });
+  }
+
+  function applySwarmEvent(event) {
+    if (!event || !event.type) return;
+    if (event.type === "run.started") {
+      state.swarm = {
+        runId: event.run_id || "", task: event.task || "", startedAt: Date.now(),
+        agents: {}, order: [], total: event.total_agents || 5, completed: 0,
+        progress: 0, done: false, error: "", simulated: !!event.simulated,
+        summary: "", reportPath: "",
+      };
+      state.swarmSelected = "";
+    }
+    if (!state.swarm) {
+      state.swarm = {
+        runId: event.run_id || "", task: "", startedAt: Date.now(), agents: {}, order: [],
+        total: 5, completed: 0, progress: 0, done: false, error: "", simulated: false,
+        summary: "", reportPath: "",
+      };
+    }
+    if (event.type === "agent") {
+      const id = event.agent_id || event.role;
+      if (!id) return;
+      const previous = state.swarm.agents[id] || {};
+      if (!previous.role) state.swarm.order.push(id);
+      const merged = { ...previous, ...event };
+      if (!event.preview && previous.preview) merged.preview = previous.preview;
+      state.swarm.agents[id] = merged;
+    } else if (event.type === "run.progress") {
+      state.swarm.completed = Number(event.completed || 0);
+      state.swarm.total = Number(event.total || state.swarm.total || 5);
+      state.swarm.progress = Number(event.progress || 0);
+    } else if (event.type === "run.done") {
+      state.swarm.done = true;
+      state.swarm.progress = 100;
+      state.swarm.summary = event.summary || "";
+      state.swarm.reportPath = event.report_path || "";
+      state.swarm.simulated = !!event.simulated;
+      toast("Swarm complete");
+    } else if (event.type === "run.error") {
+      state.swarm.done = true;
+      state.swarm.error = event.message || "Swarm failed";
+      toast(state.swarm.error, true);
+    }
+    scheduleSwarmRender();
+    if (state.swarmSelected) renderAgentInspector();
+  }
+
+  function pixelRects(frame) {
+    return (frame || []).flatMap((row, y) =>
+      row.map((color, x) => color
+        ? `<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${esc(color)}"/>`
+        : ""
+      ).join("")
+    ).join("");
+  }
+
+  function catSvg(role, status) {
+    const sprite = state.swarmSprites?.[role.id];
+    const frames = sprite?.frames;
+    if (!frames) {
+      return `<svg class="cat-svg cat-placeholder" viewBox="0 0 20 20" role="img" aria-label="${esc(role.display || role.name)} ${esc(status)}">
+        <rect x="4" y="5" width="12" height="10" fill="${esc(role.color || "#52525B")}"/>
+        <rect x="6" y="3" width="3" height="4" fill="${esc(role.color || "#52525B")}"/>
+        <rect x="11" y="3" width="3" height="4" fill="${esc(role.color || "#52525B")}"/>
+        <rect x="7" y="8" width="2" height="2" fill="#FACC15"/>
+        <rect x="11" y="8" width="2" height="2" fill="#FACC15"/>
+      </svg>`;
+    }
+    const working = ["thinking", "coding", "running_tool"].includes(status);
+    const keys = status === "done" ? ["done"]
+      : status === "error" ? ["done"]
+      : working ? ["working_a", "working_b"]
+      : ["idle_a", "idle_b"];
+    const groups = keys.map((key, index) =>
+      `<g class="cat-frame ${index ? "frame-b" : "frame-a"}">${pixelRects(frames[key])}</g>`
+    ).join("");
+    const overlays = {
+      thinking: `<g class="cat-thought"><rect x="15" y="2" width="1" height="1"/><rect x="16" y="1" width="1" height="1"/><rect x="17" y="0" width="1" height="1"/><rect x="18" y="1" width="1" height="1"/></g>`,
+      coding: `<rect class="cat-screen-glow" x="3" y="17" width="14" height="3"/>`,
+      running_tool: `<rect class="cat-visor-glow" x="3" y="5" width="14" height="2"/>`,
+      done: `<g class="cat-confetti"><rect x="1" y="2" width="1" height="1"/><rect x="3" y="0" width="1" height="1"/><rect x="18" y="0" width="1" height="1"/><rect x="19" y="7" width="1" height="1"/><rect x="2" y="9" width="1" height="1"/></g>`,
+    }[status] || "";
+    return `<svg class="cat-svg status-${esc(status)}" viewBox="0 0 20 20" role="img" aria-label="${esc(sprite.display || role.display)} · ${esc(sprite.role || role.breed_role)} · ${esc(status)}" shape-rendering="crispEdges">
+      ${groups}${overlays}
+    </svg>`;
+  }
+
+  function swarmCard(agent) {
+    const role = swarmRole(agent.role || agent.agent_id);
+    const status = agent.status || "idle";
+    const active = SWARM_ACTIVE.has(status);
+    const label = SWARM_LABELS[status] || String(status).toUpperCase();
+    const selected = state.swarmSelected === role.id;
+    const action = agent.current_action || "Waiting for the mission…";
+    const thought = agent.thought_snippet || "No thought stream yet.";
+    const logs = (agent.log || []).slice(-2);
+    const elapsed = Number(agent.elapsed_sec || 0).toFixed(1);
+    const progress = Math.max(0, Math.min(100, Number(agent.progress || 0)));
+    return `<article class="swarm-cat ${active ? "active" : ""} ${selected ? "selected" : ""} status-${esc(status)}" data-role="${esc(role.id)}" style="--role-color:${esc(role.color)}">
+      <div class="swarm-cat-head">
+        <span class="swarm-live"></span>
+        <span class="swarm-cat-name">${esc(role.display || role.name)}</span>
+        <span class="swarm-cat-badge">${esc(role.badge)}</span>
+        <span class="swarm-cat-time">${elapsed}s</span>
+      </div>
+      <div class="swarm-breed">${esc(role.breed || role.label)} · ${esc(role.breed_role || role.label)}</div>
+      <div class="cat-stage">
+        ${catSvg(role, status)}
+        <div class="cat-side">
+          <span class="swarm-pill">${status === "done" ? "✓ " : ""}${esc(label)}</span>
+          <div class="swarm-action" title="${esc(action)}">${esc(action)}</div>
+          ${agent.target_file ? `<div class="swarm-target">▸ ${esc(agent.target_file)}</div>` : ""}
+          ${agent.tool_name ? `<div class="swarm-tool">⚡ ${esc(agent.tool_name)}</div>` : ""}
+          <div class="swarm-thought">${esc(thought)}</div>
+          <div class="swarm-log">${logs.map((line) => `<div>› ${esc(line)}</div>`).join("") || '<div>› waiting for first tool</div>'}</div>
+        </div>
+      </div>
+      <div class="swarm-bar"><span style="width:${progress}%"></span></div>
+      <div class="swarm-cat-foot"><span>${esc(SWARM_ACCESSORY[role.id] || "·")} ${esc(role.label)}</span><span class="pct">${progress}%</span></div>
+    </article>`;
+  }
+
+  function renderSwarm() {
+    const grid = $("#swarmGrid");
+    if (!grid) return;
+    const swarm = state.swarm;
+    const roles = state.swarmRoles.length ? state.swarmRoles : SWARM_FALLBACK;
+    const agents = roles.map((role) => (swarm?.agents?.[role.id]) || {
+      role: role.id, agent_id: role.id, name: role.name, status: "idle", progress: 0,
+      current_action: "Waiting for a mission…", thought_snippet: "", log: [], elapsed_sec: 0,
+    });
+    const active = agents.filter((agent) => SWARM_ACTIVE.has(agent.status)).length;
+    const progress = swarm?.done ? 100 : Number(swarm?.progress || 0);
+    const elapsed = Math.max(0, ...agents.map((agent) => Number(agent.elapsed_sec || 0)));
+    $("#swarmActive").textContent = String(active);
+    $("#swarmProgress").textContent = `${progress}%`;
+    $("#swarmElapsed").textContent = `${elapsed.toFixed(1)}s`;
+    $("#swarmProgressBar").style.width = `${progress}%`;
+    $("#swarmTask").textContent = swarm?.task || "Five specialists, one mission. Launch a swarm and watch the cats work in parallel.";
+    grid.innerHTML = agents.map(swarmCard).join("");
+    grid.querySelectorAll(".swarm-cat").forEach((card) => {
+      card.addEventListener("click", () => selectSwarmAgent(card.dataset.role));
+    });
+    const summary = $("#swarmSummary");
+    if (swarm?.summary || swarm?.error) {
+      summary.hidden = false;
+      summary.innerHTML = swarm.error
+        ? `<strong>Swarm error.</strong> ${esc(swarm.error)}`
+        : `<strong>${esc(swarm.summary)}</strong>${swarm.reportPath ? `<br><span class="hint">Report:</span> <code>${esc(swarm.reportPath)}</code>` : ""}`;
+    } else {
+      summary.hidden = true;
+    }
+  }
+
+  function switchInspectorTab(panel) {
+    $$(".tab").forEach((tab) => tab.classList.toggle("active", tab.dataset.panel === panel));
+    $$(".panel").forEach((item) => item.classList.toggle("active", item.id === `panel-${panel}`));
+    if (panel === "logs") loadLogs();
+  }
+
+  function selectSwarmAgent(roleId) {
+    state.swarmSelected = roleId;
+    switchInspectorTab("agent");
+    renderAgentInspector();
+    scheduleSwarmRender();
+    if (window.innerWidth <= 1180) $("#app").classList.add("inspector-open");
+  }
+
+  function renderAgentInspector() {
+    const box = $("#agentInspector");
+    if (!box) return;
+    const agent = state.swarm?.agents?.[state.swarmSelected];
+    if (!agent) {
+      $("#agentName").textContent = "No cat selected";
+      $("#agentStatus").textContent = "";
+      box.innerHTML = '<p class="empty">Click a cat card to inspect its live thoughts, tools, and file preview.</p>';
+      return;
+    }
+    const role = swarmRole(agent.role || agent.agent_id);
+    const status = agent.status || "idle";
+    $("#agentName").textContent = role.display || agent.name || role.name;
+    $("#agentStatus").textContent = `${SWARM_LABELS[status] || status} · ${Number(agent.elapsed_sec || 0).toFixed(1)}s`;
+    const tools = (agent.log || []).map((line) => `<div>${esc(line)}</div>`).join("") || "<div>No tool calls yet.</div>";
+    box.innerHTML = `
+      <div class="block"><span class="block-label">Breed & role</span><pre>${esc(role.display || role.name)} · ${esc(role.breed_role || role.label)}</pre></div>
+      <div class="block"><span class="block-label">Personality</span><pre>${esc(role.personality || role.focus || "")}</pre></div>
+      <div class="block"><span class="block-label">Current action</span><pre>${esc(agent.current_action || "Waiting…")}</pre></div>
+      <div class="block"><span class="block-label">Thought stream</span><pre>${esc(agent.thought_snippet || "No thought stream yet.")}</pre></div>
+      <div class="block"><span class="block-label">Tool calls</span><div class="agent-tools">${tools}</div></div>
+      ${agent.target_file ? `<div class="block"><span class="block-label">Target file</span><pre>${esc(agent.target_file)}</pre></div>` : ""}
+      <div class="block"><span class="block-label">Live preview</span><pre>${esc(agent.preview || "No file preview yet.")}</pre></div>`;
+  }
+
+  function renderSwarmModels() {
+    const box = $("#swarmRoleModels");
+    if (!box) return;
+    const roles = state.swarmRoles.length ? state.swarmRoles : SWARM_FALLBACK;
+    box.innerHTML = roles.map((role) => {
+      const providers = state.providers.map((provider) =>
+        `<option value="${esc(provider.id)}" ${provider.id === role.provider ? "selected" : ""}>${esc(provider.label)}</option>`
+      ).join("");
+      return `<div class="swarm-role-row" data-role="${esc(role.id)}" style="--role-color:${esc(role.color)}">
+        <div class="role-name" title="${esc(role.display || role.name || role.label)}"><span class="role-dot"></span>${esc(role.name || role.label)}</div>
+        <select data-role="provider"><option value="">inherit provider</option>${providers}</select>
+        <input data-role="model" value="${esc(role.model || "")}" placeholder="inherit main model" autocomplete="off" />
+      </div>`;
+    }).join("");
+  }
+
+  async function loadSwarmSprites() {
+    try {
+      const data = await api("/api/swarm/sprites");
+      const map = {};
+      for (const role of data.roles || []) map[role.id] = role;
+      state.swarmSprites = map;
+      scheduleSwarmRender();
+    } catch (_) {
+      // The placeholder cat keeps the board usable while the local API starts.
+    }
+  }
+
+  async function loadSwarmModels() {
+    try {
+      const data = await api("/api/swarm/settings");
+      state.swarmRoles = data.roles || state.swarmRoles;
+      renderSwarmModels();
+      scheduleSwarmRender();
+    } catch (err) {
+      toast(err.message, true);
+    }
+  }
+
+  async function saveSwarmModels() {
+    const roles = {};
+    $$(".swarm-role-row").forEach((row) => {
+      const model = row.querySelector('[data-role="model"]').value.trim();
+      const provider = row.querySelector('[data-role="provider"]').value;
+      if (model) roles[row.dataset.role] = { model, provider };
+    });
+    try {
+      const data = await api("/api/swarm/settings", { method: "POST", body: JSON.stringify({ roles }) });
+      state.swarmRoles = data.roles || state.swarmRoles;
+      renderSwarmModels();
+      $("#swarmModelsState").textContent = "Saved.";
+      toast("Swarm role models saved");
+    } catch (err) {
+      $("#swarmModelsState").textContent = err.message;
+      toast(err.message, true);
+    }
+  }
+
   // ------------------------------------------------------------------- files
   async function loadFiles(path = ".") {
     try {
@@ -813,11 +1114,7 @@
     });
 
     $$(".tab").forEach((tab) =>
-      tab.addEventListener("click", () => {
-        $$(".tab").forEach((t) => t.classList.toggle("active", t === tab));
-        $$(".panel").forEach((p) => p.classList.toggle("active", p.id === `panel-${tab.dataset.panel}`));
-        if (tab.dataset.panel === "logs") loadLogs();
-      })
+      tab.addEventListener("click", () => switchInspectorTab(tab.dataset.panel))
     );
 
     $("#refreshSkills").addEventListener("click", loadSkills);
@@ -845,6 +1142,27 @@
       }
     });
 
+    $("#swarmForm")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const task = $("#swarmInput").value.trim();
+      if (!task) return;
+      try {
+        await api("/api/swarm", {
+          method: "POST",
+          body: JSON.stringify({ task, simulate: $("#swarmSimulate").checked }),
+        });
+        state.swarm = null;
+        state.swarmSelected = "";
+        renderSwarm();
+        connectSwarmStream();
+        setView("swarm");
+        toast("Swarm launched");
+      } catch (err) {
+        toast(err.message, true);
+      }
+    });
+    $("#swarmToggle")?.addEventListener("click", () => setView("chat"));
+    $("#saveSwarmModels")?.addEventListener("click", saveSwarmModels);
     $("#portalRefresh")?.addEventListener("click", refreshPortals);
     $("#portalModalClose")?.addEventListener("click", hidePortalModal);
     $("#portalModal")?.addEventListener("click", (event) => {
@@ -896,7 +1214,12 @@
       const data = await api("/api/state");
       state.settings = data.settings || {};
       state.providers = data.providers || [];
+      state.swarmRoles = data.swarm?.roles || state.swarmRoles;
       renderPortals(data.portals);
+      renderSwarmModels();
+      await loadSwarmSprites();
+      renderSwarm();
+      connectSwarmStream();
       state.cwd = data.cwd || "";
       setConnection(true, "connected");
       $("#modelChip").textContent = state.settings.model || "no model";
