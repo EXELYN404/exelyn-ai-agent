@@ -240,13 +240,48 @@ def run_live(orchestrator, task: str, *, simulate: bool = False) -> dict[str, An
     return result
 
 
-def run_plain(orchestrator, task: str, *, simulate: bool = False) -> dict[str, Any]:
-    """Line-oriented fallback for non-TTY shells and CI."""
+def _plain_print(text: str) -> None:
+    """Print above the live CLI composer instead of into prompt_toolkit's input buffer."""
+    try:
+        from cli import _cprint, _pt_app_is_running
+
+        if _pt_app_is_running():
+            _cprint(text)
+            return
+    except Exception:
+        pass
+    print(text)
+
+
+def _print_cat_sprite(role: str, status: str) -> None:
+    try:
+        from cli import ChatConsole
+
+        ChatConsole().print(render_sprite(role, status, frame=0))
+    except Exception:
+        pass
+
+
+def run_plain(
+    orchestrator,
+    task: str,
+    *,
+    simulate: bool = False,
+    sprites: bool = False,
+    show_summary: bool = True,
+) -> dict[str, Any]:
+    """Line-oriented fallback for non-TTY shells, CI and auto-routed chat turns.
+
+    ``sprites=True`` prints each breed once when it joins the run, so a normal
+    chat turn still shows the cats without taking over the prompt with a
+    full-screen Rich Live board.
+    """
     bus = orchestrator.bus
     subscriber, history = bus.subscribe(replay=True)
     state = BoardState()
     result: dict[str, Any] = {}
     done = threading.Event()
+    seen_roles: set[str] = set()
 
     def _worker() -> None:
         try:
@@ -265,18 +300,23 @@ def run_plain(orchestrator, task: str, *, simulate: bool = False) -> dict[str, A
                 continue
             _apply(state, event)
             if event.get("type") == "agent":
-                role = event.get("role") or event.get("agent_id")
-                print(
-                    f"  {accessory_for(str(role))} {event.get('badge', '')} "
-                    f"{breed_name(str(role))} · {breed_role(str(role))}  "
+                role = str(event.get("role") or event.get("agent_id") or "")
+                if sprites and role and role not in seen_roles:
+                    seen_roles.add(role)
+                    _plain_print("")
+                    _print_cat_sprite(role, str(event.get("status") or "idle"))
+                _plain_print(
+                    f"  {accessory_for(role)} {event.get('badge', '')} "
+                    f"{breed_name(role)} · {breed_role(role)}  "
                     f"{status_label(str(event.get('status')))}  {event.get('current_action', '')}"
                 )
             elif event.get("type") == "run.started":
-                print(f"EXELYN SWARM · {event.get('task')}")
+                _plain_print(f"EXELYN SWARM · {event.get('task')}")
             elif event.get("type") == "run.done":
-                print(f"\n{event.get('summary')}\nReport: {event.get('report_path')}")
+                if show_summary:
+                    _plain_print(f"\n{event.get('summary')}\nReport: {event.get('report_path')}")
             elif event.get("type") == "run.error":
-                print(f"\nSwarm error: {event.get('message')}")
+                _plain_print(f"\nSwarm error: {event.get('message')}")
     finally:
         bus.unsubscribe(subscriber)
     return result

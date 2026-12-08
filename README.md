@@ -257,6 +257,33 @@ exelyn swarm --max-parallel 3 "ship the feature"
 If no model is configured, the command automatically falls back to the simulation so the
 board, event stream, and report are still usable.
 
+### Automatic routing in chat
+
+You do not have to remember the command. In an interactive `exelyn` session, the router
+checks each message before the normal agent starts:
+
+- questions, small edits, and single-file work stay on **one agent**;
+- missions with several independent workstreams (frontend + backend + tests + docs), a
+  full-app/refactor request, or an explicit “pakai swarm” launch the five specialists;
+- the cats and their status lines appear in the same terminal transcript.
+
+Disable or tune it in `config.yaml`:
+
+```yaml
+swarm:
+  auto_route: true      # false = always use one agent
+  auto_threshold: 0.5   # higher = more conservative
+  max_parallel: 4
+  step_delay: 0.12
+```
+
+The explicit commands still work and always win over automatic routing:
+
+```bash
+exelyn swarm "..."          # force the cat board
+exelyn swarm --simulate "..."  # deterministic demo
+```
+
 ### The six cats
 
 Each role is a different breed with its own coat pattern, eye colour, silhouette, and
