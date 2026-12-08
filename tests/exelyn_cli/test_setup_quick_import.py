@@ -37,7 +37,9 @@ def test_first_run_keeps_imported_model_unless_user_picks_another(pick_portal, e
     def answer(question, choices, default=0, description=None):
         menus.append((question, list(choices)))
         if pick_portal:
-            return next(i for i, c in enumerate(choices) if c.startswith("Sign in to Hermes Portal"))
+            for prefix in ("Sign in to a portal", "Hermes Portal"):
+                if any(c.startswith(prefix) for c in choices):
+                    return next(i for i, c in enumerate(choices) if c.startswith(prefix))
         return default
 
     with patch("exelyn_cli.setup.is_interactive_stdin", return_value=True), \
@@ -54,8 +56,13 @@ def test_first_run_keeps_imported_model_unless_user_picks_another(pick_portal, e
     model = load_config()["model"]
     assert {k: model.get(k) for k in expected_model} == expected_model
     assert get_env_value("OPENROUTER_API_KEY") == "sk-or-demo-not-a-real-key"
-    # One question: the first row keeps the import; no terminal or messaging screens follow.
-    assert len(menus) == 1 and menus[0][0] == "How do you want to power Exelyn?"
+    # One power question (plus the portal picker when the portal row is chosen);
+    # no terminal or messaging screens follow.
+    assert menus[0][0] == "How do you want to power Exelyn?"
     assert menus[0][1][0] == "Keep my imported model (OpenRouter · anthropic/claude-sonnet-4.5)"
+    if pick_portal:
+        assert menus[1][0] == "Select a portal:"
+    else:
+        assert len(menus) == 1
     terminal.assert_not_called()
     gateway.assert_not_called()

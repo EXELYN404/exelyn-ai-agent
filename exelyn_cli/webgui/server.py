@@ -70,6 +70,12 @@ _MODEL_CATALOG: dict[str, dict[str, Any]] = {
         "base_url": "https://api.groq.com/openai/v1",
         "models": ["llama-4-maverick-17b-128e-instruct", "qwen-3-32b"],
     },
+    "exelyn": {
+        "label": "Exelyn Portal",
+        "env": "",
+        "base_url": "",
+        "models": [],
+    },
     "custom": {
         "label": "Custom (OpenAI-compatible)",
         "env": "MODEL_API_KEY",
@@ -196,11 +202,19 @@ def _settings() -> dict[str, Any]:
     provider = str(model.get("provider") or "auto")
     spec = _MODEL_CATALOG.get(provider, {})
     env_name = spec.get("env", "")
+    if provider == "exelyn":
+        try:
+            from exelyn_cli.portal_store import active_portal_id, portal_is_logged_in
+            has_key = portal_is_logged_in(active_portal_id())
+        except Exception:
+            has_key = False
+    else:
+        has_key = bool(model.get("api_key")) or _env_has(env_name)
     return {
         "provider": provider,
         "model": str(model.get("default") or ""),
         "base_url": str(model.get("base_url") or ""),
-        "has_key": bool(model.get("api_key")) or _env_has(env_name),
+        "has_key": has_key,
         "env_var": env_name,
     }
 
@@ -497,6 +511,16 @@ def _build_agent(settings: dict[str, Any], queue: Any) -> Any:
     if not api_key and env_name:
         api_key = os.environ.get(env_name)
 
+    provider = settings.get("provider")
+    if provider in (None, "", "auto"):
+        provider = None
+    base_url = settings.get("base_url") or None
+    if provider == "exelyn":
+        from exelyn_cli.auth_exelyn import resolve_exelyn_runtime_credentials
+        creds = resolve_exelyn_runtime_credentials()
+        base_url = creds.get("base_url") or base_url
+        api_key = creds.get("api_key") or api_key
+
     def on_delta(text: Any) -> None:
         if text is None:
             _emit(agent_ref[0], {"type": "delta_end"})
@@ -527,8 +551,8 @@ def _build_agent(settings: dict[str, Any], queue: Any) -> Any:
     agent_ref: list[Any] = [None]
     agent = AIAgent(
         model=settings.get("model") or "",
-        provider=settings.get("provider") if settings.get("provider") not in (None, "", "auto") else None,
-        base_url=settings.get("base_url") or None,
+        provider=provider,
+        base_url=base_url,
         api_key=api_key,
         cwd=str(PROJECT_ROOT),
         platform="webgui",
@@ -690,9 +714,12 @@ class _Handler(BaseHTTPRequestHandler):
                     "home": str(_home()),
                     "settings": _settings(),
                     "providers": _providers(),
+                    "portals": _portals_state(),
                     "auth_required": self.server.requires_token,  # type: ignore[attr-defined]
                 }
             )
+        elif path == "/api/portals":
+            self._json({"ok": True, **_portals_state()})
         elif path == "/api/sessions":
             self._json({"ok": True, "sessions": _list_sessions()})
         elif path.startswith("/api/sessions/"):
@@ -720,6 +747,8 @@ class _Handler(BaseHTTPRequestHandler):
         if path == "/api/settings":
             self._save_settings(body)
             self._json({"ok": True, "settings": _settings()})
+        elif path == "/api/portal/select":
+            self._json({"ok": True, **_select_portal(str(body.get("id") or ""))})
         elif path == "/api/sessions":
             session = _new_session(str(body.get("title") or "New session"))
             self._json({"ok": True, "session": session})
@@ -827,6 +856,26 @@ def _providers() -> list[dict[str, Any]]:
         {"id": key, "label": value["label"], "models": value["models"], "base_url": value["base_url"]}
         for key, value in _MODEL_CATALOG.items()
     ]
+
+
+def _portals_state() -> dict[str, Any]:
+    from exelyn_cli.portal_registry import PORTALS, active_portal_id
+    from exelyn_cli.portal_store import portal_state_summary
+
+    active = active_portal_id()
+    return {
+        "active": active,
+        "portals": [portal_state_summary(portal.id) for portal in PORTALS],
+    }
+
+
+def _select_portal(portal_id: str) -> dict[str, Any]:
+    from exelyn_cli.portal_store import set_active_portal
+
+    set_active_portal(portal_id)
+    _AGENTS.clear()
+    _log("portal.selected", portal_id)
+    return _portals_state()
 
 
 def _version() -> str:

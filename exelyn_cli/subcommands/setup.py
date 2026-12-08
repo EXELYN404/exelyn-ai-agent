@@ -31,8 +31,9 @@ def build_setup_parser(subparsers, *, cmd_setup: Callable) -> None:
         help="On existing installs: only prompt for items that are missing "
         "or unset, instead of running the full reconfigure wizard.")
     setup_parser.add_argument(
-        "--portal", action="store_true",
-        help="One-shot Hermes Portal setup: log in via OAuth, pick a Exelyn "
-        "model, set Exelyn as the inference provider, and opt into the Tool "
-        "Gateway. Skips the rest of the wizard.")
+        "--portal", nargs="?", const=True, default=False,
+        help="One-shot portal setup: log in via OAuth, pick a model, set the "
+        "portal as the inference provider, and opt into the Tool Gateway. "
+        "Pass a portal id (exelyn, hermes) to preselect it; skips the rest "
+        "of the wizard.")
     setup_parser.set_defaults(func=cmd_setup)

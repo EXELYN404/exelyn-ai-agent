@@ -1639,6 +1639,14 @@ cmd_mcp = _forward_command("cmd_mcp", "exelyn_cli.mcp_config", "mcp_command", fo
 def cmd_model(args):
     """Select default model — starts with provider selection, then model picker."""
     _require_tty("model")
+    portal_id = getattr(args, "portal", None)
+    if portal_id:
+        from exelyn_cli.portal_registry import get_portal
+        from exelyn_cli.portal_store import set_active_portal
+        portal = get_portal(str(portal_id))
+        if portal is None:
+            raise SystemExit(f"Unknown portal: {portal_id}")
+        set_active_portal(portal.id)
     if getattr(args, "refresh", False):
         try:
             from exelyn_cli.models import clear_provider_models_cache
@@ -1768,7 +1776,7 @@ def _pick_provider(config, active, provider_labels, custom_provider_map):
     return None if member_idx is None else selected_members[member_idx]
 
 
-def select_provider_and_model(args=None):
+def select_provider_and_model(args=None, *, choose_portal: bool = False):
     """Core provider selection + model picking logic.
 
     Shared by ``cmd_model`` (``exelyn model``) and the setup wizard
@@ -1816,6 +1824,11 @@ def select_provider_and_model(args=None):
         # Effort for the CURRENT default model, no model change.
         _prompt_main_reasoning_effort(current_model, active or "")
         return
+    if selected_provider == "exelyn" and choose_portal:
+        from exelyn_cli.portal_select import ensure_active_portal
+        if ensure_active_portal(force_choice=True) is None:
+            print("No change.")
+            return
 
     # Provider-specific setup + model selection. Flows resolve the
     # _model_flow_* names at call time so test monkeypatches on

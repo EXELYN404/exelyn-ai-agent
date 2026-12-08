@@ -75,7 +75,7 @@ def test_setup_delegates_to_select_provider_and_model(tmp_path, monkeypatch):
 
     config = load_config()
 
-    def fake_select():
+    def fake_select(*, choose_portal=False):
         _write_model_config(tmp_path, "custom", "http://localhost:11434/v1", "qwen3.5:32b")
 
     monkeypatch.setattr("exelyn_cli.main.select_provider_and_model", fake_select)

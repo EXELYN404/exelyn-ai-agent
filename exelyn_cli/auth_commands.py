@@ -483,6 +483,14 @@ def _add_api_key_credential(args, provider: str, pool) -> PooledCredential:
 
 def auth_add_command(args) -> None:
     provider = _typed_provider(getattr(args, "provider", ""))
+    portal_id = getattr(args, "portal", None)
+    if provider == "exelyn" and portal_id:
+        from exelyn_cli.portal_registry import get_portal
+        from exelyn_cli.portal_store import set_active_portal
+        portal = get_portal(str(portal_id))
+        if portal is None:
+            raise SystemExit(f"Unknown portal: {portal_id}")
+        set_active_portal(portal.id)
     if dispatch_plugin_auth("add", args, provider):
         return
     configured_provider = _configured_provider_entry(provider)

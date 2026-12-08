@@ -387,7 +387,7 @@ def setup_model_provider(config: dict, *, quick: bool = False):
     from exelyn_cli.observability.shared_metrics_setup import provider_setup_surface
     try:
         with provider_setup_surface("cli_setup"):
-            select_provider_and_model()
+            select_provider_and_model(choose_portal=True)
     except (SystemExit, KeyboardInterrupt):
         _info(None, "Provider setup skipped.")
     except Exception as exc:
@@ -698,8 +698,11 @@ def _run_setup_wizard_impl(args):
     if getattr(args, 'non_interactive', False) or not is_interactive_stdin():
         print_noninteractive_setup_guidance("Running in a non-interactive environment (no TTY detected).")
         return
-    if getattr(args, "portal", False):  # one-shot Hermes Portal setup; skips the rest
-        _run_portal_one_shot(config)
+    portal_arg = getattr(args, "portal", False)  # one-shot portal setup; skips the rest
+    if portal_arg:
+        portal_id = portal_arg if isinstance(portal_arg, str) else None
+        _run_portal_one_shot(
+            config, portal=portal_id, force_choice=portal_id is None)
         return
     section = getattr(args, "section", None)
     if section:

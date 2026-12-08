@@ -111,6 +111,15 @@
             <p class="sub">Credentials and model routing are written to <code id="settingsHome">~/.exelyn</code>.</p>
           </div>
         </div>
+        <div class="panel-form portal-panel">
+          <div class="panel-head" style="padding:0;border:0;">
+            <h2 style="margin:0;font-size:13px;font-family:var(--mono);">Portal</h2>
+            <span class="hint">Exelyn Portal is coming soon. Hermes Portal is available now.</span>
+            <button id="portalRefresh" class="btn" type="button">Refresh</button>
+          </div>
+          <div id="portalList" class="portal-list"></div>
+          <p id="portalHint" class="hint"></p>
+        </div>
         <form id="settingsForm" class="panel-form">
           <div class="field-row">
             <label>Provider
@@ -121,6 +130,7 @@
               <datalist id="modelOptions"></datalist>
             </label>
           </div>
+          <p class="hint" id="providerHint"></p>
           <label>API key
             <input id="apiKey" type="password" placeholder="sk-…" autocomplete="off" />
             <span id="keyState" class="hint"></span>

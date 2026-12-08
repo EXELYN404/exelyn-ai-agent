@@ -17,6 +17,8 @@ def build_auth_parser(subparsers, *, cmd_auth: Callable) -> None:
         help="Credential type to add")
     auth_add.add_argument("--label", help="Optional display label")
     auth_add.add_argument(
+        "--portal", help="exelyn only: portal id to sign in to (exelyn, hermes)")
+    auth_add.add_argument(
         "--priority", type=int,
         help="Place the new credential at this priority (0 = tried first under fill_first); "
              "appends last when omitted")

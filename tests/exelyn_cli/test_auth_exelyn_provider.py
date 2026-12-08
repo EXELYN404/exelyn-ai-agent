@@ -477,7 +477,7 @@ class TestLoginExelynSkipKeepsCurrent:
         auth_path.write_text(json.dumps({
             "version": 1,
             "active_provider": "openrouter",
-            "providers": {"openrouter": {"api_key": "sk-or-fake"}},
+            "providers": {"openrouter": {"api_key": "sk-or-fake"}, "exelyn": {"portal_id": "hermes"}},
         }))
         return exelyn_home, config_path, auth_path
 
@@ -597,7 +597,10 @@ class TestLoginExelynSkipKeepsCurrent:
         config_path = exelyn_home / "config.yaml"
         config_path.write_text(yaml.safe_dump({"model": {}}, sort_keys=False))
 
-        # No auth.json yet — simulates first-run before any OAuth
+        # No auth.json yet — simulates first-run before any OAuth.
+        # This test exercises the legacy Hermes login path, so select it explicitly.
+        from exelyn_cli.portal_store import set_active_portal
+        set_active_portal("hermes")
         self._patch_login_internals(monkeypatch, prompt_returns=None)
 
         args = argparse.Namespace(
@@ -1168,7 +1171,9 @@ def _run_device_login_with_portal_inference_url(monkeypatch, portal_inference_ur
         "access_token": "t", "scope": "inference:invoke", "expires_in": 3600,
         "inference_base_url": portal_inference_url})
     monkeypatch.setattr(auth, "refresh_exelyn_oauth_from_state", lambda state, **kw: state)
-    return auth._exelyn_device_code_login(open_browser=False, on_verification=lambda url, code: None)
+    return auth._exelyn_device_code_login(
+        portal_base_url="https://portal.nousresearch.com",
+        open_browser=False, on_verification=lambda url, code: None)
 
 
 def test_device_login_refuses_portal_inference_url_outside_allowlist(monkeypatch):

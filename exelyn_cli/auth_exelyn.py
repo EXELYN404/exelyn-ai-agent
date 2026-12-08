@@ -184,7 +184,7 @@ _ALLOWED_EXELYN_INFERENCE_HOSTS: frozenset[str] = frozenset({
     # Free-tier (anonymous) host: serves the single ``exelyn/welcome`` model.
     "welcome-api.nousresearch.com"})
 
-def _exelyn_inference_host_allowed(hostname: Optional[str]) -> bool:
+def _exelyn_inference_host_allowed(hostname: Optional[str], portal_id: Optional[str] = None) -> bool:
     """Production hosts always; otherwise only the host the operator named in
     ``EXELYN_INFERENCE_BASE_URL``.
 
@@ -195,7 +195,8 @@ def _exelyn_inference_host_allowed(hostname: Optional[str]) -> bool:
     the pricing scope and the proxy all follow the environment the operator chose, and the
     per-turn "refusing inference URL host" warning stops.
     """
-    if hostname in _ALLOWED_EXELYN_INFERENCE_HOSTS:
+    from exelyn_cli.portal_registry import allowed_inference_hosts
+    if hostname in allowed_inference_hosts(portal_id):
         return True
     if not hostname:
         return False
@@ -203,7 +204,7 @@ def _exelyn_inference_host_allowed(hostname: Optional[str]) -> bool:
     return override is not None and urlparse(override).hostname == hostname
 
 
-def _validate_exelyn_inference_url_from_network(url: Optional[str]) -> Optional[str]:
+def _validate_exelyn_inference_url_from_network(url: Optional[str], *, portal_id: Optional[str] = None) -> Optional[str]:
     """Validate a Portal-returned inference URL against the host allowlist.
 
     Defense-in-depth: a compromised refresh response (MITM, response injection) could otherwise
@@ -220,7 +221,7 @@ def _validate_exelyn_inference_url_from_network(url: Optional[str]) -> Optional[
         logger.warning(
             "exelyn: refusing non-https inference URL scheme %r from Portal response", parsed.scheme)
         return None
-    if not _exelyn_inference_host_allowed(parsed.hostname):
+    if not _exelyn_inference_host_allowed(parsed.hostname, portal_id=portal_id):
         logger.warning(
             "exelyn: refusing inference URL host %r from Portal response "
             "(not in allowlist); falling back to default",
@@ -290,15 +291,20 @@ def _exelyn_portal_base_url(state: dict[str, Any]) -> str:
     env_portal_override = _exelyn_portal_env_override()
     if env_portal_override:
         return env_portal_override.rstrip("/")
-    from exelyn_cli.auth import _EXELYN_PORTAL_ALLOWED_HOSTS, _optional_base_url
-    portal_base_url = _optional_base_url(state.get("portal_base_url")) or DEFAULT_EXELYN_PORTAL_URL
+    from exelyn_cli.auth import _optional_base_url
+    from exelyn_cli.portal_registry import active_portal, allowed_portal_hosts
+    spec = active_portal()
+    default_portal_url = spec.portal_url
+    portal_base_url = _optional_base_url(state.get("portal_base_url")) or default_portal_url
     portal_base_url = portal_base_url.rstrip("/")
+    if not portal_base_url:
+        return ""
     host = urlparse(portal_base_url).hostname
-    if host and host not in _EXELYN_PORTAL_ALLOWED_HOSTS:
+    if host and host not in allowed_portal_hosts(spec.id):
         logger.warning(
             "auth: ignoring invalid portal_base_url %r (host %r not in allowlist), using default",
             portal_base_url, host)
-        return DEFAULT_EXELYN_PORTAL_URL
+        return default_portal_url
     return portal_base_url
 
 
@@ -997,8 +1003,14 @@ def _healed_exelyn_inference_url(refreshed: dict[str, Any]) -> str:
     previously-persisted bad host (e.g. a stale staging URL) in place — otherwise a poisoned
     auth.json re-validates to None on every refresh and silently re-uses the dead endpoint.
     """
-    url = _validate_exelyn_inference_url_from_network(refreshed.get("inference_base_url"))
-    return url or DEFAULT_EXELYN_INFERENCE_URL
+    from exelyn_cli.portal_registry import active_portal, get_portal, infer_portal_id
+    portal_id = infer_portal_id(refreshed)
+    if not portal_id and (refreshed.get("refresh_token") or refreshed.get("access_token")):
+        portal_id = "hermes"  # legacy store predating portal_id
+    spec = get_portal(portal_id) or active_portal()
+    url = _validate_exelyn_inference_url_from_network(
+        refreshed.get("inference_base_url"), portal_id=spec.id)
+    return url or spec.inference_url
 
 
 def _exelyn_http_client(timeout_seconds: float, verify: Any) -> httpx.Client:
@@ -1161,8 +1173,11 @@ def _exelyn_effective_routing(state: dict[str, Any]) -> tuple[str, str, str, str
     The stored inference URL is re-validated network-provenance (persisted); the effective one
     layers the runtime-only ``EXELYN_INFERENCE_BASE_URL`` override on top and is never persisted.
     """
-    from exelyn_cli.auth import _EXELYN_PORTAL_ALLOWED_HOSTS, _optional_base_url
-    portal_url = (_optional_base_url(state.get("portal_base_url")) or DEFAULT_EXELYN_PORTAL_URL).rstrip("/")
+    from exelyn_cli.auth import _optional_base_url
+    from exelyn_cli.portal_registry import active_portal, allowed_portal_hosts, get_portal, infer_portal_id
+    spec = get_portal(infer_portal_id(state)) or active_portal()
+    default_portal_url = spec.portal_url
+    portal_url = (_optional_base_url(state.get("portal_base_url")) or default_portal_url).rstrip("/")
     # A persisted/stale portal_base_url is where the refresh token gets POSTed — reject any host
     # outside the allowlist so a poisoned value can't exfiltrate the bearer, healing to the
     # default. Trusted operator env overrides bypass this network-value gate.
@@ -1174,22 +1189,22 @@ def _exelyn_effective_routing(state: dict[str, Any]) -> tuple[str, str, str, str
         portal_host, scheme = parsed_portal_url.hostname, parsed_portal_url.scheme
         trusted_scheme = scheme == "https" or (
             scheme == "http" and portal_host in {"localhost", "127.0.0.1"})
-        if not portal_host or portal_host not in _EXELYN_PORTAL_ALLOWED_HOSTS or not trusted_scheme:
+        if not portal_host or portal_host not in allowed_portal_hosts(spec.id) or not trusted_scheme:
             logger.warning(
                 "auth: ignoring invalid portal_base_url %r "
                 "(host %r or scheme not allowed), using default",
                 portal_url, portal_host)
-            portal_url = DEFAULT_EXELYN_PORTAL_URL
+            portal_url = default_portal_url
     # A guest never falls back to the paid host: the gateway cross-refuses an anonymous JWT there
     # (400 naming the welcome host), so an absent or disallowed URL heals to the welcome literal.
     from exelyn_cli.anon_auth import is_guest_state
     stored_inference_url = (
         _validate_exelyn_inference_url_from_network(
-            _optional_base_url(state.get("inference_base_url")))
-        or (DEFAULT_EXELYN_WELCOME_URL if is_guest_state(state) else DEFAULT_EXELYN_INFERENCE_URL))
+            _optional_base_url(state.get("inference_base_url")), portal_id=spec.id)
+        or (spec.welcome_url if is_guest_state(state) else spec.inference_url))
     return (
         portal_url, stored_inference_url, _exelyn_inference_env_override() or stored_inference_url,
-        str(state.get("client_id") or DEFAULT_EXELYN_CLIENT_ID))
+        str(state.get("client_id") or spec.client_id or DEFAULT_EXELYN_CLIENT_ID))
 
 
 class _ExelynRuntimeResolve:
@@ -1376,6 +1391,10 @@ def _resolve_exelyn_runtime_credentials(
         _assert_exelyn_inference_jwt_usable, _auth_file_path, _provider_state_transaction,
         _resolve_verify, _select_exelyn_invoke_jwt, _sync_exelyn_pool_from_auth_store,
         _tls_state_from_verify)
+    from exelyn_cli.portal_registry import active_portal, coming_soon_message
+    spec = active_portal()
+    if not spec.available:
+        raise _exelyn_err(coming_soon_message(spec), "portal_coming_soon", relogin=True)
     with _provider_state_transaction("exelyn") as (auth_store, state, state_source_path):
         if not state:
             raise _exelyn_err("Exelyn is not logged into Hermes Portal.", "exelyn_auth_missing", relogin=True)
@@ -1665,18 +1684,28 @@ def _exelyn_device_code_login(
         _poll_for_token, _print_device_code_instructions, _request_device_code,
         _tls_state_from_verify, format_auth_error, refresh_exelyn_oauth_from_state)
     pconfig = PROVIDER_REGISTRY["exelyn"]
+    from exelyn_cli.portal_registry import active_portal, coming_soon_message, get_portal, infer_portal_id
+    spec = active_portal()
+    explicit_portal_url = portal_base_url or os.getenv("EXELYN_PORTAL_BASE_URL")
+    explicit_portal = bool(explicit_portal_url)
+    if explicit_portal:
+        inferred = infer_portal_id({"portal_base_url": explicit_portal_url})
+        if inferred:
+            spec = get_portal(inferred) or spec
+    if not spec.available and not explicit_portal:
+        raise AuthError(coming_soon_message(spec))
     portal_base_url = (
-        portal_base_url or os.getenv("EXELYN_PORTAL_BASE_URL") or os.getenv("EXELYN_PORTAL_BASE_URL")
-        or pconfig.portal_base_url).rstrip("/")
+        portal_base_url or os.getenv("EXELYN_PORTAL_BASE_URL")
+        or spec.portal_url or pconfig.portal_base_url).rstrip("/")
     requested_inference_url = (
         inference_base_url or os.getenv("EXELYN_INFERENCE_BASE_URL")
-        or pconfig.inference_base_url).rstrip("/")
-    client_id = client_id or pconfig.client_id
-    scope = scope or exelyn_install_scope(pconfig.scope)
+        or spec.inference_url or pconfig.inference_base_url).rstrip("/")
+    client_id = client_id or spec.client_id or pconfig.client_id
+    scope = scope or spec.scope or exelyn_install_scope(pconfig.scope)
     verify: bool | str = False if insecure else (ca_bundle if ca_bundle else True)
     if _is_remote_session():
         open_browser = False
-    print(f"Starting Exelyn login via {pconfig.name}...")
+    print(f"Starting Exelyn login via {spec.label}...")
     print(f"Portal: {portal_base_url}")
     if insecure:
         print("TLS verification: disabled (--insecure)")
@@ -1705,7 +1734,8 @@ def _exelyn_device_code_login(
     now = datetime.now(UTC)
     token_expires_in = _coerce_ttl_seconds(token_data.get("expires_in", 0))
     resolved_inference_url = (
-        _validate_exelyn_inference_url_from_network(_optional_base_url(token_data.get("inference_base_url")))
+        _validate_exelyn_inference_url_from_network(
+            _optional_base_url(token_data.get("inference_base_url")), portal_id=spec.id)
         or requested_inference_url)
     if resolved_inference_url != requested_inference_url:
         print(f"Using portal-provided inference URL: {resolved_inference_url}")
@@ -1912,7 +1942,18 @@ def _restore_active_provider(prior_active_provider: Any) -> None:
 
 
 def _login_exelyn(args, pconfig: ProviderConfig) -> None:
-    """Hermes Portal device authorization flow."""
+    """Portal device authorization flow for the active portal."""
+    from exelyn_cli.portal_registry import active_portal, coming_soon_message
+    spec = active_portal()
+    custom_url = getattr(args, "portal_url", None)
+    if custom_url and not spec.allow_custom_portal_url:
+        print()
+        print(f"{spec.label} does not support a custom portal URL.")
+        raise SystemExit(1)
+    if not spec.available and not custom_url:
+        print()
+        print(coming_soon_message(spec))
+        raise SystemExit(1)
     from exelyn_cli.auth import (
         _auth_store_lock, _load_auth_store, _exelyn_device_code_login, _save_active_provider_state,
         _save_model_choice, _sync_exelyn_pool_from_auth_store, _update_config_for_provider,
@@ -1925,10 +1966,10 @@ def _login_exelyn(args, pconfig: ProviderConfig) -> None:
         auth_state = _offer_shared_exelyn_import(timeout_seconds)
         if auth_state is None:
             auth_state = _exelyn_device_code_login(
-                portal_base_url=getattr(args, "portal_url", None),
-                inference_base_url=getattr(args, "inference_url", None),
-                client_id=getattr(args, "client_id", None) or pconfig.client_id,
-                scope=getattr(args, "scope", None),
+                portal_base_url=getattr(args, "portal_url", None) or spec.portal_url or None,
+                inference_base_url=getattr(args, "inference_url", None) or spec.inference_url or None,
+                client_id=getattr(args, "client_id", None) or spec.client_id or pconfig.client_id,
+                scope=getattr(args, "scope", None) or spec.scope or None,
                 open_browser=not getattr(args, "no_browser", False),
                 timeout_seconds=timeout_seconds, insecure=bool(getattr(args, "insecure", False)),
                 ca_bundle=ca_bundle)
@@ -1963,7 +2004,7 @@ def _login_exelyn(args, pconfig: ProviderConfig) -> None:
             _restore_active_provider(prior_active_provider)
             print()
             print("No provider change. Exelyn credentials saved for future use.")
-            print("  Run `exelyn model` again to switch to Hermes Portal.")
+            print(f"  Run `exelyn model` again to switch to {spec.label}.")
             return
         config_path = _update_config_for_provider(
             "exelyn", inference_base_url, default_model=selected_model)

@@ -208,7 +208,8 @@ def _exelyn_model_catalog(free_tier: bool, portal_url: str, model_ids: list, pri
         model_ids, unavailable_models = partition_exelyn_models_by_tier(model_ids, pricing, free_tier=True)
 
     if not model_ids and not unavailable_models:
-        print("No models available for Hermes Portal after filtering.")
+        from exelyn_cli.portal_registry import active_portal
+        print(f"No models available for {active_portal().label} after filtering.")
         _note_setup_failure("no_models")
         return None
     if free_tier and not model_ids:
@@ -233,7 +234,8 @@ def _exelyn_verified_credentials(creds_or_none=None):
         relogin = isinstance(exc, AuthError) and exc.relogin_required
         msg = format_auth_error(exc) if isinstance(exc, AuthError) else str(exc)
         if relogin:
-            _say(f"Session expired: {msg}", "Re-authenticating with Hermes Portal...\n")
+            from exelyn_cli.portal_registry import active_portal
+            _say(f"Session expired: {msg}", f"Re-authenticating with {active_portal().label}...\n")
             try:
                 _login_exelyn(_exelyn_login_args(None), PROVIDER_REGISTRY["exelyn"])
             except Exception as login_exc:
@@ -278,15 +280,19 @@ def _exelyn_persist_selection(selected: str, creds: dict) -> dict:
 
 
 def _model_flow_exelyn(config, current_model="", args=None):
-    """Hermes Portal provider: ensure logged in, then pick model."""
+    """Portal provider: ensure a portal is selected and logged in, then pick a model."""
     from exelyn_cli.auth import get_provider_auth_state, _prompt_model_selection, _login_exelyn, PROVIDER_REGISTRY
     from exelyn_cli.config import load_config
     from exelyn_cli.exelyn_subscription import prompt_enable_tool_gateway
+    from exelyn_cli.portal_select import ensure_active_portal
+    portal = ensure_active_portal(force_choice=False)
+    if portal is None:
+        return
     state = get_provider_auth_state("exelyn")
     from exelyn_cli import anon_auth
     # A free tier with no inference here signs in like no account; its apps move to the account after.
     if not state or not state.get("access_token") or anon_auth.guest_without_free_tier(state):
-        _say("Not logged into Hermes Portal. Starting login...", "")
+        _say(f"Not logged into {portal.label}. Starting login...", "")
 
         def _login_then_offer_gateway(login_args, pconfig):
             _login_exelyn(login_args, pconfig)
@@ -304,7 +310,7 @@ def _model_flow_exelyn(config, current_model="", args=None):
     from exelyn_cli.models_pricing import get_pricing_for_provider
     model_ids = get_curated_exelyn_model_ids()
     if not model_ids:
-        print("No curated models available for Hermes Portal.")
+        print(f"No curated models available for {portal.label}.")
         return
 
     # Verify credentials are still valid (catches expired sessions early)
@@ -353,7 +359,7 @@ def _model_flow_exelyn(config, current_model="", args=None):
         print("No change.")
         return
     config = _exelyn_persist_selection(selected, creds)
-    print(f"Default model set to: {selected} (via Hermes Portal)")
+    print(f"Default model set to: {selected} (via {portal.label})")
     # Offer Tool Gateway enablement for paid subscribers
     prompt_enable_tool_gateway(config)
 

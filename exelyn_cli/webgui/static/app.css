@@ -282,6 +282,18 @@ kbd {
 }
 .panel-form input:focus, .panel-form select:focus, .panel-form textarea:focus { border-color: #3f3f46; }
 .panel-form textarea { resize: vertical; }
+.portal-list { display: flex; flex-direction: column; gap: 8px; }
+.portal-item {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 10px; width: 100%;
+  padding: 12px 14px; border: 1px solid var(--border); border-radius: var(--radius-sm);
+  background: var(--bg-panel); color: var(--text); text-align: left; cursor: pointer;
+  transition: border-color .15s, background .15s;
+}
+.portal-item:hover { background: var(--bg-hover); border-color: #3f3f46; }
+.portal-item.active { border-color: var(--emerald); box-shadow: inset 0 0 0 1px rgba(52,211,153,.25); }
+.portal-name { font-family: var(--mono); font-size: 13px; }
+.portal-meta { margin-left: auto; display: flex; gap: 6px; align-items: center; }
+.portal-item .badge.soon { color: var(--amber, #fbbf24); border-color: rgba(251,191,36,.35); }
 .form-actions { display: flex; align-items: center; gap: 12px; }
 .hint { color: var(--muted); font-size: 11.5px; }
 .info-grid {

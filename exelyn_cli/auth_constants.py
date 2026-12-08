@@ -50,7 +50,7 @@ else:
 AUTH_STORE_VERSION = 1
 AUTH_LOCK_TIMEOUT_SECONDS = 15.0
 
-# Hermes Portal defaults
+# Portal defaults
 DEFAULT_EXELYN_PORTAL_URL = "https://portal.nousresearch.com"
 DEFAULT_EXELYN_INFERENCE_URL = "https://inference-api.nousresearch.com/v1"
 # The free tier's (anonymous account) inference host. NAS hands it to the client on every token

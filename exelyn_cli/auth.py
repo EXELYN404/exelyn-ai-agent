@@ -843,6 +843,12 @@ def _provider_state_transaction(
 
 def _store_provider_state(auth_store: dict[str, Any], provider_id: str, state: dict[str, Any], *, set_active: bool = True) -> None:
     note_store_write(auth_store, provider_id, state)
+    if provider_id == "exelyn":
+        try:
+            from exelyn_cli.portal_store import mirror_state_into_store
+            mirror_state_into_store(auth_store, state)
+        except Exception:
+            logger.debug("auth: could not mirror portal state", exc_info=True)
     _store_section(auth_store, "providers")[provider_id] = state
     if set_active:
         auth_store["active_provider"] = provider_id
@@ -904,6 +910,12 @@ def is_known_auth_provider(provider_id: str) -> bool:
 
 def get_auth_provider_display_name(provider_id: str) -> str:
     normalized = (provider_id or "").strip().lower()
+    if normalized == "exelyn":
+        try:
+            from exelyn_cli.portal_registry import active_portal
+            return active_portal().label
+        except Exception:
+            pass
     if normalized in PROVIDER_REGISTRY:
         return PROVIDER_REGISTRY[normalized].name
     return provider_id

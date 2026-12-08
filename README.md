@@ -125,6 +125,27 @@ Useful flags:
 | `--yolo` | Skip approval prompts (use with care) |
 | `--safe-mode` | Disable risky tools |
 
+## Portals
+
+EXELYN AGENT can sign in through a portal instead of an API key. List the available portals and switch the active one:
+
+```bash
+exelyn portal list
+exelyn portal use hermes
+exelyn portal login
+exelyn portal status
+```
+
+The setup wizard, model picker, and login command accept the portal directly:
+
+```bash
+exelyn setup --portal hermes
+exelyn model --portal hermes
+exelyn auth add exelyn --portal hermes
+```
+
+Exelyn Portal is shown as **coming soon**. Hermes Portal remains available for existing subscriptions and keeps its own saved login, so switching portals never signs you out of the other one. The same picker appears in `exelyn web` under **Settings → Portal**.
+
 ## Configuration
 
 EXELYN AGENT keeps its state in `~/.exelyn`:

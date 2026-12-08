@@ -47,7 +47,7 @@ def test_setup_model_provider_preserves_auxiliary_choices_written_by_picker(tmp_
     config = load_config()
     assert config["auxiliary"]["compression"]["provider"] == "auto"
 
-    def fake_select():
+    def fake_select(*, choose_portal=False):
         _write_aux_config("compression", "gemini", "gemini-2.5-flash")
 
     monkeypatch.setattr("exelyn_cli.main.select_provider_and_model", fake_select)

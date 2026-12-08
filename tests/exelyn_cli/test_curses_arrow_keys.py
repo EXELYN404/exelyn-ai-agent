@@ -277,7 +277,7 @@ def test_standalone_model_flow_renders_previous_and_reopens_provider(monkeypatch
     monkeypatch.setattr("exelyn_cli.curses_ui.flush_stdin", lambda: None)
     monkeypatch.setattr(main_mod, "_require_tty", lambda _command: None)
 
-    def fake_select_provider_and_model(args=None):
+    def fake_select_provider_and_model(args=None, *, choose_portal=False):
         resolved.append(
             curses_radiolist("Select provider:", ["OpenAI"], cancel_returns=-1)
         )

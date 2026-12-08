@@ -712,7 +712,7 @@ def _run_exelyn_portal_login_only(*, capability: str) -> bool:
         handoff = drain()  # a replaced free tier hands its apps over once both saves land
         auth._sync_exelyn_pool_from_auth_store()
         settle_after_upgrade(auth_state)  # a config left on the free tier's route moves to the account
-        print("  Hermes Portal login successful.")
+        print("  Portal login successful.")
         for line in (line for view in handoff for line in result_lines(view)):
             print(f"  {line}")
         return True
@@ -723,5 +723,5 @@ def _run_exelyn_portal_login_only(*, capability: str) -> bool:
         # _exelyn_device_code_login raises SystemExit on subscription_required (guidance already printed).
         return False
     except Exception as exc:
-        print(f"  Hermes Portal login failed: {exc}")
+        print(f"  Portal login failed: {exc}")
         return False

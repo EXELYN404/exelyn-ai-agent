@@ -14,6 +14,8 @@
     sessions: [],
     settings: {},
     providers: [],
+    portals: [],
+    activePortal: "",
     cwd: "",
     busy: false,
     filesPath: ".",
@@ -426,6 +428,7 @@
       const data = await api("/api/state");
       state.settings = data.settings || {};
       state.providers = data.providers || [];
+      renderPortals(data.portals);
       state.cwd = data.cwd || "";
       $("#modelChip").textContent = state.settings.model || "no model";
       $("#cwdChip").textContent = state.cwd.split("/").slice(-2).join("/");
@@ -462,6 +465,69 @@
       list.appendChild(opt);
     }
     if (!$("#baseUrl").value && provider?.base_url) $("#baseUrl").placeholder = provider.base_url;
+    const hint = $("#providerHint");
+    if (hint) {
+      if (providerId === "exelyn") {
+        hint.textContent = "Uses the active portal login. Type a model id from `exelyn model`, for example anthropic/claude-sonnet-4.6.";
+      } else if (providerId === "custom") {
+        hint.textContent = "Any OpenAI-compatible endpoint. Set the Base URL and API key below.";
+      } else if (providerId === "auto") {
+        hint.textContent = "Detects the provider from your configured keys and environment.";
+      } else {
+        hint.textContent = "";
+      }
+    }
+  }
+
+  function renderPortals(data) {
+    const payload = data?.portals && !Array.isArray(data.portals) ? data.portals : data;
+    state.portals = payload?.portals || [];
+    state.activePortal = payload?.active || "";
+    const list = $("#portalList");
+    if (!list) return;
+    list.innerHTML = "";
+    for (const p of state.portals) {
+      const row = document.createElement("button");
+      row.type = "button";
+      row.className = "portal-item" + (p.id === state.activePortal ? " active" : "");
+      const status = p.status === "coming_soon"
+        ? '<span class="badge soon">Coming soon</span>'
+        : '<span class="badge on">Available</span>';
+      const login = p.logged_in ? '<span class="badge on">Logged in</span>' : "";
+      row.innerHTML = `<span class="portal-name">${esc(p.label)}</span><span class="portal-meta">${status}${login}</span>`;
+      row.addEventListener("click", () => selectPortal(p.id));
+      list.appendChild(row);
+    }
+    const hint = $("#portalHint");
+    if (hint) {
+      const alternative = state.portals.find((p) => p.status === "available");
+      hint.textContent = state.activePortal === "exelyn"
+        ? `Exelyn Portal is coming soon. Choose ${alternative?.label || "another portal"} to sign in now, or run \`exelyn portal login\` in a terminal.`
+        : "Sign in from a terminal with `exelyn portal login`. Switching portals keeps each login saved.";
+    }
+  }
+
+  async function selectPortal(id) {
+    try {
+      const data = await api("/api/portal/select", { method: "POST", body: JSON.stringify({ id }) });
+      renderPortals(data);
+      const active = state.portals.find((p) => p.id === state.activePortal);
+      toast(`Active portal: ${active?.label || id}`);
+      if (active?.status === "coming_soon") {
+        toast("This portal is coming soon. Choose another portal to sign in.", true);
+      }
+    } catch (err) {
+      toast(err.message, true);
+    }
+  }
+
+  async function refreshPortals() {
+    try {
+      const data = await api("/api/portals");
+      renderPortals(data);
+    } catch (err) {
+      toast(err.message, true);
+    }
   }
 
   // ------------------------------------------------------------------- files
@@ -601,6 +667,7 @@
       }
     });
 
+    $("#portalRefresh")?.addEventListener("click", refreshPortals);
     $("#provider").addEventListener("change", fillModels);
     $("#settingsForm").addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -647,6 +714,7 @@
       const data = await api("/api/state");
       state.settings = data.settings || {};
       state.providers = data.providers || [];
+      renderPortals(data.portals);
       state.cwd = data.cwd || "";
       setConnection(true, "connected");
       $("#modelChip").textContent = state.settings.model || "no model";
