@@ -24,10 +24,39 @@ exelyn web      # opens the local Web GUI at http://127.0.0.1:9119
 
 - Python 3.11+
 - Git
-- Node.js/pnpm only when building the TypeScript TUI or desktop app from source
+- Node.js/pnpm only when modifying the TypeScript frontends; installs use the committed builds
 - A terminal with 256 colours for the TUI
 
 ## Install
+
+### Recommended: bootstrap installer
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/EXELYN404/exelyn-ai-agent/main/scripts/install.sh | bash
+```
+
+This installs into `~/.exelyn/exelyn-agent` and publishes the `exelyn` command to `~/.local/bin`.
+
+### From a git clone
+
+Run the installer from inside the clone:
+
+```bash
+git clone https://github.com/EXELYN404/exelyn-ai-agent.git
+cd exelyn-ai-agent
+bash scripts/install.sh --skip-browser --skip-computer-use
+```
+
+This installs the checkout you are standing in, not `~/.exelyn/exelyn-agent`. The TUI and web UI ship prebuilt, so a normal install does not compile frontends. Remove `--skip-browser --skip-computer-use` if you also want Chromium and the computer-use driver.
+
+After either installer:
+
+```bash
+export PATH="$HOME/.local/bin:$PATH"
+exelyn --tui
+```
+
+### Manual Python install (development)
 
 ```bash
 git clone https://github.com/EXELYN404/exelyn-ai-agent.git
@@ -45,12 +74,6 @@ cd exelyn-ai-agent
 py -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -e .
-```
-
-The repository also ships a bootstrap installer:
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/EXELYN404/exelyn-ai-agent/main/scripts/install.sh | bash
 ```
 
 ## First run
