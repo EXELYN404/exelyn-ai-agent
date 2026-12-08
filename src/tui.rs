@@ -34,12 +34,7 @@ const VIOLET: Color = Color::Rgb(167, 139, 250);
 const AMBER: Color = Color::Rgb(251, 191, 36);
 const RED: Color = Color::Rgb(248, 113, 113);
 
-const BANNER: [&str; 3] = [
-    "░█▀▀░█░█░█▀▀░█░░░█░█░█▀█░░░█▀█░█▀▀░█▀▀░█▀█░▀█▀",
-    "░█▀▀░▄▀▄░█▀▀░█░░░░█░░█░█░░░█▀█░█░█░█▀▀░█░█░░█░",
-    "░▀▀▀░▀░▀░▀▀▀░▀▀▀░░▀░░▀░▀░░░▀░▀░▀▀▀░▀▀▀░▀░▀░░▀░",
-];
-
+const BANNER: &str = include_str!("../assets/banner.txt");
 const SLASHES: &[(&str, &str)] = &[
     ("/help", "show every command"),
     ("/model", "list or switch models"),
@@ -809,7 +804,7 @@ fn draw_header(frame: &mut Frame, app: &App, area: Rect) {
                 .add_modifier(Modifier::BOLD),
         ),
         Span::styled(
-            "AGENT ",
+            "AGENT",
             Style::default().fg(TEXT).add_modifier(Modifier::BOLD),
         ),
         Span::styled("  ·  ", Style::default().fg(BORDER)),
@@ -977,7 +972,7 @@ fn draw_transcript(frame: &mut Frame, app: &mut App, area: Rect) {
 
     let mut lines: Vec<Line> = Vec::new();
     if app.blocks.is_empty() {
-        for row in BANNER {
+        for row in BANNER.lines() {
             lines.push(
                 Line::from(Span::styled(
                     row,
