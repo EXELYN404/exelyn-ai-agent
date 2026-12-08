@@ -28,7 +28,10 @@ class ExelynOverlay:
 EXELYN_OVERLAYS: dict[str, ExelynOverlay] = {
     "moa": ExelynOverlay(auth_type="virtual", base_url_override="moa://local"),
     "openrouter": ExelynOverlay(is_aggregator=True, base_url_env_var="OPENROUTER_BASE_URL"),
-    "exelyn": ExelynOverlay(auth_type="oauth_device_code", base_url_override="https://inference-api.nousresearch.com/v1"),
+    "exelyn": ExelynOverlay(auth_type="oauth_device_code",
+                            base_url_override="https://exelyn-ai-cloud.vercel.app/api/v1",
+                            extra_env_vars=("EXELYN_API_KEY",),
+                            base_url_env_var="EXELYN_PORTAL_BASE_URL"),
     "openai-codex": ExelynOverlay(transport="codex_responses", auth_type="oauth_external",
                                   base_url_override="https://chatgpt.com/backend-api/codex"),
     "openai-api": ExelynOverlay(transport="codex_responses", base_url_override="https://api.openai.com/v1",
@@ -53,9 +56,11 @@ EXELYN_OVERLAYS: dict[str, ExelynOverlay] = {
     "alibaba": ExelynOverlay(base_url_env_var="DASHSCOPE_BASE_URL"),
     "alibaba-coding-plan": ExelynOverlay(base_url_env_var="ALIBABA_CODING_PLAN_BASE_URL"),
     "vercel": ExelynOverlay(is_aggregator=True),
-    "opencode": ExelynOverlay(is_aggregator=True, base_url_env_var="OPENCODE_ZEN_BASE_URL"),
+    "opencode": ExelynOverlay(is_aggregator=True, base_url_override="https://opencode.ai/zen/v1",
+                              base_url_env_var="OPENCODE_ZEN_BASE_URL"),
     "opencode-go": ExelynOverlay(is_aggregator=True, base_url_env_var="OPENCODE_GO_BASE_URL"),
-    "kilo": ExelynOverlay(is_aggregator=True, base_url_env_var="KILOCODE_BASE_URL"),
+    "kilo": ExelynOverlay(is_aggregator=True, base_url_override="https://ai-gateway.kilo.ai/api/v1",
+                          base_url_env_var="KILOCODE_BASE_URL"),
     "huggingface": ExelynOverlay(is_aggregator=True, base_url_env_var="HF_BASE_URL"),
     "novita": ExelynOverlay(is_aggregator=True, base_url_env_var="NOVITA_BASE_URL"),
     "xai": ExelynOverlay(transport="codex_responses", base_url_override="https://api.x.ai/v1", base_url_env_var="XAI_BASE_URL"),
@@ -145,7 +150,8 @@ _HOST_IDENTITY_ALIAS_EXCEPTIONS = frozenset({"openai"})
 # -- Display labels for providers not in the models.dev catalog ---------------
 
 _LABEL_OVERRIDES: dict[str, str] = {
-    "moa": "Mixture of Agents", "exelyn": "Portal (Exelyn / Hermes)", "openai-codex": "ChatGPT or Codex Subscription",
+    "moa": "Mixture of Agents", "exelyn": "EXELYN Portal", "openai-codex": "ChatGPT or Codex Subscription",
+    "kilo": "Kilo Code (Kilo Gateway)", "opencode": "OpenCode (OpenCode Zen)",
     "stepfun": "StepFun Step Plan", "xiaomi": "Xiaomi MiMo", "gmi": "GMI Cloud",
     "upstage": "Upstage Solar", "actual": "Actual Computer", "tencent-tokenhub": "Tencent TokenHub",
     "nebius-token-factory": "Nebius Token Factory", "tencent-tokenplan": "Tencent TokenPlan", "lmstudio": "LM Studio",

@@ -389,7 +389,7 @@ def build_top_level_parser():
     ``subparsers.add_parser(...)``.
     """
     parser = ExelynArgumentParser(
-        prog="exelyn", description="Exelyn Agent - AI assistant with tool-calling capabilities",
+        prog="exelyn", description="EXELYN AGENT - AI assistant with tool-calling capabilities",
         formatter_class=argparse.RawDescriptionHelpFormatter, epilog=_EPILOGUE)
     _add_top_level_flags(parser)
     # metavar keeps the usage line to ``exelyn [...] <command>`` instead of the brace list of

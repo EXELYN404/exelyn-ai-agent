@@ -280,88 +280,22 @@ def _exelyn_persist_selection(selected: str, creds: dict) -> dict:
 
 
 def _model_flow_exelyn(config, current_model="", args=None):
-    """Portal provider: ensure a portal is selected and logged in, then pick a model."""
-    from exelyn_cli.auth import get_provider_auth_state, _prompt_model_selection, _login_exelyn, PROVIDER_REGISTRY
+    """EXELYN Portal: connect (browser approval or key), fetch live models, save the pick."""
     from exelyn_cli.config import load_config
-    from exelyn_cli.exelyn_subscription import prompt_enable_tool_gateway
+    from exelyn_cli.portal_connect import run_portal_model_flow
     from exelyn_cli.portal_select import ensure_active_portal
+
     portal = ensure_active_portal(force_choice=False)
     if portal is None:
         return
-    state = get_provider_auth_state("exelyn")
-    from exelyn_cli import anon_auth
-    # A free tier with no inference here signs in like no account; its apps move to the account after.
-    if not state or not state.get("access_token") or anon_auth.guest_without_free_tier(state):
-        _say(f"Not logged into {portal.label}. Starting login...", "")
-
-        def _login_then_offer_gateway(login_args, pconfig):
-            _login_exelyn(login_args, pconfig)
-            # Offer Tool Gateway enablement for paid subscribers
-            with contextlib.suppress(Exception):
-                prompt_enable_tool_gateway(load_config() or {})
-
-        # login_exelyn already handles model selection + config update
-        _run_login(_login_then_offer_gateway, _exelyn_login_args(args), PROVIDER_REGISTRY["exelyn"])
-        return
-
-    # Already logged in — the curated list (agentic models users know from OpenRouter)
-    # instead of the hundreds returned by the live /models endpoint.
-    from exelyn_cli.models import check_exelyn_free_tier, get_curated_exelyn_model_ids
-    from exelyn_cli.models_pricing import get_pricing_for_provider
-    model_ids = get_curated_exelyn_model_ids()
-    if not model_ids:
-        print(f"No curated models available for {portal.label}.")
-        return
-
-    # Verify credentials are still valid (catches expired sessions early)
-    creds = _exelyn_verified_credentials()
-    if creds is None:
-        return
-
-    pricing = get_pricing_for_provider("exelyn")
-    # Force fresh account data so recent credit purchases are reflected immediately.
-    free_tier = check_exelyn_free_tier(force_fresh=True)
-    if not free_tier:
-        from exelyn_cli.auth import resolve_exelyn_runtime_credentials
+    selected = run_portal_model_flow(config, current_model=current_model, portal=portal)
+    if selected:
         try:
-            creds = resolve_exelyn_runtime_credentials(force_refresh=True) or creds
+            from exelyn_cli.exelyn_subscription import prompt_enable_tool_gateway
+
+            prompt_enable_tool_gateway(load_config() or {})
         except Exception:
-            # Runtime inference has its own paid-entitlement recovery; don't block.
             pass
-
-    # Portal URL is needed for upgrade links and the recommendations endpoints.
-    _exelyn_portal_url = ""
-    with contextlib.suppress(Exception):
-        _exelyn_portal_url = (get_provider_auth_state("exelyn") or {}).get("portal_base_url", "")
-
-    catalog = _exelyn_model_catalog(free_tier, _exelyn_portal_url, model_ids, pricing)
-    if catalog is None:
-        return
-    model_ids, pricing, unavailable_models, unavailable_message, _policy_narrowed = catalog
-
-    from exelyn_cli.exelyn_account import exelyn_policy_notice
-    _policy_notice = exelyn_policy_notice(removed=_policy_narrowed)
-    if _policy_notice:
-        print(_policy_notice)
-    from exelyn_cli.model_picker_usage import featured_first, exelyn_picker_usage
-    _usage = exelyn_picker_usage(warm=True)
-    # Window plans: every model is usable; the plan's featured picks lead the list.
-    if _usage is not None:
-        model_ids = featured_first(model_ids, _usage.featured_model_ids)
-    print(f'Showing {len(model_ids)} curated models — use "Enter custom model name" for others.')
-
-    selected = _prompt_model_selection(
-        model_ids, current_model=current_model, pricing=pricing, unavailable_models=unavailable_models,
-        portal_url=_exelyn_portal_url, unavailable_message=unavailable_message, confirm_provider="exelyn",
-        confirm_base_url=creds.get("base_url", ""), confirm_api_key=creds.get("api_key", ""),
-        usage=_usage)
-    if not selected:
-        print("No change.")
-        return
-    config = _exelyn_persist_selection(selected, creds)
-    print(f"Default model set to: {selected} (via {portal.label})")
-    # Offer Tool Gateway enablement for paid subscribers
-    prompt_enable_tool_gateway(config)
 
 
 def _model_flow_openai_codex(config, current_model=""):
@@ -715,6 +649,11 @@ def _api_key_provider_model_list(provider_id: str, pconfig, existing_key: str, k
     curated = static_catalog(provider_id)
     api_key_for_probe = existing_key or (get_env_value(key_env) if key_env else "")
 
+    if provider_id in {"kilocode", "opencode-zen"} and api_key_for_probe:
+        live_portal_models = fetch_api_models(api_key_for_probe, effective_base)
+        if live_portal_models:
+            _report_live_models(live_portal_models, f"{pconfig.name} /models")
+            return live_portal_models
     special = _SPECIAL_MODEL_LISTS.get(provider_id)
     if special is not None:
         return special(pconfig, curated, api_key_for_probe, effective_base)
@@ -822,6 +761,10 @@ def _model_flow_api_key_provider(config, provider_id, current_model=""):
         selected, provider_id, f"Default model set to: {selected} (via {pconfig.name})", base_url=effective_base,
         api_mode=opencode_model_api_mode(provider_id, selected) if selected and is_opencode else None,
         drop_api_mode=not is_opencode)
+    if selected:
+        from exelyn_cli.portal_store import sync_active_portal_for_provider
+
+        sync_active_portal_for_provider(provider_id)
 
 
 def _anthropic_authenticate() -> bool:

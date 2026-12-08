@@ -71,9 +71,21 @@ _MODEL_CATALOG: dict[str, dict[str, Any]] = {
         "models": ["llama-4-maverick-17b-128e-instruct", "qwen-3-32b"],
     },
     "exelyn": {
-        "label": "Exelyn Portal",
-        "env": "",
-        "base_url": "",
+        "label": "EXELYN Portal",
+        "env": "EXELYN_API_KEY",
+        "base_url": "https://exelyn-ai-cloud.vercel.app/api/v1",
+        "models": [],
+    },
+    "kilocode": {
+        "label": "Kilo Code (Kilo Gateway)",
+        "env": "KILOCODE_API_KEY",
+        "base_url": "https://ai-gateway.kilo.ai/api/v1",
+        "models": [],
+    },
+    "opencode-zen": {
+        "label": "OpenCode (OpenCode Zen)",
+        "env": "OPENCODE_API_KEY",
+        "base_url": "https://opencode.ai/zen/v1",
         "models": [],
     },
     "custom": {
@@ -204,10 +216,12 @@ def _settings() -> dict[str, Any]:
     env_name = spec.get("env", "")
     if provider == "exelyn":
         try:
-            from exelyn_cli.portal_store import active_portal_id, portal_is_logged_in
-            has_key = portal_is_logged_in(active_portal_id())
+            from exelyn_cli.portal_registry import active_portal_id
+            from exelyn_cli.portal_store import portal_is_logged_in
+
+            has_key = portal_is_logged_in(active_portal_id()) or _env_has("EXELYN_API_KEY")
         except Exception:
-            has_key = False
+            has_key = _env_has("EXELYN_API_KEY")
     else:
         has_key = bool(model.get("api_key")) or _env_has(env_name)
     return {
@@ -516,10 +530,19 @@ def _build_agent(settings: dict[str, Any], queue: Any) -> Any:
         provider = None
     base_url = settings.get("base_url") or None
     if provider == "exelyn":
-        from exelyn_cli.auth_exelyn import resolve_exelyn_runtime_credentials
-        creds = resolve_exelyn_runtime_credentials()
-        base_url = creds.get("base_url") or base_url
-        api_key = creds.get("api_key") or api_key
+        try:
+            from exelyn_cli.auth_exelyn import resolve_exelyn_runtime_credentials
+
+            creds = resolve_exelyn_runtime_credentials()
+            base_url = creds.get("base_url") or base_url
+            api_key = creds.get("api_key") or api_key
+        except Exception:
+            from exelyn_cli.portal_connect import inference_base_url
+            from exelyn_cli.portal_registry import get_portal
+
+            spec = get_portal("exelyn")
+            base_url = (base_url or (inference_base_url(spec) if spec else "")).rstrip("/") or None
+            api_key = api_key or os.environ.get("EXELYN_API_KEY")
 
     def on_delta(text: Any) -> None:
         if text is None:
@@ -720,6 +743,8 @@ class _Handler(BaseHTTPRequestHandler):
             )
         elif path == "/api/portals":
             self._json({"ok": True, **_portals_state()})
+        elif path == "/api/portal/models":
+            self._json({"ok": True, **_portal_models(query.get("id", [""])[0])})
         elif path == "/api/sessions":
             self._json({"ok": True, "sessions": _list_sessions()})
         elif path.startswith("/api/sessions/"):
@@ -749,6 +774,18 @@ class _Handler(BaseHTTPRequestHandler):
             self._json({"ok": True, "settings": _settings()})
         elif path == "/api/portal/select":
             self._json({"ok": True, **_select_portal(str(body.get("id") or ""))})
+        elif path == "/api/portal/discover":
+            self._json({"ok": True, **_portal_discover(str(body.get("id") or ""))})
+        elif path == "/api/portal/connect":
+            self._json({"ok": True, **_portal_connect(
+                str(body.get("id") or ""), str(body.get("api_key") or ""))})
+        elif path == "/api/portal/device/start":
+            self._json({"ok": True, **_portal_device_start(str(body.get("id") or ""))})
+        elif path == "/api/portal/device/poll":
+            self._json({"ok": True, **_portal_device_poll(
+                str(body.get("id") or ""), str(body.get("device_code") or ""))})
+        elif path == "/api/portal/models":
+            self._json({"ok": True, **_portal_models(str(body.get("id") or ""))})
         elif path == "/api/sessions":
             session = _new_session(str(body.get("title") or "New session"))
             self._json({"ok": True, "session": session})
@@ -876,6 +913,98 @@ def _select_portal(portal_id: str) -> dict[str, Any]:
     _AGENTS.clear()
     _log("portal.selected", portal_id)
     return _portals_state()
+
+
+def _portal_discover(portal_id: str) -> dict[str, Any]:
+    from exelyn_cli.portal_connect import PortalError, connect_discovered_credentials
+    from exelyn_cli.portal_registry import get_portal
+
+    spec = get_portal(portal_id)
+    if spec is None:
+        raise ValueError(f"Unknown portal: {portal_id}")
+    if spec.auth_kind != "api_key":
+        raise ValueError(f"{spec.label} does not use an API key")
+    try:
+        result = connect_discovered_credentials(spec)
+    except PortalError as exc:
+        raise ValueError(str(exc)) from exc
+    if result is None:
+        return {**_portals_state(), "found": False, "portal_id": spec.id, "models": []}
+    _AGENTS.clear()
+    _log("portal.discovered", spec.id)
+    return {
+        **_portals_state(),
+        "found": True,
+        "connected": spec.id,
+        "source": result.get("source") or "",
+        "models": result.get("models") or [],
+    }
+
+
+def _portal_connect(portal_id: str, api_key: str) -> dict[str, Any]:
+    from exelyn_cli.portal_connect import PortalError, connect_with_api_key
+
+    if not portal_id:
+        raise ValueError("portal id is required")
+    if not api_key:
+        raise ValueError("API key is required")
+    try:
+        result = connect_with_api_key(portal_id, api_key)
+    except PortalError as exc:
+        raise ValueError(str(exc)) from exc
+    _AGENTS.clear()
+    _log("portal.connected", portal_id)
+    return {**_portals_state(), "models": result.get("models") or [], "connected": portal_id}
+
+
+def _portal_device_start(portal_id: str) -> dict[str, Any]:
+    from exelyn_cli.portal_connect import PortalError, start_device_flow
+    from exelyn_cli.portal_registry import get_portal
+
+    spec = get_portal(portal_id)
+    if spec is None:
+        raise ValueError(f"Unknown portal: {portal_id}")
+    try:
+        info = start_device_flow(spec)
+    except PortalError as exc:
+        raise ValueError(str(exc)) from exc
+    _log("portal.device.started", spec.id)
+    return info
+
+
+def _portal_device_poll(portal_id: str, device_code: str) -> dict[str, Any]:
+    from exelyn_cli.portal_connect import PortalError, poll_device_flow
+    from exelyn_cli.portal_registry import get_portal
+
+    spec = get_portal(portal_id)
+    if spec is None:
+        raise ValueError(f"Unknown portal: {portal_id}")
+    if not device_code:
+        raise ValueError("device_code is required")
+    try:
+        result = poll_device_flow(spec, device_code)
+    except PortalError as exc:
+        raise ValueError(str(exc)) from exc
+    if result.get("status") == "approved":
+        _AGENTS.clear()
+        _log("portal.device.approved", spec.id)
+        result.pop("access_token", None)
+        result.update(_portals_state())
+    return result
+
+
+def _portal_models(portal_id: str) -> dict[str, Any]:
+    from exelyn_cli.portal_connect import PortalError, fetch_models
+    from exelyn_cli.portal_registry import get_portal
+
+    spec = get_portal(portal_id)
+    if spec is None:
+        raise ValueError(f"Unknown portal: {portal_id}")
+    try:
+        models = fetch_models(spec)
+    except PortalError as exc:
+        raise ValueError(str(exc)) from exc
+    return {"portal_id": spec.id, "models": models, "count": len(models)}
 
 
 def _version() -> str:

@@ -9,7 +9,6 @@ from exelyn_cli.portal_registry import (
     PortalSpec,
     active_portal,
     active_portal_id,
-    coming_soon_message,
     portal_index,
 )
 
@@ -20,18 +19,12 @@ def portal_menu_labels() -> list[str]:
     labels: list[str] = []
     for portal in PORTALS:
         label = f"{portal.label} — {portal.status_label}"
+        if portal.recommended:
+            label += "  [Recommended]"
         if portal.id == active:
             label += "  (active)"
         labels.append(label)
     return labels
-
-
-def _next_available_index(index: int) -> int:
-    for offset in range(1, len(PORTALS) + 1):
-        candidate = (index + offset) % len(PORTALS)
-        if PORTALS[candidate].available:
-            return candidate
-    return index
 
 
 def choose_portal(
@@ -39,12 +32,7 @@ def choose_portal(
     *,
     prompt: str = "Select a portal:",
 ) -> Optional[PortalSpec]:
-    """Show the portal list and return an available portal.
-
-    The cursor starts on the active portal (Exelyn Portal on a fresh profile).
-    Choosing a ``coming_soon`` portal prints its message and moves the cursor to
-    the next available portal instead of silently falling back.
-    """
+    """Show the portal list and return the selected portal."""
     from exelyn_cli.setup import is_noninteractive, prompt_choice
 
     if is_noninteractive():
@@ -52,14 +40,8 @@ def choose_portal(
 
     labels = portal_menu_labels()
     default = portal_index(default_id or active_portal_id())
-    description = None
-    while True:
-        index = prompt_choice(prompt, labels, default, description=description)
-        portal = PORTALS[index]
-        if portal.available:
-            return portal
-        description = coming_soon_message(portal)
-        default = _next_available_index(index)
+    index = prompt_choice(prompt, labels, default)
+    return PORTALS[index]
 
 
 def select_portal_for_login(*, force_choice: bool = False) -> Optional[PortalSpec]:

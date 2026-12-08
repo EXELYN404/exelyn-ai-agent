@@ -375,7 +375,7 @@ def _print_banner(*lines: str) -> None:
 # =============================================================================
 
 
-def setup_model_provider(config: dict, *, quick: bool = False):
+def setup_model_provider(config: dict, *, quick: bool = False, portals: bool = False):
     """Configure the inference provider and default model via the ``exelyn model`` flow (one code
     path — any provider added there is available here). *quick* is accepted for the first-time
     quick setup caller; rotation, vision and TTS keep safe defaults either way."""
@@ -385,9 +385,36 @@ def setup_model_provider(config: dict, *, quick: bool = False):
           f"   Guide: {_DOCS_BASE}/integrations/providers", None)
     from exelyn_cli.main import select_provider_and_model
     from exelyn_cli.observability.shared_metrics_setup import provider_setup_surface
+
+    portal_choice = None
+    if portals:
+        from exelyn_cli.portal_registry import PORTALS
+
+        portal_labels = []
+        for portal in PORTALS:
+            label = f"{portal.label} — {portal.description or portal.status_label}"
+            if portal.recommended:
+                label = f"{label}  [Recommended]"
+            portal_labels.append(label)
+        portal_choice = prompt_choice(
+            "Connect a portal (recommended) or configure another provider:",
+            [*portal_labels, "Other provider (OpenAI, Anthropic, OpenRouter, custom…)"],
+            0,
+        )
     try:
         with provider_setup_surface("cli_setup"):
-            select_provider_and_model(choose_portal=True)
+            if portals and portal_choice is not None and portal_choice < len(PORTALS):
+                from exelyn_cli.portal_connect import PortalError, run_portal_model_flow
+                from exelyn_cli.portal_store import set_active_portal
+
+                portal = PORTALS[portal_choice]
+                set_active_portal(portal.id)
+                try:
+                    run_portal_model_flow(config, portal=portal)
+                except PortalError as exc:
+                    print_warning(f"{portal.label} connection failed: {exc}")
+            else:
+                select_provider_and_model(choose_portal=True)
     except (SystemExit, KeyboardInterrupt):
         _info(None, "Provider setup skipped.")
     except Exception as exc:
@@ -658,7 +685,7 @@ def _run_full_setup(config: dict, exelyn_home, *, is_existing: bool, imported_fr
         return label, lambda: None if _skip(key, label) else run()
 
     _run_setup_steps([
-        _step("model", "Model & Provider", lambda: setup_model_provider(config)),
+        _step("model", "Model & Provider", lambda: setup_model_provider(config, portals=True)),
         _step("terminal", "Terminal Backend", lambda: setup_terminal_backend(config)),
         ("Messaging Platforms", _gateway_step),
         _step("tools", "Tools", lambda: setup_tools(config, first_install=not is_existing))])

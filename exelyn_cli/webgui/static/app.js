@@ -456,7 +456,8 @@
   }
 
   function fillModels() {
-    const provider = state.providers.find((p) => p.id === $("#provider").value);
+    const providerId = $("#provider").value;
+    const provider = state.providers.find((p) => p.id === providerId);
     const list = $("#modelOptions");
     list.innerHTML = "";
     for (const m of provider?.models || []) {
@@ -479,6 +480,8 @@
     }
   }
 
+  let portalPollTimer = null;
+
   function renderPortals(data) {
     const payload = data?.portals && !Array.isArray(data.portals) ? data.portals : data;
     state.portals = payload?.portals || [];
@@ -487,23 +490,65 @@
     if (!list) return;
     list.innerHTML = "";
     for (const p of state.portals) {
-      const row = document.createElement("button");
-      row.type = "button";
-      row.className = "portal-item" + (p.id === state.activePortal ? " active" : "");
-      const status = p.status === "coming_soon"
-        ? '<span class="badge soon">Coming soon</span>'
-        : '<span class="badge on">Available</span>';
-      const login = p.logged_in ? '<span class="badge on">Logged in</span>' : "";
-      row.innerHTML = `<span class="portal-name">${esc(p.label)}</span><span class="portal-meta">${status}${login}</span>`;
-      row.addEventListener("click", () => selectPortal(p.id));
-      list.appendChild(row);
+      const card = document.createElement("div");
+      card.className = "portal-card" + (p.id === state.activePortal ? " active" : "");
+      const recommended = p.recommended ? '<span class="badge rec">Recommended</span>' : "";
+      const connected = p.connected
+        ? '<span class="badge on">Connected</span>'
+        : '<span class="badge">Not connected</span>';
+      const active = p.id === state.activePortal ? '<span class="badge active">Active</span>' : "";
+      const dashboard = p.dashboard_url
+        ? `<a class="portal-link" href="${esc(p.dashboard_url)}" target="_blank" rel="noopener">Dashboard ↗</a>`
+        : "";
+      const useBtn = p.id === state.activePortal
+        ? ""
+        : '<button class="btn small" data-action="use" type="button">Use</button>';
+      const deviceBtn = (p.auth_kind === "device" || p.auth_kind === "legacy_device")
+        ? '<button class="btn primary small" data-action="device" type="button">Approve in browser</button>'
+        : "";
+      const detectBtn = p.auth_kind === "api_key"
+        ? '<button class="btn small" data-action="detect" type="button">Auto-detect local key</button>'
+        : "";
+      card.innerHTML = `
+        <div class="portal-card-head">
+          <div class="portal-title">
+            <span class="portal-name">${esc(p.label)}</span>
+            ${recommended}${active}
+          </div>
+          <div class="portal-badges">${connected}</div>
+        </div>
+        <p class="portal-desc">${esc(p.description || "")}</p>
+        <div class="portal-meta-row">
+          <code>${esc(p.id)}</code>
+          <code>${esc(p.api_key_supported ? p.env_var : p.auth_kind)}</code>
+          ${dashboard}
+        </div>
+        <div class="portal-actions">
+          ${useBtn}${deviceBtn}${detectBtn}
+          <button class="btn small" data-action="models" type="button">Load models</button>
+        </div>
+        ${p.api_key_supported ? `<div class="portal-key-row">
+          <input type="password" data-role="key" placeholder="${esc(p.key_prefix || "API key")}..." autocomplete="off" />
+          <button class="btn small" data-action="connect" type="button">Save &amp; connect</button>
+        </div>` : ""}
+        <div class="portal-models" data-role="models" hidden></div>`;
+      card.querySelector('[data-action="use"]')?.addEventListener("click", () => selectPortal(p.id));
+      card.querySelector('[data-action="device"]')?.addEventListener("click", () => startPortalDevice(p.id));
+      card.querySelector('[data-action="connect"]')?.addEventListener("click", () => connectPortalKey(p.id));
+      card.querySelector('[data-action="detect"]')?.addEventListener("click", () => autoDetectPortal(p.id));
+      card.querySelector('[data-action="models"]')?.addEventListener("click", () => loadPortalModels(p.id));
+      const keyInput = card.querySelector('[data-role="key"]');
+      keyInput?.addEventListener("keydown", (event) => {
+        if (event.key === "Enter") {
+          event.preventDefault();
+          connectPortalKey(p.id);
+        }
+      });
+      list.appendChild(card);
     }
     const hint = $("#portalHint");
     if (hint) {
-      const alternative = state.portals.find((p) => p.status === "available");
-      hint.textContent = state.activePortal === "exelyn"
-        ? `Exelyn Portal is coming soon. Choose ${alternative?.label || "another portal"} to sign in now, or run \`exelyn portal login\` in a terminal.`
-        : "Sign in from a terminal with `exelyn portal login`. Switching portals keeps each login saved.";
+      hint.textContent = "Pick a portal, connect with browser approval or an API key, then choose a model in Settings. Switching portals keeps every saved login.";
     }
   }
 
@@ -513,9 +558,142 @@
       renderPortals(data);
       const active = state.portals.find((p) => p.id === state.activePortal);
       toast(`Active portal: ${active?.label || id}`);
-      if (active?.status === "coming_soon") {
-        toast("This portal is coming soon. Choose another portal to sign in.", true);
+      await loadSettings();
+    } catch (err) {
+      toast(err.message, true);
+    }
+  }
+
+  async function connectPortalKey(id) {
+    const card = [...document.querySelectorAll(".portal-card")].find((el) =>
+      el.querySelector(".portal-name")?.textContent === (state.portals.find((p) => p.id === id)?.label || "")
+    );
+    const input = card?.querySelector('[data-role="key"]');
+    const key = (input?.value || "").trim();
+    if (!key) {
+      await autoDetectPortal(id);
+      return;
+    }
+    try {
+      const data = await api("/api/portal/connect", {
+        method: "POST",
+        body: JSON.stringify({ id, api_key: key }),
+      });
+      if (input) input.value = "";
+      renderPortals(data);
+      const models = data.models || [];
+      toast(`Connected to ${data.label || id}${models.length ? ` · ${models.length} models` : ""}`);
+      await loadSettings();
+      if (models.length) {
+        const target = [...document.querySelectorAll(".portal-card")].find((el) =>
+          el.querySelector(".portal-name")?.textContent === (data.label || "")
+        );
+        renderPortalModels(target, models);
       }
+    } catch (err) {
+      toast(err.message, true);
+    }
+  }
+
+  async function autoDetectPortal(id) {
+    const portal = state.portals.find((p) => p.id === id);
+    const card = [...document.querySelectorAll(".portal-card")].find((el) =>
+      el.querySelector(".portal-name")?.textContent === (portal?.label || "")
+    );
+    const input = card?.querySelector('[data-role="key"]');
+    try {
+      const data = await api("/api/portal/discover", {
+        method: "POST",
+        body: JSON.stringify({ id }),
+      });
+      renderPortals(data);
+      if (data.found) {
+        const models = data.models || [];
+        toast(`Imported ${portal?.label || id} key from ${data.source || "local config"}${models.length ? ` · ${models.length} models` : ""}`);
+        await loadSettings();
+        if (models.length) {
+          const target = [...document.querySelectorAll(".portal-card")].find((el) =>
+            el.querySelector(".portal-name")?.textContent === (portal?.label || "")
+          );
+          renderPortalModels(target, models);
+        }
+        return;
+      }
+      const url = portal?.signup_url || portal?.dashboard_url || portal?.portal_url;
+      if (url) window.open(url, "_blank", "noopener");
+      toast(`No local ${portal?.label || id} key found. Paste one from the dashboard.`, true);
+      const freshCard = [...document.querySelectorAll(".portal-card")].find((el) =>
+        el.querySelector(".portal-name")?.textContent === (portal?.label || "")
+      );
+      freshCard?.querySelector('[data-role="key"]')?.focus();
+    } catch (err) {
+      toast(err.message, true);
+      input?.focus();
+    }
+  }
+
+  function renderPortalModels(card, models) {
+    const box = card?.querySelector('[data-role="models"]');
+    if (!box) return;
+    box.hidden = false;
+    box.innerHTML = models.length
+      ? models.slice(0, 60).map((m) => `<code>${esc(m)}</code>`).join("")
+      : '<span class="hint">No models returned.</span>';
+    if (models.length > 60) box.insertAdjacentHTML("beforeend", `<span class="hint">+${models.length - 60} more</span>`);
+  }
+
+  async function loadPortalModels(id) {
+    try {
+      const data = await api(`/api/portal/models?id=${encodeURIComponent(id)}`);
+      const portal = state.portals.find((p) => p.id === id);
+      const card = [...document.querySelectorAll(".portal-card")].find((el) =>
+        el.querySelector(".portal-name")?.textContent === (portal?.label || "")
+      );
+      renderPortalModels(card, data.models || []);
+      toast(`${data.count || 0} models from ${portal?.label || id}`);
+    } catch (err) {
+      toast(err.message, true);
+    }
+  }
+
+  function hidePortalModal() {
+    if (portalPollTimer) clearInterval(portalPollTimer);
+    portalPollTimer = null;
+    $("#portalModal").hidden = true;
+  }
+
+  async function startPortalDevice(id) {
+    try {
+      const data = await api("/api/portal/device/start", {
+        method: "POST",
+        body: JSON.stringify({ id }),
+      });
+      $("#portalModal").hidden = false;
+      $("#portalDeviceLink").href = data.verification_uri_complete;
+      $("#portalDeviceCode").textContent = data.user_code;
+      $("#portalDeviceStatus").textContent = "Waiting for approval…";
+      window.open(data.verification_uri_complete, "_blank", "noopener");
+      if (portalPollTimer) clearInterval(portalPollTimer);
+      const interval = Math.max(2, Number(data.interval) || 5) * 1000;
+      portalPollTimer = setInterval(async () => {
+        try {
+          const poll = await api("/api/portal/device/poll", {
+            method: "POST",
+            body: JSON.stringify({ id, device_code: data.device_code }),
+          });
+          if (poll.status === "approved") {
+            hidePortalModal();
+            renderPortals(poll);
+            toast(`Connected to ${data.label || id}`);
+            await loadSettings();
+          } else {
+            $("#portalDeviceStatus").textContent = "Waiting for approval…";
+          }
+        } catch (err) {
+          hidePortalModal();
+          toast(err.message, true);
+        }
+      }, interval);
     } catch (err) {
       toast(err.message, true);
     }
@@ -668,6 +846,10 @@
     });
 
     $("#portalRefresh")?.addEventListener("click", refreshPortals);
+    $("#portalModalClose")?.addEventListener("click", hidePortalModal);
+    $("#portalModal")?.addEventListener("click", (event) => {
+      if (event.target === $("#portalModal")) hidePortalModal();
+    });
     $("#provider").addEventListener("change", fillModels);
     $("#settingsForm").addEventListener("submit", async (e) => {
       e.preventDefault();

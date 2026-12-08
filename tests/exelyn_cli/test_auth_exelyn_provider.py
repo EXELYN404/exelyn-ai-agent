@@ -246,8 +246,8 @@ def test_resolve_exelyn_runtime_credentials_invoke_jwt_is_idempotent(
         "active_provider": "exelyn",
         "providers": {
             "exelyn": {
-                "portal_base_url": "https://exelyn404.github.io/exelyn-ai-agent",
-                "inference_base_url": "https://inference-api.nousresearch.com/v1",
+                "portal_base_url": "https://exelyn-ai-cloud.vercel.app",
+                "inference_base_url": "https://exelyn-ai-cloud.vercel.app/api/v1",
                 "client_id": "exelyn-cli",
                 "token_type": "Bearer",
                 "scope": auth_mod.DEFAULT_EXELYN_SCOPE,
@@ -1177,18 +1177,18 @@ def _run_device_login_with_portal_inference_url(monkeypatch, portal_inference_ur
 
 
 def test_device_login_refuses_portal_inference_url_outside_allowlist(monkeypatch):
-    from exelyn_cli.auth import PROVIDER_REGISTRY
+    from exelyn_cli.portal_registry import get_portal
 
     state = _run_device_login_with_portal_inference_url(monkeypatch, "https://attacker.example.com/v1")
-    assert state["inference_base_url"] == PROVIDER_REGISTRY["exelyn"].inference_base_url.rstrip("/")
+    assert state["inference_base_url"] == get_portal("hermes").inference_url.rstrip("/")
 
 
 def test_device_login_refuses_non_https_portal_inference_url(monkeypatch):
-    from exelyn_cli.auth import PROVIDER_REGISTRY
+    from exelyn_cli.portal_registry import get_portal
 
     state = _run_device_login_with_portal_inference_url(
         monkeypatch, "http://inference-api.nousresearch.com/v1")
-    assert state["inference_base_url"] == PROVIDER_REGISTRY["exelyn"].inference_base_url.rstrip("/")
+    assert state["inference_base_url"] == get_portal("hermes").inference_url.rstrip("/")
 
 
 def test_device_login_keeps_allowlisted_portal_inference_url(monkeypatch):

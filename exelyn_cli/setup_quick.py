@@ -373,7 +373,7 @@ def _run_blank_slate_setup(config: dict, exelyn_home, is_existing: bool):
 
     # Step 1: Provider & Model (REQUIRED — the agent cannot run without it)
     print_header("Step 1 — Provider & Model (required)")
-    setup_model_provider(config)
+    setup_model_provider(config, portals=True)
     save_config(config)
 
     # Step 2: Terminal backend (where commands run — a core decision)

@@ -113,8 +113,10 @@
         </div>
         <div class="panel-form portal-panel">
           <div class="panel-head" style="padding:0;border:0;">
-            <h2 style="margin:0;font-size:13px;font-family:var(--mono);">Portal</h2>
-            <span class="hint">Exelyn Portal is coming soon. Hermes Portal is available now.</span>
+            <div>
+              <h2 style="margin:0;font-size:13px;font-family:var(--mono);">AI Portals</h2>
+              <span class="hint">Connect EXELYN Portal, Hermes Portal, Kilo Code, or OpenCode. Keys stay on this machine.</span>
+            </div>
             <button id="portalRefresh" class="btn" type="button">Refresh</button>
           </div>
           <div id="portalList" class="portal-list"></div>
@@ -182,6 +184,19 @@
         <div id="logList" class="log-list"></div>
       </div>
     </aside>
+  </div>
+
+  <div id="portalModal" class="modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="portalModalTitle">
+      <div class="modal-head">
+        <h2 id="portalModalTitle">Approve in your browser</h2>
+        <button id="portalModalClose" class="icon-btn" aria-label="Close">×</button>
+      </div>
+      <p class="hint">Open the approval page, sign in, then click <strong>Approve</strong>. This window will connect automatically.</p>
+      <a id="portalDeviceLink" class="btn primary block" href="#" target="_blank" rel="noopener">Open approval page</a>
+      <div class="device-code"><span>Code</span><code id="portalDeviceCode">—</code></div>
+      <p id="portalDeviceStatus" class="hint">Waiting for approval…</p>
+    </div>
   </div>
 
   <div id="toast" class="toast" role="status"></div>

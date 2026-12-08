@@ -348,7 +348,7 @@ class ProviderEntry(NamedTuple):
 
 
 CANONICAL_PROVIDERS: list[ProviderEntry] = [ProviderEntry(*row) for row in (
-    ("exelyn", "Hermes Portal", "Hermes Portal (Everything your agent needs, 300+ models with bundled tool use)"),
+    ("exelyn", "EXELYN Portal", "EXELYN Portal (Everything your agent needs, 300+ models with bundled tool use)"),
     ("fireworks", "Fireworks AI", "Fireworks AI (OpenAI-compatible direct model API)"),
     ("openrouter", "OpenRouter", "OpenRouter (Pay-per-use API aggregator)"),
     ("moa", "Mixture of Agents", "Mixture of Agents (named presets; aggregator acts after reference models)"),
@@ -376,8 +376,8 @@ CANONICAL_PROVIDERS: list[ProviderEntry] = [ProviderEntry(*row) for row in (
     ("ollama-cloud", "Ollama Cloud", "Ollama Cloud (Cloud-hosted open models, ollama.com)"),
     ("arcee", "Arcee AI", "Arcee AI (Trinity models, direct API)"),
     ("gmi", "GMI Cloud", "GMI Cloud (Multi-model direct API)"),
-    ("kilocode", "Kilo Code", "Kilo Code (Kilo Gateway API)"),
-    ("opencode-zen", "OpenCode Zen", "OpenCode Zen (Curated models, pay-as-you-go)"),
+    ("kilocode", "Kilo Code (Kilo Gateway)", "Kilo Code (official Kilo AI Gateway)"),
+    ("opencode-zen", "OpenCode (OpenCode Zen)", "OpenCode Zen (Curated models, pay-as-you-go)"),
     ("opencode-go", "OpenCode Go", "OpenCode Go (Open models subscription)"),
     ("bedrock", "AWS Bedrock", "AWS Bedrock (Claude, Nova, Llama, DeepSeek; IAM or API key)"),
     ("azure-foundry", "Azure Foundry", "Azure Foundry (OpenAI-style or Anthropic-style endpoint, your Azure AI deployment)"),

@@ -51,13 +51,19 @@ AUTH_STORE_VERSION = 1
 AUTH_LOCK_TIMEOUT_SECONDS = 15.0
 
 # Portal defaults
-DEFAULT_EXELYN_PORTAL_URL = "https://portal.nousresearch.com"
-DEFAULT_EXELYN_INFERENCE_URL = "https://inference-api.nousresearch.com/v1"
+DEFAULT_EXELYN_PORTAL_URL = "https://exelyn-ai-cloud.vercel.app"
+DEFAULT_EXELYN_INFERENCE_URL = "https://exelyn-ai-cloud.vercel.app/api/v1"
 # The free tier's (anonymous account) inference host. NAS hands it to the client on every token
 # exchange (``inference_base_url``); this literal is the fallback when that field is absent or fails
 # the host allowlist, because the paid host cross-refuses an anonymous JWT with a 400.
-DEFAULT_EXELYN_WELCOME_URL = "https://welcome-api.nousresearch.com/v1"
-DEFAULT_EXELYN_CLIENT_ID = "hermes-cli"
+DEFAULT_EXELYN_WELCOME_URL = "https://exelyn-ai-cloud.vercel.app/api/v1"
+DEFAULT_EXELYN_CLIENT_ID = "exelyn-agent"
+EXELYN_AGENT_CLIENT_NAME = "EXELYN AGENT"
+EXELYN_API_KEY_PREFIX = "sk-exelyn-"
+EXELYN_DEVICE_CODE_PATH = "/api/auth/device/code"
+EXELYN_DEVICE_TOKEN_PATH = "/api/auth/device/token"
+EXELYN_DEVICE_APPROVE_PATH = "/api/auth/device/approve"
+EXELYN_MODELS_PATH = "/api/v1/models"
 # On every guest minted since the welcome trial: True when the desktop's first install claimed it
 # (``exelyn_cli.welcome_trial``), False for a connector mint. Absent = minted before the trial existed.
 WELCOME_CLAIM_FLAG = "welcome_claim"
