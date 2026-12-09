@@ -308,6 +308,55 @@ def _apply_max_tokens(api_kwargs: dict, model: str, reasoning_config: Any, param
 
 
 
+_POLLINATIONS_COMPACT_SYSTEM = (
+    "You are EXELYN, a concise assistant. Answer the user directly. "
+    "This free anonymous endpoint has no tool access."
+)
+_POLLINATIONS_CHAR_BUDGET = 14_000
+
+
+def _pollinations_keyless(profile: Any) -> bool:
+    try:
+        secret = profile.resolve_api_key_secret()
+    except (AttributeError, ImportError, OSError, ValueError, TypeError):
+        return False
+    return bool(secret and secret[0] == "no-key-required")
+
+
+def _flatten_message_text(content: Any) -> str:
+    if isinstance(content, str):
+        return content
+    if isinstance(content, list):
+        return "\n".join(
+            part.get("text", "") for part in content
+            if isinstance(part, dict) and part.get("type") == "text" and isinstance(part.get("text"), str))
+    return "" if content is None else str(content)
+
+
+def _compact_pollinations_messages(messages: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Fit a keyless Pollinations request under its 16k-character Classic API cap.
+
+    The free endpoint rejects any body that includes EXELYN's full system prompt and
+    tool catalog, so keep the most recent user/assistant text and drop tools.
+    """
+    tail: list[dict[str, Any]] = []
+    used = 0
+    for message in reversed(messages):
+        if not isinstance(message, dict) or message.get("role") not in {"user", "assistant"}:
+            continue
+        text = _flatten_message_text(message.get("content")).strip()
+        if not text:
+            continue
+        room = _POLLINATIONS_CHAR_BUDGET - used
+        if room <= 0:
+            break
+        if len(text) > room:
+            text = text[:room]
+        tail.append({"role": message["role"], "content": text})
+        used += len(text) + 32
+    return [{"role": "system", "content": _POLLINATIONS_COMPACT_SYSTEM}, *reversed(tail)]
+
+
 def _base_kwargs(model: str, sanitized: list, tools: Any, params: dict, profile: Any = None) -> dict[str, Any]:
     """Shared ``{model, messages[, temperature][, timeout][, tools]}`` scaffold for both build paths.
 
@@ -577,6 +626,9 @@ class ChatCompletionsTransport(ProviderTransport):
     def _build_kwargs_from_profile(self, profile, model, sanitized, tools, params, compat):
         """Build API kwargs from a ProviderProfile — every quirk comes from the profile object."""
         sanitized = _swap_developer_role(profile.prepare_messages(sanitized), compat.system_role)
+        if getattr(profile, "name", "") == "pollinations" and _pollinations_keyless(profile):
+            sanitized = _compact_pollinations_messages(sanitized)
+            tools = None
         api_kwargs = _base_kwargs(model, sanitized, tools, params, profile=profile)
 
         reasoning_config = _reasoning_config_for_model(model, params.get("reasoning_config"), params.get("base_url"))
