@@ -537,7 +537,7 @@ pub async fn poll_exelyn_device(cfg: &Config, code: &DeviceCode) -> Result<Strin
     }
 }
 
-pub async fn start_hermes_device(cfg: &Config) -> Result<DeviceCode> {
+pub async fn start_legacy_device(cfg: &Config) -> Result<DeviceCode> {
     let http = reqwest::Client::builder()
         .timeout(Duration::from_secs(30))
         .build()?;
@@ -553,12 +553,13 @@ pub async fn start_hermes_device(cfg: &Config) -> Result<DeviceCode> {
     let body = resp.text().await.unwrap_or_default();
     if !status.is_success() {
         anyhow::bail!(
-            "Hermes Portal device-code endpoint returned {}: {}",
+            "Legacy Portal device-code endpoint returned {}: {}",
             status,
             truncate(&body, 400)
         );
     }
-    let value: Value = serde_json::from_str(&body).context("parse Hermes device-code response")?;
+    let value: Value =
+        serde_json::from_str(&body).context("parse Legacy Portal device-code response")?;
     let device_code = text_field(&value, &["device_code", "deviceCode"]);
     let user_code = text_field(&value, &["user_code", "userCode"]);
     let verification_uri = text_field(&value, &["verification_uri", "verificationUrl"]);
@@ -567,7 +568,7 @@ pub async fn start_hermes_device(cfg: &Config) -> Result<DeviceCode> {
         &["verification_uri_complete", "verificationUrlComplete"],
     );
     if device_code.is_empty() || user_code.is_empty() {
-        anyhow::bail!("Hermes Portal device-code response did not include a device code");
+        anyhow::bail!("Legacy Portal device-code response did not include a device code");
     }
     let verification_uri = if verification_uri.is_empty() {
         format!("{base}/login")
@@ -598,7 +599,7 @@ pub async fn start_hermes_device(cfg: &Config) -> Result<DeviceCode> {
     })
 }
 
-pub async fn poll_hermes_device(cfg: &Config, code: &DeviceCode) -> Result<String> {
+pub async fn poll_legacy_device(cfg: &Config, code: &DeviceCode) -> Result<String> {
     let http = reqwest::Client::builder()
         .timeout(Duration::from_secs(30))
         .build()?;
@@ -607,7 +608,7 @@ pub async fn poll_hermes_device(cfg: &Config, code: &DeviceCode) -> Result<Strin
     let deadline = tokio::time::Instant::now() + Duration::from_secs(code.expires_in.max(30));
     loop {
         if tokio::time::Instant::now() >= deadline {
-            anyhow::bail!("timed out waiting for Hermes Portal device authorization");
+            anyhow::bail!("timed out waiting for Legacy Portal device authorization");
         }
         let resp = http
             .post(&url)
@@ -638,13 +639,13 @@ pub async fn poll_hermes_device(cfg: &Config, code: &DeviceCode) -> Result<Strin
         }
         if !status.is_success() {
             anyhow::bail!(
-                "Hermes Portal token endpoint returned {}: {}",
+                "Legacy Portal token endpoint returned {}: {}",
                 status,
                 truncate(&body, 400)
             );
         }
         anyhow::bail!(
-            "Hermes Portal authorization failed: {}",
+            "Legacy Portal authorization failed: {}",
             truncate(&body, 400)
         );
     }
@@ -691,7 +692,7 @@ mod tests {
             "https://exelyn-ai-cloud.vercel.app/api/v1"
         );
         assert_eq!(
-            ProviderKind::Hermes.base_url(),
+            ProviderKind::Legacy.base_url(),
             "https://inference-api.nousresearch.com/v1"
         );
         assert_eq!(

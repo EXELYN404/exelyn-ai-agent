@@ -1006,8 +1006,63 @@ Workspace {}",
             "/theme" | "/skin" | "/theme-info" | "/density" | "/details" | "/focus" | "/battery" | "/indicator" | "/statusbar" | "/timestamps" | "/mouse" | "/redraw" => {
                 self.notice("EXELYN uses the Graphite/Cyan theme. This display control is not yet wired.");
             }
-            "/compress" | "/personality" | "/reasoning" | "/fast" | "/busy" | "/verbose" | "/yolo" | "/image" | "/browser" | "/plugins" | "/connectors" | "/journey" | "/replay" | "/replay-diff" | "/copy" | "/paste" | "/prompt" | "/terminal-setup" | "/fortune" | "/wake" | "/queue" | "/steer" | "/btw" | "/bg" | "/title" | "/reload" | "/widgets-reload" | "/heapdump" | "/mem" | "/debug" => {
-                self.notice(format!("{command} is in the Hermes command catalogue; its Rust handler is pending."));
+            "/personality" => {
+                if rest.is_empty() {
+                    let config = self.runtime.config().await;
+                    self.notice(format!("Personality: {}", config.system_prompt.unwrap_or_else(|| "default EXELYN identity".into())));
+                } else {
+                    match self.runtime.set_system_prompt(Some(rest.to_string())).await {
+                        Ok(()) => self.notice("Personality updated."),
+                        Err(error) => self.error(error.to_string()),
+                    }
+                }
+            }
+            "/yolo" => {
+                self.runtime.set_approval_mode(ApprovalMode::Off).await;
+                self.approval_mode = ApprovalMode::Off;
+                self.notice("Approval mode is now off. Tool mutations run without prompts.");
+            }
+            "/wake" => {
+                self.runtime.set_sleeping(false).await;
+                self.notice("Proactive daemon awake.");
+            }
+            "/reload" => match self.runtime.reload_config().await {
+                Ok(()) => self.notice("Configuration reloaded."),
+                Err(error) => self.error(error.to_string()),
+            },
+            "/title" => {
+                if rest.is_empty() {
+                    self.notice("Usage: /title <session title>");
+                } else {
+                    match self.runtime.set_session_title(&self.session_id, rest).await {
+                        Ok(()) => {
+                            self.sessions = self.runtime.sessions.list().unwrap_or_default();
+                            self.notice("Session title updated.");
+                        }
+                        Err(error) => self.error(error.to_string()),
+                    }
+                }
+            }
+            "/prompt" => {
+                let config = self.runtime.config().await;
+                self.notice(config.system_prompt.unwrap_or_else(|| "EXELYN AGENT default system prompt is active.".into()));
+            }
+            "/journey" | "/replay" | "/replay-diff" => {
+                let list = self.sessions.iter().take(20).map(|session| format!("{}  {}", &session.id[..8.min(session.id.len())], session.title)).collect::<Vec<_>>().join("\n");
+                self.notice(if list.is_empty() { "No session journey yet.".into() } else { list });
+            }
+            "/mem" | "/heapdump" | "/debug" | "/terminal-setup" => {
+                let config = self.runtime.config().await;
+                let memory = self.runtime.memory.stats().map(|stats| format!("{} entries · {} bytes", stats.entries, stats.bytes)).unwrap_or_else(|error| error.to_string());
+                self.notice(format!("Memory  {memory}\nProvider {}\nModel   {}\nWorkspace {}\nTerminal TERM={} COLORTERM={}", config.provider.label(), if config.model.is_empty() { "(not selected)" } else { &config.model }, config.workdir().display(), std::env::var("TERM").unwrap_or_else(|_| "unknown".into()), std::env::var("COLORTERM").unwrap_or_else(|_| "unknown".into())));
+            }
+            "/fortune" => {
+                let lines = ["Ship small, verify often.", "The tool is only as good as its rollback.", "A clear prompt is a good commit message.", "Read the diff before you trust the summary.", "Cats approve this build."];
+                let index = (self.cat_tick as usize) % lines.len();
+                self.notice(lines[index]);
+            }
+            "/compress" | "/reasoning" | "/fast" | "/busy" | "/verbose" | "/image" | "/browser" | "/plugins" | "/connectors" | "/copy" | "/paste" | "/queue" | "/steer" | "/btw" | "/bg" | "/widgets-reload" => {
+                self.notice(format!("{command} is in the full command catalogue; its Rust handler is pending."));
             }
             other => self.error(format!("Unknown command {other}. Try /help.")),
         }
@@ -1949,6 +2004,13 @@ mod tests {
         assert_eq!(complete_slash("/hel"), Some("/help".into()));
         assert_eq!(complete_slash("/zzz"), None);
         assert_eq!(complete_slash("/help now"), None);
+    }
+
+    #[test]
+    fn cat_panel_covers_the_six_multi_agent_roles() {
+        assert_eq!(CAT_ROLES.len(), 6);
+        assert_eq!(cat_art("lead", 0, 0), " /\\_/\\ ");
+        assert_ne!(cat_art("lead", 0, 1), cat_art("lead", 1, 1));
     }
 
     #[test]

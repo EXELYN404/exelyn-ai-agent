@@ -32,7 +32,7 @@ A fast, autonomous AI agent in a single Rust binary. It reads your workspace, ru
 Most agents are chat windows with shell access. EXELYN is designed as an operator:
 
 - **It does the work.** A streaming agent loop calls tools, reads results, and keeps going until the task is finished.
-- **It stays in your environment.** Your workspace, your model key, your `~/.exelyn` profile. A first run copies compatible state from `~/.hermes` into `~/.exelyn` without deleting the original. No account required to run the binary.
+- **It stays in your environment.** Your workspace, your model key, your `~/.exelyn` profile. A first run copies compatible state from the legacy profile into `~/.exelyn` without deleting the original. No account required to run the binary.
 - **It is inspectable.** Every tool call is a compact card. Every mutation can be rolled back. Every role has an explicit tool allowlist.
 - **It goes where you go.** Start in the TUI, continue from Telegram, or run one prompt headlessly from a script.
 
@@ -41,6 +41,7 @@ Most agents are chat windows with shell access. EXELYN is designed as an operato
 | | |
 |---|---|
 | **Modern TUI** | A dark-first `ratatui` cockpit with streamed replies, syntax-friendly output, tool cards, approvals, sessions, and a live sub-agent roster. Six animated cat mascots are always visible in the sidebar — no command needed. |
+| **Local Web GUI** | `exelyn web` serves a responsive OpenCode-style cockpit: streaming chat, tool cards, sessions, skills, cron, portal login, file/log/terminal inspectors, and the six-cat agent board. |
 | **Real tools** | Shell, file read/write/edit, search, web fetch/search, memory, skills, cron, checkpoints, and delegation. |
 | **MCP native** | Connect stdio Model Context Protocol servers; their tools are discovered and exposed to the model automatically. |
 | **Scoped sub-agents** | Parallel workers with per-role tools, model, approval mode, and iteration limits. The lead agent sees the role catalogue. |
@@ -139,6 +140,16 @@ exelyn checkpoint rollback latest --purge
 
 `exelyn doctor` is the fastest way to answer: *what is configured, what is connected, and what is missing?*
 
+## Local web cockpit
+
+```bash
+exelyn web
+# http://127.0.0.1:9119
+exelyn web --host 0.0.0.0 --port 9119
+```
+
+The dashboard is a dependency-free, responsive panel served by the Rust binary. It includes a session sidebar, a streaming chat surface, live tool cards, an animated six-cat multi-agent board, file/log/terminal inspectors, provider and model settings, portal device login, skill installation, and cron management. Non-loopback binds require a generated token, printed with the URL.
+
 ## Command map
 
 | Command | What it does |
@@ -150,6 +161,7 @@ exelyn checkpoint rollback latest --purge
 | `exelyn model <id>` | Switch the active model. |
 | `exelyn run "<task>"` | Run one prompt headlessly and stream the answer. |
 | `exelyn gateway` | Start the Telegram long-polling gateway. |
+| `exelyn web` / `exelyn dashboard` | Start the local browser cockpit on `127.0.0.1:9119`. |
 | `exelyn checkpoint ...` | Create, list, and restore workspace checkpoints. |
 | `exelyn memory` | Print memory-store statistics. |
 | `exelyn skills [query]` | List or search the skill library. |
@@ -178,12 +190,12 @@ exelyn checkpoint rollback latest --purge
 | Provider | Connection | Default gateway |
 |---|---|---|
 | **EXELYN Portal** | Browser device flow or `sk-exelyn-` key | `https://exelyn-ai-cloud.vercel.app/api/v1` |
-| **Hermes Portal** | Browser device flow; the original portal URL is preserved | `https://inference-api.nousresearch.com/v1` |
+| **Legacy Portal** | Browser device flow; the original portal URL is preserved | `https://inference-api.nousresearch.com/v1` |
 | **OpenRouter** | API key | `https://openrouter.ai/api/v1` |
 | **OpenCode Zen** | API key | `https://opencode.ai/zen/v1` |
 | **Kilo Code** | API key | `https://ai-gateway.kilo.ai/api/v1` |
 
-Environment overrides: `EXELYN_API_KEY`, `NOUS_API_KEY` / `HERMES_API_KEY`, `OPENROUTER_API_KEY`, `OPENCODE_API_KEY` / `OPENCODE_ZEN_API_KEY`, and `KILOCODE_API_KEY` / `KILO_API_KEY`. Set `EXELYN_BASE_URL` for a self-hosted or test gateway, and `EXELYN_HOME` to isolate an entire profile.
+Environment overrides: `EXELYN_API_KEY`, `LEGACY_API_KEY`, `OPENROUTER_API_KEY`, `OPENCODE_API_KEY` / `OPENCODE_ZEN_API_KEY`, and `KILOCODE_API_KEY` / `KILO_API_KEY`. Set `EXELYN_BASE_URL` for a self-hosted or test gateway, and `EXELYN_HOME` to isolate an entire profile.
 
 ## Self-improving skills
 

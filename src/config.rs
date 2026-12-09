@@ -17,7 +17,7 @@ pub enum ProviderKind {
     #[serde(alias = "exelyn")]
     Exelyn,
     #[serde(alias = "hermes", alias = "nous", alias = "nous-portal")]
-    Hermes,
+    Legacy,
     #[serde(alias = "openrouter", alias = "open-router")]
     OpenRouter,
     #[serde(alias = "opencode", alias = "opencode-zen")]
@@ -32,13 +32,13 @@ impl ProviderKind {
         ProviderKind::OpenRouter,
         ProviderKind::OpenCode,
         ProviderKind::Kilo,
-        ProviderKind::Hermes,
+        ProviderKind::Legacy,
     ];
 
     pub fn id(self) -> &'static str {
         match self {
             ProviderKind::Exelyn => "exelyn",
-            ProviderKind::Hermes => "hermes",
+            ProviderKind::Legacy => "legacy",
             ProviderKind::OpenRouter => "openrouter",
             ProviderKind::OpenCode => "opencode",
             ProviderKind::Kilo => "kilo",
@@ -48,7 +48,7 @@ impl ProviderKind {
     pub fn label(self) -> &'static str {
         match self {
             ProviderKind::Exelyn => "EXELYN Portal",
-            ProviderKind::Hermes => "Hermes Portal",
+            ProviderKind::Legacy => "Legacy Portal",
             ProviderKind::OpenRouter => "OpenRouter",
             ProviderKind::OpenCode => "OpenCode Zen",
             ProviderKind::Kilo => "Kilo Code",
@@ -58,7 +58,7 @@ impl ProviderKind {
     pub fn base_url(self) -> &'static str {
         match self {
             ProviderKind::Exelyn => "https://exelyn-ai-cloud.vercel.app/api/v1",
-            ProviderKind::Hermes => "https://inference-api.nousresearch.com/v1",
+            ProviderKind::Legacy => "https://inference-api.nousresearch.com/v1",
             ProviderKind::OpenRouter => "https://openrouter.ai/api/v1",
             ProviderKind::OpenCode => "https://opencode.ai/zen/v1",
             ProviderKind::Kilo => "https://ai-gateway.kilo.ai/api/v1",
@@ -68,7 +68,7 @@ impl ProviderKind {
     pub fn portal_url(self) -> &'static str {
         match self {
             ProviderKind::Exelyn => "https://exelyn-ai-cloud.vercel.app",
-            ProviderKind::Hermes => "https://portal.nousresearch.com",
+            ProviderKind::Legacy => "https://portal.nousresearch.com",
             ProviderKind::OpenRouter => "https://openrouter.ai",
             ProviderKind::OpenCode => "https://opencode.ai",
             ProviderKind::Kilo => "https://kilo.ai",
@@ -78,7 +78,7 @@ impl ProviderKind {
     pub fn key_env(self) -> &'static [&'static str] {
         match self {
             ProviderKind::Exelyn => &["EXELYN_API_KEY"],
-            ProviderKind::Hermes => &["NOUS_API_KEY", "HERMES_API_KEY"],
+            ProviderKind::Legacy => &["LEGACY_API_KEY", "NOUS_API_KEY", "HERMES_API_KEY"],
             ProviderKind::OpenRouter => &["OPENROUTER_API_KEY"],
             ProviderKind::OpenCode => &["OPENCODE_API_KEY", "OPENCODE_ZEN_API_KEY"],
             ProviderKind::Kilo => &["KILOCODE_API_KEY", "KILO_API_KEY"],
@@ -88,7 +88,7 @@ impl ProviderKind {
     pub fn key_prefix(self) -> Option<&'static str> {
         match self {
             ProviderKind::Exelyn => Some("sk-exelyn-"),
-            ProviderKind::Hermes => None,
+            ProviderKind::Legacy => None,
             ProviderKind::OpenRouter => Some("sk-or-"),
             ProviderKind::OpenCode => None,
             ProviderKind::Kilo => Some("kilo_"),
@@ -96,7 +96,7 @@ impl ProviderKind {
     }
 
     pub fn uses_device_flow(self) -> bool {
-        matches!(self, ProviderKind::Exelyn | ProviderKind::Hermes)
+        matches!(self, ProviderKind::Exelyn | ProviderKind::Legacy)
     }
 }
 
@@ -112,12 +112,12 @@ impl FromStr for ProviderKind {
     fn from_str(value: &str) -> Result<Self> {
         match value.trim().to_ascii_lowercase().as_str() {
             "exelyn" | "portal" => Ok(ProviderKind::Exelyn),
-            "hermes" | "nous" | "nous-portal" => Ok(ProviderKind::Hermes),
+            "hermes" | "legacy" | "nous" | "nous-portal" => Ok(ProviderKind::Legacy),
             "openrouter" | "open-router" => Ok(ProviderKind::OpenRouter),
             "opencode" | "opencode-zen" | "zen" => Ok(ProviderKind::OpenCode),
             "kilo" | "kilocode" | "kilo-code" => Ok(ProviderKind::Kilo),
             other => anyhow::bail!(
-                "unknown provider {other:?}; use exelyn, hermes, openrouter, opencode or kilo"
+                "unknown provider {other:?}; use exelyn, legacy, openrouter, opencode or kilo"
             ),
         }
     }
@@ -650,7 +650,7 @@ pub struct StoredAuth {
     pub saved_at: String,
 }
 
-/// Copy the old Hermes home into `~/.exelyn` once, without deleting the original.
+/// Copy the legacy home into `~/.exelyn` once, without deleting the original.
 /// Only user-facing state is copied; caches and package environments are left behind.
 pub fn migrate_legacy_home() -> Result<bool> {
     if env::var("EXELYN_HOME")
@@ -680,7 +680,6 @@ pub fn migrate_legacy_home() -> Result<bool> {
         "MEMORY.md",
         "AGENTS.md",
         "state.db",
-        "hermes.db",
     ] {
         let source = legacy.join(name);
         let destination = target.join(name);
@@ -885,7 +884,7 @@ mod tests {
         let ids: Vec<_> = ProviderKind::ALL.iter().map(|p| p.id()).collect();
         assert_eq!(
             ids,
-            vec!["exelyn", "openrouter", "opencode", "kilo", "hermes"]
+            vec!["exelyn", "openrouter", "opencode", "kilo", "legacy"]
         );
     }
 

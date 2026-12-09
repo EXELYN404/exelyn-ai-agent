@@ -22,6 +22,7 @@ mod tools;
 mod tts;
 mod tui;
 mod types;
+mod web;
 
 use config::{ApprovalMode, Config, ProviderKind, APP_NAME};
 use providers::{ModelInfo, ProviderClient};
@@ -62,7 +63,7 @@ enum Command {
         #[arg(long)]
         no_tui: bool,
     },
-    /// Connect a portal: device flow for EXELYN/Hermes, or an API key for the others.
+    /// Connect a portal: device flow for EXELYN/Legacy, or an API key for the others.
     Portal {
         #[arg(long)]
         provider: Option<String>,
@@ -79,6 +80,22 @@ enum Command {
     Run { prompt: Vec<String> },
     /// Run the Telegram gateway (long polling).
     Gateway,
+    /// Start the local web dashboard.
+    #[command(alias = "dashboard")]
+    Web {
+        /// Bind host. Use 0.0.0.0 for LAN/mobile access.
+        #[arg(long, default_value = "127.0.0.1")]
+        host: String,
+        /// Bind port.
+        #[arg(long, default_value_t = 9119)]
+        port: u16,
+        /// Do not open a browser.
+        #[arg(long)]
+        no_open: bool,
+        /// Dashboard access token. Required automatically for non-loopback hosts.
+        #[arg(long)]
+        token: Option<String>,
+    },
     /// Create, list or restore workspace checkpoints.
     #[command(alias = "checkpoints")]
     Checkpoint {
@@ -123,7 +140,7 @@ enum CheckpointCommand {
 #[tokio::main]
 async fn main() -> Result<()> {
     match config::migrate_legacy_home() {
-        Ok(true) => eprintln!("Migrated legacy data from ~/.hermes to ~/.exelyn (original kept)."),
+        Ok(true) => eprintln!("Migrated the legacy profile to ~/.exelyn (original kept)."),
         Ok(false) => {}
         Err(error) => eprintln!("warning: legacy home migration failed: {error}"),
     }
@@ -154,6 +171,12 @@ async fn main() -> Result<()> {
         Some(Command::Model { model, list }) => model_command(model, list).await,
         Some(Command::Run { prompt }) => run_once(prompt.join(" ")).await,
         Some(Command::Gateway) => gateway().await,
+        Some(Command::Web {
+            host,
+            port,
+            no_open,
+            token,
+        }) => web::run(&host, port, no_open, token).await,
         Some(Command::Checkpoint { command }) => checkpoint_command(command).await,
         Some(Command::Memory) => memory_stats(),
         Some(Command::Roles) => roles_command(),
@@ -685,9 +708,9 @@ async fn connect_portal(cfg: &mut Config) -> Result<()> {
             cfg.provider.label(),
             providers::start_exelyn_device(cfg).await?,
         ),
-        ProviderKind::Hermes => (
+        ProviderKind::Legacy => (
             cfg.provider.label(),
-            providers::start_hermes_device(cfg).await?,
+            providers::start_legacy_device(cfg).await?,
         ),
         _ => anyhow::bail!(
             "{} does not use a browser device flow",
@@ -701,7 +724,7 @@ async fn connect_portal(cfg: &mut Config) -> Result<()> {
     println!("Waiting for approval…");
     let access_token = match cfg.provider {
         ProviderKind::Exelyn => providers::poll_exelyn_device(cfg, &code).await?,
-        ProviderKind::Hermes => providers::poll_hermes_device(cfg, &code).await?,
+        ProviderKind::Legacy => providers::poll_legacy_device(cfg, &code).await?,
         _ => unreachable!(),
     };
     cfg.store_token(&access_token)?;

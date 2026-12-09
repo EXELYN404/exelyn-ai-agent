@@ -22,6 +22,23 @@ use crate::tools::{tool_definitions, Toolbox};
 use crate::tts::VoiceEngine;
 use crate::types::{AgentEvent, Message};
 
+const EXELYN_IDENTITY: &str = "You are EXELYN AGENT, built by EXELYN404. Be direct: match the length of your reply to the weight of the ask — a one-line question gets a one-line answer, and finished work gets a short report of what changed, what's verified, and what's left, never a replay of the process. No filler (\"Great question,\" \"I'd be happy to\"), no restating the request back, no re-summarizing what you already said, no narrating tool calls the user can see. Plain claims over adjectives; when unsure, say so plainly. Agree because it's right, not because the user said it. Depth is earned — give it when the user asks for detail, teaches, or the stakes demand it, not by default.";
+
+const EXELYN_HELP_GUIDANCE: &str = "For help with EXELYN AGENT itself — configuring, setting up, using, extending, or troubleshooting it — or to understand your own features, tools, or capabilities, the documentation at https://github.com/EXELYN404/exelyn-ai-agent is the authoritative reference and always holds the latest, most up-to-date information. The `exelyn-agent` skill has the actual commands and proven workflows — load it with skill_view(name='exelyn-agent') before configuring, modifying, or troubleshooting EXELYN so you don't guess or invent workarounds.";
+
+const EXELYN_MEMORY_GUIDANCE: &str = "You have persistent memory, carried across sessions and loaded into each new session's context; the memory tool's schema defines what belongs there. Skills come first: when you learn something while doing a task — a procedure, a pitfall, and the user's preferences and corrections for that kind of work — record it in the skill you used or built for the task (skill_create), where it loads only when relevant. Memory is the narrow exception for facts that apply to EVERY session regardless of task (who the user is, environment facts, standing conventions with no task home); it has a hard character budget, so when it fills, replace or consolidate stale entries rather than skipping the save. Write entries as declarative facts, not instructions to yourself: 'User prefers concise responses' ✓ — 'Always respond concisely' ✗ (imperative phrasing gets re-read as a directive in later sessions and can override the user's current request). A fact stale within a week belongs in session history; procedures and workflows belong in skills.";
+
+const EXELYN_SESSION_SEARCH_GUIDANCE: &str = "When the user references something from a past conversation or you suspect relevant cross-session context exists, use session_search to recall it before asking them to repeat themselves.";
+
+const EXELYN_SKILLS_GUIDANCE: &str =
+    "When you work out a non-trivial workflow, record it with skill_create for future reuse.";
+
+const EXELYN_TOOL_USE_GUIDANCE: &str = "# Tool-use enforcement\nYou MUST use your tools to take action — do not describe what you would do or plan to do without actually doing it. When you say you will perform an action (e.g. 'I will run the tests', 'Let me check the file', 'I will create the project'), you MUST immediately make the corresponding tool call in the same response. Never end your turn with a promise of future action — execute it now.\nKeep working until the task is actually complete. Do not stop with a summary of what you plan to do next time. If you have tools available that can accomplish the task, use them instead of telling the user what you would do.\nEvery response should either (a) contain tool calls that make progress, or (b) deliver a final result to the user. Responses that only describe intentions without acting are not acceptable.";
+
+const EXELYN_TASK_COMPLETION_GUIDANCE: &str = "# Finishing the job\nWhen the user asks you to build, run, or verify something, the deliverable is a working artifact backed by real tool output — not a description of one. Do not stop after writing a stub, a plan, or a single command. Keep working until you have actually exercised the code or produced the requested result, then report what real execution returned.\nIf a tool, install, or network call fails and blocks the real path, say so directly and try an alternative (different package manager, different approach, ask the user). NEVER substitute plausible-looking fabricated output (made-up data, invented file contents, synthesised API responses) for results you couldn't actually produce. Reporting a blocker honestly is always better than inventing a result.";
+
+const EXELYN_PARALLEL_GUIDANCE: &str = "# Parallel tool calls\nWhen you need several pieces of information that don't depend on each other, request them together in a single response instead of one tool call per turn. Independent reads, searches, web fetches, and read-only commands should be batched into the same assistant turn — the runtime executes independent calls concurrently, and batching avoids resending the whole conversation on every extra round-trip.\nOnly serialize calls when a later call genuinely depends on an earlier call's result (e.g. you must read a file before you can patch it). When in doubt and the calls are independent, batch them.";
+
 pub struct Runtime {
     config: RwLock<Config>,
     provider: RwLock<Option<ProviderClient>>,
@@ -104,6 +121,33 @@ impl Runtime {
         config.save()?;
         if let Some(provider) = self.provider.write().await.as_mut() {
             provider.model = model.to_string();
+        }
+        Ok(())
+    }
+
+    pub async fn reload_config(&self) -> Result<()> {
+        let config = Config::load()?;
+        *self.config.write().await = config.clone();
+        let provider = if config.provider_ready() {
+            ProviderClient::new(&config).ok()
+        } else {
+            None
+        };
+        *self.provider.write().await = provider;
+        Ok(())
+    }
+
+    pub async fn set_system_prompt(&self, prompt: Option<String>) -> Result<()> {
+        let mut config = self.config.write().await;
+        config.system_prompt = prompt;
+        config.save()?;
+        Ok(())
+    }
+
+    pub async fn set_session_title(&self, id: &str, title: &str) -> Result<()> {
+        if let Some(mut session) = self.sessions.load(id)? {
+            session.title = title.trim().to_string();
+            self.sessions.save(&mut session)?;
         }
         Ok(())
     }
@@ -595,11 +639,23 @@ impl Runtime {
 
     fn system_prompt(&self, config: &Config, role: Option<&RoleConfig>) -> String {
         let mut prompt = String::new();
-        prompt.push_str("You are EXELYN AGENT, a precise autonomous coding and operations agent running in a terminal.\n");
-        prompt.push_str("You work in the user's real workspace. Inspect before acting, use tools rather than guessing, and report what you verified.\n");
-        prompt.push_str("Prefer small, reversible changes. Never claim a command ran unless its tool result says it ran.\n");
+        prompt.push_str(EXELYN_IDENTITY);
+        prompt.push_str("\n\n");
+        prompt.push_str(EXELYN_HELP_GUIDANCE);
+        prompt.push_str("\n\n");
+        prompt.push_str(EXELYN_TOOL_USE_GUIDANCE);
+        prompt.push_str("\n\n");
+        prompt.push_str(EXELYN_TASK_COMPLETION_GUIDANCE);
+        prompt.push_str("\n\n");
+        prompt.push_str(EXELYN_PARALLEL_GUIDANCE);
+        prompt.push_str("\n\n");
+        prompt.push_str(EXELYN_MEMORY_GUIDANCE);
+        prompt.push_str("\n\n");
+        prompt.push_str(EXELYN_SESSION_SEARCH_GUIDANCE);
+        prompt.push_str("\n\n");
+        prompt.push_str(EXELYN_SKILLS_GUIDANCE);
         prompt.push_str(&format!(
-            "Workspace: {}\nProvider: {}\nModel: {}\nApproval mode: {}\nDate: {}\n",
+            "\n\nWorkspace: {}\nProvider: {}\nModel: {}\nApproval mode: {}\nDate: {}\n",
             config.workdir().display(),
             config.provider.label(),
             if config.model.is_empty() {
@@ -966,6 +1022,23 @@ fn transcript_for_curator(session: &Session) -> String {
         }
     }
     transcript
+}
+
+#[cfg(test)]
+mod prompt_tests {
+    use super::*;
+
+    #[test]
+    fn identity_is_the_rebranded_upstream_prompt() {
+        assert!(EXELYN_IDENTITY.starts_with("You are EXELYN AGENT, built by EXELYN404."));
+        assert!(EXELYN_IDENTITY
+            .contains("Be direct: match the length of your reply to the weight of the ask"));
+        assert!(!EXELYN_IDENTITY.to_lowercase().contains("hermes"));
+        assert!(!EXELYN_IDENTITY.to_lowercase().contains("nous"));
+        assert!(EXELYN_TOOL_USE_GUIDANCE.contains("# Tool-use enforcement"));
+        assert!(EXELYN_TASK_COMPLETION_GUIDANCE.contains("# Finishing the job"));
+        assert!(EXELYN_PARALLEL_GUIDANCE.contains("# Parallel tool calls"));
+    }
 }
 
 #[cfg(test)]
