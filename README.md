@@ -14,7 +14,7 @@ A fast, autonomous AI agent in a single Rust binary. It reads your workspace, ru
 
 [![Rust](https://img.shields.io/badge/Rust-1.80%2B-000000?style=flat-square&logo=rust)](https://www.rust-lang.org/)
 [![License](https://img.shields.io/badge/license-MIT-22c55e?style=flat-square)](LICENSE)
-[![Platform](https://img.shields.io/badge/platform-Linux%20%7C%20macOS-0ea5e9?style=flat-square)](#quick-start)
+[![Platform](https://img.shields.io/badge/platform-Linux%20%7C%20macOS%20%7C%20Windows-0ea5e9?style=flat-square)](#quick-start)
 [![Telegram](https://img.shields.io/badge/gateway-Telegram-26a5e4?style=flat-square&logo=telegram)](https://t.me/BotFather)
 
 [Quick start](#quick-start) · [Features](#features) · [MCP](#mcp-servers) · [Sub-agents](#sub-agent-roles) · [Checkpoints](#checkpoints) · [Architecture](#architecture)
@@ -56,15 +56,47 @@ Most agents are chat windows with shell access. EXELYN is designed as an operato
 
 ## Quick start
 
-**Requirements:** Rust 1.80+, Git, and a POSIX shell. Optional: `ffmpeg` for Telegram voice notes, `mpv`/`ffplay` for local playback.
+### Install a prebuilt release — recommended
+
+No Rust, compiler, or build step. The installer detects the platform, downloads the latest release, verifies `SHA256SUMS` when available, and places `exelyn` in `~/.local/bin`:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/EXELYN404/exelyn-ai-agent/main/install.sh | bash
+```
+
+Published assets:
+
+- Linux x86_64 (`musl`, portable) and ARM64
+- macOS Intel and Apple Silicon
+- Windows x86_64 (`zip`; extract and add the folder to `PATH`)
+
+Windows users can use PowerShell instead of downloading the zip manually:
+
+```powershell
+irm https://raw.githubusercontent.com/EXELYN404/exelyn-ai-agent/main/install.ps1 | iex
+```
+
+Choose a specific release or install location:
+
+```bash
+export EXELYN_VERSION=v0.1.0
+export PREFIX="$HOME/bin"
+curl -fsSL https://raw.githubusercontent.com/EXELYN404/exelyn-ai-agent/main/install.sh | bash
+```
+
+If no release exists yet, the URL returns `404`; use the source build below.
+
+### Build from source — developers
+
+**Requirements:** Rust 1.80+, Git, a C compiler (for bundled SQLite), and a POSIX shell. Optional: `ffmpeg` for Telegram voice notes, `mpv`/`ffplay` for local playback.
 
 ```bash
 git clone https://github.com/EXELYN404/exelyn-ai-agent.git
 cd exelyn-ai-agent
-./install.sh
+./install.sh --from-source
 ```
 
-The installer builds the release binary and places `exelyn` in `~/.local/bin`, with an `exelyn-agent` alias.
+The source installer builds the release binary and places `exelyn` in `~/.local/bin`, with an `exelyn-agent` alias.
 
 Then connect a model:
 
@@ -459,6 +491,21 @@ cargo build --release
 ```
 
 The suite covers configuration, dynamic role allowlists, provider URLs and SSE parsing, approval classification and per-agent overrides, memory profiling, versioned skills, sessions, cron, tool execution, checkpoint restore/purge, a real stdio MCP handshake, TUI helpers, sleep windows, proactive budgets, and speech filtering. The live Edge TTS test is ignored by default: `cargo test edge_network -- --ignored`.
+
+### Publishing a release
+
+The release workflow builds Linux x86_64, macOS Intel/Apple Silicon, and Windows x86_64 assets, then publishes them with `SHA256SUMS`:
+
+```bash
+git tag v0.1.0
+git push origin v0.1.0
+```
+
+Installing does not require the source checkout:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/EXELYN404/exelyn-ai-agent/main/install.sh | bash
+```
 
 ## Security
 
