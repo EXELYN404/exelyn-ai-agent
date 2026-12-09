@@ -33,11 +33,11 @@ const resolvePython = () => {
 // execFile's error text is `Command failed: …` followed by the child's stderr, hence the line match.
 export const isTerminalBootstrapFailure = (message: string) => /^gateway unavailable: /m.test(message)
 
-// gateway_bootstrap.py answers within its start deadline (60 s, exelyn_cli/gateway_runtime.py
+// gateway_bootstrap.py answers within its start deadline (120 s, exelyn_cli/gateway_runtime.py
 // DEFAULT_ENSURE_TIMEOUT), cold boot included. The helper is killed only after that plus interpreter
 // start, dependency activation and the ticket mint, so a slow start ends in its verdict, not a kill.
-const BOOTSTRAP_ENSURE_DEADLINE_MS = 60_000
-const BOOTSTRAP_HELPER_GRACE_MS = 15_000
+const BOOTSTRAP_ENSURE_DEADLINE_MS = 120_000
+const BOOTSTRAP_HELPER_GRACE_MS = 30_000
 
 export const bootstrapLocalGateway = async (start: boolean, recover = false): Promise<GatewayConnection> => {
   const root = process.env.EXELYN_PYTHON_SRC_ROOT ?? resolve(import.meta.dirname, '../../')

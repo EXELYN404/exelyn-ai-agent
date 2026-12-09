@@ -33,7 +33,7 @@ import { AgentsOverlay } from './agentsOverlay.js'
 import { LiveAgentsPanel } from './agentsPanel.js'
 import { GoodVibesHeart, StatusRule, StickyPromptTracker, TranscriptScrollbar } from './appChrome.js'
 import { FloatingOverlays, PromptZone } from './appOverlays.js'
-import { BannerFrame, Panel, SessionPanel } from './branding.js'
+import { BannerFrame, NativeWelcome, Panel, SessionPanel } from './branding.js'
 import { HalfBlockImage, KittyImage } from './cellImage.js'
 import { FpsOverlay } from './fpsOverlay.js'
 import { GoalBar } from './goalBar.js'
@@ -219,7 +219,9 @@ const TranscriptPane = memo(function TranscriptPane({
           )}
 
           {row.msg.kind === 'intro' ? (
-            nativeMode ? null : (
+            nativeMode ? (
+              <NativeWelcome info={row.msg.info} t={ui.theme} />
+            ) : (
               <Box flexDirection="column" paddingTop={1}>
                 {row.msg.info && (
                   <SessionPanel

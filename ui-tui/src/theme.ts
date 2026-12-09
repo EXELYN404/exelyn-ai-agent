@@ -370,51 +370,44 @@ export function buildPalette(seeds: ThemeSeeds, isLight: boolean): ThemeColors {
 }
 
 export const DARK_SEEDS: ThemeSeeds = {
-  accent: '#FFBF00',
-  // The classic EXELYN navy surfaces are IDENTITY, not derivation drift —
-  // keep them as explicit fill seeds (the ladder derives them for skins
-  // that don't care).
-  activeRow: '#333355',
-  bg: '#101014',
-  border: '#CD7F32',
-  error: '#ef5350',
-  ok: '#4caf50',
-  primary: '#FFD700',
-  prompt: '#FFF8DC',
-  selection: '#3a3a55',
-  shellDollar: '#4dabf7',
-  statusBad: '#FF8C00',
-  statusCritical: '#FF6B6B',
-  statusGood: '#8FBC8F',
-  statusWarn: '#FFD700',
-  surface: '#1a1a2e',
-  text: '#FFF8DC',
-  warn: '#ffa726'
+  accent: '#34D399',
+  // Dark slate surfaces with an emerald cast. Kept explicit so the native
+  // TUI reads as one designed palette rather than a tinted default.
+  activeRow: '#132A22',
+  bg: '#0A0A0B',
+  border: '#1F6F54',
+  error: '#F87171',
+  ok: '#34D399',
+  primary: '#6EE7B7',
+  prompt: '#ECFDF5',
+  selection: '#123B2E',
+  shellDollar: '#67E8F9',
+  statusBad: '#FB923C',
+  statusCritical: '#FB7185',
+  statusGood: '#34D399',
+  statusWarn: '#FBBF24',
+  surface: '#111113',
+  text: '#E5E7EB',
+  warn: '#FBBF24'
 }
 
-// Light-terminal seeds: darker golds/ambers that stay legible on white.
-// The classic light-mode EXELYN look was never hand-authored: for years the
-// TUI emitted the DARK golds and hosts with xterm's minimumContrastRatio
-// (Cursor defaults to 4.5) lifted them against white — hue and saturation
-// kept, luminance clamped. These seeds are those exact lifts
-// (liftForContrast(dark, '#ffffff', 4.5)), so hosts WITHOUT a contrast pass
-// render the same thing Cursor always showed. Text/prompt stay ink — body
-// copy historically rendered in the terminal's default near-black fg.
+// Light-terminal seeds: deep emerald/green on white. These keep the native
+// palette's hue while meeting WCAG AA against a white terminal background.
 export const LIGHT_SEEDS: ThemeSeeds = {
-  accent: '#956E00',
+  accent: '#047857',
   bg: '#ffffff',
-  border: '#A56628',
-  error: '#C14240',
-  ok: '#367E39',
-  primary: '#867000',
-  prompt: '#2B2014',
-  shellDollar: '#377BB3',
-  statusBad: '#A65A00',
-  statusCritical: '#B94D4D',
-  statusGood: '#5C7A5C',
-  statusWarn: '#867000',
-  text: '#3D2F13',
-  warn: '#956115'
+  border: '#0F766E',
+  error: '#B91C1C',
+  ok: '#15803D',
+  primary: '#065F46',
+  prompt: '#064E3B',
+  shellDollar: '#0E7490',
+  statusBad: '#B45309',
+  statusCritical: '#BE123C',
+  statusGood: '#15803D',
+  statusWarn: '#A16207',
+  text: '#1F2937',
+  warn: '#A16207'
 }
 
 export const DARK_THEME: Theme = {
@@ -552,7 +545,7 @@ function referenceBackground(isLight: boolean, env: NodeJS.ProcessEnv = process.
     return cached.startsWith('#') ? cached : `#${cached}`
   }
 
-  return isLight ? '#ffffff' : '#101014'
+  return isLight ? '#ffffff' : '#0A0A0B'
 }
 
 // ── Derived tone ladder (the desktop color-mix system) ──────────────

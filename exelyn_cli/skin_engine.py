@@ -58,39 +58,35 @@ def _wings(*glyphs) -> list[list[str]]:
 
 # Branding shared by every EXELYN-named built-in (mono/daylight override help_header).
 _EXELYN_BRANDING: dict[str, str] = _branding(
-    "EXELYN", "☤", "Goodbye! ☤", prompt="❯", help_header="(^_^)? Available Commands")
+    "EXELYN", "◈", "Goodbye! ◈", prompt="❯", help_header="(^_^)? Available Commands")
 
 _BUILTIN_SKINS: dict[str, dict[str, Any]] = {
     "default": {
-        "name": "default", "description": "Classic EXELYN — gold and kawaii",
-        # Dark-authored; values match the TUI's DARK_THEME so both render the same gold.
+        "name": "default", "description": "EXELYN emerald — dark, calm, focused",
+        # Dark-authored; values match the TUI's DARK_THEME so both surfaces render the same emerald.
         "colors": {
-            "banner_border": "#CD7F32", "banner_title": "#FFD700", "banner_accent": "#FFBF00",
-            "banner_dim": "#B8860B", "banner_text": "#FFF8DC", "ui_accent": "#FFBF00",
-            "ui_label": "#DAA520", "ui_ok": "#4caf50", "ui_error": "#ef5350", "ui_warn": "#ffa726",
-            "prompt": "#FFF8DC", "input_rule": "#CD7F32", "response_border": "#FFD700",
-            "status_bar_bg": "#1a1a2e", "status_bar_text": "#C0C0C0",
-            "status_bar_strong": "#FFD700", "status_bar_dim": "#8A7A4A",
-            "status_bar_good": "#8FBC8F", "status_bar_warn": "#FFD700", "status_bar_bad": "#FF8C00",
-            "status_bar_critical": "#FF6B6B", "session_label": "#DAA520",
-            "session_border": "#8B8682", "completion_menu_bg": "#1a1a2e",
-            "completion_menu_current_bg": "#333355", "selection_bg": "#3a3a55",
-            "shell_dollar": "#4dabf7", "voice_status_bg": "#1a1a2e"},
-        # Light overlay (merged onto `colors`). Goldenrod ladder: on white the vivid
-        # #FFD700/#FFBF00 read as glare and WCAG-darkened mustard (#867000) as mud; the
-        # statusbar's goldenrod family (#B8860B/#DAA520) keeps the hue, tames saturation.
-        # Hierarchy on white: ink body 8.9:1 > fade 5.2 > label 3.7 > muted 3.3 > title 2.7 >
-        # headers 2.4. Fills (*_bg) flip the dark navy surfaces to light polarity.
+            "banner_border": "#1F6F54", "banner_title": "#6EE7B7", "banner_accent": "#34D399",
+            "banner_dim": "#4B5563", "banner_text": "#E5E7EB", "ui_accent": "#34D399",
+            "ui_label": "#6EE7B7", "ui_ok": "#34D399", "ui_error": "#F87171", "ui_warn": "#FBBF24",
+            "prompt": "#ECFDF5", "input_rule": "#1F6F54", "response_border": "#34D399",
+            "status_bar_bg": "#111113", "status_bar_text": "#9CA3AF",
+            "status_bar_strong": "#6EE7B7", "status_bar_dim": "#6B7280",
+            "status_bar_good": "#34D399", "status_bar_warn": "#FBBF24", "status_bar_bad": "#FB923C",
+            "status_bar_critical": "#FB7185", "session_label": "#6EE7B7",
+            "session_border": "#374151", "completion_menu_bg": "#111113",
+            "completion_menu_current_bg": "#132A22", "selection_bg": "#123B2E",
+            "shell_dollar": "#67E8F9", "voice_status_bg": "#111113"},
+        # Light overlay (merged onto `colors`): deep emerald on white with AA contrast.
         "light_colors": {
-            "banner_title": "#C8961E", "banner_accent": "#D89B04", "banner_dim": "#B8860B",
-            "banner_text": "#5C4718", "ui_accent": "#D89B04", "ui_label": "#A97E10",
-            "ui_ok": "#2E7D32", "ui_error": "#C62828", "ui_warn": "#D97706", "prompt": "#5C4718",
-            "response_border": "#C8961E", "session_label": "#A97E10", "status_bar_text": "#6F6F6F",
-            "status_bar_strong": "#C8961E", "status_bar_dim": "#9A8A5A",
-            "status_bar_good": "#2E7D32", "status_bar_warn": "#C8961E", "status_bar_bad": "#C2410C",
-            "status_bar_critical": "#B91C1C", "shell_dollar": "#1E6FC0",
-            "completion_menu_bg": "#F5F5F5", "completion_menu_current_bg": "#E0D1BF",
-            "selection_bg": "#D4E4F7", "status_bar_bg": "#F5F5F5", "voice_status_bg": "#F5F5F5"},
+            "banner_title": "#065F46", "banner_accent": "#047857", "banner_dim": "#64748B",
+            "banner_text": "#1F2937", "ui_accent": "#047857", "ui_label": "#065F46",
+            "ui_ok": "#15803D", "ui_error": "#B91C1C", "ui_warn": "#A16207", "prompt": "#064E3B",
+            "response_border": "#047857", "session_label": "#065F46", "status_bar_text": "#334155",
+            "status_bar_strong": "#065F46", "status_bar_dim": "#64748B",
+            "status_bar_good": "#15803D", "status_bar_warn": "#A16207", "status_bar_bad": "#B45309",
+            "status_bar_critical": "#BE123C", "shell_dollar": "#0E7490",
+            "completion_menu_bg": "#F8FAFC", "completion_menu_current_bg": "#D1FAE5",
+            "selection_bg": "#A7F3D0", "status_bar_bg": "#F8FAFC", "voice_status_bg": "#F8FAFC"},
         "spinner": {},  # empty = hardcoded defaults in display.py
         "branding": _EXELYN_BRANDING,
         "tool_prefix": "┊"},

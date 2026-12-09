@@ -71,13 +71,13 @@ def _skin_color(key: str, fallback: str) -> str:
 from exelyn_cli import __release_date__ as RELEASE_DATE
 from exelyn_cli.version_info import get_version_info
 
-EXELYN_AGENT_LOGO = """[bold #22D3EE]░█▀▀░█░█░█▀▀░█░░░█░█░█▀█░░░█▀█░█▀▀░█▀▀░█▀█░▀█▀[/]
-[#14B8A6]░█▀▀░▄▀▄░█▀▀░█░░░░█░░█░█░░░█▀█░█░█░█▀▀░█░█░░█░[/]
-[#6EE7B7]░▀▀▀░▀░▀░▀▀▀░▀▀▀░░▀░░▀░▀░░░▀░▀░▀▀▀░▀▀▀░▀░▀░░▀░[/]"""
+EXELYN_AGENT_LOGO = """[bold #6EE7B7]░█▀▀░█░█░█▀▀░█░░░█░█░█▀█░░░█▀█░█▀▀░█▀▀░█▀█░▀█▀[/]
+[#34D399]░█▀▀░▄▀▄░█▀▀░█░░░░█░░█░█░░░█▀█░█░█░█▀▀░█░█░░█░[/]
+[#10B981]░▀▀▀░▀░▀░▀▀▀░▀▀▀░░▀░░▀░▀░░░▀░▀░▀▀▀░▀▀▀░▀░▀░░▀░[/]"""
 
-EXELYN_CADUCEUS = """[bold #14B8A6]  ◇◇◇◇◇  [/]
-[bold #14B8A6] ◇       ◇ [/]
-[bold #14B8A6]  ◇◇◇◇◇  [/]"""
+EXELYN_CADUCEUS = """[bold #34D399]  ◇◇◇◇◇  [/]
+[bold #34D399] ◇       ◇ [/]
+[bold #34D399]  ◇◇◇◇◇  [/]"""
 
 # === Skills scanning ===
 

@@ -394,19 +394,19 @@ describe('derived tone ladder', () => {
     const light = await importThemeWithEnv({ EXELYN_TUI_BACKGROUND: '#ffffff' })
 
     const cases: Array<[string, string, string]> = [
-      [dark.DARK_THEME.color.muted, '#CC9B1F', 'dark muted'],
-      [dark.DARK_THEME.color.label, '#DAA520', 'dark label'],
-      [dark.DARK_THEME.color.statusFg, '#C0C0C0', 'dark statusFg'],
-      [dark.DARK_THEME.color.completionBg, '#1a1a2e', 'dark surface'],
-      [dark.DARK_THEME.color.completionCurrentBg, '#333355', 'dark chip'],
-      [dark.DARK_THEME.color.selectionBg, '#3a3a55', 'dark selection'],
-      // Light canon = liftForContrast(dark literal, white, 4.5): the exact
-      // colors xterm's minimumContrastRatio rendered on light hosts.
-      [light.LIGHT_THEME.color.muted, '#946C08', 'light muted'],
-      [light.LIGHT_THEME.color.statusFg, '#6F6F6F', 'light statusFg'],
-      [light.LIGHT_THEME.color.completionBg, '#F5F5F5', 'light surface'],
-      [light.LIGHT_THEME.color.completionCurrentBg, '#e0d1bf', 'light chip'],
-      [light.LIGHT_THEME.color.selectionBg, '#D4E4F7', 'light selection']
+      [dark.DARK_THEME.color.muted, '#3ca881', 'dark muted'],
+      [dark.DARK_THEME.color.label, '#40b48a', 'dark label'],
+      [dark.DARK_THEME.color.statusFg, '#b2b2b2', 'dark statusFg'],
+      [dark.DARK_THEME.color.completionBg, '#111113', 'dark surface'],
+      [dark.DARK_THEME.color.completionCurrentBg, '#132A22', 'dark chip'],
+      [dark.DARK_THEME.color.selectionBg, '#123B2E', 'dark selection'],
+      // Light canon from the same emerald seeds, checked against the palette
+      // the native TUI renders on white terminals.
+      [light.LIGHT_THEME.color.muted, '#087757', 'light muted'],
+      [light.LIGHT_THEME.color.statusFg, '#686868', 'light statusFg'],
+      [light.LIGHT_THEME.color.completionBg, '#f4f9f7', 'light surface'],
+      [light.LIGHT_THEME.color.completionCurrentBg, '#b8d9cf', 'light chip'],
+      [light.LIGHT_THEME.color.selectionBg, '#cfe3e9', 'light selection']
     ]
 
     for (const [got, original, label] of cases) {

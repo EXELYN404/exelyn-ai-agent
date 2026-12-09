@@ -103,6 +103,51 @@ function CompactBanner({ cols, t }: { cols: number; t: Theme }) {
   )
 }
 
+/** Compact first-run surface for the native TUI. The full SessionPanel is
+ *  intentionally hidden in native mode; this keeps the empty transcript useful
+ *  instead of leaving the rail and a lone slash hint floating in dead space. */
+export function NativeWelcome({ info, t }: { info?: SessionInfo; t: Theme }) {
+  const model = info?.model?.trim() || 'No model selected'
+  const provider = info?.provider?.trim() || 'not configured'
+  const cwd = info?.cwd?.trim() || ''
+
+  return (
+    <Box
+      borderColor={t.color.border}
+      borderStyle="round"
+      flexDirection="column"
+      marginTop={1}
+      paddingX={2}
+      paddingY={1}
+    >
+      <Box flexDirection="row" justifyContent="space-between">
+        <Text bold color={t.color.primary}>
+          ◈ EXELYN AGENT
+        </Text>
+        <Text color={t.color.muted}>ready</Text>
+      </Box>
+      <Box flexDirection="row" marginTop={1}>
+        <Text color={t.color.muted}>model </Text>
+        <Text color={t.color.text}>{model}</Text>
+        <Text color={t.color.muted}>  ·  {provider}</Text>
+      </Box>
+      {cwd ? (
+        <Text color={t.color.muted} wrap="truncate-end">
+          cwd {cwd}
+        </Text>
+      ) : null}
+      <Box flexDirection="row" marginTop={1}>
+        <Text color={t.color.accent}>/model</Text>
+        <Text color={t.color.muted}> switch model   </Text>
+        <Text color={t.color.accent}>/setup</Text>
+        <Text color={t.color.muted}> configure   </Text>
+        <Text color={t.color.accent}>/help</Text>
+        <Text color={t.color.muted}> commands</Text>
+      </Box>
+    </Box>
+  )
+}
+
 export function Banner({ maxWidth, t }: { maxWidth?: number; t: Theme }) {
   const T = useT().chatBits.branding
   const term = useStdout().stdout?.columns ?? 80

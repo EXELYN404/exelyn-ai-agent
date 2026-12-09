@@ -1,9 +1,9 @@
 """Ink's first launch waits out a cold gateway boot as long as every other client does.
 
 A cold boot on a slow host (arm64 runners, small VPSes, CPU-quota containers) can take more than
-30 s; ``exelyn gateway ensure`` and the in-process clients wait 60 s for it. The TUI's bootstrap
-must too, and must still answer ``starting: deadline`` once that budget is spent, before Ink kills
-the helper (``ui-tui/src/localGatewayBootstrap.ts``, 75 s).
+a minute; ``exelyn gateway ensure`` and the in-process clients wait 120 s for it. The TUI's
+bootstrap must too, and must still answer ``starting: deadline`` once that budget is spent, before
+Ink kills the helper (``ui-tui/src/localGatewayBootstrap.ts``, 150 s).
 """
 
 from __future__ import annotations
@@ -21,7 +21,7 @@ import exelyn_constants
 
 _SCRIPT = Path(__file__).resolve().parents[2] / "ui-tui" / "scripts" / "gateway_bootstrap.py"
 # Ink's kill of the helper (localGatewayBootstrap.ts): the verdict must arrive before it.
-_INK_HELPER_KILL_S = 75.0
+_INK_HELPER_KILL_S = 150.0
 
 
 def _load_bootstrap():
@@ -32,9 +32,9 @@ def _load_bootstrap():
     return module
 
 
-@pytest.mark.parametrize("ready_after", [45.0, 90.0])
+@pytest.mark.parametrize("ready_after", [45.0, 90.0, 130.0])
 def test_first_launch_waits_out_a_cold_boot_within_the_client_budget(monkeypatch, tmp_path, ready_after):
-    """An owner that becomes ready after 45 s of a fake clock is attached; one that needs 90 s gets
+    """An owner ready within the 120 s budget is attached; one that needs longer gets
     ``gateway starting: deadline`` before Ink would kill the helper. No real time passes."""
     now = [1000.0]
     monkeypatch.setattr(time, "monotonic", lambda: now[0])
@@ -58,7 +58,7 @@ def test_first_launch_waits_out_a_cold_boot_within_the_client_budget(monkeypatch
     monkeypatch.setattr(gateway_runtime, "_observe_replacing_stale", owner)
     monkeypatch.setattr(gateway_runtime_attach, "mint_ticket", lambda h, ep: "grant")
 
-    if ready_after < 60.0:
+    if ready_after < 120.0:
         result = module.bootstrap(True)
         assert result["instance_id"] == "cold-owner"
         assert result["protocols"][-1].endswith("grant")

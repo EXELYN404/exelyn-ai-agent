@@ -16,8 +16,9 @@ if TYPE_CHECKING:
 # Total startup deadline a client waits for a cold daemon. A cold boot imports the whole
 # runtime, seeds the skill library and warms the turn machinery: ~10-20 s on a loaded
 # 32-core CI runner with dozens of sibling boots, where 30 s tipped every attaching client
-# of a parallel e2e shard into `starting: deadline`. A minute is still a verdict, not a hang.
-DEFAULT_ENSURE_TIMEOUT = 60.0
+# of a parallel e2e shard into `starting: deadline`. A two-minute budget covers the slower
+# first run on a laptop or a cold package cache while still ending in a verdict, not a hang.
+DEFAULT_ENSURE_TIMEOUT = 120.0
 
 
 @dataclass(frozen=True)

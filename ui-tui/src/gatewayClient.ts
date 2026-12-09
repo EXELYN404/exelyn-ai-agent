@@ -8,7 +8,7 @@ import { launchToolProgress } from './launchOptions.js'
 import { recordParentLifecycle } from './lib/parentLog.js'
 import { bootstrapLocalGateway, isTerminalBootstrapFailure } from './localGatewayBootstrap.js'
 
-const STARTUP_TIMEOUT_MS = Math.max(5000, parseInt(process.env.EXELYN_TUI_STARTUP_TIMEOUT_MS ?? '15000', 10) || 15000)
+const STARTUP_TIMEOUT_MS = Math.max(5000, parseInt(process.env.EXELYN_TUI_STARTUP_TIMEOUT_MS ?? '30000', 10) || 30000)
 const REQUEST_TIMEOUT_MS = Math.max(30000, parseInt(process.env.EXELYN_TUI_RPC_TIMEOUT_MS ?? '120000', 10) || 120000)
 
 const envUrl = (name: 'EXELYN_TUI_GATEWAY_URL' | 'EXELYN_TUI_SIDECAR_URL') => () => process.env[name]?.trim() || null
