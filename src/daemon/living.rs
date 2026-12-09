@@ -195,10 +195,16 @@ impl Lab {
 
 pub async fn run(runtime: Arc<Runtime>) -> Result<()> {
     let config = runtime.config().await;
-    if !config.proactive.enabled || !config.provider_ready() {
+    let reminders_enabled = config.life.enabled;
+    let proactive_ready = config.proactive.enabled && config.provider_ready();
+    if !proactive_ready && !reminders_enabled {
         return Ok(());
     }
-    let interval = Duration::from_secs(config.proactive.proactive_interval_seconds.max(5));
+    let interval = Duration::from_secs(if reminders_enabled {
+        config.proactive.proactive_interval_seconds.clamp(5, 10)
+    } else {
+        config.proactive.proactive_interval_seconds.max(5)
+    });
     let debounce = Duration::from_secs(config.proactive.proactive_debounce_seconds.max(1));
     let workspace = config.workdir();
     let watch_paths = watch_paths(&config, &workspace);
@@ -226,7 +232,8 @@ pub async fn run(runtime: Arc<Runtime>) -> Result<()> {
     let mut last_briefing: Option<String> = None;
     let mut last_used = budget.used_today();
     let _ = runtime.events.send(AgentEvent::Notice(format!(
-        "Living daemon active: {}/{} proactive calls used today; lab at {}",
+        "Living daemon active: reminders {}; {}/{} proactive calls used today; lab at {}",
+        if reminders_enabled { "on" } else { "off" },
         last_used,
         config.proactive.max_proactive_calls_per_day,
         lab.root().display()
@@ -236,6 +243,12 @@ pub async fn run(runtime: Arc<Runtime>) -> Result<()> {
         tokio::time::sleep(interval).await;
         while event_rx.try_recv().is_ok() {
             dirty = Some(Instant::now());
+        }
+        if reminders_enabled {
+            deliver_due_reminders(&runtime, &config).await;
+        }
+        if !proactive_ready {
+            continue;
         }
         let now = Local::now();
         if runtime
@@ -290,6 +303,50 @@ pub async fn run(runtime: Arc<Runtime>) -> Result<()> {
                 .events
                 .send(AgentEvent::Error(format!("proactive daemon: {error:#}")));
         }
+    }
+}
+
+async fn deliver_due_reminders(runtime: &Arc<Runtime>, config: &Config) {
+    let due = match runtime.life.due(Local::now()) {
+        Ok(due) => due,
+        Err(error) => {
+            let _ = runtime
+                .events
+                .send(AgentEvent::Error(format!("reminder timer: {error}")));
+            return;
+        }
+    };
+    for reminder in due {
+        if !runtime.life.mark_notified(reminder.id).unwrap_or(false) {
+            continue;
+        }
+        let due_text = reminder
+            .due_local()
+            .map(|date| date.format("%Y-%m-%d %H:%M").to_string())
+            .unwrap_or_else(|| reminder.due_at.clone());
+        let context = reminder
+            .context
+            .trim()
+            .chars()
+            .take(1400)
+            .collect::<String>();
+        let text = if context.is_empty() {
+            format!(
+                "Pengingat EXELYN\n\n{}\nJadwal: {}\n\nKonteks belum tersedia.",
+                reminder.summary, due_text
+            )
+        } else {
+            format!(
+                "Pengingat EXELYN\n\n{}\nJadwal: {}\n\nKonteks yang pernah kita bahas:\n{}",
+                reminder.summary, due_text, context
+            )
+        };
+        let audio = if config.auto_tts {
+            runtime.voice.synthesize(&text).await.ok()
+        } else {
+            None
+        };
+        let _ = runtime.events.send(AgentEvent::Reminder { text, audio });
     }
 }
 

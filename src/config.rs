@@ -289,6 +289,18 @@ impl Default for CheckpointConfig {
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct LifeConfig {
+    #[serde(default = "default_true")]
+    pub enabled: bool,
+}
+
+impl Default for LifeConfig {
+    fn default() -> Self {
+        Self { enabled: true }
+    }
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct SkillsConfig {
     #[serde(default = "default_true")]
     pub auto_curate: bool,
@@ -389,6 +401,8 @@ pub struct Config {
     pub checkpoints: CheckpointConfig,
     #[serde(default)]
     pub skills: SkillsConfig,
+    #[serde(default)]
+    pub life: LifeConfig,
     #[serde(flatten, default)]
     pub proactive: ProactiveConfig,
 }
@@ -573,6 +587,7 @@ impl Default for Config {
             subagents: SubagentConfig::default(),
             checkpoints: CheckpointConfig::default(),
             skills: SkillsConfig::default(),
+            life: LifeConfig::default(),
             proactive: ProactiveConfig::default(),
         }
     }

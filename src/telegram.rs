@@ -228,7 +228,7 @@ impl Gateway {
             "/start" | "/help" => {
                 self.send(
                     chat_id,
-                    "EXELYN AGENT\n\nSend a task to run the agent.\n/new · /model [id] · /status · /approvals [mode] · /skills · /sessions · /swarm <goal> · /send <path> · /voice [on|off] · /sleep [on|off] · /roles · /mcp · /memory · /checkpoint [label] · /rollback <id> confirm\n\nDangerous commands ask for approval here before running.",
+                    "EXELYN AGENT\n\nSend a task to run the agent.\n/new · /model [id] · /status · /approvals [mode] · /skills · /sessions · /swarm <goal> · /send <path> · /voice [on|off] · /sleep [on|off] · /roles · /mcp · /memory · /capsule [list|add|delete|search] · /agenda [list|add|delete] · /checkpoint [label] · /rollback <id> confirm\n\nDangerous commands ask for approval here before running.",
                 )
                 .await?;
             }
@@ -244,7 +244,7 @@ impl Gateway {
                 self.send(
                     chat_id,
                     format!(
-                        "Provider: {}\nModel: {}\nApproval: {}\nWorkspace: {}\nAuto-TTS: {}\nSleep: {}\nProactive budget: {}/{}",
+                        "Provider: {}\nModel: {}\nApproval: {}\nWorkspace: {}\nAuto-TTS: {}\nSleep: {}\nAgenda: {}\nProactive budget: {}/{}",
                         config.provider.label(),
                         if config.model.is_empty() {
                             "(none)"
@@ -255,6 +255,7 @@ impl Gateway {
                         config.workdir().display(),
                         if config.auto_tts { "on" } else { "off" },
                         if self.runtime.sleep.manual() { "on" } else { "off" },
+                        self.runtime.life.count().unwrap_or(0),
                         used,
                         config.proactive.max_proactive_calls_per_day
                     ),
@@ -445,11 +446,163 @@ impl Gateway {
                 self.send(
                     chat_id,
                     format!(
-                        "Memory: {} entries in {} files · {} bytes · {} context chars",
-                        stats.entries, stats.files, stats.bytes, stats.context_chars
+                        "Memory: {} entries in {} files · {} bytes · {} context chars · {} capsules",
+                        stats.entries,
+                        stats.files,
+                        stats.bytes,
+                        stats.context_chars,
+                        self.runtime.capsules.count().unwrap_or(0)
                     ),
                 )
                 .await?;
+            }
+            "/capsule" => {
+                let mut words = rest.splitn(2, char::is_whitespace);
+                let action = words.next().unwrap_or("").to_ascii_lowercase();
+                let value = words.next().unwrap_or("").trim();
+                match action.as_str() {
+                    "" | "list" => {
+                        let body = match self.runtime.capsules.recent(20) {
+                            Ok(items) if items.is_empty() => {
+                                "Belum ada memory capsule.".to_string()
+                            }
+                            Ok(items) => items
+                                .iter()
+                                .map(format_capsule)
+                                .collect::<Vec<_>>()
+                                .join("\n"),
+                            Err(error) => format!("Capsule error: {error}"),
+                        };
+                        self.send(chat_id, &body).await?;
+                    }
+                    "add" => {
+                        if value.is_empty() {
+                            self.send(chat_id, "Usage: /capsule add <catatan>").await?;
+                        } else {
+                            let session = self.sessions.get(&chat_id).cloned().unwrap_or_default();
+                            match self.runtime.capsules.add(
+                                value,
+                                "note",
+                                "manual",
+                                "ditambahkan manual dari Telegram",
+                                "telegram",
+                                &session,
+                            ) {
+                                Ok(capsule) => {
+                                    self.send(
+                                        chat_id,
+                                        &format!("Capsule #{} disimpan.", capsule.id),
+                                    )
+                                    .await?
+                                }
+                                Err(error) => {
+                                    self.send(chat_id, &format!("Capsule error: {error}"))
+                                        .await?
+                                }
+                            }
+                        }
+                    }
+                    "delete" | "del" | "remove" => match value.parse::<i64>() {
+                        Ok(id) => match self.runtime.capsules.remove(id) {
+                            Ok(true) => {
+                                self.send(chat_id, &format!("Capsule #{} dihapus.", id))
+                                    .await?
+                            }
+                            Ok(false) => {
+                                self.send(chat_id, &format!("Capsule #{} tidak ditemukan.", id))
+                                    .await?
+                            }
+                            Err(error) => {
+                                self.send(chat_id, &format!("Capsule error: {error}"))
+                                    .await?
+                            }
+                        },
+                        Err(_) => self.send(chat_id, "Usage: /capsule delete <id>").await?,
+                    },
+                    "search" | "find" => {
+                        let body = match self.runtime.capsules.search(value, 20) {
+                            Ok(items) if items.is_empty() => {
+                                "Tidak ada capsule yang cocok.".to_string()
+                            }
+                            Ok(items) => items
+                                .iter()
+                                .map(format_capsule)
+                                .collect::<Vec<_>>()
+                                .join("\n"),
+                            Err(error) => format!("Capsule error: {error}"),
+                        };
+                        self.send(chat_id, &body).await?;
+                    }
+                    _ => {
+                        let body = match self.runtime.capsules.search(rest, 20) {
+                            Ok(items) if items.is_empty() => {
+                                "Tidak ada capsule yang cocok.".to_string()
+                            }
+                            Ok(items) => items
+                                .iter()
+                                .map(format_capsule)
+                                .collect::<Vec<_>>()
+                                .join("\n"),
+                            Err(error) => format!("Capsule error: {error}"),
+                        };
+                        self.send(chat_id, &body).await?;
+                    }
+                }
+            }
+            "/agenda" | "/remind" => {
+                let mut words = rest.splitn(2, char::is_whitespace);
+                let action = words.next().unwrap_or("").to_ascii_lowercase();
+                let value = words.next().unwrap_or("").trim();
+                match action.as_str() {
+                    "" | "list" => {
+                        let body = match self.runtime.life.upcoming(20) {
+                            Ok(items) if items.is_empty() => {
+                                "Tidak ada agenda mendatang.".to_string()
+                            }
+                            Ok(items) => items
+                                .iter()
+                                .map(format_reminder)
+                                .collect::<Vec<_>>()
+                                .join("\n"),
+                            Err(error) => format!("Agenda error: {error}"),
+                        };
+                        self.send(chat_id, &body).await?;
+                    }
+                    "delete" | "del" | "remove" => match value.parse::<i64>() {
+                        Ok(id) => match self.runtime.life.remove(id) {
+                            Ok(true) => {
+                                self.send(chat_id, &format!("Agenda #{} dihapus.", id))
+                                    .await?
+                            }
+                            Ok(false) => {
+                                self.send(chat_id, &format!("Agenda #{} tidak ditemukan.", id))
+                                    .await?
+                            }
+                            Err(error) => {
+                                self.send(chat_id, &format!("Agenda error: {error}"))
+                                    .await?
+                            }
+                        },
+                        Err(_) => self.send(chat_id, "Usage: /agenda delete <id>").await?,
+                    },
+                    _ => {
+                        let text = if action == "add" { value } else { rest };
+                        let session = self.sessions.get(&chat_id).cloned().unwrap_or_default();
+                        match self.runtime.life.observe(
+                            text,
+                            "ditambahkan manual dari Telegram",
+                            "telegram",
+                            &session,
+                        ) {
+                            Ok(items) if items.is_empty() => self.send(chat_id, "Tidak menemukan tanggal/jam. Contoh: /remind meeting besok jam 9.").await?,
+                            Ok(items) => {
+                                let body = items.iter().map(format_reminder).collect::<Vec<_>>().join("\n");
+                                self.send(chat_id, &body).await?;
+                            }
+                            Err(error) => self.send(chat_id, &format!("Agenda error: {error}")).await?,
+                        }
+                    }
+                }
             }
             "/checkpoint" | "/checkpoints" => {
                 if rest.is_empty() {
@@ -625,7 +778,7 @@ impl Gateway {
                     }
                 }
             }
-            AgentEvent::ProactiveReport { text, audio } => {
+            AgentEvent::ProactiveReport { text, audio } | AgentEvent::Reminder { text, audio } => {
                 for user in self.allowed.clone() {
                     let Ok(chat_id) = user.parse::<i64>() else {
                         continue;
@@ -645,6 +798,13 @@ impl Gateway {
                     .find_map(|agent| self.chat_from_agent(agent))
                 {
                     let _ = self.send(chat_id, &format!("Agent error: {text}")).await;
+                }
+            }
+            AgentEvent::Notice(text) => {
+                for user in self.allowed.clone() {
+                    if let Ok(chat_id) = user.parse::<i64>() {
+                        let _ = self.send_long(chat_id, &text).await;
+                    }
                 }
             }
             _ => {}
@@ -882,6 +1042,32 @@ impl Gateway {
         }
         Ok(())
     }
+}
+
+fn format_capsule(capsule: &crate::memory::contradiction::Capsule) -> String {
+    format!(
+        "#{}  {}  [{}] {}\n    konteks: {}",
+        capsule.id,
+        capsule.created_at.chars().take(16).collect::<String>(),
+        capsule.kind,
+        capsule.content,
+        capsule.context.chars().take(220).collect::<String>()
+    )
+}
+
+fn format_reminder(reminder: &crate::daemon::life_assistant::SmartReminder) -> String {
+    let due = reminder
+        .due_local()
+        .map(|date| date.format("%Y-%m-%d %H:%M").to_string())
+        .unwrap_or_else(|| reminder.due_at.clone());
+    format!(
+        "#{}  {}  [{}] {}\n    konteks: {}",
+        reminder.id,
+        due,
+        reminder.status,
+        reminder.summary,
+        reminder.context.chars().take(220).collect::<String>()
+    )
 }
 
 #[cfg(test)]

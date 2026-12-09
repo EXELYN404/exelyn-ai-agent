@@ -459,8 +459,14 @@ async fn checkpoint_command(command: CheckpointCommand) -> Result<()> {
 }
 
 fn memory_stats() -> Result<()> {
-    let stats = memory::MemoryStore::new(config::home_root()).stats()?;
-    println!("{}", serde_json::to_string_pretty(&stats)?);
+    let home = config::home_root();
+    let stats = memory::MemoryStore::new(&home).stats()?;
+    let mut value = serde_json::to_value(&stats)?;
+    value["capsules"] =
+        serde_json::json!(memory::contradiction::CapsuleStore::new(&home)?.count()?);
+    value["agenda"] =
+        serde_json::json!(daemon::life_assistant::LifeAssistant::new(&home)?.count()?);
+    println!("{}", serde_json::to_string_pretty(&value)?);
     Ok(())
 }
 
@@ -558,10 +564,13 @@ async fn doctor() -> Result<()> {
         }
     );
     let stats = memory::MemoryStore::new(&home).stats()?;
+    let capsules = memory::contradiction::CapsuleStore::new(&home)?.count()?;
+    let agenda = daemon::life_assistant::LifeAssistant::new(&home)?.count()?;
     println!(
-        "memory      {} entries, {} files, {} bytes",
-        stats.entries, stats.files, stats.bytes
+        "memory      {} entries, {} files, {} bytes, {} capsules",
+        stats.entries, stats.files, stats.bytes, capsules
     );
+    println!("agenda      {agenda} upcoming");
     let sessions = sessions::SessionStore::new(&home).list()?.len();
     let skills = skills::SkillStore::new(&home).list()?.len();
     let cron = cron::CronStore::new(&home).list()?.len();

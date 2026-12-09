@@ -135,5 +135,9 @@ pub enum AgentEvent {
         text: String,
         audio: Option<Vec<u8>>,
     },
+    Reminder {
+        text: String,
+        audio: Option<Vec<u8>>,
+    },
     Error(String),
 }

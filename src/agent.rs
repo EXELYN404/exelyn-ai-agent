@@ -10,8 +10,10 @@ use crate::approvals::ApprovalCenter;
 use crate::checkpoints::{CheckpointInfo, CheckpointStore};
 use crate::config::{ApprovalMode, Config, RoleConfig};
 use crate::cron::CronStore;
+use crate::daemon::life_assistant::LifeAssistant;
 use crate::daemon::living::SleepState;
 use crate::mcp::McpManager;
+use crate::memory::contradiction::CapsuleStore;
 use crate::memory::MemoryStore;
 use crate::providers::{ModelInfo, ProviderClient};
 use crate::sessions::{Session, SessionStore};
@@ -25,6 +27,8 @@ pub struct Runtime {
     provider: RwLock<Option<ProviderClient>>,
     pub sessions: SessionStore,
     pub memory: MemoryStore,
+    pub capsules: CapsuleStore,
+    pub life: LifeAssistant,
     pub skills: SkillStore,
     pub cron: CronStore,
     pub checkpoints: CheckpointStore,
@@ -41,6 +45,8 @@ impl Runtime {
         let root = crate::config::home_root();
         std::fs::create_dir_all(&root).ok();
         let memory = MemoryStore::new(&root);
+        let capsules = CapsuleStore::new(&root)?;
+        let life = LifeAssistant::new(&root)?;
         let skills = SkillStore::new(&root);
         let cron = CronStore::new(&root);
         let sessions = SessionStore::new(&root);
@@ -74,6 +80,8 @@ impl Runtime {
             provider: RwLock::new(provider),
             sessions,
             memory,
+            capsules,
+            life,
             skills,
             cron,
             checkpoints,
@@ -330,12 +338,97 @@ impl Runtime {
         if session.title == "New session" || session.title.trim().is_empty() {
             session.title = title_from(input);
         }
+        let conversational = role.is_none() && (agent_id == "main" || agent_id.starts_with("tg-"));
+        let contradiction_guard = if conversational {
+            let context = conversation_context(&session, input);
+            let source = if agent_id == "main" {
+                "tui"
+            } else {
+                "telegram"
+            };
+            let observation = self.capsules.observe(input, &context, source, &session.id);
+            let mut guard = None;
+            if let Ok(observation) = observation {
+                if !observation.contradictions.is_empty() {
+                    let mut notice = String::from("Kontradiksi memori terdeteksi:\n");
+                    let mut prompt = String::from(
+                        "MEMORY CONTRADICTION GUARD. Before executing, politely flag these conflicts with the user's earlier statements. Quote the old date and content as evidence. Do not silently override the old statement.\n",
+                    );
+                    for item in &observation.contradictions {
+                        notice.push_str(&format!(
+                            "- Dulu ({} · {}): {}\n  Sekarang: {}\n  Alasan: {}\n",
+                            item.old_created_at,
+                            item.old_kind,
+                            item.old_content,
+                            item.new_content,
+                            item.reason
+                        ));
+                        prompt.push_str(&format!(
+                            "- old [{} | {}]: {}\n  new: {}\n  reason: {}\n",
+                            item.old_created_at,
+                            item.old_kind,
+                            item.old_content,
+                            item.new_content,
+                            item.reason
+                        ));
+                    }
+                    let _ = self.events.send(AgentEvent::Notice(notice));
+                    guard = Some(prompt);
+                }
+                for capsule in &observation.inserted {
+                    if matches!(
+                        capsule.kind.as_str(),
+                        "preference" | "rule" | "commitment" | "statement" | "target"
+                    ) {
+                        let _ = self
+                            .memory
+                            .add_user(&format!("[{}] {}", capsule.kind, capsule.content));
+                    }
+                }
+            } else if let Err(error) = observation {
+                let _ = self.events.send(AgentEvent::Notice(format!(
+                    "Capsule extraction skipped: {error}"
+                )));
+            }
+            match self.life.observe(input, &context, source, &session.id) {
+                Ok(reminders) if !reminders.is_empty() => {
+                    let mut notice = String::from("Agenda disimpan:\n");
+                    for reminder in &reminders {
+                        notice.push_str(&format!(
+                            "- #{}  {}  · {}",
+                            reminder.id,
+                            reminder
+                                .due_local()
+                                .map(|date| date.format("%Y-%m-%d %H:%M").to_string())
+                                .unwrap_or_else(|| reminder.due_at.clone()),
+                            reminder.summary
+                        ));
+                        notice.push('\n');
+                    }
+                    let _ = self
+                        .events
+                        .send(AgentEvent::Notice(notice.trim_end().into()));
+                }
+                Ok(_) => {}
+                Err(error) => {
+                    let _ = self.events.send(AgentEvent::Notice(format!(
+                        "Agenda extraction skipped: {error}"
+                    )));
+                }
+            }
+            guard
+        } else {
+            None
+        };
         session.messages.push(Message::user(input));
         self.sessions.save(&mut session)?;
 
         self.mcp.ensure_ready().await;
         let config = self.config.read().await.clone();
         let mut messages = self.build_messages(&session, &config, role.as_ref());
+        if let Some(guard) = contradiction_guard {
+            messages.insert(1, Message::system(guard));
+        }
         let mut tools = tool_definitions();
         tools.extend(self.mcp.definitions().await);
         if let Some(role) = role.as_ref() {
@@ -553,6 +646,36 @@ impl Runtime {
             prompt.push_str(&memories);
             prompt.push('\n');
         }
+        if let Ok(capsules) = self.capsules.recent(6) {
+            if !capsules.is_empty() {
+                prompt.push_str("\nMemory capsules (old statements, newest first):\n");
+                for capsule in capsules {
+                    prompt.push_str(&format!(
+                        "- [{} | {}] {} ({})\n",
+                        capsule.created_at.chars().take(16).collect::<String>(),
+                        capsule.kind,
+                        capsule.content,
+                        capsule.topic
+                    ));
+                }
+            }
+        }
+        if let Ok(reminders) = self.life.upcoming(5) {
+            if !reminders.is_empty() {
+                prompt.push_str("\nUpcoming agenda (local schedule assistant):\n");
+                for reminder in reminders {
+                    prompt.push_str(&format!(
+                        "- [{} | {}] {}\n",
+                        reminder
+                            .due_local()
+                            .map(|date| date.format("%Y-%m-%d %H:%M").to_string())
+                            .unwrap_or_else(|| reminder.due_at.clone()),
+                        reminder.status,
+                        reminder.summary
+                    ));
+                }
+            }
+        }
         if let Some(role) = role {
             prompt.push_str("\nSub-agent role instructions:\n");
             prompt.push_str(&format!("Description: {}\n", role.description));
@@ -588,6 +711,7 @@ impl Runtime {
             }
         }
         prompt.push_str("\nTools are available. Use `delegate` only for genuinely independent sub-tasks. Keep final answers compact.\n");
+        prompt.push_str("Durable user statements, preferences, rules, targets and plans are captured locally as memory capsules; if a contradiction guard appears, address it politely with the old date and evidence before executing. Agenda and reminders are stored locally and delivered by the living daemon.\n");
         prompt.push_str("After a complex task, persist durable lessons with memory_add. If you discover a reusable procedure, write it with skill_create; updates are versioned, and skill_history/skill_rollback/skill_validate manage the lifecycle. Use session_search to recall earlier work.\n");
         prompt
     }
@@ -724,6 +848,27 @@ impl Runtime {
             }
         });
     }
+}
+
+fn conversation_context(session: &Session, input: &str) -> String {
+    let start = session.messages.len().saturating_sub(8);
+    let mut context = String::new();
+    for message in &session.messages[start..] {
+        let content = message.content.as_deref().unwrap_or("").trim();
+        if content.is_empty() {
+            continue;
+        }
+        context.push_str(&format!(
+            "{}: {}\n",
+            message.role,
+            content.chars().take(800).collect::<String>()
+        ));
+    }
+    context.push_str(&format!(
+        "user (current): {}",
+        input.chars().take(1200).collect::<String>()
+    ));
+    context
 }
 
 fn title_from(input: &str) -> String {

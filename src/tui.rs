@@ -50,6 +50,9 @@ const SLASHES: &[(&str, &str)] = &[
     ("/swarm", "delegate parallel sub-agents"),
     ("/cron", "scheduled jobs"),
     ("/memory", "search persistent memory"),
+    ("/capsule", "memory capsules · add · delete · search"),
+    ("/agenda", "upcoming agenda with context"),
+    ("/remind", "agenda alias"),
     ("/voice", "auto-TTS on · off · status"),
     ("/sleep", "pause proactive daemon"),
     ("/tools", "tool catalogue"),
@@ -390,6 +393,14 @@ impl App {
                     text.chars().count()
                 ));
             }
+            AgentEvent::Reminder { text, audio } => {
+                self.notice(text);
+                if let Some(audio) = audio {
+                    tokio::spawn(async move {
+                        let _ = crate::tts::play_mp3(&audio).await;
+                    });
+                }
+            }
             AgentEvent::Notice(text) => self.notice(text),
             AgentEvent::Error(text) => self.error(text),
         }
@@ -511,6 +522,8 @@ impl App {
                     if sleep { "on" } else { "off" },
                     self.started.elapsed().as_secs()
                 );
+                let agenda = self.runtime.life.count().unwrap_or(0);
+                let text = format!("{text}\nAgenda    {agenda} mendatang");
                 self.notice(text);
             }
             "/approvals" => {
@@ -663,6 +676,86 @@ impl App {
                         )),
                         Ok(None) => self.error(format!("Skill {:?} not found.", rest.trim())),
                         Err(error) => self.error(error.to_string()),
+                    }
+                }
+            }
+            "/capsule" => {
+                let mut words = rest.splitn(2, char::is_whitespace);
+                let action = words.next().unwrap_or("").to_ascii_lowercase();
+                let value = words.next().unwrap_or("").trim();
+                match action.as_str() {
+                    "" | "list" => match self.runtime.capsules.recent(20) {
+                        Ok(items) if items.is_empty() => self.notice("Belum ada memory capsule."),
+                        Ok(items) => self.notice(items.iter().map(format_capsule).collect::<Vec<_>>().join("\n")),
+                        Err(error) => self.error(error.to_string()),
+                    },
+                    "add" => {
+                        if value.is_empty() {
+                            self.notice("Usage: /capsule add <catatan>");
+                        } else {
+                            match self.runtime.capsules.add(
+                                value,
+                                "note",
+                                "manual",
+                                "ditambahkan manual dari TUI",
+                                "tui",
+                                &self.session_id,
+                            ) {
+                                Ok(capsule) => self.notice(format!("Capsule #{} disimpan.", capsule.id)),
+                                Err(error) => self.error(error.to_string()),
+                            }
+                        }
+                    }
+                    "delete" | "del" | "remove" => match value.parse::<i64>() {
+                        Ok(id) => match self.runtime.capsules.remove(id) {
+                            Ok(true) => self.notice(format!("Capsule #{} dihapus.", id)),
+                            Ok(false) => self.error(format!("Capsule #{} tidak ditemukan.", id)),
+                            Err(error) => self.error(error.to_string()),
+                        },
+                        Err(_) => self.notice("Usage: /capsule delete <id>"),
+                    },
+                    "search" | "find" => match self.runtime.capsules.search(value, 20) {
+                        Ok(items) if items.is_empty() => self.notice("Tidak ada capsule yang cocok."),
+                        Ok(items) => self.notice(items.iter().map(format_capsule).collect::<Vec<_>>().join("\n")),
+                        Err(error) => self.error(error.to_string()),
+                    },
+                    _ => match self.runtime.capsules.search(rest, 20) {
+                        Ok(items) if items.is_empty() => self.notice("Tidak ada capsule yang cocok."),
+                        Ok(items) => self.notice(items.iter().map(format_capsule).collect::<Vec<_>>().join("\n")),
+                        Err(error) => self.error(error.to_string()),
+                    },
+                }
+            }
+            "/agenda" | "/remind" => {
+                let mut words = rest.splitn(2, char::is_whitespace);
+                let action = words.next().unwrap_or("").to_ascii_lowercase();
+                let value = words.next().unwrap_or("").trim();
+                match action.as_str() {
+                    "" | "list" => match self.runtime.life.upcoming(20) {
+                        Ok(items) if items.is_empty() => self.notice("Tidak ada agenda mendatang."),
+                        Ok(items) => self.notice(items.iter().map(format_reminder).collect::<Vec<_>>().join("\n")),
+                        Err(error) => self.error(error.to_string()),
+                    },
+                    "delete" | "del" | "remove" => match value.parse::<i64>() {
+                        Ok(id) => match self.runtime.life.remove(id) {
+                            Ok(true) => self.notice(format!("Agenda #{} dihapus.", id)),
+                            Ok(false) => self.error(format!("Agenda #{} tidak ditemukan.", id)),
+                            Err(error) => self.error(error.to_string()),
+                        },
+                        Err(_) => self.notice("Usage: /agenda delete <id>"),
+                    },
+                    _ => {
+                        let text = if action == "add" { value } else { rest };
+                        match self.runtime.life.observe(
+                            text,
+                            "ditambahkan manual dari TUI",
+                            "tui",
+                            &self.session_id,
+                        ) {
+                            Ok(items) if items.is_empty() => self.error("Tidak menemukan tanggal/jam. Contoh: /remind meeting besok jam 9."),
+                            Ok(items) => self.notice(items.iter().map(format_reminder).collect::<Vec<_>>().join("\n")),
+                            Err(error) => self.error(error.to_string()),
+                        }
                     }
                 }
             }
@@ -1482,6 +1575,32 @@ fn draw_approval(frame: &mut Frame, app: &App, area: Rect) {
         Paragraph::new(Text::from(lines)).wrap(Wrap { trim: true }),
         inner,
     );
+}
+
+fn format_capsule(capsule: &crate::memory::contradiction::Capsule) -> String {
+    format!(
+        "#{}  {}  [{}] {}\n    konteks: {}",
+        capsule.id,
+        capsule.created_at.chars().take(16).collect::<String>(),
+        capsule.kind,
+        capsule.content,
+        capsule.context.chars().take(220).collect::<String>()
+    )
+}
+
+fn format_reminder(reminder: &crate::daemon::life_assistant::SmartReminder) -> String {
+    let due = reminder
+        .due_local()
+        .map(|date| date.format("%Y-%m-%d %H:%M").to_string())
+        .unwrap_or_else(|| reminder.due_at.clone());
+    format!(
+        "#{}  {}  [{}] {}\n    konteks: {}",
+        reminder.id,
+        due,
+        reminder.status,
+        reminder.summary,
+        reminder.context.chars().take(220).collect::<String>()
+    )
 }
 
 fn short(text: &str, max: usize) -> String {

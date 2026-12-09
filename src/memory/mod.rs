@@ -1,9 +1,34 @@
+pub mod contradiction;
+
 use std::fs;
 use std::path::PathBuf;
 
 use anyhow::Result;
 use chrono::Utc;
 use serde::Serialize;
+
+/// Split user text into sentence-like chunks without breaking decimal times
+/// such as `09.30` or version-like numbers.
+pub fn sentence_chunks(text: &str) -> Vec<String> {
+    let chars = text.chars().collect::<Vec<_>>();
+    let mut chunks = Vec::new();
+    let mut buffer = String::new();
+    for (index, character) in chars.iter().enumerate() {
+        buffer.push(*character);
+        let decimal_dot = *character == '.'
+            && chars
+                .get(index + 1)
+                .is_some_and(|next| next.is_ascii_digit());
+        let boundary = matches!(character, '!' | '?' | '\n') || (*character == '.' && !decimal_dot);
+        if boundary {
+            chunks.push(std::mem::take(&mut buffer));
+        }
+    }
+    if !buffer.trim().is_empty() {
+        chunks.push(buffer);
+    }
+    chunks
+}
 
 #[derive(Clone, Debug, Serialize)]
 pub struct MemoryStats {
@@ -32,6 +57,20 @@ impl MemoryStore {
         self.dir().join("MEMORY.md")
     }
 
+    pub fn user_path(&self) -> PathBuf {
+        self.dir().join("USER.md")
+    }
+
+    pub fn add_user(&self, note: &str) -> Result<()> {
+        fs::create_dir_all(self.dir())?;
+        let line = format!(
+            "- {} {}\n",
+            Utc::now().format("%Y-%m-%d %H:%M"),
+            note.trim()
+        );
+        append_with_heading(&self.user_path(), "# EXELYN AGENT user profile\n\n", &line)
+    }
+
     pub fn add(&self, note: &str) -> Result<()> {
         fs::create_dir_all(self.dir())?;
         let line = format!(
@@ -39,19 +78,11 @@ impl MemoryStore {
             Utc::now().format("%Y-%m-%d %H:%M"),
             note.trim()
         );
-        let index = self.index_path();
-        let mut existing = fs::read_to_string(&index).unwrap_or_default();
-        if existing.is_empty() {
-            existing.push_str("# EXELYN AGENT memory\n\n");
-        }
-        existing.push_str(&line);
-        fs::write(index, existing)?;
+        append_with_heading(&self.index_path(), "# EXELYN AGENT memory\n\n", &line)?;
         let daily = self
             .dir()
             .join(format!("{}.md", Utc::now().format("%Y-%m-%d")));
-        let mut day = fs::read_to_string(&daily).unwrap_or_default();
-        day.push_str(&line);
-        fs::write(daily, day)?;
+        append_with_heading(&daily, "", &line)?;
         Ok(())
     }
 
@@ -109,7 +140,16 @@ impl MemoryStore {
     }
 
     pub fn context(&self, limit_chars: usize) -> String {
-        let mut text = fs::read_to_string(self.index_path()).unwrap_or_default();
+        let mut text = String::new();
+        let user = fs::read_to_string(self.user_path()).unwrap_or_default();
+        let memory = fs::read_to_string(self.index_path()).unwrap_or_default();
+        if !user.trim().is_empty() {
+            text.push_str(&user);
+            text.push('\n');
+        }
+        if !memory.trim().is_empty() {
+            text.push_str(&memory);
+        }
         if text.chars().count() > limit_chars {
             text = text.chars().take(limit_chars).collect();
         }
@@ -117,9 +157,26 @@ impl MemoryStore {
     }
 }
 
+fn append_with_heading(path: &std::path::Path, heading: &str, line: &str) -> Result<()> {
+    let mut existing = fs::read_to_string(path).unwrap_or_default();
+    if existing.is_empty() && !heading.is_empty() {
+        existing.push_str(heading);
+    }
+    existing.push_str(line);
+    fs::write(path, existing)?;
+    Ok(())
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn sentence_chunks_preserve_decimal_times() {
+        let chunks = sentence_chunks("Meeting jam 9.30 pagi. Saya ingin hadir.");
+        assert_eq!(chunks.len(), 2);
+        assert!(chunks[0].contains("9.30"));
+    }
 
     #[test]
     fn memory_adds_and_searches() {
@@ -132,6 +189,10 @@ mod tests {
         let stats = store.stats().unwrap();
         assert_eq!(stats.files, 2);
         assert!(stats.entries >= 1);
+        store.add_user("User prefers short answers").unwrap();
+        assert!(store.user_path().exists());
+        assert!(store.context(2000).contains("short answers"));
+        assert_eq!(store.stats().unwrap().files, 3);
         let _ = fs::remove_dir_all(root);
     }
 }

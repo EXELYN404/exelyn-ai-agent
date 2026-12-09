@@ -45,7 +45,9 @@ Most agents are chat windows with shell access. EXELYN is designed as an operato
 | **MCP native** | Connect stdio Model Context Protocol servers; their tools are discovered and exposed to the model automatically. |
 | **Scoped sub-agents** | Parallel workers with per-role tools, model, approval mode, and iteration limits. The lead agent sees the role catalogue. |
 | **Checkpoints** | A snapshot is taken before the first mutating tool in a turn. Restore a workspace with a deliberate two-step rollback. |
-| **Persistent memory** | Durable facts are written by the agent and injected into future turns. Profile the store with `exelyn memory`. |
+| **Persistent memory** | Durable facts live in `MEMORY.md` and `USER.md`; the agent can write either and inject them into future turns. Profile the store with `exelyn memory`. |
+| **Memory time capsules** | Important user statements, rules, preferences, targets and plans are captured automatically in SQLite with FTS5 search. A contradiction detector compares new statements with old capsules before the model acts. |
+| **Schedule assistant** | Natural-language dates and times become local agenda items with conversation context. The living daemon delivers them in time without spending model tokens, and can attach a voice note. |
 | **Self-improving skills** | The agent writes reusable procedures to `~/.exelyn/skills`, versions every edit, and can search, validate and roll back its own playbooks. An optional reflective curator captures durable lessons after substantive tool work. |
 | **Cron + proactive mode** | Schedule recurring prompts or let the living daemon wake only after meaningful workspace changes. |
 | **Telegram bridge** | Long polling, per-chat sessions, approval buttons, document transfer, and streamed voice notes. |
@@ -137,7 +139,7 @@ exelyn checkpoint rollback latest --purge
 | `Up` / `Down` | History or transcript scroll. |
 | `y` / `n` | Approve or deny a pending tool action. |
 
-Useful slash commands: `/help`, `/model`, `/approvals`, `/roles`, `/mcp`, `/checkpoint`, `/rollback`, `/skills`, `/sessions`, `/status`, `/swarm`, `/cron`, `/memory`, `/tools`, `/voice`, `/sleep`.
+Useful slash commands: `/help`, `/model`, `/approvals`, `/roles`, `/mcp`, `/checkpoint`, `/rollback`, `/skills`, `/sessions`, `/status`, `/swarm`, `/cron`, `/memory`, `/capsule`, `/agenda`, `/remind`, `/tools`, `/voice`, `/sleep`.
 
 ## Providers
 
@@ -205,6 +207,69 @@ Disable it with `auto_curate: false` if you want to control model spend. The `sk
 - Version rollback is approval-gated in `smart` and `manual` modes.
 - The curator stores procedures, not secrets; the prompt explicitly forbids credentials and transient paths.
 - A skill is text, never auto-executed. The agent reads it as guidance and still goes through normal tool approvals.
+
+## Living intelligence
+
+EXELYN keeps two local systems that work while the agent is idle. Both use the SQLite database at `~/.exelyn/exelyn.db`; FTS5 is compiled into the bundled binary, so there is no external database service to install.
+
+### Memory capsules and contradiction detection
+
+Every user turn is scanned locally for durable statements: rules, preferences, commitments, targets, plans and stable facts. Matching statements are stored as **memory capsules** with:
+
+- the original statement and extracted topic/kind;
+- the recent conversation as context;
+- the source `tui` or `telegram` and the session id;
+- a creation timestamp and an FTS5 index for fast recall.
+
+Before the model answers, the new statement is compared with earlier capsules. If the polarity, values/dates, or rule direction changed, EXELYN shows a notice such as:
+
+```text
+Kontradiksi memori terdeteksi:
+- Dulu (2026-12-08 09:14 · rule): Jangan push langsung ke main.
+  Sekarang: Saya akan push ke main besok.
+  Alasan: polaritas pernyataan berbeda
+```
+
+The same evidence is passed to the model with an instruction to raise the conflict politely instead of silently overwriting the old statement. Extraction and comparison are local and consume **zero model tokens**. Rules and preferences are mirrored into `~/.exelyn/memory/USER.md`, alongside the existing `MEMORY.md`.
+
+```bash
+/capsule                       # newest capsules with context
+/capsule search deployment     # FTS5 search
+/capsule add Prefer small diffs
+/capsule delete 12
+```
+
+### Schedule assistant
+
+Write a date or time naturally in the terminal or Telegram; EXELYN stores the agenda item with the surrounding conversation as context.
+
+```text
+Meeting besok jam 9 pagi dengan tim produk.
+Deadline laporan 2026-12-12 jam 17:00.
+Ingatkan saya 15 menit sebelum rapat jam 14:00.
+```
+
+```bash
+/agenda                        # upcoming items with context
+/remind meeting besok jam 9    # add from a slash command
+/agenda delete 3
+```
+
+The living daemon checks `smart_reminders` on a short local timer and delivers due items as `Reminder` events. A reminder costs no model call. When `auto_tts` is on, the default voice is **`id-ID-GadisNeural`**, and Telegram receives a real voice note while the TUI plays the same audio locally.
+
+```yaml
+life:
+  enabled: true          # local reminder timer
+auto_tts: true
+tts_voice: id-ID-GadisNeural
+```
+
+### Local-first guarantees
+
+- The database, markdown memory and skills are all under `~/.exelyn`.
+- Nothing is sent to a remote memory service.
+- Deleting a capsule also removes its FTS5 row through database triggers.
+- Missing tables and indexes are created automatically at startup; existing rows are reindexed when the FTS table is out of sync.
 
 ## MCP servers
 
@@ -289,13 +354,17 @@ export TELEGRAM_ALLOWED_USERS="123456789"
 exelyn gateway
 ```
 
-The gateway refuses to start with an empty allowlist. Dangerous tools arrive as **Approve** / **Deny** buttons. In chat: `/new`, `/model`, `/status`, `/approvals`, `/skills`, `/sessions`, `/roles`, `/mcp`, `/memory`, `/checkpoint`, `/rollback`, `/swarm`, `/voice`, `/sleep`.
+The gateway refuses to start with an empty allowlist. Dangerous tools arrive as **Approve** / **Deny** buttons. In chat: `/new`, `/model`, `/status`, `/approvals`, `/skills`, `/sessions`, `/roles`, `/mcp`, `/memory`, `/capsule`, `/agenda`, `/checkpoint`, `/rollback`, `/swarm`, `/voice`, `/sleep`.
 
 ## Proactive living daemon
 
 The daemon is a zero-token gatekeeper. It watches source and config files, debounces changes, and only wakes the model after meaningful activity or a scheduled briefing. It respects a daily call budget and a sleep window, and runs proactive experiments in isolated Git worktrees under `~/.exelyn/lab`.
 
+The same loop owns the local reminder timer. It polls `smart_reminders`, delivers due items as `Reminder` events, and can synthesize `id-ID-GadisNeural` audio without calling a model. Set `life.enabled: false` to stop the timer while leaving proactive work running.
+
 ```yaml
+life:
+  enabled: true
 max_proactive_calls_per_day: 8
 sleep_hours: "23:00-06:30"
 auto_tts: true
@@ -343,14 +412,17 @@ src/
 ├── checkpoints.rs workspace snapshots, restore, purge
 ├── approvals.rs   risk classifier and approval broker
 ├── sessions.rs    persistent JSON sessions
-├── memory.rs      memory index and profiling
+├── memory/
+│   ├── mod.rs         MEMORY.md / USER.md index and profiling
+│   └── contradiction.rs SQLite capsules, FTS5, contradiction detector
 ├── skills.rs      versioned skill store, search, validation, rollback
 ├── cron.rs        cron parsing and due-job selection
 ├── telegram.rs    long polling, approvals, documents, voice
 ├── tui.rs         ratatui interface and slash commands
 ├── tts.rs         Edge TTS, speech filtering, playback
 ├── daemon/
-│   └── living.rs  workspace watcher, budget, sleep, lab worktrees
+│   ├── living.rs       workspace watcher, budget, sleep, lab, reminder timer
+│   └── life_assistant.rs smart_reminders, natural-language schedule parser
 ├── config.rs      YAML/TOML config, roles, MCP, auth, providers
 └── types.rs       messages, tool calls, runtime events
 ```
@@ -364,7 +436,8 @@ The runtime is transport-neutral. The TUI, Telegram gateway, and headless CLI al
 ├── config.yaml          # preferred config (config.toml also supported)
 ├── auth.json            # portal token, mode 0600
 ├── sessions/            # one JSON file per session
-├── memory/              # MEMORY.md and daily notes
+├── memory/              # MEMORY.md, USER.md and daily notes
+├── exelyn.db            # memory_capsules, smart_reminders, FTS5 indexes
 ├── skills/              # versioned skills with assets/ and versions/
 ├── cron.json            # scheduled jobs
 ├── checkpoints/         # workspace snapshots and manifests

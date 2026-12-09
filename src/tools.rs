@@ -516,10 +516,18 @@ impl Toolbox {
 
     fn memory_add(&self, value: &Value) -> Result<ToolOutcome> {
         let note = arg_str(value, "note")?;
-        self.memory.add(&note)?;
+        let scope = value
+            .get("scope")
+            .and_then(Value::as_str)
+            .unwrap_or("memory");
+        if scope == "user" {
+            self.memory.add_user(&note)?;
+        } else {
+            self.memory.add(&note)?;
+        }
         Ok(ToolOutcome::ok(
-            format!("remembered: {note}"),
-            "memory updated",
+            format!("remembered ({scope}): {note}"),
+            format!("{scope} memory updated"),
         ))
     }
 
@@ -1012,9 +1020,14 @@ pub fn tool_definitions() -> Vec<Value> {
         ),
         tool(
             "memory_add",
-            "Persist a durable fact in ~/.exelyn memory.",
+            "Persist a durable fact in ~/.exelyn memory (scope=user for the user profile).",
             json!({
-                "type":"object","properties":{"note":{"type":"string"}},"required":["note"]
+                "type":"object",
+                "properties":{
+                    "note":{"type":"string"},
+                    "scope":{"type":"string","enum":["memory","user"]}
+                },
+                "required":["note"]
             }),
         ),
         tool(
