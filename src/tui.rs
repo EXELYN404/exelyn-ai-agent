@@ -1815,10 +1815,21 @@ pub async fn run_with(
     runtime: Arc<Runtime>,
     rx: mpsc::UnboundedReceiver<AgentEvent>,
 ) -> Result<()> {
-    // A launch is a fresh conversation. The transcript is intentionally not
-    // restored implicitly; `/sessions` is the explicit way to resume history.
-    let created = runtime.sessions.create("New session")?;
-    let session_id = created.id;
+    // A launch is a fresh conversation. Reuse an unused blank session rather
+    // than creating a new one on every start; `/sessions` is the explicit way
+    // to resume history.
+    let existing = runtime.sessions.list().unwrap_or_default();
+    let session_id = existing
+        .iter()
+        .find(|session| session.messages == 0 && session.title == "New session")
+        .map(|session| session.id.clone())
+        .unwrap_or_else(|| {
+            runtime
+                .sessions
+                .create("New session")
+                .map(|session| session.id)
+                .unwrap_or_else(|_| uuid::Uuid::new_v4().to_string())
+        });
     let sessions = runtime.sessions.list().unwrap_or_default();
     let mut app = App::new(runtime, rx, session_id, sessions);
     app.refresh_header().await;
