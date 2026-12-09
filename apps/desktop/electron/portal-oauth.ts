@@ -24,7 +24,7 @@ export const TOKEN_EXCHANGE_GRANT_TYPE = 'urn:ietf:params:oauth:grant-type:token
 export const ACCESS_TOKEN_TYPE = 'urn:ietf:params:oauth:token-type:access_token'
 
 /** NativeTokenSet.provider marker for the stored portal (desktop) session. */
-export const PORTAL_TOKEN_PROVIDER = 'hermes-desktop'
+export const PORTAL_TOKEN_PROVIDER = 'exelyn-desktop'
 /**
  * NativeTokenSet.provider marker for an agent bearer minted by §5. Such a set
  * has no refresh token; its `userId` slot carries the AgentInstance id so a
