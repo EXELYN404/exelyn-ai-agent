@@ -4,7 +4,10 @@ use std::sync::Arc;
 use std::time::Duration;
 
 use anyhow::Result;
-use crossterm::event::{Event, EventStream, KeyCode, KeyEvent, KeyEventKind, KeyModifiers};
+use crossterm::event::{
+    DisableMouseCapture, EnableMouseCapture, Event, EventStream, KeyCode, KeyEvent, KeyEventKind,
+    KeyModifiers, MouseEvent, MouseEventKind,
+};
 use crossterm::execute;
 use crossterm::terminal::{
     disable_raw_mode, enable_raw_mode, EnterAlternateScreen, LeaveAlternateScreen,
@@ -253,7 +256,8 @@ struct App {
     approval_mode: ApprovalMode,
     cwd: String,
     agents: BTreeMap<String, AgentRow>,
-    voice_buffer: String,
+    speech: crate::tts::SpeechFilter,
+    mouse_capture: bool,
     cat_tick: u64,
     started: std::time::Instant,
     timestamps: bool,
@@ -313,7 +317,8 @@ impl App {
             approval_mode: ApprovalMode::Smart,
             cwd: String::new(),
             agents,
-            voice_buffer: String::new(),
+            speech: crate::tts::SpeechFilter::default(),
+            mouse_capture: true,
             cat_tick: 0,
             started: std::time::Instant::now(),
             timestamps: false,
@@ -385,6 +390,21 @@ impl App {
         self.auto_scroll = true;
     }
 
+    fn follow_tail(&mut self) {
+        if self.auto_scroll {
+            self.scroll = u16::MAX;
+        }
+    }
+
+    fn scroll_by(&mut self, delta: i32) {
+        if delta < 0 {
+            self.scroll = self.scroll.saturating_sub((-delta) as u16);
+            self.auto_scroll = false;
+        } else {
+            self.scroll = self.scroll.saturating_add(delta as u16);
+        }
+    }
+
     fn notice(&mut self, text: impl Into<String>) {
         self.blocks.push(Block {
             kind: BlockKind::Assistant {
@@ -392,7 +412,7 @@ impl App {
                 text: text.into(),
             },
         });
-        self.scroll = u16::MAX;
+        self.follow_tail();
     }
 
     fn error(&mut self, text: impl Into<String>) {
@@ -405,14 +425,15 @@ impl App {
                 text: text.into(),
             },
         });
-        self.scroll = u16::MAX;
+        self.follow_tail();
     }
 
     fn handle_event(&mut self, event: AgentEvent) {
         match event {
             AgentEvent::TextDelta { agent, text } => {
-                self.voice_buffer.push_str(&text);
-                self.flush_voice_sentences();
+                if agent == "main" || agent == "daemon" {
+                    self.flush_voice_sentences(&text);
+                }
                 if let Some(Block {
                     kind:
                         BlockKind::Assistant {
@@ -423,16 +444,14 @@ impl App {
                 {
                     if *last == agent {
                         body.push_str(&text);
-                        if self.auto_scroll {
-                            self.scroll = u16::MAX;
-                        }
+                        self.follow_tail();
                         return;
                     }
                 }
                 self.blocks.push(Block {
                     kind: BlockKind::Assistant { agent, text },
                 });
-                self.scroll = u16::MAX;
+                self.follow_tail();
             }
             AgentEvent::ToolStart {
                 agent,
@@ -459,7 +478,7 @@ impl App {
                         output: String::new(),
                     },
                 });
-                self.scroll = u16::MAX;
+                self.follow_tail();
             }
             AgentEvent::ToolResult { id, ok, output } => {
                 if let Some(Block { kind: BlockKind::Tool { state, output: body, .. } }) = self
@@ -477,7 +496,7 @@ impl App {
                     };
                     *body = output;
                 }
-                self.scroll = u16::MAX;
+                self.follow_tail();
             }
             AgentEvent::ApprovalRequest {
                 agent,
@@ -540,6 +559,7 @@ impl App {
             AgentEvent::TurnDone { agent } => {
                 if agent == "main" || agent == "daemon" {
                     self.flush_voice_all();
+                    self.speech.reset();
                 }
                 if agent == "main" {
                     self.busy = false;
@@ -644,6 +664,7 @@ impl App {
             return;
         }
 
+        self.speech.reset();
         self.blocks.push(Block {
             kind: BlockKind::User {
                 text: input.clone(),
@@ -779,6 +800,7 @@ impl App {
     }
 
     async fn start_prompt(&mut self, text: String) {
+        self.speech.reset();
         self.blocks.push(Block {
             kind: BlockKind::User { text: text.clone() },
         });
@@ -796,19 +818,76 @@ impl App {
         });
     }
 
-    fn flush_voice_sentences(&mut self) {
-        let (sentences, rest) = crate::tts::take_sentences(&self.voice_buffer);
-        self.voice_buffer = rest;
-        for sentence in sentences {
+    async fn start_swarm(&mut self, goal: String) {
+        self.speech.reset();
+        let tasks = serde_json::json!({
+            "tasks": [
+                {
+                    "role": "researcher",
+                    "task": format!("Investigate the workspace and constraints for this goal. Return facts, relevant files, and open questions: {goal}")
+                },
+                {
+                    "role": "architect",
+                    "task": format!("Design the implementation for this goal. Return a concrete plan, file-level changes, and risks: {goal}")
+                },
+                {
+                    "role": "qa",
+                    "task": format!("Define and run the verification needed for this goal. Return test commands, results, and remaining risks: {goal}")
+                }
+            ]
+        });
+        let id = format!("swarm-{}", uuid::Uuid::new_v4());
+        self.blocks.push(Block {
+            kind: BlockKind::User { text: goal },
+        });
+        self.blocks.push(Block {
+            kind: BlockKind::Assistant {
+                agent: "main".into(),
+                text: String::new(),
+            },
+        });
+        self.blocks.push(Block {
+            kind: BlockKind::Tool {
+                agent: "main".into(),
+                id: id.clone(),
+                name: "delegate".into(),
+                args: tasks.to_string(),
+                state: ToolState::Running,
+                output: "spawning 3 parallel sub-agents…".into(),
+            },
+        });
+        self.busy = true;
+        self.auto_scroll = true;
+        let runtime = self.runtime.clone();
+        let events = runtime.events.clone();
+        tokio::spawn(async move {
+            let outcome = runtime.delegate("main", &tasks.to_string()).await;
+            let _ = events.send(AgentEvent::ToolResult {
+                id,
+                ok: outcome.ok,
+                output: outcome.display.clone(),
+            });
+            if !outcome.content.trim().is_empty() {
+                let _ = events.send(AgentEvent::TextDelta {
+                    agent: "main".into(),
+                    text: format!("\n\n{}", outcome.content),
+                });
+            }
+            let _ = events.send(AgentEvent::TurnDone {
+                agent: "main".into(),
+            });
+        });
+    }
+
+    fn flush_voice_sentences(&mut self, delta: &str) {
+        for sentence in self.speech.push(delta) {
             self.runtime.voice.say(&sentence);
         }
     }
 
     fn flush_voice_all(&mut self) {
-        let text = std::mem::take(&mut self.voice_buffer);
-        let text = text.trim();
-        if !text.is_empty() {
-            self.runtime.voice.say(text);
+        for sentence in self.speech.finish() {
+            self.runtime.voice.say(&sentence);
         }
     }
 
@@ -832,6 +911,7 @@ impl App {
             }
             "/new" => {
                 if let Ok(session) = self.runtime.sessions.create("New session") {
+                    self.speech.reset();
                     self.session_id = session.id;
                     self.blocks.clear();
                     self.sessions = self.runtime.sessions.list().unwrap_or_default();
@@ -1227,14 +1307,9 @@ impl App {
             }
             "/swarm" => {
                 if rest.is_empty() {
-                    self.notice("Usage: /swarm <goal>. The lead agent will delegate independent parts to parallel sub-agents.");
+                    self.notice("Usage: /swarm <goal>. Runs three parallel sub-agents now.");
                 } else {
-                    let prompt = format!(
-                        "Use the delegate tool with 3 independent sub-agents to make progress on this goal: {rest}. Give each a distinct role, then summarize their reports and finish the work yourself."
-                    );
-                    self.input = prompt;
-                    self.cursor = self.input.chars().count();
-                    Box::pin(self.submit()).await;
+                    self.start_swarm(rest.to_string()).await;
                 }
             }
             "/reset" => Box::pin(self.slash("/new")).await,
@@ -1313,7 +1388,22 @@ Workspace {}",
                 self.notice(format!("Runtime footer {}.", if self.footer { "on" } else { "off" }));
             }
             "/redraw" => self.notice("Repaint requested."),
-            "/mouse" => self.notice("Mouse capture is controlled by the terminal; keyboard navigation is always on."),
+            "/mouse" => {
+                self.mouse_capture = !self.mouse_capture;
+                let mut out = std::io::stdout();
+                let result = if self.mouse_capture {
+                    execute!(out, EnableMouseCapture)
+                } else {
+                    execute!(out, DisableMouseCapture)
+                };
+                match result {
+                    Ok(()) => self.notice(format!(
+                        "Mouse capture {}. Wheel scrolls the transcript.",
+                        if self.mouse_capture { "on" } else { "off; use Shift+Up/Down or PgUp/PgDn" }
+                    )),
+                    Err(error) => self.error(format!("Mouse capture: {error}")),
+                }
+            }
             "/personality" => {
                 if rest.is_empty() {
                     let config = self.runtime.config().await;
@@ -1618,10 +1708,40 @@ Workspace {}",
         }
     }
 
+    fn handle_mouse(&mut self, mouse: MouseEvent) {
+        match mouse.kind {
+            MouseEventKind::ScrollUp => self.scroll_by(-3),
+            MouseEventKind::ScrollDown => self.scroll_by(3),
+            _ => {}
+        }
+    }
+
     async fn handle_key(&mut self, key: KeyEvent) {
         if key.kind != KeyEventKind::Press {
             return;
         }
+        if key.modifiers.contains(KeyModifiers::SHIFT) {
+            match key.code {
+                KeyCode::Up => {
+                    self.scroll_by(-3);
+                    return;
+                }
+                KeyCode::Down => {
+                    self.scroll_by(3);
+                    return;
+                }
+                KeyCode::PageUp => {
+                    self.scroll_by(-12);
+                    return;
+                }
+                KeyCode::PageDown => {
+                    self.scroll_by(12);
+                    return;
+                }
+                _ => {}
+            }
+        }
+
         if let Some(approval) = &self.approval {
             match key.code {
                 KeyCode::Char('y') | KeyCode::Char('Y') => {
@@ -1694,6 +1814,8 @@ Workspace {}",
                         self.notice("Copied the last assistant response.");
                     }
                 }
+                KeyCode::Char('u') => self.scroll_by(-6),
+                KeyCode::Char('d') => self.scroll_by(6),
                 KeyCode::Char('t') => {
                     self.timestamps = !self.timestamps;
                     self.notice(format!(
@@ -1839,14 +1961,18 @@ pub async fn run_with(
 
     enable_raw_mode()?;
     let mut stdout = io::stdout();
-    execute!(stdout, EnterAlternateScreen)?;
+    execute!(stdout, EnterAlternateScreen, EnableMouseCapture)?;
     let backend = CrosstermBackend::new(stdout);
     let mut terminal = Terminal::new(backend)?;
     terminal.clear()?;
 
     let result = event_loop(&mut terminal, &mut app).await;
     disable_raw_mode()?;
-    execute!(terminal.backend_mut(), LeaveAlternateScreen)?;
+    execute!(
+        terminal.backend_mut(),
+        DisableMouseCapture,
+        LeaveAlternateScreen
+    )?;
     terminal.show_cursor()?;
     result
 }
@@ -1864,8 +1990,10 @@ async fn event_loop(
         }
         tokio::select! {
             maybe = events.next() => {
-                if let Some(Ok(Event::Key(key))) = maybe {
-                    app.handle_key(key).await;
+                match maybe {
+                    Some(Ok(Event::Key(key))) => app.handle_key(key).await,
+                    Some(Ok(Event::Mouse(mouse))) => app.handle_mouse(mouse),
+                    _ => {}
                 }
             }
             maybe = app.rx.recv() => {
@@ -2466,10 +2594,15 @@ fn draw_transcript(frame: &mut Frame, app: &mut App, area: Rect) {
         .style(Style::default().bg(BG))
         .wrap(Wrap { trim: false });
     let view = inner.height;
+    let max = total.saturating_sub(view);
     if app.auto_scroll || app.scroll == u16::MAX {
-        app.scroll = total.saturating_sub(view);
+        app.scroll = max;
+        app.auto_scroll = true;
     } else {
-        app.scroll = app.scroll.min(total.saturating_sub(view));
+        app.scroll = app.scroll.min(max);
+        if app.scroll >= max {
+            app.auto_scroll = true;
+        }
     }
     frame.render_widget(paragraph.scroll((app.scroll, 0)), inner);
 }

@@ -161,13 +161,127 @@ pub fn take_sentences(buffer: &str) -> (Vec<String>, String) {
     for (index, character) in buffer.char_indices() {
         if matches!(character, '.' | '!' | '?' | '\n' | '。' | '！' | '？') {
             let piece = buffer[start..=index].trim();
-            if piece.chars().count() >= 12 {
+            if piece.chars().count() >= 8 {
                 sentences.push(piece.to_string());
                 start = index + character.len_utf8();
             }
         }
     }
     (sentences, buffer[start..].to_string())
+}
+
+/// Streaming markdown filter for speech. It removes fenced blocks and inline
+/// code even when a fence is split across model deltas, so a code sample never
+/// reaches Edge TTS.
+#[derive(Default)]
+pub struct SpeechFilter {
+    prose: String,
+    marker: char,
+    marker_run: usize,
+    in_fence: bool,
+    in_inline: bool,
+    skip_fence_line: bool,
+}
+
+impl SpeechFilter {
+    pub fn reset(&mut self) {
+        *self = Self::default();
+    }
+
+    pub fn push(&mut self, delta: &str) -> Vec<String> {
+        for character in delta.chars() {
+            self.consume(character);
+        }
+        self.drain()
+    }
+
+    pub fn finish(&mut self) -> Vec<String> {
+        let mut sentences = self.drain();
+        let tail = self.prose.trim();
+        if !tail.is_empty() {
+            sentences.push(tail.to_string());
+        }
+        self.prose.clear();
+        sentences
+    }
+
+    fn consume(&mut self, character: char) {
+        if self.in_fence {
+            if self.skip_fence_line {
+                if character == '\n' {
+                    self.skip_fence_line = false;
+                }
+                return;
+            }
+            if character == '`' || character == '~' {
+                if self.marker_run == 0 || character == self.marker {
+                    self.marker = character;
+                    self.marker_run += 1;
+                } else {
+                    self.marker = character;
+                    self.marker_run = 1;
+                }
+                if self.marker_run >= 3 {
+                    self.in_fence = false;
+                    self.marker_run = 0;
+                    self.skip_fence_line = true;
+                }
+            } else {
+                self.marker_run = 0;
+            }
+            return;
+        }
+
+        if self.in_inline {
+            if character == self.marker {
+                self.marker_run += 1;
+            } else {
+                self.marker_run = 0;
+            }
+            if self.marker_run > 0 {
+                self.in_inline = false;
+                self.marker_run = 0;
+            }
+            return;
+        }
+
+        if character == '`' {
+            if self.marker_run == 0 || character == self.marker {
+                self.marker = character;
+                self.marker_run += 1;
+            }
+            if self.marker_run >= 3 {
+                self.in_fence = true;
+                self.marker_run = 0;
+                self.skip_fence_line = true;
+            }
+            return;
+        }
+        if character == '~' && self.marker_run > 0 && self.marker == '~' {
+            self.marker_run += 1;
+            if self.marker_run >= 3 {
+                self.in_fence = true;
+                self.marker_run = 0;
+                self.skip_fence_line = true;
+            }
+            return;
+        }
+
+        if self.marker_run > 0 {
+            // One or two backticks opened an inline span; skip its content.
+            self.in_inline = true;
+            self.marker_run = 0;
+            return;
+        }
+
+        self.prose.push(character);
+    }
+
+    fn drain(&mut self) -> Vec<String> {
+        let (sentences, rest) = take_sentences(&self.prose);
+        self.prose = rest;
+        sentences
+    }
 }
 
 fn edge_timestamp() -> String {
@@ -498,6 +612,38 @@ mod tests {
         assert_eq!(done.len(), 1);
         assert!(done[0].contains("pertama"));
         assert!(rest.contains("kalimat"));
+    }
+
+    #[test]
+    fn speech_filter_skips_fenced_code_across_stream_chunks() {
+        let mut filter = SpeechFilter::default();
+        let mut spoken = Vec::new();
+        for chunk in [
+            "Ini penjelasan yang cukup panjang. ```rust\n",
+            "fn main() { println!(\"jangan dibaca!\"); }\n",
+            "```\nKalimat terakhir juga cukup panjang.",
+        ] {
+            spoken.extend(filter.push(chunk));
+        }
+        spoken.extend(filter.finish());
+
+        let text = spoken.join(" ");
+        assert!(text.contains("Ini penjelasan"));
+        assert!(text.contains("Kalimat terakhir"));
+        assert!(!text.contains("fn main"));
+        assert!(!text.contains("jangan dibaca"));
+    }
+
+    #[test]
+    fn speech_filter_skips_inline_code() {
+        let mut filter = SpeechFilter::default();
+        let mut spoken = filter.push("Gunakan `cargo test --all` untuk memeriksa semuanya. ");
+        spoken.extend(filter.finish());
+
+        let text = spoken.join(" ");
+        assert!(text.contains("Gunakan"));
+        assert!(text.contains("untuk memeriksa"));
+        assert!(!text.contains("cargo test"));
     }
 
     #[test]

@@ -101,6 +101,9 @@ impl SessionStore {
             let Ok(session) = serde_json::from_str::<Session>(&text) else {
                 continue;
             };
+            if is_subagent_session(&session) {
+                continue;
+            }
             out.push(SessionMeta {
                 id: session.id.clone(),
                 title: display_title(&session),
@@ -116,6 +119,10 @@ impl SessionStore {
 /// Older sessions could inherit the system prompt as their title because the
 /// first stored user turn was introspective. Prefer a real user request when
 /// presenting the session list, and keep the fallback unique per session.
+fn is_subagent_session(session: &Session) -> bool {
+    session.id.contains("-sub-") || session.id.contains("/sub-")
+}
+
 pub fn display_title(session: &Session) -> String {
     let stored = session.title.trim();
     if stored == "New session" {
@@ -190,6 +197,21 @@ mod tests {
         store.save(&mut session).unwrap();
 
         assert_eq!(store.list().unwrap()[0].title, "Fix the login redirect");
+        let _ = fs::remove_dir_all(root);
+    }
+
+    #[test]
+    fn subagent_sessions_are_hidden_from_the_roster() {
+        let root =
+            std::env::temp_dir().join(format!("exelyn-session-sub-{}", uuid::Uuid::new_v4()));
+        let store = SessionStore::new(&root);
+        let mut session = store.create("New session").unwrap();
+        let original = session.id.clone();
+        session.id = "main-sub-1-researcher".into();
+        store.save(&mut session).unwrap();
+        let _ = fs::remove_file(root.join("sessions").join(format!("{original}.json")));
+
+        assert!(store.list().unwrap().is_empty());
         let _ = fs::remove_dir_all(root);
     }
 

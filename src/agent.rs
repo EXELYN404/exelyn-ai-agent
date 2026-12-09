@@ -808,7 +808,7 @@ impl Runtime {
         prompt
     }
 
-    async fn delegate(
+    pub(crate) async fn delegate(
         self: &Arc<Self>,
         parent: &str,
         arguments: &str,
