@@ -751,7 +751,7 @@ def build_welcome_banner(
         layout_table, title=f"[bold {_skin_color('banner_title', '#E5E7EB')}]{version_label}[/]",
         border_style=_skin_color("banner_border", "#27272A"), padding=(0, 2))
     console.print()
-    if shutil.get_terminal_size().columns >= 95:
+    if shutil.get_terminal_size().columns >= 80:
         console.print(getattr(_bskin, "banner_logo", None) or EXELYN_AGENT_LOGO)
         console.print()
     console.print(outer_panel)
