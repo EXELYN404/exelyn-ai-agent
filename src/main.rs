@@ -88,6 +88,17 @@ enum Command {
     Roles,
     /// Show configured MCP servers and discovered tools.
     Mcp,
+    /// List, search, inspect or validate skills.
+    Skills {
+        /// Search skills by name, description, tags or body.
+        query: Option<String>,
+        /// Show the version history for one skill.
+        #[arg(long)]
+        history: Option<String>,
+        /// Validate one skill.
+        #[arg(long)]
+        validate: Option<String>,
+    },
     /// Diagnose configuration, storage, MCP and external tools.
     Doctor,
 }
@@ -137,6 +148,11 @@ async fn main() -> Result<()> {
         Some(Command::Memory) => memory_stats(),
         Some(Command::Roles) => roles_command(),
         Some(Command::Mcp) => mcp_command().await,
+        Some(Command::Skills {
+            query,
+            history,
+            validate,
+        }) => skills_command(query, history, validate),
         Some(Command::Doctor) => doctor().await,
     }
 }
@@ -314,29 +330,85 @@ async fn run_once(prompt: String) -> Result<()> {
         let session = session.clone();
         tokio::spawn(async move { runtime.run_turn(&session, &prompt, "main").await })
     };
-    while let Some(event) = rx.recv().await {
-        match event {
-            types::AgentEvent::TextDelta { text, .. } => {
-                print!("{text}");
-                io::stdout().flush()?;
+    let mut task = task;
+    let outcome = loop {
+        tokio::select! {
+            event = rx.recv() => {
+                let Some(event) = event else {
+                    break task.await;
+                };
+                match event {
+                    types::AgentEvent::TextDelta { text, .. } => {
+                        print!("{text}");
+                        io::stdout().flush()?;
+                    }
+                    types::AgentEvent::ToolStart { name, args, .. } => {
+                        eprintln!("\n[tool] {name} {args}");
+                    }
+                    types::AgentEvent::ToolResult { ok, output, .. } => {
+                        eprintln!("[{}] {output}", if ok { "ok" } else { "failed" });
+                    }
+                    types::AgentEvent::Error(error) => eprintln!("error: {error}"),
+                    types::AgentEvent::Notice(text) => eprintln!("[notice] {text}"),
+                    types::AgentEvent::TurnDone { .. } => {}
+                    _ => {}
+                }
             }
-            types::AgentEvent::ToolStart { name, args, .. } => {
-                eprintln!("\n[tool] {name} {args}");
-            }
-            types::AgentEvent::ToolResult { ok, output, .. } => {
-                eprintln!("[{}] {output}", if ok { "ok" } else { "failed" });
-            }
-            types::AgentEvent::Error(error) => eprintln!("error: {error}"),
-            types::AgentEvent::TurnDone { agent } if agent == "main" => break,
-            _ => {}
+            result = &mut task => break result,
         }
-    }
+    };
     println!();
-    match task.await {
+    match outcome {
         Ok(Ok(_)) => Ok(()),
         Ok(Err(error)) => Err(error),
         Err(error) => Err(error.into()),
     }
+}
+
+fn skills_command(
+    query: Option<String>,
+    history: Option<String>,
+    validate: Option<String>,
+) -> Result<()> {
+    let store = skills::SkillStore::new(config::home_root());
+    if let Some(name) = history {
+        println!("{}", serde_json::to_string_pretty(&store.history(&name)?)?);
+        return Ok(());
+    }
+    if let Some(name) = validate {
+        let report = store.validate(&name)?;
+        println!("{}", serde_json::to_string_pretty(&report)?);
+        return Ok(());
+    }
+    let found = match query.as_deref().filter(|value| !value.trim().is_empty()) {
+        Some(query) => store.search(query, 20)?,
+        None => store.list()?,
+    };
+    if found.is_empty() {
+        println!("No skills installed. Ask the agent to use skill_create, or add Markdown under ~/.exelyn/skills/.");
+        return Ok(());
+    }
+    for skill in found {
+        let tags = if skill.tags.is_empty() {
+            String::new()
+        } else {
+            format!(" [{}]", skill.tags.join(", "))
+        };
+        println!(
+            "{} v{}  {} uses{}{}  — {}",
+            skill.name,
+            skill.version,
+            skill.uses,
+            tags,
+            if skill.assets.is_empty() {
+                String::new()
+            } else {
+                format!("  +{} assets", skill.assets.len())
+            },
+            skill.description
+        );
+    }
+    Ok(())
 }
 
 async fn checkpoint_command(command: CheckpointCommand) -> Result<()> {

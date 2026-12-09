@@ -244,6 +244,7 @@ impl RoleConfig {
                     | "session_search"
                     | "skill_list"
                     | "skill_view"
+                    | "skill_search"
                     | "memory_stats"
                     | "checkpoint_list"
                     | "todo_write"
@@ -285,6 +286,37 @@ impl Default for CheckpointConfig {
             max_bytes: default_checkpoint_bytes(),
         }
     }
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct SkillsConfig {
+    #[serde(default = "default_true")]
+    pub auto_curate: bool,
+    #[serde(default = "default_curator_min_tools")]
+    pub min_tool_calls: usize,
+    #[serde(default = "default_curator_max_per_session")]
+    pub max_curations_per_session: usize,
+    #[serde(default)]
+    pub curator_model: Option<String>,
+}
+
+impl Default for SkillsConfig {
+    fn default() -> Self {
+        Self {
+            auto_curate: true,
+            min_tool_calls: default_curator_min_tools(),
+            max_curations_per_session: default_curator_max_per_session(),
+            curator_model: None,
+        }
+    }
+}
+
+fn default_curator_min_tools() -> usize {
+    3
+}
+
+fn default_curator_max_per_session() -> usize {
+    1
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
@@ -355,6 +387,8 @@ pub struct Config {
     pub subagents: SubagentConfig,
     #[serde(default)]
     pub checkpoints: CheckpointConfig,
+    #[serde(default)]
+    pub skills: SkillsConfig,
     #[serde(flatten, default)]
     pub proactive: ProactiveConfig,
 }
@@ -432,6 +466,7 @@ fn default_roles() -> BTreeMap<String, RoleConfig> {
         "session_search",
         "skill_list",
         "skill_view",
+        "skill_search",
         "memory_stats",
         "checkpoint_list",
         "todo_write",
@@ -451,6 +486,7 @@ fn default_roles() -> BTreeMap<String, RoleConfig> {
                 "session_search",
                 "skill_list",
                 "skill_view",
+                "skill_search",
                 "todo_write",
             ],
             false,
@@ -470,6 +506,7 @@ fn default_roles() -> BTreeMap<String, RoleConfig> {
                 "memory_stats",
                 "checkpoint_create",
                 "checkpoint_list",
+                "skill_search",
                 "todo_write",
             ],
             false,
@@ -535,6 +572,7 @@ impl Default for Config {
             mcp: McpConfig::default(),
             subagents: SubagentConfig::default(),
             checkpoints: CheckpointConfig::default(),
+            skills: SkillsConfig::default(),
             proactive: ProactiveConfig::default(),
         }
     }

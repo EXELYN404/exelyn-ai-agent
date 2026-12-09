@@ -39,7 +39,8 @@ const SLASHES: &[(&str, &str)] = &[
     ("/help", "show every command"),
     ("/model", "list or switch models"),
     ("/approvals", "smart · manual · off"),
-    ("/skills", "installed skills"),
+    ("/skills", "installed skills or search"),
+    ("/skill", "read one skill"),
     ("/sessions", "resume a session"),
     ("/status", "runtime status"),
     ("/checkpoint", "snapshot or list workspaces"),
@@ -614,11 +615,57 @@ impl App {
                     }
                 }
             }
-            "/skills" => match self.runtime.skills.list() {
-                Ok(skills) if skills.is_empty() => self.notice("No skills installed. Add Markdown files under ~/.exelyn/skills/."),
-                Ok(skills) => self.notice(skills.iter().map(|skill| format!("{} — {}", skill.name, skill.description)).collect::<Vec<_>>().join("\n")),
-                Err(error) => self.error(error.to_string()),
-            },
+            "/skills" => {
+                let result = if rest.trim().is_empty() {
+                    self.runtime.skills.list()
+                } else {
+                    self.runtime.skills.search(rest.trim(), 12)
+                };
+                match result {
+                    Ok(skills) if skills.is_empty() => self.notice("No skills installed. Add Markdown files under ~/.exelyn/skills/."),
+                    Ok(skills) => self.notice(
+                        skills
+                            .iter()
+                            .map(|skill| {
+                                let tags = if skill.tags.is_empty() {
+                                    String::new()
+                                } else {
+                                    format!(" [{}]", skill.tags.join(", "))
+                                };
+                                format!(
+                                    "{} v{} ({} uses){}{} — {}",
+                                    skill.name,
+                                    skill.version,
+                                    skill.uses,
+                                    tags,
+                                    if skill.assets.is_empty() {
+                                        String::new()
+                                    } else {
+                                        format!(" +{} assets", skill.assets.len())
+                                    },
+                                    skill.description
+                                )
+                            })
+                            .collect::<Vec<_>>()
+                            .join("\n"),
+                    ),
+                    Err(error) => self.error(error.to_string()),
+                }
+            }
+            "/skill" => {
+                if rest.trim().is_empty() {
+                    self.notice("Usage: /skill <name>");
+                } else {
+                    match self.runtime.skills.record_use(rest.trim()) {
+                        Ok(Some(skill)) => self.notice(format!(
+                            "{} v{} · {} uses · {}\n\n{}",
+                            skill.name, skill.version, skill.uses, skill.description, skill.body
+                        )),
+                        Ok(None) => self.error(format!("Skill {:?} not found.", rest.trim())),
+                        Err(error) => self.error(error.to_string()),
+                    }
+                }
+            }
             "/cron" => match self.runtime.cron.list() {
                 Ok(jobs) if jobs.is_empty() => self.notice("No scheduled jobs. Ask the agent to use cron_add, or edit ~/.exelyn/cron.json."),
                 Ok(jobs) => self.notice(jobs.iter().map(|job| format!("{}  {}  {}  {}", job.id, job.name, job.schedule, if job.enabled { "enabled" } else { "paused" })).collect::<Vec<_>>().join("\n")),

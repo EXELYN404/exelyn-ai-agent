@@ -1,3 +1,4 @@
+use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 use std::process::Stdio;
 use std::sync::Arc;
@@ -16,7 +17,7 @@ use crate::cron::CronStore;
 use crate::mcp::McpManager;
 use crate::memory::MemoryStore;
 use crate::sessions::SessionStore;
-use crate::skills::SkillStore;
+use crate::skills::{SkillInput, SkillStore};
 use crate::types::{AgentEvent, ToolOutcome};
 
 const MAX_OUTPUT: usize = 32_000;
@@ -124,6 +125,11 @@ impl Toolbox {
             "skill_list" => self.skill_list(),
             "skill_view" => self.skill_view(&value),
             "skill_create" => self.skill_create(&value),
+            "skill_search" => self.skill_search(&value),
+            "skill_history" => self.skill_history(&value),
+            "skill_rollback" => self.skill_rollback(agent, &value).await,
+            "skill_validate" => self.skill_validate(&value),
+            "skill_asset" => self.skill_asset(&value),
             "cron_add" => self.cron_add(&value),
             "cron_list" => self.cron_list(),
             "cron_remove" => self.cron_remove(&value),
@@ -587,11 +593,30 @@ impl Toolbox {
             .and_then(Value::as_str)
             .unwrap_or("");
         let body = arg_str(value, "body")?;
-        let document = format!("# {name}\n\ndescription: {description}\n\n{body}\n");
-        let path = self.skills.install(&name, &document)?;
+        let mut assets = BTreeMap::new();
+        if let Some(map) = value.get("assets").and_then(Value::as_object) {
+            for (path, content) in map {
+                if let Some(content) = content.as_str() {
+                    assets.insert(path.clone(), content.to_string());
+                }
+            }
+        }
+        let skill = self.skills.save(SkillInput {
+            name,
+            description: description.to_string(),
+            body,
+            tags: string_array(value, "tags"),
+            triggers: string_array(value, "triggers"),
+            source: "agent".into(),
+            confidence: value
+                .get("confidence")
+                .and_then(Value::as_f64)
+                .map(|v| v as f32),
+            assets,
+        })?;
         Ok(ToolOutcome::ok(
-            format!("skill {name} written to {}", path.display()),
-            format!("skill {name} created"),
+            serde_json::to_string_pretty(&skill)?,
+            format!("skill {} v{} saved", skill.name, skill.version),
         ))
     }
 
@@ -602,7 +627,26 @@ impl Toolbox {
         } else {
             skills
                 .iter()
-                .map(|skill| format!("{} — {}", skill.name, skill.description))
+                .map(|skill| {
+                    let tags = if skill.tags.is_empty() {
+                        String::new()
+                    } else {
+                        format!(" [{}]", skill.tags.join(", "))
+                    };
+                    format!(
+                        "{} v{} ({} uses){}{} — {}",
+                        skill.name,
+                        skill.version,
+                        skill.uses,
+                        tags,
+                        if skill.assets.is_empty() {
+                            String::new()
+                        } else {
+                            format!(" +{} assets", skill.assets.len())
+                        },
+                        skill.description
+                    )
+                })
                 .collect::<Vec<_>>()
                 .join("\n")
         };
@@ -611,11 +655,127 @@ impl Toolbox {
 
     fn skill_view(&self, value: &Value) -> Result<ToolOutcome> {
         let name = arg_str(value, "name")?;
-        match self.skills.view(&name)? {
-            Some(skill) => Ok(ToolOutcome::ok(skill.body, format!("skill {name}"))),
+        match self.skills.record_use(&name)? {
+            Some(skill) => {
+                let assets = if skill.assets.is_empty() {
+                    String::new()
+                } else {
+                    format!("\n\nAssets: {}", skill.assets.join(", "))
+                };
+                Ok(ToolOutcome::ok(
+                    format!("{}{assets}", skill.body),
+                    format!(
+                        "skill {} v{} · {} uses",
+                        skill.name, skill.version, skill.uses
+                    ),
+                ))
+            }
             None => Ok(ToolOutcome::err(
                 format!("skill {name:?} not found"),
                 "skill not found",
+            )),
+        }
+    }
+
+    fn skill_search(&self, value: &Value) -> Result<ToolOutcome> {
+        let query = value
+            .get("query")
+            .and_then(Value::as_str)
+            .unwrap_or_default();
+        let limit = value
+            .get("limit")
+            .and_then(Value::as_u64)
+            .unwrap_or(8)
+            .clamp(1, 20) as usize;
+        let skills = self.skills.search(query, limit)?;
+        let body = if skills.is_empty() {
+            format!("no skills matched {query:?}")
+        } else {
+            skills
+                .iter()
+                .map(|skill| {
+                    format!(
+                        "{} v{} — {}{}",
+                        skill.name,
+                        skill.version,
+                        skill.description,
+                        if skill.tags.is_empty() {
+                            String::new()
+                        } else {
+                            format!(" [{}]", skill.tags.join(", "))
+                        }
+                    )
+                })
+                .collect::<Vec<_>>()
+                .join("\n")
+        };
+        Ok(ToolOutcome::ok(
+            body,
+            format!("skill search {query:?} · {} hits", skills.len()),
+        ))
+    }
+
+    fn skill_history(&self, value: &Value) -> Result<ToolOutcome> {
+        let name = arg_str(value, "name")?;
+        let history = self.skills.history(&name)?;
+        Ok(ToolOutcome::ok(
+            serde_json::to_string_pretty(&history)?,
+            format!("skill {name} · {} versions", history.len()),
+        ))
+    }
+
+    async fn skill_rollback(&self, agent: &str, value: &Value) -> Result<ToolOutcome> {
+        let name = arg_str(value, "name")?;
+        let version = value
+            .get("version")
+            .and_then(Value::as_u64)
+            .ok_or_else(|| anyhow!("missing version"))? as u32;
+        if !self
+            .approvals
+            .ask(
+                agent,
+                "skill_rollback",
+                &format!("{name} -> v{version}"),
+                "Restore an earlier skill version",
+            )
+            .await?
+        {
+            return Ok(ToolOutcome::err(
+                "denied by approval policy",
+                "skill rollback: denied",
+            ));
+        }
+        let skill = self.skills.rollback(&name, version)?;
+        Ok(ToolOutcome::ok(
+            serde_json::to_string_pretty(&skill)?,
+            format!("skill {} rolled back as v{}", skill.name, skill.version),
+        ))
+    }
+
+    fn skill_validate(&self, value: &Value) -> Result<ToolOutcome> {
+        let name = arg_str(value, "name")?;
+        let report = self.skills.validate(&name)?;
+        Ok(ToolOutcome::ok(
+            serde_json::to_string_pretty(&report)?,
+            if report.valid {
+                format!("skill {} valid", report.name)
+            } else {
+                format!("skill {} invalid", report.name)
+            },
+        ))
+    }
+
+    fn skill_asset(&self, value: &Value) -> Result<ToolOutcome> {
+        let name = arg_str(value, "name")?;
+        let path = arg_str(value, "path")?;
+        match self.skills.asset(&name, &path)? {
+            Some(content) => Ok(ToolOutcome::ok(
+                content,
+                format!("skill asset {name}/{path}"),
+            )),
+            None => Ok(ToolOutcome::err(
+                format!("asset {path:?} not found in skill {name:?}"),
+                "skill asset not found",
             )),
         }
     }
@@ -706,6 +866,20 @@ fn arg_str(value: &Value, key: &str) -> Result<String> {
         .and_then(Value::as_str)
         .map(str::to_string)
         .ok_or_else(|| anyhow!("missing string argument {key:?}"))
+}
+
+fn string_array(value: &Value, key: &str) -> Vec<String> {
+    value
+        .get(key)
+        .and_then(Value::as_array)
+        .map(|items| {
+            items
+                .iter()
+                .filter_map(Value::as_str)
+                .map(str::to_string)
+                .collect()
+        })
+        .unwrap_or_default()
 }
 
 fn is_ignored(path: &Path) -> bool {
@@ -864,15 +1038,60 @@ pub fn tool_definitions() -> Vec<Value> {
         ),
         tool(
             "skill_create",
-            "Create or update a reusable Markdown skill after a task reveals a repeatable procedure.",
+            "Create or update a versioned skill after a task reveals a repeatable procedure. Updating a skill records the previous version.",
             json!({
                 "type":"object",
                 "properties":{
                     "name":{"type":"string","description":"Short skill name, for example deploy-rust"},
                     "description":{"type":"string","description":"One-line description shown in the skill index"},
-                    "body":{"type":"string","description":"The procedure, checklist or examples"}
+                    "body":{"type":"string","description":"The procedure, checklist or examples"},
+                    "tags":{"type":"array","items":{"type":"string"},"description":"Searchable tags"},
+                    "triggers":{"type":"array","items":{"type":"string"},"description":"Phrases that should trigger this skill"},
+                    "assets":{"type":"object","additionalProperties":{"type":"string"},"description":"Optional relative text assets stored with the skill"},
+                    "confidence":{"type":"number","description":"Optional 0..1 confidence"}
                 },
                 "required":["name","body"]
+            }),
+        ),
+        tool(
+            "skill_search",
+            "Rank installed skills by name, description, tags, triggers or body.",
+            json!({
+                "type":"object",
+                "properties":{"query":{"type":"string"},"limit":{"type":"integer","default":8}},
+                "required":["query"]
+            }),
+        ),
+        tool(
+            "skill_history",
+            "List a skill's versions, newest first.",
+            json!({
+                "type":"object","properties":{"name":{"type":"string"}},"required":["name"]
+            }),
+        ),
+        tool(
+            "skill_rollback",
+            "Restore an earlier skill version as a new version. Requires approval.",
+            json!({
+                "type":"object",
+                "properties":{"name":{"type":"string"},"version":{"type":"integer"}},
+                "required":["name","version"]
+            }),
+        ),
+        tool(
+            "skill_validate",
+            "Validate a skill's metadata, body size and safety constraints.",
+            json!({
+                "type":"object","properties":{"name":{"type":"string"}},"required":["name"]
+            }),
+        ),
+        tool(
+            "skill_asset",
+            "Read a text asset bundled with a skill.",
+            json!({
+                "type":"object",
+                "properties":{"name":{"type":"string"},"path":{"type":"string"}},
+                "required":["name","path"]
             }),
         ),
         tool(
@@ -1025,12 +1244,21 @@ mod tests {
 
     #[test]
     fn skill_create_is_exposed_to_the_model() {
-        assert!(tool_definitions().iter().any(|tool| {
-            tool.get("function")
-                .and_then(|function| function.get("name"))
-                .and_then(Value::as_str)
-                == Some("skill_create")
-        }));
+        for expected in [
+            "skill_create",
+            "skill_search",
+            "skill_history",
+            "skill_rollback",
+            "skill_validate",
+            "skill_asset",
+        ] {
+            assert!(tool_definitions().iter().any(|tool| {
+                tool.get("function")
+                    .and_then(|function| function.get("name"))
+                    .and_then(Value::as_str)
+                    == Some(expected)
+            }));
+        }
     }
 
     #[tokio::test]
@@ -1062,7 +1290,31 @@ mod tests {
             )
             .await;
         assert!(skill.ok, "{}", skill.content);
-        assert!(root.join("skills").join("deploy.md").exists());
+        assert!(root.join("skills/deploy/SKILL.md").exists());
+        let search = tools
+            .execute("test", "skill_search", r#"{"query":"deploy"}"#, &tx)
+            .await;
+        assert!(
+            search.ok && search.content.contains("deploy"),
+            "{}",
+            search.content
+        );
+        let history = tools
+            .execute("test", "skill_history", r#"{"name":"deploy"}"#, &tx)
+            .await;
+        assert!(
+            history.ok && history.content.contains("version"),
+            "{}",
+            history.content
+        );
+        let validate = tools
+            .execute("test", "skill_validate", r#"{"name":"deploy"}"#, &tx)
+            .await;
+        assert!(
+            validate.ok && validate.content.contains("true"),
+            "{}",
+            validate.content
+        );
         let _ = std::fs::remove_dir_all(root);
     }
 }

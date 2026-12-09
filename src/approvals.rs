@@ -44,7 +44,7 @@ pub fn is_dangerous(tool: &str, command: &str) -> bool {
     if tool == "mcp_read" {
         return false;
     }
-    if tool == "checkpoint_restore" {
+    if tool == "checkpoint_restore" || tool == "skill_rollback" {
         return true;
     }
     if tool != "bash" {
@@ -177,6 +177,7 @@ mod tests {
         assert!(!is_dangerous("read_file", "src/main.rs"));
         assert!(is_dangerous("write_file", "/etc/passwd"));
         assert!(is_dangerous("mcp", "filesystem/write"));
+        assert!(is_dangerous("skill_rollback", "deploy -> v1"));
         assert!(!is_dangerous("mcp_read", "filesystem/read"));
     }
 }

@@ -202,7 +202,110 @@ impl Runtime {
                 agent: agent_id.to_string(),
             });
         }
+        if result.is_ok() {
+            self.maybe_curate(session_id).await;
+        }
         result
+    }
+
+    async fn maybe_curate(self: &Arc<Self>, session_id: &str) {
+        let config = self.config.read().await.clone();
+        if !config.skills.auto_curate || config.skills.max_curations_per_session == 0 {
+            return;
+        }
+        let Ok(Some(mut session)) = self.sessions.load(session_id) else {
+            return;
+        };
+        if session.skill_curations >= config.skills.max_curations_per_session {
+            return;
+        }
+        if tool_calls_in_last_turn(&session) < config.skills.min_tool_calls {
+            return;
+        }
+        session.skill_curations += 1;
+        let _ = self.sessions.save(&mut session);
+        if let Err(error) = self.curate(session_id).await {
+            let _ = self.events.send(AgentEvent::Notice(format!(
+                "Skill curator skipped: {error}"
+            )));
+        }
+    }
+
+    async fn curate(&self, session_id: &str) -> Result<()> {
+        let config = self.config.read().await.clone();
+        let Some(mut provider) = self.provider.read().await.clone() else {
+            return Ok(());
+        };
+        if let Some(model) = config
+            .skills
+            .curator_model
+            .as_deref()
+            .filter(|model| !model.trim().is_empty())
+        {
+            provider.model = model.to_string();
+        }
+        let Some(session) = self.sessions.load(session_id)? else {
+            return Ok(());
+        };
+        let transcript = transcript_for_curator(&session);
+        if transcript.trim().is_empty() {
+            return Ok(());
+        }
+        let system = "You are EXELYN's skill curator. Review the completed task transcript. If, and only if, it contains a repeatable, verified procedure that would save time in a future task, call skill_create exactly once. Use a short name, a one-line description, useful tags/triggers, and a body with concrete steps and evidence. Do not store secrets, transient paths, generic summaries, or unverified guesses. Do not modify files. If there is no reusable procedure, answer NO_SKILL.";
+        let messages = vec![
+            Message::system(system),
+            Message::user(format!("Completed task transcript:\n\n{transcript}")),
+        ];
+        let tools: Vec<Value> = tool_definitions()
+            .into_iter()
+            .filter(|tool| {
+                matches!(
+                    tool_name(tool),
+                    "skill_create" | "skill_list" | "skill_search" | "skill_view"
+                )
+            })
+            .collect();
+        let _ = self.events.send(AgentEvent::Notice(
+            "Skill curator is reviewing the completed task".into(),
+        ));
+        let (tx, mut rx) = tokio::sync::mpsc::unbounded_channel();
+        let drain = tokio::spawn(async move { while rx.recv().await.is_some() {} });
+        let turn = provider
+            .stream_chat(&messages, &tools, &tx, "curator")
+            .await;
+        drop(tx);
+        let _ = drain.await;
+        let turn = turn?;
+        for call in turn.tool_calls {
+            if call.function.name != "skill_create" {
+                continue;
+            }
+            let outcome = self
+                .toolbox
+                .execute(
+                    "curator",
+                    "skill_create",
+                    &call.function.arguments,
+                    &self.events,
+                )
+                .await;
+            if outcome.ok {
+                let _ = self.events.send(AgentEvent::Notice(format!(
+                    "Skill curator: {}",
+                    outcome.display
+                )));
+            } else {
+                let _ = self.events.send(AgentEvent::Notice(format!(
+                    "Skill curator could not save the skill: {}",
+                    outcome.content
+                )));
+            }
+            return Ok(());
+        }
+        let _ = self.events.send(AgentEvent::Notice(
+            "Skill curator: no new reusable skill".into(),
+        ));
+        Ok(())
     }
 
     async fn run_turn_inner(
@@ -465,7 +568,8 @@ impl Runtime {
         }
         let skills = self.skills.prompt_index();
         if !skills.trim().is_empty() {
-            prompt.push_str("\nAvailable skills (use skill_view to read one):\n");
+            prompt
+                .push_str("\nAvailable skills (search with skill_search, read with skill_view):\n");
             prompt.push_str(&skills);
             prompt.push('\n');
         }
@@ -484,7 +588,7 @@ impl Runtime {
             }
         }
         prompt.push_str("\nTools are available. Use `delegate` only for genuinely independent sub-tasks. Keep final answers compact.\n");
-        prompt.push_str("After a complex task, persist durable lessons with memory_add. If you discover a reusable procedure, write it with skill_create. Use session_search to recall earlier work.\n");
+        prompt.push_str("After a complex task, persist durable lessons with memory_add. If you discover a reusable procedure, write it with skill_create; updates are versioned, and skill_history/skill_rollback/skill_validate manage the lifecycle. Use session_search to recall earlier work.\n");
         prompt
     }
 
@@ -671,6 +775,54 @@ pub fn tool_schema_summary() -> Vec<String> {
         .collect()
 }
 
+fn tool_calls_in_last_turn(session: &Session) -> usize {
+    let start = session
+        .messages
+        .iter()
+        .rposition(|message| message.role == "user")
+        .unwrap_or(0);
+    session.messages[start..]
+        .iter()
+        .filter(|message| message.role == "tool")
+        .count()
+}
+
+fn transcript_for_curator(session: &Session) -> String {
+    let start = session.messages.len().saturating_sub(18);
+    let mut transcript = String::new();
+    for message in &session.messages[start..] {
+        let content = message.content.as_deref().unwrap_or("");
+        if content.trim().is_empty() && message.tool_calls.is_none() {
+            continue;
+        }
+        let calls = message
+            .tool_calls
+            .as_ref()
+            .map(|calls| {
+                calls
+                    .iter()
+                    .map(|call| format!("{}({})", call.function.name, call.function.arguments))
+                    .collect::<Vec<_>>()
+                    .join(", ")
+            })
+            .unwrap_or_default();
+        transcript.push_str(&format!(
+            "{}: {}{}\n",
+            message.role,
+            content.chars().take(4000).collect::<String>(),
+            if calls.is_empty() {
+                String::new()
+            } else {
+                format!(" [tools: {calls}]")
+            }
+        ));
+        if transcript.len() > 24_000 {
+            break;
+        }
+    }
+    transcript
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -679,6 +831,28 @@ mod tests {
     fn titles_are_bounded() {
         assert_eq!(title_from("  hello  "), "hello");
         assert!(title_from(&"x".repeat(100)).chars().count() <= 57);
+    }
+
+    #[test]
+    fn counts_tool_calls_in_the_latest_turn_only() {
+        let mut session = crate::sessions::Session {
+            id: "test".into(),
+            title: "test".into(),
+            created_at: chrono::Utc::now(),
+            updated_at: chrono::Utc::now(),
+            messages: Vec::new(),
+            checkpoints: Vec::new(),
+            skill_curations: 0,
+        };
+        session.messages.push(Message::user("first"));
+        session.messages.push(Message::tool("1", "bash", "one"));
+        session.messages.push(Message::user("second"));
+        session.messages.push(Message::tool("2", "bash", "two"));
+        session.messages.push(Message::tool("3", "bash", "three"));
+        assert_eq!(tool_calls_in_last_turn(&session), 2);
+        let transcript = transcript_for_curator(&session);
+        assert!(transcript.contains("second"));
+        assert!(transcript.contains("three"));
     }
 
     #[test]

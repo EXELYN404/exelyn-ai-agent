@@ -46,7 +46,7 @@ Most agents are chat windows with shell access. EXELYN is designed as an operato
 | **Scoped sub-agents** | Parallel workers with per-role tools, model, approval mode, and iteration limits. The lead agent sees the role catalogue. |
 | **Checkpoints** | A snapshot is taken before the first mutating tool in a turn. Restore a workspace with a deliberate two-step rollback. |
 | **Persistent memory** | Durable facts are written by the agent and injected into future turns. Profile the store with `exelyn memory`. |
-| **Editable skills** | Markdown skills live in `~/.exelyn/skills`; the agent can read, create, and improve them. |
+| **Self-improving skills** | The agent writes reusable procedures to `~/.exelyn/skills`, versions every edit, and can search, validate and roll back its own playbooks. An optional reflective curator captures durable lessons after substantive tool work. |
 | **Cron + proactive mode** | Schedule recurring prompts or let the living daemon wake only after meaningful workspace changes. |
 | **Telegram bridge** | Long polling, per-chat sessions, approval buttons, document transfer, and streamed voice notes. |
 | **Model freedom** | EXELYN Portal, OpenRouter, OpenCode Zen, and Kilo Code through one OpenAI-compatible interface. |
@@ -118,6 +118,9 @@ exelyn checkpoint rollback latest --purge
 | `exelyn gateway` | Start the Telegram long-polling gateway. |
 | `exelyn checkpoint ...` | Create, list, and restore workspace checkpoints. |
 | `exelyn memory` | Print memory-store statistics. |
+| `exelyn skills [query]` | List or search the skill library. |
+| `exelyn skills --history <name>` | Show a skill's version history. |
+| `exelyn skills --validate <name>` | Validate a skill before trusting it. |
 | `exelyn roles` | Show resolved sub-agent roles. |
 | `exelyn mcp` | Show MCP server health and tools. |
 | `exelyn doctor` | Diagnose the whole installation. |
@@ -146,6 +149,62 @@ Useful slash commands: `/help`, `/model`, `/approvals`, `/roles`, `/mcp`, `/chec
 | **Kilo Code** | API key | `https://ai-gateway.kilo.ai/api/v1` |
 
 Environment overrides: `EXELYN_API_KEY`, `OPENROUTER_API_KEY`, `OPENCODE_API_KEY` / `OPENCODE_ZEN_API_KEY`, and `KILOCODE_API_KEY` / `KILO_API_KEY`. Set `EXELYN_BASE_URL` for a self-hosted or test gateway, and `EXELYN_HOME` to isolate an entire profile.
+
+## Self-improving skills
+
+Skills are not static prompt snippets. Each one is a small, versioned playbook with metadata, a body, optional tags/triggers, and optional text assets.
+
+```bash
+exelyn skills                     # list the library
+exelyn skills rust                # ranked search
+exelyn skills --history deploy    # every saved version
+exelyn skills --validate deploy   # errors and warnings
+```
+
+What the agent can do at runtime:
+
+| Tool | Purpose |
+|---|---|
+| `skill_create` | Create or update a playbook. Updates back up the previous version. |
+| `skill_search` | Rank skills by name, description, tags, triggers and body. |
+| `skill_view` | Read a skill and increment its usage counter. |
+| `skill_history` | Inspect saved versions. |
+| `skill_rollback` | Restore an earlier version as a new version (approval-gated). |
+| `skill_validate` | Check metadata, size limits and safety constraints. |
+| `skill_asset` | Read a text asset bundled with a skill. |
+
+Every skill lives in its own directory:
+
+```text
+~/.exelyn/skills/deploy-rust/
+├── SKILL.md          # YAML frontmatter + procedure
+├── assets/           # optional runbooks, templates, fixtures
+└── versions/         # automatic backups
+```
+
+The system prompt receives a compact index (name, version, tags, description); the agent reads the full body only when it calls `skill_view`. Usage counts feed search ranking.
+
+### Reflective curator
+
+After a turn with at least three tool results, EXELYN can run a separate curator pass over the transcript. The curator is instructed to save **one** reusable, verified procedure — or nothing. It never edits the workspace and cannot call general tools.
+
+```yaml
+skills:
+  auto_curate: true
+  min_tool_calls: 3
+  max_curations_per_session: 1
+  curator_model: openai/gpt-5-mini   # optional; defaults to the active model
+```
+
+Disable it with `auto_curate: false` if you want to control model spend. The `skill_create` tool remains available either way, and the agent is prompted to save lessons after complex work.
+
+### Safety boundaries
+
+- Skill names are slugified; assets reject absolute paths and `..`.
+- Skill bodies are capped at 128 KiB; assets at 256 KiB each.
+- Version rollback is approval-gated in `smart` and `manual` modes.
+- The curator stores procedures, not secrets; the prompt explicitly forbids credentials and transient paths.
+- A skill is text, never auto-executed. The agent reads it as guidance and still goes through normal tool approvals.
 
 ## MCP servers
 
@@ -285,7 +344,7 @@ src/
 ├── approvals.rs   risk classifier and approval broker
 ├── sessions.rs    persistent JSON sessions
 ├── memory.rs      memory index and profiling
-├── skills.rs      Markdown skill store
+├── skills.rs      versioned skill store, search, validation, rollback
 ├── cron.rs        cron parsing and due-job selection
 ├── telegram.rs    long polling, approvals, documents, voice
 ├── tui.rs         ratatui interface and slash commands
@@ -306,7 +365,7 @@ The runtime is transport-neutral. The TUI, Telegram gateway, and headless CLI al
 ├── auth.json            # portal token, mode 0600
 ├── sessions/            # one JSON file per session
 ├── memory/              # MEMORY.md and daily notes
-├── skills/              # Markdown skills
+├── skills/              # versioned skills with assets/ and versions/
 ├── cron.json            # scheduled jobs
 ├── checkpoints/         # workspace snapshots and manifests
 ├── downloads/           # Telegram documents
@@ -326,7 +385,7 @@ cargo test
 cargo build --release
 ```
 
-The suite covers configuration, dynamic role allowlists, provider URLs and SSE parsing, approval classification and per-agent overrides, memory profiling, skills, sessions, cron, tool execution, checkpoint restore/purge, a real stdio MCP handshake, TUI helpers, sleep windows, proactive budgets, and speech filtering. The live Edge TTS test is ignored by default: `cargo test edge_network -- --ignored`.
+The suite covers configuration, dynamic role allowlists, provider URLs and SSE parsing, approval classification and per-agent overrides, memory profiling, versioned skills, sessions, cron, tool execution, checkpoint restore/purge, a real stdio MCP handshake, TUI helpers, sleep windows, proactive budgets, and speech filtering. The live Edge TTS test is ignored by default: `cargo test edge_network -- --ignored`.
 
 ## Security
 
