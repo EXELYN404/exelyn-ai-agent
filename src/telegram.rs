@@ -228,7 +228,7 @@ impl Gateway {
             "/start" | "/help" => {
                 self.send(
                     chat_id,
-                    "EXELYN AGENT\n\nSend a task to run the agent.\n/new · /model [id] · /status · /approvals [mode] · /skills · /sessions · /swarm <goal> · /send <path> · /voice [on|off] · /sleep [on|off]\n\nDangerous commands ask for approval here before running.",
+                    "EXELYN AGENT\n\nSend a task to run the agent.\n/new · /model [id] · /status · /approvals [mode] · /skills · /sessions · /swarm <goal> · /send <path> · /voice [on|off] · /sleep [on|off] · /roles · /mcp · /memory · /checkpoint [label] · /rollback <id> confirm\n\nDangerous commands ask for approval here before running.",
                 )
                 .await?;
             }
@@ -382,6 +382,139 @@ impl Gateway {
                     ),
                 )
                 .await?;
+            }
+            "/roles" => {
+                let config = self.runtime.config().await;
+                let body = config
+                    .subagents
+                    .roles
+                    .iter()
+                    .map(|(name, role)| {
+                        format!(
+                            "{name} — {}\ntools: {}\napproval: {}",
+                            role.description,
+                            if role.tools.is_empty() {
+                                "safe default".to_string()
+                            } else {
+                                role.tools.join(", ")
+                            },
+                            role.approval
+                                .map(|mode| mode.to_string())
+                                .unwrap_or_else(|| "inherit".into())
+                        )
+                    })
+                    .collect::<Vec<_>>()
+                    .join("\n\n");
+                self.send(
+                    chat_id,
+                    if body.is_empty() {
+                        "No roles configured.".into()
+                    } else {
+                        body
+                    },
+                )
+                .await?;
+            }
+            "/mcp" => {
+                self.runtime.mcp.ensure_ready().await;
+                let status = self.runtime.mcp.status().await;
+                let body = if status.is_empty() {
+                    "No MCP servers configured.".to_string()
+                } else {
+                    status
+                        .iter()
+                        .map(|server| {
+                            format!(
+                                "{} — {} tools{}",
+                                server.name,
+                                server.tools,
+                                server
+                                    .error
+                                    .as_deref()
+                                    .map(|error| format!(" · {error}"))
+                                    .unwrap_or_default()
+                            )
+                        })
+                        .collect::<Vec<_>>()
+                        .join("\n")
+                };
+                self.send(chat_id, body).await?;
+            }
+            "/memory" => {
+                let stats = self.runtime.memory.stats()?;
+                self.send(
+                    chat_id,
+                    format!(
+                        "Memory: {} entries in {} files · {} bytes · {} context chars",
+                        stats.entries, stats.files, stats.bytes, stats.context_chars
+                    ),
+                )
+                .await?;
+            }
+            "/checkpoint" | "/checkpoints" => {
+                if rest.is_empty() {
+                    let items = self.runtime.list_checkpoints()?;
+                    let body = if items.is_empty() {
+                        "No checkpoints yet.".to_string()
+                    } else {
+                        items
+                            .iter()
+                            .take(12)
+                            .map(|item| {
+                                format!("{}  {}  {} files", item.id, item.label, item.files)
+                            })
+                            .collect::<Vec<_>>()
+                            .join("\n")
+                    };
+                    self.send(chat_id, body).await?;
+                } else {
+                    let info = self.runtime.create_checkpoint("telegram", rest).await?;
+                    self.send(
+                        chat_id,
+                        format!(
+                            "Checkpoint {} saved: {} files, {} bytes.",
+                            info.id, info.files, info.bytes
+                        ),
+                    )
+                    .await?;
+                }
+            }
+            "/rollback" => {
+                let mut words = rest.split_whitespace();
+                let id = words.next().unwrap_or("");
+                let confirmed = words.any(|word| word == "confirm" || word == "--confirm");
+                let purge = rest
+                    .split_whitespace()
+                    .any(|word| word == "purge" || word == "--purge");
+                if id.is_empty() {
+                    self.send(chat_id, "Usage: /rollback <id|latest> confirm [purge]")
+                        .await?;
+                } else if !confirmed {
+                    self.send(
+                        chat_id,
+                        format!("Refusing to restore {id} without confirmation. Add `confirm`."),
+                    )
+                    .await?;
+                } else {
+                    let id = if id == "latest" {
+                        self.runtime
+                            .checkpoints
+                            .latest()?
+                            .map(|info| info.id)
+                            .ok_or_else(|| anyhow::anyhow!("no checkpoints to restore"))?
+                    } else {
+                        id.to_string()
+                    };
+                    let info = self.runtime.restore_checkpoint(&id, purge).await?;
+                    self.send(
+                        chat_id,
+                        format!(
+                            "Restored {} ({} files, purge={}).",
+                            info.id, info.files, purge
+                        ),
+                    )
+                    .await?;
+                }
             }
             "/sleep" => {
                 let action = rest.to_ascii_lowercase();

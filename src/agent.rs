@@ -7,9 +7,11 @@ use serde_json::Value;
 use tokio::sync::{mpsc, RwLock};
 
 use crate::approvals::ApprovalCenter;
-use crate::config::{ApprovalMode, Config};
+use crate::checkpoints::{CheckpointInfo, CheckpointStore};
+use crate::config::{ApprovalMode, Config, RoleConfig};
 use crate::cron::CronStore;
 use crate::daemon::living::SleepState;
+use crate::mcp::McpManager;
 use crate::memory::MemoryStore;
 use crate::providers::{ModelInfo, ProviderClient};
 use crate::sessions::{Session, SessionStore};
@@ -25,8 +27,10 @@ pub struct Runtime {
     pub memory: MemoryStore,
     pub skills: SkillStore,
     pub cron: CronStore,
+    pub checkpoints: CheckpointStore,
     pub approvals: Arc<ApprovalCenter>,
     pub toolbox: Toolbox,
+    pub mcp: McpManager,
     pub voice: VoiceEngine,
     pub sleep: SleepState,
     pub(crate) events: mpsc::UnboundedSender<AgentEvent>,
@@ -48,14 +52,22 @@ impl Runtime {
         } else {
             None
         };
+        let mcp = McpManager::new(config.mcp.clone());
+        let checkpoints = CheckpointStore::new(root.join("checkpoints"));
         let cwd = config.workdir();
-        let toolbox = Toolbox::new(
-            cwd,
-            memory.clone(),
-            skills.clone(),
-            cron.clone(),
-            sessions.clone(),
-            approvals.clone(),
+        let toolbox = Toolbox::with_checkpoints(
+            Toolbox::with_mcp(
+                Toolbox::new(
+                    cwd,
+                    memory.clone(),
+                    skills.clone(),
+                    cron.clone(),
+                    sessions.clone(),
+                    approvals.clone(),
+                ),
+                mcp.clone(),
+            ),
+            checkpoints.clone(),
         );
         Ok(Arc::new(Self {
             config: RwLock::new(config),
@@ -64,8 +76,10 @@ impl Runtime {
             memory,
             skills,
             cron,
+            checkpoints,
             approvals,
             toolbox,
+            mcp,
             voice,
             sleep,
             events,
@@ -84,6 +98,10 @@ impl Runtime {
             provider.model = model.to_string();
         }
         Ok(())
+    }
+
+    pub async fn approval_mode_for(&self, agent: &str) -> ApprovalMode {
+        self.approvals.mode_for(agent).await
     }
 
     pub async fn set_approval_mode(&self, mode: ApprovalMode) {
@@ -111,6 +129,34 @@ impl Runtime {
 
     pub async fn set_sleeping(&self, sleeping: bool) {
         self.sleep.set_manual(sleeping);
+    }
+
+    pub async fn create_checkpoint(&self, session: &str, label: &str) -> Result<CheckpointInfo> {
+        let store = self.checkpoints.clone();
+        let config = self.config().await;
+        let workspace = config.workdir();
+        let session = session.to_string();
+        let label = label.to_string();
+        tokio::task::spawn_blocking(move || {
+            store.create(
+                &workspace,
+                &session,
+                &label,
+                config.checkpoints.max_files,
+                config.checkpoints.max_bytes,
+            )
+        })
+        .await?
+    }
+
+    pub async fn restore_checkpoint(&self, id: &str, purge: bool) -> Result<CheckpointInfo> {
+        let store = self.checkpoints.clone();
+        let id = id.to_string();
+        tokio::task::spawn_blocking(move || store.restore(&id, purge)).await?
+    }
+
+    pub fn list_checkpoints(&self) -> Result<Vec<CheckpointInfo>> {
+        self.checkpoints.list()
     }
 
     pub fn spawn_living_daemon(self: Arc<Self>) {
@@ -148,7 +194,7 @@ impl Runtime {
     ) -> Result<String> {
         let result = self
             .clone()
-            .run_turn_inner(session_id, input, agent_id, true)
+            .run_turn_inner(session_id, input, agent_id, true, None)
             .await;
         if let Err(error) = &result {
             let _ = self.events.send(AgentEvent::Error(error.to_string()));
@@ -165,13 +211,17 @@ impl Runtime {
         input: &str,
         agent_id: &str,
         allow_delegate: bool,
+        role: Option<RoleConfig>,
     ) -> Result<String> {
-        let provider = self
+        let mut provider = self
             .provider
             .read()
             .await
             .clone()
             .ok_or_else(|| anyhow!("no provider connected; run `exelyn setup`"))?;
+        if let Some(model) = role.as_ref().and_then(|role| role.model.as_deref()) {
+            provider.model = model.to_string();
+        }
         let title = title_from(input);
         let mut session = self.ensure_session(session_id, &title).await?;
         if session.title == "New session" || session.title.trim().is_empty() {
@@ -180,16 +230,22 @@ impl Runtime {
         session.messages.push(Message::user(input));
         self.sessions.save(&mut session)?;
 
+        self.mcp.ensure_ready().await;
         let config = self.config.read().await.clone();
-        let mut messages = self.build_messages(&session, &config);
-        let tools = if allow_delegate {
-            tool_definitions()
-        } else {
-            tool_definitions()
-                .into_iter()
-                .filter(|tool| tool_name(tool) != "delegate")
-                .collect()
-        };
+        let mut messages = self.build_messages(&session, &config, role.as_ref());
+        let mut tools = tool_definitions();
+        tools.extend(self.mcp.definitions().await);
+        if let Some(role) = role.as_ref() {
+            tools.retain(|tool| role.allows(tool_name(tool)));
+        }
+        if !allow_delegate || role.as_ref().is_some_and(|role| !role.allow_delegate) {
+            tools.retain(|tool| tool_name(tool) != "delegate");
+        }
+        let max_iterations = role
+            .as_ref()
+            .and_then(|role| role.max_iterations)
+            .unwrap_or(config.max_iterations)
+            .max(1);
 
         let _ = self.events.send(AgentEvent::AgentStatus {
             agent: agent_id.to_string(),
@@ -198,7 +254,8 @@ impl Runtime {
         });
 
         let mut final_text = String::new();
-        for iteration in 0..config.max_iterations.max(1) {
+        let mut checkpoint_taken = false;
+        for iteration in 0..max_iterations {
             let turn = provider
                 .stream_chat(&messages, &tools, &self.events, agent_id)
                 .await?;
@@ -232,6 +289,30 @@ impl Runtime {
             }
 
             for call in assistant_calls {
+                if !checkpoint_taken
+                    && config.checkpoints.enabled
+                    && self.needs_checkpoint(&call.function.name).await
+                {
+                    checkpoint_taken = true;
+                    match self
+                        .create_checkpoint(session_id, &format!("before {}", call.function.name))
+                        .await
+                    {
+                        Ok(info) => {
+                            session.checkpoints.push(info.id.clone());
+                            self.sessions.save(&mut session)?;
+                            let _ = self.events.send(AgentEvent::Notice(format!(
+                                "Checkpoint {} saved ({} files, {} bytes, {} skipped)",
+                                info.id, info.files, info.bytes, info.skipped
+                            )));
+                        }
+                        Err(error) => {
+                            let _ = self
+                                .events
+                                .send(AgentEvent::Notice(format!("Checkpoint skipped: {error}")));
+                        }
+                    }
+                }
                 let _ = self.events.send(AgentEvent::ToolStart {
                     agent: agent_id.to_string(),
                     id: call.id.clone(),
@@ -273,13 +354,12 @@ impl Runtime {
                     outcome.content,
                 ));
                 self.sessions.save(&mut session)?;
-                messages = self.build_messages(&session, &config);
+                messages = self.build_messages(&session, &config, role.as_ref());
             }
 
-            if iteration + 1 == config.max_iterations.max(1) {
+            if iteration + 1 == max_iterations {
                 let _ = self.events.send(AgentEvent::Notice(format!(
-                    "{agent_id}: reached the {} iteration limit",
-                    config.max_iterations
+                    "{agent_id}: reached the {max_iterations} iteration limit"
                 )));
             }
         }
@@ -289,8 +369,21 @@ impl Runtime {
         Ok(final_text)
     }
 
-    fn build_messages(&self, session: &Session, config: &Config) -> Vec<Message> {
-        let mut messages = vec![Message::system(self.system_prompt(config))];
+    async fn needs_checkpoint(&self, tool: &str) -> bool {
+        match tool {
+            "bash" | "write_file" | "edit_file" => true,
+            other if other.starts_with("mcp__") => !self.mcp.is_read_only(other).await,
+            _ => false,
+        }
+    }
+
+    fn build_messages(
+        &self,
+        session: &Session,
+        config: &Config,
+        role: Option<&RoleConfig>,
+    ) -> Vec<Message> {
+        let mut messages = vec![Message::system(self.system_prompt(config, role))];
         let history = &session.messages;
         if history.len() > 60 {
             messages.push(Message::system(format!(
@@ -304,7 +397,7 @@ impl Runtime {
         messages
     }
 
-    fn system_prompt(&self, config: &Config) -> String {
+    fn system_prompt(&self, config: &Config, role: Option<&RoleConfig>) -> String {
         let mut prompt = String::new();
         prompt.push_str("You are EXELYN AGENT, a precise autonomous coding and operations agent running in a terminal.\n");
         prompt.push_str("You work in the user's real workspace. Inspect before acting, use tools rather than guessing, and report what you verified.\n");
@@ -357,11 +450,38 @@ impl Runtime {
             prompt.push_str(&memories);
             prompt.push('\n');
         }
+        if let Some(role) = role {
+            prompt.push_str("\nSub-agent role instructions:\n");
+            prompt.push_str(&format!("Description: {}\n", role.description));
+            if let Some(custom) = role
+                .system_prompt
+                .as_deref()
+                .filter(|text| !text.trim().is_empty())
+            {
+                prompt.push_str(custom.trim());
+                prompt.push('\n');
+            }
+            prompt.push_str("Stay inside the assigned tool allowlist. Do not delegate further.\n");
+        }
         let skills = self.skills.prompt_index();
         if !skills.trim().is_empty() {
             prompt.push_str("\nAvailable skills (use skill_view to read one):\n");
             prompt.push_str(&skills);
             prompt.push('\n');
+        }
+        if role.is_none() && !config.subagents.roles.is_empty() {
+            prompt.push_str("\nSub-agent roles for delegate (choose by name):\n");
+            for (name, role) in config.subagents.roles.iter().take(20) {
+                let tools = if role.tools.is_empty() {
+                    "safe default".to_string()
+                } else {
+                    role.tools.join(", ")
+                };
+                prompt.push_str(&format!(
+                    "- {name}: {} [tools: {tools}]\n",
+                    role.description
+                ));
+            }
         }
         prompt.push_str("\nTools are available. Use `delegate` only for genuinely independent sub-tasks. Keep final answers compact.\n");
         prompt.push_str("After a complex task, persist durable lessons with memory_add. If you discover a reusable procedure, write it with skill_create. Use session_search to recall earlier work.\n");
@@ -419,13 +539,33 @@ impl Runtime {
             });
             let runtime = self.clone();
             let events = self.events.clone();
+            let config = self.config.read().await.clone();
+            let role_config = config
+                .subagents
+                .roles
+                .get(&role)
+                .cloned()
+                .or_else(|| config.subagents.roles.get("specialist").cloned())
+                .unwrap_or_default();
+            let role_name = role.clone();
             futures.push(async move {
+                let allowed = if role_config.tools.is_empty() {
+                    "the safe default toolset".to_string()
+                } else {
+                    role_config.tools.join(", ")
+                };
                 let instruction = format!(
-                    "You are a delegated EXELYN sub-agent. Role: {role}.\nTask: {prompt}\nWork independently in the shared workspace. Do not ask the user questions; return a concise report with files changed, commands run and open risks."
+                    "You are a delegated EXELYN sub-agent. Role: {role_name}.\n{}\nAllowed tools: {allowed}.\nTask: {prompt}\nWork independently in the shared workspace. Do not ask the user questions; return a concise report with files changed, commands run and open risks.",
+                    role_config.description
                 );
-                let result = runtime
-                    .run_turn_inner(&session_id, &instruction, &agent_id, false)
+                if let Some(mode) = role_config.approval {
+                    runtime.approvals.set_agent_mode(&agent_id, mode).await;
+                }
+                let call_runtime = runtime.clone();
+                let result = call_runtime
+                    .run_turn_inner(&session_id, &instruction, &agent_id, false, Some(role_config))
                     .await;
+                runtime.approvals.clear_agent_mode(&agent_id).await;
                 match result {
                     Ok(summary) => {
                         let summary = if summary.trim().is_empty() { "(sub-agent produced no text)".to_string() } else { summary };

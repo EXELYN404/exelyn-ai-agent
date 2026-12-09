@@ -11,7 +11,9 @@ use tokio::process::Command;
 use walkdir::WalkDir;
 
 use crate::approvals::ApprovalCenter;
+use crate::checkpoints::CheckpointStore;
 use crate::cron::CronStore;
+use crate::mcp::McpManager;
 use crate::memory::MemoryStore;
 use crate::sessions::SessionStore;
 use crate::skills::SkillStore;
@@ -27,6 +29,8 @@ pub struct Toolbox {
     pub cron: CronStore,
     pub sessions: SessionStore,
     pub approvals: Arc<ApprovalCenter>,
+    pub mcp: McpManager,
+    pub checkpoints: CheckpointStore,
 }
 
 impl Toolbox {
@@ -45,7 +49,19 @@ impl Toolbox {
             cron,
             sessions,
             approvals,
+            mcp: McpManager::default(),
+            checkpoints: crate::checkpoints::default_store(),
         }
+    }
+
+    pub fn with_mcp(mut self, mcp: McpManager) -> Self {
+        self.mcp = mcp;
+        self
+    }
+
+    pub fn with_checkpoints(mut self, checkpoints: CheckpointStore) -> Self {
+        self.checkpoints = checkpoints;
+        self
     }
 
     pub async fn execute(
@@ -65,6 +81,30 @@ impl Toolbox {
                     )
                 }
             };
+        if name.starts_with("mcp__") {
+            let read_only = self.mcp.is_read_only(name).await;
+            let label = if read_only { "mcp_read" } else { "mcp" };
+            let approved = match self
+                .approvals
+                .ask(
+                    agent,
+                    label,
+                    &format!("{name} {}", args.trim()),
+                    &format!("MCP tool call: {name}"),
+                )
+                .await
+            {
+                Ok(approved) => approved,
+                Err(error) => return ToolOutcome::err(error.to_string(), "mcp: approval error"),
+            };
+            if !approved {
+                return ToolOutcome::err("denied by approval policy", "mcp: denied");
+            }
+            return match self.mcp.call(name, value).await {
+                Ok(outcome) => outcome,
+                Err(error) => ToolOutcome::err(error.to_string(), error.to_string()),
+            };
+        }
         let result = match name {
             "bash" => self.bash(agent, &value).await,
             "read_file" => self.read_file(&value),
@@ -76,6 +116,10 @@ impl Toolbox {
             "web_fetch" => self.web_fetch(&value).await,
             "memory_add" => self.memory_add(&value),
             "memory_search" => self.memory_search(&value),
+            "memory_stats" => self.memory_stats(),
+            "checkpoint_create" => self.checkpoint_create(&value),
+            "checkpoint_list" => self.checkpoint_list(),
+            "checkpoint_restore" => self.checkpoint_restore(agent, &value).await,
             "session_search" => self.session_search(&value),
             "skill_list" => self.skill_list(),
             "skill_view" => self.skill_view(&value),
@@ -173,6 +217,64 @@ impl Toolbox {
             content: text,
             display,
         })
+    }
+
+    fn memory_stats(&self) -> Result<ToolOutcome> {
+        let stats = self.memory.stats()?;
+        Ok(ToolOutcome::ok(
+            serde_json::to_string_pretty(&stats)?,
+            format!(
+                "memory · {} entries in {} files",
+                stats.entries, stats.files
+            ),
+        ))
+    }
+
+    fn checkpoint_create(&self, value: &Value) -> Result<ToolOutcome> {
+        let label = value
+            .get("label")
+            .and_then(Value::as_str)
+            .unwrap_or("manual checkpoint");
+        let info = self
+            .checkpoints
+            .create(&self.cwd, "agent", label, 4_000, 25 * 1024 * 1024)?;
+        Ok(ToolOutcome::ok(
+            serde_json::to_string_pretty(&info)?,
+            format!("checkpoint · {} · {} files", info.id, info.files),
+        ))
+    }
+
+    fn checkpoint_list(&self) -> Result<ToolOutcome> {
+        let checkpoints = self.checkpoints.list()?;
+        Ok(ToolOutcome::ok(
+            serde_json::to_string_pretty(&checkpoints)?,
+            format!("checkpoints · {}", checkpoints.len()),
+        ))
+    }
+
+    async fn checkpoint_restore(&self, agent: &str, value: &Value) -> Result<ToolOutcome> {
+        let id = arg_str(value, "id")?;
+        let purge = value.get("purge").and_then(Value::as_bool).unwrap_or(false);
+        if !self
+            .approvals
+            .ask(
+                agent,
+                "checkpoint_restore",
+                &format!("{id} purge={purge}"),
+                "Restore workspace from checkpoint",
+            )
+            .await?
+        {
+            return Ok(ToolOutcome::err(
+                "denied by approval policy",
+                "checkpoint: denied",
+            ));
+        }
+        let info = self.checkpoints.restore(&id, purge)?;
+        Ok(ToolOutcome::ok(
+            serde_json::to_string_pretty(&info)?,
+            format!("checkpoint restored · {}", info.id),
+        ))
     }
 
     fn read_file(&self, value: &Value) -> Result<ToolOutcome> {
@@ -787,6 +889,26 @@ pub fn tool_definitions() -> Vec<Value> {
             }),
         ),
         tool(
+            "memory_stats",
+            "Show persistent-memory file, entry and byte counts.",
+            json!({"type":"object","properties":{}}),
+        ),
+        tool(
+            "checkpoint_create",
+            "Snapshot the workspace so later changes can be rolled back.",
+            json!({"type":"object","properties":{"label":{"type":"string"}}}),
+        ),
+        tool(
+            "checkpoint_list",
+            "List workspace checkpoints.",
+            json!({"type":"object","properties":{}}),
+        ),
+        tool(
+            "checkpoint_restore",
+            "Restore the workspace from a checkpoint, optionally deleting files created after it.",
+            json!({"type":"object","properties":{"id":{"type":"string"},"purge":{"type":"boolean","default":false}},"required":["id"]}),
+        ),
+        tool(
             "delegate",
             "Run independent sub-agents in parallel and collect their reports.",
             json!({
@@ -810,6 +932,7 @@ mod tests {
     use tokio::sync::mpsc;
 
     fn toolbox(root: PathBuf) -> Toolbox {
+        let checkpoints = crate::checkpoints::CheckpointStore::new(root.join("checkpoints"));
         let (tx, _rx) = mpsc::unbounded_channel();
         let approvals = Arc::new(ApprovalCenter::new(ApprovalMode::Off, tx));
         Toolbox::new(
@@ -820,6 +943,7 @@ mod tests {
             SessionStore::new(&root),
             approvals,
         )
+        .with_checkpoints(checkpoints)
     }
 
     #[tokio::test]
@@ -853,6 +977,36 @@ mod tests {
             .execute("test", "search_files", r#"{"pattern":"exelyn"}"#, &tx)
             .await;
         assert!(search.content.contains("a.txt"));
+        let _ = std::fs::remove_dir_all(root);
+    }
+
+    #[tokio::test]
+    async fn checkpoint_tools_restore_a_workspace() {
+        let root = std::env::temp_dir().join(format!("exelyn-tools-test-{}", uuid::Uuid::new_v4()));
+        std::fs::create_dir_all(&root).unwrap();
+        std::fs::write(root.join("keep.txt"), "original").unwrap();
+        let tools = toolbox(root.clone());
+        let (tx, _rx) = mpsc::unbounded_channel();
+        let created = tools
+            .execute("test", "checkpoint_create", r#"{"label":"before"}"#, &tx)
+            .await;
+        assert!(created.ok, "{}", created.content);
+        let id: Value = serde_json::from_str(&created.content).unwrap();
+        let id = id.get("id").and_then(Value::as_str).unwrap().to_string();
+        std::fs::write(root.join("keep.txt"), "changed").unwrap();
+        let restored = tools
+            .execute(
+                "test",
+                "checkpoint_restore",
+                &format!(r#"{{"id":"{id}"}}"#),
+                &tx,
+            )
+            .await;
+        assert!(restored.ok, "{}", restored.content);
+        assert_eq!(
+            std::fs::read_to_string(root.join("keep.txt")).unwrap(),
+            "original"
+        );
         let _ = std::fs::remove_dir_all(root);
     }
 

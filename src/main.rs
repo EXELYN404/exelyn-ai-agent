@@ -8,9 +8,11 @@ use tokio::sync::mpsc;
 
 mod agent;
 mod approvals;
+mod checkpoints;
 mod config;
 mod cron;
 mod daemon;
+mod mcp;
 mod memory;
 mod providers;
 mod sessions;
@@ -74,6 +76,34 @@ enum Command {
     Run { prompt: Vec<String> },
     /// Run the Telegram gateway (long polling).
     Gateway,
+    /// Create, list or restore workspace checkpoints.
+    #[command(alias = "checkpoints")]
+    Checkpoint {
+        #[command(subcommand)]
+        command: CheckpointCommand,
+    },
+    /// Show persistent-memory statistics.
+    Memory,
+    /// List configured sub-agent roles and their tool allowlists.
+    Roles,
+    /// Show configured MCP servers and discovered tools.
+    Mcp,
+    /// Diagnose configuration, storage, MCP and external tools.
+    Doctor,
+}
+
+#[derive(Subcommand, Debug)]
+enum CheckpointCommand {
+    /// List saved checkpoints.
+    List,
+    /// Snapshot the current workspace.
+    Create { label: Option<String> },
+    /// Restore a checkpoint. Defaults to the latest.
+    Rollback {
+        id: Option<String>,
+        #[arg(long)]
+        purge: bool,
+    },
 }
 
 #[tokio::main]
@@ -103,6 +133,11 @@ async fn main() -> Result<()> {
         Some(Command::Model { model, list }) => model_command(model, list).await,
         Some(Command::Run { prompt }) => run_once(prompt.join(" ")).await,
         Some(Command::Gateway) => gateway().await,
+        Some(Command::Checkpoint { command }) => checkpoint_command(command).await,
+        Some(Command::Memory) => memory_stats(),
+        Some(Command::Roles) => roles_command(),
+        Some(Command::Mcp) => mcp_command().await,
+        Some(Command::Doctor) => doctor().await,
     }
 }
 
@@ -302,6 +337,226 @@ async fn run_once(prompt: String) -> Result<()> {
         Ok(Err(error)) => Err(error),
         Err(error) => Err(error.into()),
     }
+}
+
+async fn checkpoint_command(command: CheckpointCommand) -> Result<()> {
+    let config = Config::load()?;
+    let store = checkpoints::CheckpointStore::new(config::home_root().join("checkpoints"));
+    match command {
+        CheckpointCommand::List => {
+            let items = store.list()?;
+            if items.is_empty() {
+                println!("No checkpoints.");
+            }
+            for item in items {
+                println!(
+                    "{}  {}  {} files  {} bytes  {}",
+                    item.id, item.label, item.files, item.bytes, item.created_at
+                );
+            }
+        }
+        CheckpointCommand::Create { label } => {
+            let info = store.create(
+                &config.workdir(),
+                "cli",
+                label.as_deref().unwrap_or("manual checkpoint"),
+                config.checkpoints.max_files,
+                config.checkpoints.max_bytes,
+            )?;
+            println!(
+                "Checkpoint {} saved: {} files, {} bytes, {} skipped",
+                info.id, info.files, info.bytes, info.skipped
+            );
+        }
+        CheckpointCommand::Rollback { id, purge } => {
+            let id = match id.as_deref() {
+                Some("latest") | None => store
+                    .latest()?
+                    .map(|info| info.id)
+                    .ok_or_else(|| anyhow::anyhow!("no checkpoints to restore"))?,
+                Some(id) => id.to_string(),
+            };
+            let info = store.restore(&id, purge)?;
+            println!(
+                "Restored {} ({} files, purge={})",
+                info.id, info.files, purge
+            );
+        }
+    }
+    Ok(())
+}
+
+fn memory_stats() -> Result<()> {
+    let stats = memory::MemoryStore::new(config::home_root()).stats()?;
+    println!("{}", serde_json::to_string_pretty(&stats)?);
+    Ok(())
+}
+
+fn roles_command() -> Result<()> {
+    let config = Config::load()?;
+    for (name, role) in &config.subagents.roles {
+        println!("{name}");
+        println!("  {}", role.description);
+        println!(
+            "  tools: {}",
+            if role.tools.is_empty() {
+                "safe default".to_string()
+            } else {
+                role.tools.join(", ")
+            }
+        );
+        println!(
+            "  approval: {}  max_iterations: {}",
+            role.approval
+                .map(|mode| mode.to_string())
+                .unwrap_or_else(|| "inherit".into()),
+            role.max_iterations
+                .map(|value| value.to_string())
+                .unwrap_or_else(|| "inherit".into())
+        );
+        println!("  model: {}", role.model.as_deref().unwrap_or("inherit"));
+    }
+    Ok(())
+}
+
+async fn mcp_command() -> Result<()> {
+    let config = Config::load()?;
+    let manager = mcp::McpManager::new(config.mcp.clone());
+    manager.ensure_ready().await;
+    let status = manager.status().await;
+    if status.is_empty() {
+        println!("No MCP servers configured.");
+        return Ok(());
+    }
+    for server in status {
+        println!(
+            "{}: {} ({} tools){}",
+            server.name,
+            if server.ok { "ok" } else { "failed" },
+            server.tools,
+            server
+                .error
+                .map(|error| format!(" — {error}"))
+                .unwrap_or_default()
+        );
+    }
+    for tool in manager.tools().await {
+        println!("  {}  {}", tool.exposed, tool.description);
+    }
+    Ok(())
+}
+
+async fn doctor() -> Result<()> {
+    let config = Config::load()?;
+    let home = config::home_root();
+    println!("EXELYN AGENT doctor");
+    println!("home        {}", home.display());
+    println!(
+        "config      {}",
+        config::yaml_config_path(&home)
+            .exists()
+            .then(|| config::yaml_config_path(&home).display().to_string())
+            .or_else(|| {
+                config::config_path(&home)
+                    .exists()
+                    .then(|| config::config_path(&home).display().to_string())
+            })
+            .unwrap_or_else(|| "defaults".into())
+    );
+    println!("provider    {}", config.provider.label());
+    println!(
+        "model       {}",
+        if config.model.is_empty() {
+            "(not selected)"
+        } else {
+            &config.model
+        }
+    );
+    println!("workspace   {}", config.workdir().display());
+    println!(
+        "approval    {}  auto_tts={}",
+        config.approval_mode, config.auto_tts
+    );
+    println!(
+        "telegram    {}",
+        if config.telegram.bot_token.is_empty() {
+            "not configured"
+        } else {
+            "configured"
+        }
+    );
+    let stats = memory::MemoryStore::new(&home).stats()?;
+    println!(
+        "memory      {} entries, {} files, {} bytes",
+        stats.entries, stats.files, stats.bytes
+    );
+    let sessions = sessions::SessionStore::new(&home).list()?.len();
+    let skills = skills::SkillStore::new(&home).list()?.len();
+    let cron = cron::CronStore::new(&home).list()?.len();
+    println!("sessions    {sessions}");
+    println!("skills      {skills}");
+    println!("cron jobs   {cron}");
+    let checkpoints = checkpoints::CheckpointStore::new(home.join("checkpoints")).list()?;
+    println!(
+        "checkpoints {} saved, {} bytes",
+        checkpoints.len(),
+        checkpoints.iter().map(|item| item.bytes).sum::<u64>()
+    );
+    let manager = mcp::McpManager::new(config.mcp.clone());
+    manager.ensure_ready().await;
+    let status = manager.status().await;
+    if status.is_empty() {
+        println!("mcp         none configured");
+    }
+    for server in status {
+        println!(
+            "mcp         {}: {}{}",
+            server.name,
+            if server.ok { "ok" } else { "failed" },
+            server
+                .error
+                .map(|error| format!(" — {error}"))
+                .unwrap_or_default()
+        );
+    }
+    for binary in ["bash", "git", "ffmpeg", "mpv"] {
+        println!(
+            "binary      {binary}: {}",
+            if in_path(binary) { "yes" } else { "no" }
+        );
+    }
+    println!(
+        "provider key {}",
+        if config.provider_ready() {
+            "ready"
+        } else {
+            "missing — run `exelyn setup`"
+        }
+    );
+    if let Some(rss) = process_rss() {
+        println!("process rss {} KiB", rss);
+    }
+    Ok(())
+}
+
+fn process_rss() -> Option<u64> {
+    let status = std::fs::read_to_string("/proc/self/status").ok()?;
+    status.lines().find_map(|line| {
+        line.strip_prefix("VmRSS:")
+            .and_then(|value| value.split_whitespace().next())
+            .and_then(|value| value.parse().ok())
+    })
+}
+
+fn in_path(binary: &str) -> bool {
+    std::env::var_os("PATH")
+        .map(|paths| {
+            std::env::split_paths(&paths).any(|dir| {
+                let path = dir.join(binary);
+                path.is_file()
+            })
+        })
+        .unwrap_or(false)
 }
 
 async fn gateway() -> Result<()> {

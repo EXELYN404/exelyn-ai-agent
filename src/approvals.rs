@@ -38,6 +38,15 @@ fn danger_patterns() -> &'static RegexSet {
 }
 
 pub fn is_dangerous(tool: &str, command: &str) -> bool {
+    if tool == "mcp" {
+        return true;
+    }
+    if tool == "mcp_read" {
+        return false;
+    }
+    if tool == "checkpoint_restore" {
+        return true;
+    }
     if tool != "bash" {
         return matches!(tool, "write_file" | "edit_file") && outside_workspace(command);
     }
@@ -50,6 +59,7 @@ fn outside_workspace(command: &str) -> bool {
 
 pub struct ApprovalCenter {
     mode: RwLock<ApprovalMode>,
+    overrides: RwLock<HashMap<String, ApprovalMode>>,
     events: mpsc::UnboundedSender<AgentEvent>,
     pending: Mutex<HashMap<String, oneshot::Sender<bool>>>,
 }
@@ -58,6 +68,7 @@ impl ApprovalCenter {
     pub fn new(mode: ApprovalMode, events: mpsc::UnboundedSender<AgentEvent>) -> Self {
         Self {
             mode: RwLock::new(mode),
+            overrides: RwLock::new(HashMap::new()),
             events,
             pending: Mutex::new(HashMap::new()),
         }
@@ -71,8 +82,29 @@ impl ApprovalCenter {
         *self.mode.write().await = mode;
     }
 
+    pub async fn set_agent_mode(&self, agent: &str, mode: ApprovalMode) {
+        self.overrides.write().await.insert(agent.to_string(), mode);
+    }
+
+    pub async fn clear_agent_mode(&self, agent: &str) {
+        self.overrides.write().await.remove(agent);
+    }
+
+    pub async fn mode_for(&self, agent: &str) -> ApprovalMode {
+        if let Some(mode) = self.overrides.read().await.get(agent).copied() {
+            return mode;
+        }
+        *self.mode.read().await
+    }
+
     pub async fn ask(&self, agent: &str, tool: &str, command: &str, reason: &str) -> Result<bool> {
-        let mode = self.mode().await;
+        let mode = self
+            .overrides
+            .read()
+            .await
+            .get(agent)
+            .copied()
+            .unwrap_or(self.mode().await);
         if mode == ApprovalMode::Off {
             return Ok(true);
         }
@@ -127,9 +159,24 @@ mod tests {
         assert!(!is_dangerous("bash", "cargo test"));
     }
 
+    #[tokio::test]
+    async fn agent_override_does_not_change_the_global_mode() {
+        let (tx, _rx) = mpsc::unbounded_channel();
+        let center = ApprovalCenter::new(ApprovalMode::Smart, tx);
+        center.set_agent_mode("sub", ApprovalMode::Off).await;
+        assert_eq!(center.mode_for("sub").await, ApprovalMode::Off);
+        assert_eq!(center.mode_for("main").await, ApprovalMode::Smart);
+        center.set_mode(ApprovalMode::Manual).await;
+        assert_eq!(center.mode_for("main").await, ApprovalMode::Manual);
+        center.clear_agent_mode("sub").await;
+        assert_eq!(center.mode_for("sub").await, ApprovalMode::Manual);
+    }
+
     #[test]
     fn smart_mode_allows_read_only_and_blocks_danger() {
         assert!(!is_dangerous("read_file", "src/main.rs"));
         assert!(is_dangerous("write_file", "/etc/passwd"));
+        assert!(is_dangerous("mcp", "filesystem/write"));
+        assert!(!is_dangerous("mcp_read", "filesystem/read"));
     }
 }

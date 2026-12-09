@@ -14,6 +14,8 @@ pub struct Session {
     pub created_at: DateTime<Utc>,
     pub updated_at: DateTime<Utc>,
     pub messages: Vec<Message>,
+    #[serde(default)]
+    pub checkpoints: Vec<String>,
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
@@ -51,6 +53,7 @@ impl SessionStore {
             created_at: now,
             updated_at: now,
             messages: Vec::new(),
+            checkpoints: Vec::new(),
         };
         self.save(&mut session)?;
         Ok(session)

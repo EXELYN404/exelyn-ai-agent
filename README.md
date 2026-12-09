@@ -22,7 +22,10 @@ This is the Rust implementation in `exelyn-rs/`. It does not overwrite the exist
 - **Session recall** — `session_search` scans past transcripts, so the agent can recover decisions and context from earlier work.
 - **Self-improving skills** — Markdown skills in `~/.exelyn/skills` are indexed automatically, read with `skill_view`, and created or improved with `skill_create` after reusable procedures.
 - **Cron** — schedule recurring agent prompts with `cron_add`; the runtime scheduler starts them while the TUI or gateway is running.
-- **Parallel sub-agents** — `delegate` or `/swarm <goal>` spawns independent workers and reports their progress in the agent panel.
+- **Parallel sub-agents with roles** — `delegate` or `/swarm <goal>` spawns independent workers. Each role has its own tool allowlist, approval override and iteration limit, configured under `subagents.roles`.
+- **MCP tools** — connect stdio Model Context Protocol servers. Tools are discovered when an agent turn starts and exposed as `mcp__<server>__<tool>`; read-only annotations use the smart-approval fast path, other MCP calls ask first.
+- **Checkpoints and rollback** — a turn snapshots the workspace before its first potentially mutating tool. Create, list and restore checkpoints with `/checkpoint`, `/rollback`, or the `exelyn checkpoint` command; restores require confirmation.
+- **Operational diagnostics** — `exelyn doctor` reports config, provider, storage, MCP, memory, checkpoints and external binaries. `exelyn memory` profiles the persistent memory store.
 - **Proactive living daemon** — a zero-token file/compile gatekeeper watches the workspace. It wakes the model only after meaningful changes or on a cron briefing, respects a daily call budget and sleep window, and experiments in an isolated `~/.exelyn/lab` worktree.
 - **Auto-TTS voice notes** — streams replies as Indonesian sentences, synthesizes them with Edge TTS `id-ID-GadisNeural`, and plays them locally or sends OGG/Opus voice notes to Telegram.
 - **Context files** — loads `.exelyn.md`, `AGENTS.md`, `CLAUDE.md`, `.cursorrules`, plus global `SOUL.md` and `USER.md` into the system prompt.
@@ -82,6 +85,13 @@ exelyn                 # terminal UI
 exelyn --tui           # explicit terminal UI
 exelyn run "inspect the repo and run the tests"
 exelyn gateway         # Telegram long polling
+exelyn doctor          # configuration, storage, MCP and binary diagnostics
+exelyn memory          # persistent-memory profile
+exelyn roles           # sub-agent roles and tool allowlists
+exelyn mcp             # MCP server status and discovered tools
+exelyn checkpoint list
+exelyn checkpoint create "before refactor"
+exelyn checkpoint rollback <id> --purge
 ```
 
 ### TUI shortcuts
@@ -99,7 +109,9 @@ exelyn gateway         # Telegram long polling
 | `/voice on` / `/voice off` | toggle streaming text-to-speech |
 | `/sleep` | pause or resume the proactive daemon |
 
-Slash commands: `/help`, `/model`, `/approvals`, `/skills`, `/sessions`, `/status`, `/swarm`, `/cron`, `/memory`, `/tools`, `/voice`, `/sleep`, `/new`, `/clear`, `/quit`.
+Slash commands: `/help`, `/model`, `/approvals`, `/skills`, `/sessions`, `/status`, `/roles`, `/mcp`, `/checkpoint`, `/rollback`, `/swarm`, `/cron`, `/memory`, `/tools`, `/voice`, `/sleep`, `/new`, `/clear`, `/quit`.
+
+`/rollback <id> confirm [purge]` is deliberately two-step; `purge` also deletes files created after the checkpoint. Checkpoints are capped by `checkpoints.max_files` and `checkpoints.max_bytes`, and a checkpoint that skipped files refuses to purge.
 
 ## Telegram gateway
 
@@ -123,7 +135,7 @@ exelyn gateway
 The gateway refuses to start with an empty allowlist. In chat:
 
 - Send any text to run a turn in a per-chat session.
-- `/new`, `/model`, `/status`, `/approvals`, `/skills`, `/sessions`, `/swarm <goal>`, `/send <path>`, `/voice [on|off]`, `/sleep [on|off]`.
+- `/new`, `/model`, `/status`, `/approvals`, `/skills`, `/sessions`, `/roles`, `/mcp`, `/memory`, `/checkpoint [label]`, `/rollback <id> confirm`, `/swarm <goal>`, `/send <path>`, `/voice [on|off]`, `/sleep [on|off]`.
 - Dangerous tools arrive as an approval message with **Approve** / **Deny** buttons. Text replies `yes <id>` and `no <id>` also work.
 - Documents sent to the bot are downloaded to `~/.exelyn/downloads` and handed to the agent.
 
@@ -151,6 +163,67 @@ proactive_briefing: "0 9 * * 1-5"
 
 Set `max_proactive_calls_per_day: 0` to disable proactive calls. `proactive_briefing` is optional.
 
+## MCP servers
+
+Add stdio MCP servers under `mcp.servers`. The client performs the standard `initialize`, `notifications/initialized` and `tools/list` handshake, then exposes each tool to the model.
+
+```yaml
+mcp:
+  servers:
+    - name: filesystem
+      command: npx
+      args: ["-y", "@modelcontextprotocol/server-filesystem", "/workspace"]
+      env: {}
+      timeout_secs: 30
+      read_only: false
+    - name: notes
+      command: python3
+      args: ["/opt/mcp/notes_server.py"]
+      read_only: true
+```
+
+`read_only: true` marks every tool from that server as safe for smart mode. Otherwise, MCP calls require approval in `smart` and `manual` modes. Use `exelyn mcp` to verify discovery, or `/mcp` in the TUI.
+
+## Sub-agent roles
+
+Roles are loaded from `subagents.roles`. A role's `tools` is an allowlist; an omitted or empty list falls back to the safe read-only set. `approval` can be `smart`, `manual` or `off` and applies only to that sub-agent. `max_iterations` caps its loop. An optional `model` selects a different model for that role without changing the lead agent's model.
+
+```yaml
+subagents:
+  roles:
+    researcher:
+      description: "Research the repository and the web without editing."
+      tools: [read_file, list_dir, search_files, web_search, web_fetch, memory_search]
+      approval: smart
+      allow_delegate: false
+      max_iterations: 8
+    coder:
+      description: "Implement changes and run focused tests."
+      tools: [bash, read_file, write_file, edit_file, list_dir, search_files, todo_write]
+      approval: smart
+      allow_delegate: false
+    auditor:
+      description: "Read-only audit; no shell or writes."
+      tools: [read_file, list_dir, search_files, memory_search]
+      approval: manual
+      max_iterations: 6
+      model: openai/gpt-5-mini
+```
+
+`exelyn roles` prints the resolved roles and models. The lead agent sees the role catalogue in its system prompt and chooses a role in the `delegate` tool call; unknown roles fall back to `specialist`.
+
+## Checkpoints and memory operations
+
+```bash
+exelyn checkpoint create "before migration"
+exelyn checkpoint list
+exelyn checkpoint rollback latest --purge
+```
+
+Checkpoints live under `~/.exelyn/checkpoints/<id>/` with a JSON manifest and file backups. They exclude `.git`, `target`, `node_modules` and `checkpoints`. Automatic snapshots happen once per turn before the first `bash`, `write_file`, `edit_file` or non-read-only MCP call.
+
+`exelyn memory` prints file, entry, byte, index and context counts. `exelyn doctor` combines those stats with provider readiness, MCP status, checkpoint totals, Telegram configuration and availability of `bash`, `git`, `ffmpeg` and `mpv`.
+
 ## Voice notes
 
 `/voice on` enables streaming speech. Replies are cleaned of code fences, inline code, URLs and Markdown, split into sentences, synthesized through the Edge WebSocket protocol with `Sec-MS-GEC` v2, and played with `mpv`, `ffplay`, `paplay` or `aplay` when available.
@@ -171,7 +244,7 @@ Change it from the TUI with `/approvals [smart|manual|off]`, from Telegram with 
 
 The model can call:
 
-`bash` · `read_file` · `write_file` · `edit_file` · `list_dir` · `search_files` · `web_search` · `web_fetch` · `memory_add` · `memory_search` · `session_search` · `skill_list` · `skill_view` · `skill_create` · `cron_add` · `cron_list` · `cron_remove` · `todo_write` · `delegate`
+`bash` · `read_file` · `write_file` · `edit_file` · `list_dir` · `search_files` · `web_search` · `web_fetch` · `memory_add` · `memory_search` · `memory_stats` · `session_search` · `skill_list` · `skill_view` · `skill_create` · `cron_add` · `cron_list` · `cron_remove` · `checkpoint_create` · `checkpoint_list` · `checkpoint_restore` · `todo_write` · `delegate` · discovered `mcp__*` tools
 
 Tool output is capped, long output is truncated with a marker, and the transcript shows a compact card for each call.
 
@@ -186,6 +259,7 @@ Tool output is capped, long output is truncated with a marker, and the transcrip
 ├── skills/              # Markdown skills
 ├── cron.json            # scheduled jobs
 ├── downloads/           # Telegram documents
+├── checkpoints/         # workspace snapshots and manifests
 ├── lab/                 # isolated proactive worktrees
 ├── voice/               # temporary TTS audio
 ├── proactive_budget.json
@@ -212,7 +286,9 @@ src/
 ├── tts.rs         Edge TTS WebSocket, text filter, MP3/OGG playback
 ├── daemon/
 │   └── living.rs  file/compile gatekeeper, budget, sleep, lab worktrees
-├── config.rs      YAML/TOML config, auth and provider catalogue
+├── mcp.rs         stdio MCP client, tool discovery and calls
+├── checkpoints.rs workspace snapshots, restore and purge
+├── config.rs      YAML/TOML config, roles, MCP, auth and provider catalogue
 └── types.rs       messages, tool calls, runtime events
 ```
 
@@ -225,7 +301,7 @@ cargo test
 cargo build --release
 ```
 
-The suite covers configuration (YAML and TOML), provider URLs, model parsing, approval classification, memory, skills, sessions, cron, tool execution, TUI helpers, sleep windows, proactive budget accounting, Sec-MS-GEC v2 vectors and speech filtering. The live Edge TTS test is ignored by default; run it with `cargo test edge_network -- --ignored` when the network is available.
+The suite covers configuration (YAML and TOML), dynamic role allowlists, provider URLs, model parsing, approval classification and per-agent overrides, memory profiling, skills, sessions, cron, tool execution, checkpoint restore/purge, a real stdio MCP handshake, TUI helpers, sleep windows, proactive budget accounting, Sec-MS-GEC v2 vectors and speech filtering. The live Edge TTS test is ignored by default; run it with `cargo test edge_network -- --ignored` when the network is available.
 
 ## Security
 

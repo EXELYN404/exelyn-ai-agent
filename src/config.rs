@@ -1,3 +1,4 @@
+use std::collections::BTreeMap;
 use std::env;
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -162,6 +163,131 @@ pub struct TelegramConfig {
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct McpServerConfig {
+    #[serde(default)]
+    pub name: String,
+    #[serde(default)]
+    pub command: String,
+    #[serde(default)]
+    pub args: Vec<String>,
+    #[serde(default)]
+    pub env: BTreeMap<String, String>,
+    #[serde(default = "default_true")]
+    pub enabled: bool,
+    #[serde(default = "default_mcp_timeout")]
+    pub timeout_secs: u64,
+    #[serde(default)]
+    pub read_only: bool,
+}
+
+impl Default for McpServerConfig {
+    fn default() -> Self {
+        Self {
+            name: String::new(),
+            command: String::new(),
+            args: Vec::new(),
+            env: BTreeMap::new(),
+            enabled: true,
+            timeout_secs: default_mcp_timeout(),
+            read_only: false,
+        }
+    }
+}
+
+#[derive(Clone, Debug, Default, Serialize, Deserialize)]
+pub struct McpConfig {
+    #[serde(default)]
+    pub servers: Vec<McpServerConfig>,
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct RoleConfig {
+    #[serde(default)]
+    pub description: String,
+    #[serde(default)]
+    pub tools: Vec<String>,
+    #[serde(default)]
+    pub approval: Option<ApprovalMode>,
+    #[serde(default = "default_true")]
+    pub allow_delegate: bool,
+    #[serde(default)]
+    pub max_iterations: Option<usize>,
+    #[serde(default)]
+    pub model: Option<String>,
+    #[serde(default)]
+    pub system_prompt: Option<String>,
+}
+
+impl Default for RoleConfig {
+    fn default() -> Self {
+        Self {
+            description: "General delegated task; safe read-only tools by default.".into(),
+            tools: Vec::new(),
+            approval: None,
+            allow_delegate: false,
+            max_iterations: None,
+            model: None,
+            system_prompt: None,
+        }
+    }
+}
+
+impl RoleConfig {
+    pub fn allows(&self, tool: &str) -> bool {
+        if self.tools.is_empty() {
+            return matches!(
+                tool,
+                "read_file"
+                    | "list_dir"
+                    | "search_files"
+                    | "memory_search"
+                    | "session_search"
+                    | "skill_list"
+                    | "skill_view"
+                    | "memory_stats"
+                    | "checkpoint_list"
+                    | "todo_write"
+            );
+        }
+        self.tools.iter().any(|allowed| allowed == tool)
+    }
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct SubagentConfig {
+    #[serde(default = "default_roles")]
+    pub roles: BTreeMap<String, RoleConfig>,
+}
+
+impl Default for SubagentConfig {
+    fn default() -> Self {
+        Self {
+            roles: default_roles(),
+        }
+    }
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct CheckpointConfig {
+    #[serde(default = "default_true")]
+    pub enabled: bool,
+    #[serde(default = "default_checkpoint_files")]
+    pub max_files: usize,
+    #[serde(default = "default_checkpoint_bytes")]
+    pub max_bytes: u64,
+}
+
+impl Default for CheckpointConfig {
+    fn default() -> Self {
+        Self {
+            enabled: true,
+            max_files: default_checkpoint_files(),
+            max_bytes: default_checkpoint_bytes(),
+        }
+    }
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct ProactiveConfig {
     #[serde(default = "default_true")]
     pub enabled: bool,
@@ -223,6 +349,12 @@ pub struct Config {
     pub auto_tts: bool,
     #[serde(default = "default_tts_voice")]
     pub tts_voice: String,
+    #[serde(default)]
+    pub mcp: McpConfig,
+    #[serde(default)]
+    pub subagents: SubagentConfig,
+    #[serde(default)]
+    pub checkpoints: CheckpointConfig,
     #[serde(flatten, default)]
     pub proactive: ProactiveConfig,
 }
@@ -267,6 +399,125 @@ fn default_tts_voice() -> String {
     crate::tts::default_voice().to_string()
 }
 
+fn default_mcp_timeout() -> u64 {
+    30
+}
+
+fn default_checkpoint_files() -> usize {
+    4_000
+}
+
+fn default_checkpoint_bytes() -> u64 {
+    25 * 1024 * 1024
+}
+
+fn role(description: &str, tools: &[&str], allow_delegate: bool) -> RoleConfig {
+    RoleConfig {
+        description: description.into(),
+        tools: tools.iter().map(|tool| (*tool).to_string()).collect(),
+        approval: None,
+        allow_delegate,
+        max_iterations: None,
+        model: None,
+        system_prompt: None,
+    }
+}
+
+fn default_roles() -> BTreeMap<String, RoleConfig> {
+    let read_only = &[
+        "read_file",
+        "list_dir",
+        "search_files",
+        "memory_search",
+        "session_search",
+        "skill_list",
+        "skill_view",
+        "memory_stats",
+        "checkpoint_list",
+        "todo_write",
+    ];
+    let mut roles = BTreeMap::new();
+    roles.insert(
+        "researcher".into(),
+        role(
+            "Research the workspace and the web; do not modify it.",
+            &[
+                "read_file",
+                "list_dir",
+                "search_files",
+                "web_search",
+                "web_fetch",
+                "memory_search",
+                "session_search",
+                "skill_list",
+                "skill_view",
+                "todo_write",
+            ],
+            false,
+        ),
+    );
+    roles.insert(
+        "coder".into(),
+        role(
+            "Implement changes and run focused tests.",
+            &[
+                "bash",
+                "read_file",
+                "write_file",
+                "edit_file",
+                "list_dir",
+                "search_files",
+                "memory_stats",
+                "checkpoint_create",
+                "checkpoint_list",
+                "todo_write",
+            ],
+            false,
+        ),
+    );
+    roles.insert(
+        "reviewer".into(),
+        role(
+            "Review code and report risks without editing.",
+            read_only,
+            false,
+        ),
+    );
+    roles.insert(
+        "planner".into(),
+        role(
+            "Break a goal into verifiable steps without editing.",
+            read_only,
+            false,
+        ),
+    );
+    roles.insert(
+        "ops".into(),
+        role(
+            "Run safe operational commands and inspect the environment.",
+            &[
+                "bash",
+                "read_file",
+                "list_dir",
+                "search_files",
+                "memory_stats",
+                "checkpoint_list",
+                "todo_write",
+            ],
+            false,
+        ),
+    );
+    roles.insert(
+        "specialist".into(),
+        role(
+            "Handle a narrow independent task with the safe default toolset.",
+            read_only,
+            false,
+        ),
+    );
+    roles
+}
+
 impl Default for Config {
     fn default() -> Self {
         Self {
@@ -281,6 +532,9 @@ impl Default for Config {
             telegram: TelegramConfig::default(),
             auto_tts: false,
             tts_voice: default_tts_voice(),
+            mcp: McpConfig::default(),
+            subagents: SubagentConfig::default(),
+            checkpoints: CheckpointConfig::default(),
             proactive: ProactiveConfig::default(),
         }
     }
@@ -481,6 +735,47 @@ mod tests {
         assert!(yaml_config_path(&root).exists());
         assert!(!config_path(&root).exists());
         let _ = fs::remove_dir_all(root);
+    }
+
+    #[test]
+    fn custom_roles_and_mcp_parse_from_yaml() {
+        let root = env::temp_dir().join(format!("exelyn-roles-test-{}", uuid::Uuid::new_v4()));
+        fs::create_dir_all(&root).unwrap();
+        fs::write(
+            yaml_config_path(&root),
+            "provider: opencode\nmodel: test/model\nsubagents:\n  roles:\n    auditor:\n      description: Read only\n      tools: [read_file, list_dir]\n      approval: manual\n      max_iterations: 4\n      model: fast/model\nmcp:\n  servers:\n    - name: notes\n      command: python3\n      args: [server.py]\n      read_only: true\n      timeout_secs: 12\n",
+        )
+        .unwrap();
+        let cfg = Config::load_from(&root).unwrap();
+        let auditor = &cfg.subagents.roles["auditor"];
+        assert!(auditor.allows("read_file"));
+        assert!(!auditor.allows("bash"));
+        assert_eq!(auditor.approval, Some(ApprovalMode::Manual));
+        assert_eq!(auditor.max_iterations, Some(4));
+        assert_eq!(auditor.model.as_deref(), Some("fast/model"));
+        assert!(cfg.mcp.servers[0].read_only);
+        assert_eq!(cfg.mcp.servers.len(), 1);
+        assert_eq!(cfg.mcp.servers[0].name, "notes");
+        assert!(cfg.mcp.servers[0].read_only);
+        assert_eq!(cfg.mcp.servers[0].timeout_secs, 12);
+        let _ = fs::remove_dir_all(root);
+    }
+
+    #[test]
+    fn roles_have_safe_allowlists() {
+        let roles = default_roles();
+        assert!(roles.contains_key("researcher"));
+        assert!(roles.contains_key("coder"));
+        assert!(roles["reviewer"].allows("read_file"));
+        assert!(!roles["reviewer"].allows("bash"));
+        assert!(roles["coder"].allows("write_file"));
+        let restricted = RoleConfig {
+            tools: vec!["read_file".into()],
+            ..Default::default()
+        };
+        assert!(restricted.allows("read_file"));
+        assert!(!restricted.allows("bash"));
+        assert!(!restricted.allow_delegate);
     }
 
     #[test]

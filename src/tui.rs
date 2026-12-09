@@ -42,6 +42,10 @@ const SLASHES: &[(&str, &str)] = &[
     ("/skills", "installed skills"),
     ("/sessions", "resume a session"),
     ("/status", "runtime status"),
+    ("/checkpoint", "snapshot or list workspaces"),
+    ("/rollback", "restore a checkpoint"),
+    ("/roles", "sub-agent roles and tools"),
+    ("/mcp", "MCP servers and tools"),
     ("/swarm", "delegate parallel sub-agents"),
     ("/cron", "scheduled jobs"),
     ("/memory", "search persistent memory"),
@@ -493,11 +497,12 @@ impl App {
                     .runtime
                     .sleep
                     .is_sleeping(&config.proactive.sleep_hours, chrono::Local::now());
+                let approval = self.runtime.approval_mode_for("main").await;
                 let text = format!(
                     "Provider  {}\nModel     {}\nApproval  {}\nWorkspace {}\nSession   {}\nAuto-TTS  {}\nVoice     {}\nSleep     {}\nUptime    {}s",
                     self.provider,
                     self.model,
-                    self.approval_mode,
+                    approval,
                     self.cwd,
                     &self.session_id[..8.min(self.session_id.len())],
                     if config.auto_tts { "on" } else { "off" },
@@ -620,7 +625,15 @@ impl App {
                 Err(error) => self.error(error.to_string()),
             },
             "/memory" => {
-                if rest.is_empty() {
+                if rest == "stats" {
+                    match self.runtime.memory.stats() {
+                        Ok(stats) => self.notice(format!(
+                            "Memory: {} entries in {} files · {} bytes · {} index bytes · {} context chars",
+                            stats.entries, stats.files, stats.bytes, stats.index_bytes, stats.context_chars
+                        )),
+                        Err(error) => self.error(error.to_string()),
+                    }
+                } else if rest.is_empty() {
                     let text = self.runtime.memory.context(4000);
                     self.notice(if text.is_empty() { "Memory is empty." .into() } else { text });
                 } else {
@@ -630,9 +643,70 @@ impl App {
                     }
                 }
             }
+            "/checkpoint" | "/checkpoints" => {
+                if rest.is_empty() {
+                    match self.runtime.list_checkpoints() {
+                        Ok(items) if items.is_empty() => self.notice("No checkpoints yet. Use /checkpoint <label> to create one."),
+                        Ok(items) => self.notice(items.iter().take(12).map(|item| format!("{}  {}  {} files  {} bytes", item.id, item.label, item.files, item.bytes)).collect::<Vec<_>>().join("\n")),
+                        Err(error) => self.error(error.to_string()),
+                    }
+                } else {
+                    match self.runtime.create_checkpoint(&self.session_id, rest).await {
+                        Ok(info) => self.notice(format!("Checkpoint {} saved: {} files, {} bytes, {} skipped. Restore with /rollback {} confirm", info.id, info.files, info.bytes, info.skipped, info.id)),
+                        Err(error) => self.error(error.to_string()),
+                    }
+                }
+            }
+            "/rollback" => {
+                let mut words = rest.split_whitespace();
+                let id = words.next().unwrap_or("");
+                let confirmed = words.any(|word| word == "confirm" || word == "--confirm");
+                let purge = rest.split_whitespace().any(|word| word == "purge" || word == "--purge");
+                if id.is_empty() {
+                    match self.runtime.list_checkpoints() {
+                        Ok(items) if items.is_empty() => self.notice("No checkpoints to restore."),
+                        Ok(items) => self.notice(items.iter().take(12).map(|item| format!("{}  {}  {} files", item.id, item.label, item.files)).collect::<Vec<_>>().join("\n") + "\n\nUse /rollback <id> confirm [purge]."),
+                        Err(error) => self.error(error.to_string()),
+                    }
+                } else if !confirmed {
+                    self.notice(format!("Refusing to restore {id} without confirmation. Run /rollback {id} confirm [purge]."));
+                } else {
+                    let id = if id == "latest" {
+                        match self.runtime.checkpoints.latest() {
+                            Ok(Some(info)) => info.id,
+                            Ok(None) => { self.notice("No checkpoints to restore."); return; }
+                            Err(error) => { self.error(error.to_string()); return; }
+                        }
+                    } else {
+                        id.to_string()
+                    };
+                    match self.runtime.restore_checkpoint(&id, purge).await {
+                        Ok(info) => self.notice(format!("Restored checkpoint {} ({} files, purge={}).", info.id, info.files, purge)),
+                        Err(error) => self.error(error.to_string()),
+                    }
+                }
+            }
+            "/roles" => {
+                let config = self.runtime.config().await;
+                let body = config.subagents.roles.iter().map(|(name, role)| {
+                    format!("{name} — {}\n  tools: {}\n  approval: {}", role.description, if role.tools.is_empty() { "safe default".into() } else { role.tools.join(", ") }, role.approval.map(|mode| mode.to_string()).unwrap_or_else(|| "inherit".into()))
+                }).collect::<Vec<_>>().join("\n");
+                self.notice(if body.is_empty() { "No sub-agent roles configured.".into() } else { body });
+            }
+            "/mcp" => {
+                self.runtime.mcp.ensure_ready().await;
+                let status = self.runtime.mcp.status().await;
+                if status.is_empty() {
+                    self.notice("No MCP servers configured. Add them under `mcp.servers` in ~/.exelyn/config.yaml.");
+                } else {
+                    let body = status.iter().map(|server| format!("{} — {} tools{}", server.name, server.tools, server.error.as_deref().map(|error| format!(" · {error}")).unwrap_or_default())).collect::<Vec<_>>().join("\n");
+                    self.notice(format!("{body}\n\nTools: {}", self.runtime.mcp.tools().await.iter().map(|tool| tool.exposed.clone()).collect::<Vec<_>>().join(", ")));
+                }
+            }
             "/tools" => {
-                let names = crate::agent::tool_schema_summary().join(", ");
-                self.notice(format!("Tools: {names}"));
+                let mut names = crate::agent::tool_schema_summary();
+                names.extend(self.runtime.mcp.tools().await.into_iter().map(|tool| tool.exposed));
+                self.notice(format!("Tools: {}", names.join(", ")));
             }
             "/swarm" => {
                 if rest.is_empty() {
