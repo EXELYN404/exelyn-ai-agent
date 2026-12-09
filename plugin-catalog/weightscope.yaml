@@ -1,5 +1,5 @@
 name: weightscope
-repo: https://github.com/dukemawex/exelyn-plugin-weightscope
+repo: https://github.com/dukemawex/hermes-plugin-weightscope
 sha: 760e10ce0d4d8bc9d27d8216e8f4bac9d7ebed6c
 subdir: weightscope
 title: WeightScope
@@ -20,7 +20,7 @@ maintainer: dukemawex
 tier: community
 category: tools
 requires_exelyn: ">=0.23.0"
-docs_url: https://github.com/dukemawex/exelyn-plugin-weightscope/blob/760e10ce0d4d8bc9d27d8216e8f4bac9d7ebed6c/weightscope/README.md
+docs_url: https://github.com/dukemawex/hermes-plugin-weightscope/blob/760e10ce0d4d8bc9d27d8216e8f4bac9d7ebed6c/weightscope/README.md
 version: "0.1.1"
 platforms: []
 capabilities:

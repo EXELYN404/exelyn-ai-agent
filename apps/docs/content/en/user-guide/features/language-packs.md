@@ -39,7 +39,7 @@ $ exelyn config set display.language pl
 ## Using a pack
 
 ```bash
-exelyn plugins install https://github.com/teknium1/exelyn-lang-pl   # or a catalog name
+exelyn plugins install https://github.com/teknium1/hermes-lang-pl   # or a catalog name
 exelyn config set display.language pl
 ```
 

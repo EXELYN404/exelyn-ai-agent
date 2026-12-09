@@ -9,15 +9,15 @@ maintainer: udirobert
 tier: community
 category: general
 requires_exelyn: ">=0.22"
-docs_url: https://github.com/udirobert/elcaro/tree/main/exelyn-plugin
+docs_url: https://github.com/udirobert/elcaro/tree/main/hermes-plugin
 platforms: [windows, macos, linux]
 screenshots:
-  - https://raw.githubusercontent.com/udirobert/elcaro/a1bcb95cec626497d9e4b60ab8b6ec83e94143a5/exelyn-plugin/screenshots/01-architecture-overview.png
-  - https://raw.githubusercontent.com/udirobert/elcaro/a1bcb95cec626497d9e4b60ab8b6ec83e94143a5/exelyn-plugin/screenshots/02-scanner-calibrate.png
-  - https://raw.githubusercontent.com/udirobert/elcaro/a1bcb95cec626497d9e4b60ab8b6ec83e94143a5/exelyn-plugin/screenshots/03-enforcement-decoy-honeypot.png
-  - https://raw.githubusercontent.com/udirobert/elcaro/a1bcb95cec626497d9e4b60ab8b6ec83e94143a5/exelyn-plugin/screenshots/04-flight-recorder-verify.png
-  - https://raw.githubusercontent.com/udirobert/elcaro/a1bcb95cec626497d9e4b60ab8b6ec83e94143a5/exelyn-plugin/screenshots/05-response-lint.png
-  - https://raw.githubusercontent.com/udirobert/elcaro/a1bcb95cec626497d9e4b60ab8b6ec83e94143a5/exelyn-plugin/screenshots/06-prompt-armor.png
+  - https://raw.githubusercontent.com/udirobert/elcaro/a1bcb95cec626497d9e4b60ab8b6ec83e94143a5/hermes-plugin/screenshots/01-architecture-overview.png
+  - https://raw.githubusercontent.com/udirobert/elcaro/a1bcb95cec626497d9e4b60ab8b6ec83e94143a5/hermes-plugin/screenshots/02-scanner-calibrate.png
+  - https://raw.githubusercontent.com/udirobert/elcaro/a1bcb95cec626497d9e4b60ab8b6ec83e94143a5/hermes-plugin/screenshots/03-enforcement-decoy-honeypot.png
+  - https://raw.githubusercontent.com/udirobert/elcaro/a1bcb95cec626497d9e4b60ab8b6ec83e94143a5/hermes-plugin/screenshots/04-flight-recorder-verify.png
+  - https://raw.githubusercontent.com/udirobert/elcaro/a1bcb95cec626497d9e4b60ab8b6ec83e94143a5/hermes-plugin/screenshots/05-response-lint.png
+  - https://raw.githubusercontent.com/udirobert/elcaro/a1bcb95cec626497d9e4b60ab8b6ec83e94143a5/hermes-plugin/screenshots/06-prompt-armor.png
 capabilities:
   provides_tools:
     - elcaro_scan

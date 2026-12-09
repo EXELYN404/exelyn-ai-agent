@@ -8,7 +8,7 @@ maintainer: cshape
 tier: community
 category: tools
 requires_exelyn: ">=0.23.0"
-docs_url: https://github.com/cshape/phone-bud-plugin/blob/ac72b4512928c99fd841928a69207398f139067d/exelyn/README.md
+docs_url: https://github.com/cshape/phone-bud-plugin/blob/ac72b4512928c99fd841928a69207398f139067d/hermes/README.md
 version: "1.0.0"
 platforms: []
 known_issues:

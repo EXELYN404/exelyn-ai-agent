@@ -1,5 +1,5 @@
 name: tmux-live
-repo: https://github.com/maksymhs/exelyn-tmux-live
+repo: https://github.com/maksymhs/hermes-tmux-live
 sha: deae4ff6511f52cd5b04789ae2671bae8e8295c2
 description: >-
   Live tmux tab for the EXELYN web dashboard: pick a pane, watch it in ANSI
@@ -14,12 +14,12 @@ tier: community
 category: tools
 requires_exelyn: ">=0.23.0"
 version: "1.2.3"
-docs_url: https://github.com/maksymhs/exelyn-tmux-live#readme
+docs_url: https://github.com/maksymhs/hermes-tmux-live#readme
 readme: true
 platforms: [linux, macos]
 screenshots:
-  - https://raw.githubusercontent.com/maksymhs/exelyn-tmux-live/deae4ff6511f52cd5b04789ae2671bae8e8295c2/docs/tmux-live-picker.png
-  - https://raw.githubusercontent.com/maksymhs/exelyn-tmux-live/deae4ff6511f52cd5b04789ae2671bae8e8295c2/docs/tmux-live-pane.png
+  - https://raw.githubusercontent.com/maksymhs/hermes-tmux-live/deae4ff6511f52cd5b04789ae2671bae8e8295c2/docs/tmux-live-picker.png
+  - https://raw.githubusercontent.com/maksymhs/hermes-tmux-live/deae4ff6511f52cd5b04789ae2671bae8e8295c2/docs/tmux-live-pane.png
 known_issues:
   - The view is a one-second mirror, not a PTY attachment, so typed characters appear on the next poll.
   - Only panes belonging to the same user and host as the dashboard are visible.

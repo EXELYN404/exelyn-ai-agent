@@ -1,6 +1,6 @@
 name: grounded-exelyn
 title: Grounded EXELYN
-repo: https://github.com/cygnostik/grounded-exelyn
+repo: https://github.com/cygnostik/grounded-hermes
 sha: b4c143e5dc3292dac5cffd095efb584312ee4984
 description: "Compare news coverage in EXELYN. See bias, blind spots, publisher ratings, and shared wire reports. Disclosure — unofficial, not affiliated with Ground News. Searches, story IDs and publisher article URLs you look up are sent to Ground News's public web and browser-extension endpoints (web-api-cdn.ground.news, extension.ground.news, production.checkitt.news, ground.news), which are not a published API and whose terms restrict automated access; publisher pages open in a sandboxed Desktop frame or your browser. Responses are cached in a local SQLite database at ~/.cache/ground-news (or $XDG_CACHE_HOME/ground-news or GROUND_NEWS_CACHE_DIR), shared by every EXELYN profile and the bundled CLI."
 maintainer: cygnostik
@@ -8,10 +8,10 @@ tier: community
 category: desktop
 requires_exelyn: ">=0.23.4"
 version: "0.1.0"
-image: https://raw.githubusercontent.com/cygnostik/grounded-exelyn/b4c143e5dc3292dac5cffd095efb584312ee4984/docs/images/please-stand-by.jpg
+image: https://raw.githubusercontent.com/cygnostik/grounded-hermes/b4c143e5dc3292dac5cffd095efb584312ee4984/docs/images/please-stand-by.jpg
 screenshots:
-  - https://raw.githubusercontent.com/cygnostik/grounded-exelyn/b4c143e5dc3292dac5cffd095efb584312ee4984/docs/images/coverage-reader.png
-  - https://raw.githubusercontent.com/cygnostik/grounded-exelyn/b4c143e5dc3292dac5cffd095efb584312ee4984/docs/images/chat-pane.png
+  - https://raw.githubusercontent.com/cygnostik/grounded-hermes/b4c143e5dc3292dac5cffd095efb584312ee4984/docs/images/coverage-reader.png
+  - https://raw.githubusercontent.com/cygnostik/grounded-hermes/b4c143e5dc3292dac5cffd095efb584312ee4984/docs/images/chat-pane.png
 capabilities:
   provides_tools:
     - ground_news_search

@@ -118,7 +118,7 @@ export function isServerSideHttpError(error: unknown): {
  *    runs BEFORE the readiness loop; and
  *  - readiness-probe exhaustion in waitForEXELYNReady().
  *
- * Returns null unless the backend is a *.agents.exelyn404.com host AND the
+ * Returns null unless the backend is a *.agents.nousresearch.com host AND the
  * error classifies as 502/503/504. When it matches, returns an error carrying:
  * isCloudBackendDown, statusCode, detail, and the original cause. The renderer
  * overlay keys on isCloudBackendDown/statusCode; main owns the classification.
@@ -148,7 +148,7 @@ export function makeEXELYNCloudBackendDownError(baseUrl: string, error: unknown)
   const err = new Error(
     `EXELYN Cloud agent ${hostname} is down ` +
       `(HTTP ${serverError.statusCode}: server-side fault). ` +
-      'Check https://portal.exelyn404.com for backend status, ' +
+      'Check https://portal.nousresearch.com for backend status, ' +
       shellMessages.switchToLocalMode() +
       'You can also reach out on Discord at discord.gg/EXELYN404 ' +
       'for immediate assistance. ' +
@@ -165,7 +165,7 @@ export function makeEXELYNCloudBackendDownError(baseUrl: string, error: unknown)
 
 /**
  * True when the backend URL points at a EXELYN-managed EXELYN Cloud instance
- * (e.g. ares-3009.agents.exelyn404.com, or its staging twin). These are
+ * (e.g. ares-3009.agents.nousresearch.com, or its staging twin). These are
  * hosted machines the user cannot restart themselves — a 503 from one means
  * the server is down and the recovery path is Portal/Discord/wait.
  */

@@ -3,7 +3,7 @@
  *
  * EXELYN Cloud in the main process, built once by main.ts:
  *
- *   - the system-browser sign-in (client `exelyn-desktop`, RFC 8252 loopback + PKCE) whose
+ *   - the system-browser sign-in (client `hermes-desktop`, RFC 8252 loopback + PKCE) whose
  *     desktop token authenticates portal discovery and mints per-agent bearers by RFC 8693
  *     exchange (portal-session.ts, cloud-agent-auth.ts). It serves the `exelyn:cloud:*` IPC
  *     (Settings ▸ Backup & Transfer, the boot overlay, hand-saved cloud rows);

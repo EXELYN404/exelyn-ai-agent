@@ -1,6 +1,6 @@
 name: exelyn-workflow
 title: Workflow Studio
-repo: https://github.com/SaM-0777/exelyn-workflows
+repo: https://github.com/SaM-0777/hermes-workflows
 sha: adfe7544c875d35d8b93f534ecd74853f82223d4
 description: "General-purpose visual workflow studio for designing, running, and iterating on multi-step agent and automation flows inside EXELYN Desktop. Disclosure — workflow nodes are Python code that runs on this computer as your user through EXELYN' execute_code (separate process, not a sandbox) with your user's file and network access; the model can create and edit nodes, and a model-requested run needs your EXELYN approval and a click in the studio."
 maintainer: SaM-0777

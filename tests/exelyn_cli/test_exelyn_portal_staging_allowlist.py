@@ -1,10 +1,10 @@
-"""Regression tests for the EXELYN Portal env-override bypassing the host
+"""Regression tests for the Hermes Portal env-override bypassing the host
 allowlist, mirroring the existing EXELYN_INFERENCE_BASE_URL /
 _ALLOWED_EXELYN_INFERENCE_HOSTS treatment.
 
 Real incident (2026-07): a hosted agent provisioned by exelyn-account-service
 on the `staging` Vercel environment is stamped with
-``EXELYN_PORTAL_BASE_URL=https://portal.staging-exelyn404.com`` in its
+``EXELYN_PORTAL_BASE_URL=https://portal.staging-nousresearch.com`` in its
 container env (the documented dev/staging override), while its bootstrap
 ``auth.json`` ALSO persists ``portal_base_url`` to the same staging host.
 
@@ -53,7 +53,7 @@ class TestResolveAccessTokenEnvOverrideWins:
                             "portal_base_url": stored_portal_url,
                             "access_token": "expired-access",
                             "refresh_token": "staging-refresh",
-                            "client_id": "exelyn-cli-vps",
+                            "client_id": "hermes-cli-vps",
                             "expires_at": "2000-01-01T00:00:00+00:00",
                         }
                     },
@@ -102,7 +102,7 @@ class TestResolveAccessTokenEnvOverrideWins:
         allowlist-rejection warning must never fire."""
         from exelyn_cli import auth
 
-        staging_portal = "https://portal.staging-exelyn404.com"
+        staging_portal = "https://portal.staging-nousresearch.com"
         monkeypatch.setenv("EXELYN_HOME", str(tmp_path))
         monkeypatch.setenv("EXELYN_PORTAL_BASE_URL", staging_portal)
         self._write_auth_file(tmp_path, stored_portal_url=staging_portal)

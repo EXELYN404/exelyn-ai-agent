@@ -20,8 +20,8 @@ screenshots:
   - https://raw.githubusercontent.com/Femtech-web/Capalis/13b2dde6efce5fa4ad54f50bc4a882a583c6c3ff/docs/assets/slack-thread-reply.png
 platforms: []
 known_issues:
-  - Reports from Discord or Slack reach Capalis only after the report channel and the reporters are added to EXELYN's gateway settings. /capalis setup prints the exact exelyn config set commands.
-  - Waiting jobs, schedules and alerts need the EXELYN gateway running (exelyn gateway install).
+  - https://raw.githubusercontent.com/Femtech-web/Capalis/13b2dde6efce5fa4ad54f50bc4a882a583c6c3ff/docs/assets/telegram-approval-request.png
+  - https://raw.githubusercontent.com/Femtech-web/Capalis/13b2dde6efce5fa4ad54f50bc4a882a583c6c3ff/docs/assets/discord-ack-and-fixed.png
   - Telegram is used for approvals and alerts. Telegram and Slack-webhook posts can't be read back, so they are marked unverifiable.
 capabilities:
   provides_tools: [capalis_status, capalis_setup, capalis_capabilities, capalis_recipe, capalis_run, capalis_contract, capalis_pause]

@@ -1,5 +1,5 @@
 name: handsoff-handoff
-repo: https://github.com/percyhendrux123-prog/exelyn-handsoff-handoff
+repo: https://github.com/percyhendrux123-prog/hermes-handsoff-handoff
 sha: "7a7686125c5ba243c7089c0c35ad6a18f37880a2"
 version: "0.1.1"
 title: "Handsoff Handoff"
@@ -8,7 +8,7 @@ maintainer: percyhendrux123-prog
 tier: community
 category: automation
 requires_exelyn: ">=0.23.3"
-docs_url: https://github.com/percyhendrux123-prog/exelyn-handsoff-handoff/blob/7a7686125c5ba243c7089c0c35ad6a18f37880a2/README.md
+docs_url: https://github.com/percyhendrux123-prog/hermes-handsoff-handoff/blob/7a7686125c5ba243c7089c0c35ad6a18f37880a2/README.md
 readme: true
 platforms: [macos, linux]
 capabilities:

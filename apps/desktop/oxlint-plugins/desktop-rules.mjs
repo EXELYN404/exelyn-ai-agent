@@ -205,7 +205,7 @@ const noInlineRender = {
 }
 
 export default {
-  meta: { name: 'exelyn-desktop' },
+  meta: { name: 'hermes-desktop' },
   rules: {
     'no-portal-arbitrary': noPortalArbitrary,
     'no-atom-mirrored-ref': noAtomMirroredRef,

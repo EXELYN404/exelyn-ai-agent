@@ -18,12 +18,12 @@ platform-gated features are supported), see **[Platform Support](./platform-supp
 ### Desktop packages on macOS, Windows, and Linux
 
 Download the macOS or Windows package from the
-[EXELYN website](https://exelynagent.com/). Linux AppImages are
+[EXELYN website](https://hermesagent.com/). Linux AppImages are
 built on canary and opt-in `--with linux` stable releases, but no download page
 lists them yet. Until one does, install EXELYN on Linux with
 [`install.sh`](#linux--macos--wsl2), or build an AppImage yourself with
 `scripts/build-bundle.sh` (see the
-[desktop build guide](https://github.com/EXELYN404/exelyn-agent/blob/main/apps/desktop/BUILDING.md)).
+[desktop build guide](https://github.com/NousResearch/hermes-agent/blob/main/apps/desktop/BUILDING.md)).
 A local build is a one-off commit build: its CLI command is
 `exelyn-<short-sha>`, and it does not update itself.
 
@@ -77,14 +77,14 @@ For a command-line only install without EXELYN Desktop, run:
 
 #### Linux / macOS / WSL2
 ```bash
-curl -fsSL https://exelynagent.com/install.sh | bash
+curl -fsSL https://hermesagent.com/install.sh | bash
 ```
 
 #### Windows (native)
 
 Run in powershell:
 ```powershell
-iex (irm https://exelynagent.com/install.ps1) 
+iex (irm https://hermesagent.com/install.ps1) 
 ```
 
 If you want to install & run EXELYN Desktop after a command-line only install, simply run
@@ -175,7 +175,7 @@ exelyn config get     # Inspect individual config values
 exelyn setup          # Or run the full setup wizard to configure everything at once
 ```
 
-:::tip[Fastest path: EXELYN Portal]
+:::tip[Fastest path: Hermes Portal]
 One subscription covers 300+ models plus the [Tool Gateway](../user-guide/features/tool-gateway.mdx) (web search, image generation, TTS, cloud browser). Skip the per-tool key juggling:
 
 ```bash
@@ -244,7 +244,7 @@ configuration, and launcher must belong to that user.
 2. As the service user, run the regular installer:
 
    ```bash
-   curl -fsSL https://exelynagent.com/install.sh | bash
+   curl -fsSL https://hermesagent.com/install.sh | bash
    ```
 
 3. Add the actual launcher directory to the service user's shell environment:

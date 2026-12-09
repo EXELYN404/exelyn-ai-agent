@@ -9,7 +9,7 @@ maintainer: maaz-bin-hassan
 tier: community
 category: tools
 requires_exelyn: ">=0.22.7"
-docs_url: https://github.com/maaz-bin-hassan/agentpurse/blob/84a1ed7cc9dbac462a5bde8b65f6d105cc56b20b/plugins/exelyn/README.md
+docs_url: https://github.com/maaz-bin-hassan/agentpurse/blob/84a1ed7cc9dbac462a5bde8b65f6d105cc56b20b/plugins/hermes/README.md
 known_issues:
   - PayPal sandbox only. A captured payment is not a retailer order.
 capabilities:

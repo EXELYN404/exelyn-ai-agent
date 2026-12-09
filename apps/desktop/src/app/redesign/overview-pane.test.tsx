@@ -277,7 +277,7 @@ describe('OverviewPane', () => {
     api.getSessionMessages.mockResolvedValue({
       messages: [
         {
-          content: 'Check https://exelyn404.com/docs for details.',
+          content: 'Check https://nousresearch.com/docs for details.',
           role: 'assistant'
         }
       ],
@@ -681,7 +681,7 @@ describe('OverviewPane in group chat mode (Figma 3175:11109)', () => {
           kind: 'message.member',
           payload: {
             attachments: [{ attachment_id: 'att-1', kind: 'file', mime: 'application/pdf', name: 'checklist.pdf' }],
-            text: 'Review https://exelyn404.com/release before shipping.'
+            text: 'Review https://nousresearch.com/release before shipping.'
           },
           seq: 1
         }

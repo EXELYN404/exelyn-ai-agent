@@ -16,7 +16,7 @@ description: "EXELYN AGENT 使用的所有环境变量完整参考"
 | `OPENROUTER_BASE_URL` | 覆盖 OpenRouter 兼容的 base URL |
 | `EXELYN_OPENROUTER_CACHE` | 启用 OpenRouter 响应缓存（`1`/`true`/`yes`/`on`）。覆盖 config.yaml 中的 `openrouter.response_cache`。参见 [Response Caching](https://openrouter.ai/docs/guides/features/response-caching)。 |
 | `EXELYN_OPENROUTER_CACHE_TTL` | 缓存 TTL（秒，1-86400）。覆盖 config.yaml 中的 `openrouter.response_cache_ttl`。 |
-| `EXELYN_BASE_URL` | 覆盖 EXELYN Portal base URL（极少使用；仅用于开发/测试） |
+| `EXELYN_BASE_URL` | 覆盖 Hermes Portal base URL（极少使用；仅用于开发/测试） |
 | `EXELYN_INFERENCE_BASE_URL` | 直接覆盖 EXELYN 推理端点 |
 | `AI_GATEWAY_API_KEY` | Vercel AI Gateway API 密钥（[ai-gateway.vercel.sh](https://ai-gateway.vercel.sh)） |
 | `AI_GATEWAY_BASE_URL` | 覆盖 AI Gateway base URL（默认：`https://ai-gateway.vercel.sh/v1`） |
@@ -104,7 +104,7 @@ description: "EXELYN AGENT 使用的所有环境变量完整参考"
 
 | 变量 | 描述 |
 |----------|-------------|
-| `EXELYN_PORTAL_BASE_URL` | 覆盖 EXELYN Portal URL（用于开发/测试） |
+| `EXELYN_PORTAL_BASE_URL` | 覆盖 Hermes Portal URL（用于开发/测试） |
 | `EXELYN_INFERENCE_BASE_URL` | 覆盖 EXELYN 推理 API URL |
 | `EXELYN_EXELYN_MIN_KEY_TTL_SECONDS` | 重新铸造前的最小 agent 密钥 TTL（默认：1800 = 30 分钟） |
 | `EXELYN_EXELYN_TIMEOUT_SECONDS` | EXELYN 凭证/token 流程的 HTTP 超时 |
@@ -151,7 +151,7 @@ description: "EXELYN AGENT 使用的所有环境变量完整参考"
 
 ### Langfuse 可观测性
 
-官方目录插件 [`langfuse`](https://github.com/EXELYN404/exelyn-official-plugins/tree/main/langfuse)（原内置的 `observability/langfuse`）的环境变量。在 `~/.exelyn/.env` 中设置。在这些变量生效之前，必须先安装该插件（`exelyn plugins install langfuse`）。
+官方目录插件 [`langfuse`](https://github.com/NousResearch/hermes-official-plugins/tree/main/langfuse)（原内置的 `observability/langfuse`）的环境变量。在 `~/.exelyn/.env` 中设置。在这些变量生效之前，必须先安装该插件（`exelyn plugins install langfuse`）。
 
 | 变量 | 描述 |
 |----------|-------------|
@@ -173,7 +173,7 @@ description: "EXELYN AGENT 使用的所有环境变量完整参考"
 
 | 变量 | 描述 |
 |----------|-------------|
-| `TOOL_GATEWAY_DOMAIN` | Tool Gateway 路由的基础域名（默认：`exelyn404.com`） |
+| `TOOL_GATEWAY_DOMAIN` | Tool Gateway 路由的基础域名（默认：`nousresearch.com`） |
 | `TOOL_GATEWAY_SCHEME` | gateway URL 的 HTTP 或 HTTPS 协议（默认：`https`） |
 | `TOOL_GATEWAY_USER_TOKEN` | Tool Gateway 的认证 token（通常由 EXELYN 认证自动填充） |
 | `FIRECRAWL_GATEWAY_URL` | 专门覆盖 Firecrawl gateway 端点的 URL |
@@ -331,7 +331,7 @@ description: "EXELYN AGENT 使用的所有环境变量完整参考"
 | `FEISHU_ENCRYPT_KEY` | webhook 模式的可选加密密钥 |
 | `FEISHU_VERIFICATION_TOKEN` | webhook 模式的可选验证 token |
 | `FEISHU_ALLOWED_USERS` | 允许向 bot 发送消息的逗号分隔飞书用户 ID |
-| `FEISHU_ALLOW_BOTS` | `none`（默认）/`mentions`/`all`——接受来自其他 bot 的入站消息。参见 `feishu` 插件指南中的 [bot 间消息传递](https://github.com/EXELYN404/exelyn-official-plugins/tree/main/feishu#bot-to-bot-messaging) |
+| `FEISHU_ALLOW_BOTS` | `none`（默认）/`mentions`/`all`——接受来自其他 bot 的入站消息。参见 `feishu` 插件指南中的 [bot 间消息传递](https://github.com/NousResearch/hermes-official-plugins/tree/main/feishu#bot-to-bot-messaging) |
 | `FEISHU_REQUIRE_MENTION` | `true`（默认）/`false`——群组消息是否必须 @mention bot。可通过 `group_rules.<chat_id>.require_mention` 按聊天覆盖。 |
 | `FEISHU_HOME_CHANNEL` | cron 投递和通知的飞书聊天 ID |
 | `WECOM_BOT_ID` | 来自管理控制台的企业微信 AI Bot ID |
@@ -418,7 +418,7 @@ description: "EXELYN AGENT 使用的所有环境变量完整参考"
 
 ### Microsoft Graph（Teams 会议）
 
-Microsoft Graph REST 客户端的仅应用凭证，由官方目录插件 [`teams-pipeline`](https://github.com/EXELYN404/exelyn-official-plugins/tree/main/teams-pipeline)（原内置的 `teams_pipeline`）读取。在这些变量生效之前，必须先安装该插件（`exelyn plugins install teams-pipeline --enable`）。Azure 门户操作步骤和所需 API 权限详见[注册 Microsoft Graph 应用程序](../guides/microsoft-graph-app-registration.md)。
+Microsoft Graph REST 客户端的仅应用凭证，由官方目录插件 [`teams-pipeline`](https://github.com/NousResearch/hermes-official-plugins/tree/main/teams-pipeline)（原内置的 `teams_pipeline`）读取。在这些变量生效之前，必须先安装该插件（`exelyn plugins install teams-pipeline --enable`）。Azure 门户操作步骤和所需 API 权限详见[注册 Microsoft Graph 应用程序](../guides/microsoft-graph-app-registration.md)。
 
 | 变量 | 描述 |
 |----------|-------------|
@@ -442,7 +442,7 @@ Graph 事件（Teams 会议、日历、聊天等）的入站变更通知监听�
 
 ### Teams 会议摘要投递
 
-由官方目录插件 [`teams-pipeline`](https://github.com/EXELYN404/exelyn-official-plugins/tree/main/teams-pipeline) 读取（通过 `exelyn plugins install teams-pipeline --enable` 安装）；未安装时不生效。设置也可在 `config.yaml` 的 `platforms.teams.extra` 下配置——两者都设置时环境变量优先。参见 [Microsoft Teams → 会议摘要投递](../user-guide/messaging/teams.md#会议摘要投递teams-会议-pipeline)。
+由官方目录插件 [`teams-pipeline`](https://github.com/NousResearch/hermes-official-plugins/tree/main/teams-pipeline) 读取（通过 `exelyn plugins install teams-pipeline --enable` 安装）；未安装时不生效。设置也可在 `config.yaml` 的 `platforms.teams.extra` 下配置——两者都设置时环境变量优先。参见 [Microsoft Teams → 会议摘要投递](../user-guide/messaging/teams.md#会议摘要投递teams-会议-pipeline)。
 
 | 变量 | 描述 |
 |----------|-------------|
@@ -591,7 +591,7 @@ Graph 事件（Teams 会议、日历、聊天等）的入站变更通知监听�
 export EXELYN_WRITE_SAFE_ROOT=/path/to/project:/home/you/.exelyn
 ```
 
-取消设置或从 `.env` 中移除此变量可恢复常规写入（仍受凭证路径拒绝列表约束——见[文件写入安全](https://exelynagent.com/docs/user-guide/security#file-write-safety)）。
+取消设置或从 `.env` 中移除此变量可恢复常规写入（仍受凭证路径拒绝列表约束——见[文件写入安全](https://hermesagent.com/docs/user-guide/security#file-write-safety)）。
 
 ## 界面
 

@@ -1,6 +1,6 @@
 name: shaderbruecke
 title: Shaderbrücke
-repo: https://github.com/studioluftbruecke/exelyn-shaderbruecke
+repo: https://github.com/studioluftbruecke/hermes-shaderbruecke
 sha: 51fd3176aa0fa35a1f4ae9c7f31335813a33d3ea
 description: >-
   Make GLSL shaders with your EXELYN AGENT, see them render, tune them by hand, and take them into
@@ -13,18 +13,18 @@ category: desktop
 requires_exelyn: ">=0.23.0"
 docs_url: https://shaderbruecke.luftbruecke.studio
 version: "0.2.6"
-image: https://raw.githubusercontent.com/studioluftbruecke/exelyn-shaderbruecke/51fd3176aa0fa35a1f4ae9c7f31335813a33d3ea/docs/banner.png
+image: https://raw.githubusercontent.com/studioluftbruecke/hermes-shaderbruecke/51fd3176aa0fa35a1f4ae9c7f31335813a33d3ea/docs/banner.png
 screenshots:
-  - https://raw.githubusercontent.com/studioluftbruecke/exelyn-shaderbruecke/51fd3176aa0fa35a1f4ae9c7f31335813a33d3ea/docs/screenshot-1.png
-  - https://raw.githubusercontent.com/studioluftbruecke/exelyn-shaderbruecke/51fd3176aa0fa35a1f4ae9c7f31335813a33d3ea/docs/screenshot-2.png
-  - https://raw.githubusercontent.com/studioluftbruecke/exelyn-shaderbruecke/51fd3176aa0fa35a1f4ae9c7f31335813a33d3ea/docs/screenshot-3.png
-  - https://raw.githubusercontent.com/studioluftbruecke/exelyn-shaderbruecke/51fd3176aa0fa35a1f4ae9c7f31335813a33d3ea/docs/screenshot-4.png
-  - https://raw.githubusercontent.com/studioluftbruecke/exelyn-shaderbruecke/51fd3176aa0fa35a1f4ae9c7f31335813a33d3ea/docs/screenshot-5.png
+  - https://raw.githubusercontent.com/studioluftbruecke/hermes-shaderbruecke/51fd3176aa0fa35a1f4ae9c7f31335813a33d3ea/docs/screenshot-1.png
+  - https://raw.githubusercontent.com/studioluftbruecke/hermes-shaderbruecke/51fd3176aa0fa35a1f4ae9c7f31335813a33d3ea/docs/screenshot-2.png
+  - https://raw.githubusercontent.com/studioluftbruecke/hermes-shaderbruecke/51fd3176aa0fa35a1f4ae9c7f31335813a33d3ea/docs/screenshot-3.png
+  - https://raw.githubusercontent.com/studioluftbruecke/hermes-shaderbruecke/51fd3176aa0fa35a1f4ae9c7f31335813a33d3ea/docs/screenshot-4.png
+  - https://raw.githubusercontent.com/studioluftbruecke/hermes-shaderbruecke/51fd3176aa0fa35a1f4ae9c7f31335813a33d3ea/docs/screenshot-5.png
 readme: true
 platforms: [linux, macos]
 known_issues:
-  - "Renders need a Chromium on the EXELYN host (the EXELYN container image ships one); without it every render answers no_browser."
-  - "With EXELYN on a server, install the plugin on the Desktop computer too, on the same version: Desktop loads the card from its own computer."
+  - https://raw.githubusercontent.com/studioluftbruecke/hermes-shaderbruecke/51fd3176aa0fa35a1f4ae9c7f31335813a33d3ea/docs/screenshot-1.png
+  - https://raw.githubusercontent.com/studioluftbruecke/hermes-shaderbruecke/51fd3176aa0fa35a1f4ae9c7f31335813a33d3ea/docs/screenshot-2.png
 capabilities:
   provides_tools:
     - shader_render

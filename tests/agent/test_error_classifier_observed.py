@@ -41,13 +41,13 @@ OBSERVED = [
         "peer closed connection without sending complete message body (incomplete chunked read)", request=_REQUEST),
      FailoverReason.timeout, True, False),
     ("request-timeout", "exelyn", openai.APITimeoutError(request=_REQUEST), FailoverReason.timeout, True, False),
-    ("exelyn-404-no-credits", "exelyn", _status(openai.NotFoundError, 404, {"status": 404, "message": (
+    ("hermes-404-no-credits", "exelyn", _status(openai.NotFoundError, 404, {"status": 404, "message": (
         "Model 'anthropic/claude-opus-5' requires available credits. Your account balance is too low to use paid "
-        "models — add credits at https://portal.exelyn404.com or pick a free model.")}),
+        "models — add credits at https://portal.nousresearch.com or pick a free model.")}),
      FailoverReason.billing, False, True),
-    ("exelyn-401-invalid-key", "exelyn", _status(openai.AuthenticationError, 401, {"status": 401, "message": (
+    ("hermes-401-invalid-key", "exelyn", _status(openai.AuthenticationError, 401, {"status": 401, "message": (
         "Your API key is invalid, blocked or out of funds. Please go visit the portal to sort that out: "
-        "https://portal.exelyn404.com ")}),
+        "https://portal.nousresearch.com ")}),
      FailoverReason.auth, False, True),
     ("cloudflare-502", "exelyn", _status(openai.InternalServerError, 502, {
         "type": "https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/"
@@ -55,7 +55,7 @@ OBSERVED = [
         "detail": "The origin web server returned an invalid or incomplete response to Cloudflare.",
         "error_code": 502, "error_name": "origin_bad_gateway", "error_category": "origin"}),
      FailoverReason.server_error, True, False),
-    ("exelyn-500-unexpected", "exelyn", _status(openai.InternalServerError, 500, {"status": 500, "message": (
+    ("hermes-500-unexpected", "exelyn", _status(openai.InternalServerError, 500, {"status": 500, "message": (
         "Something unexpected happened while processing your request. Please try again in a moment, or contact us "
         "if the issue persists.")}),
      FailoverReason.server_error, True, False),

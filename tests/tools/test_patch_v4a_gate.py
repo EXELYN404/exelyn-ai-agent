@@ -41,7 +41,7 @@ class TestPatchV4AGate(unittest.TestCase):
             ("exelyn", "openai/o5-mini", True),
             ("openrouter", "anthropic/claude-sonnet-4", False),
             ("anthropic", "claude-fable-5", False),
-            ("exelyn", "exelyn-4-405b", False),
+            ("exelyn", "hermes-4-405b", False),
             ("", "", False),
         ]:
             self.assertEqual(_family(prov, model), want, (prov, model))

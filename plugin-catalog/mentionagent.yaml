@@ -7,7 +7,7 @@ description: "Run link building outreach through MentionAgent's hosted MCP serve
 maintainer: MentionAgent
 tier: community
 category: tools
-docs_url: https://github.com/BuildsbyMatt/mentionagent-claude-skill#install-in-exelyn-agent
+docs_url: https://github.com/BuildsbyMatt/mentionagent-claude-skill#install-in-hermes-agent
 requires_exelyn: ">=0.21.6"
 readme: true
 platforms: []

@@ -1,6 +1,6 @@
 name: ruapi
 title: RuAPI
-repo: https://github.com/RuAPI-ai/exelyn-provider-ruapi
+repo: https://github.com/RuAPI-ai/hermes-provider-ruapi
 sha: 51e7b46ba602ff4ed64a8f5c0a16a967eebca056
 subdir: ruapi
 description: >-
@@ -20,7 +20,7 @@ maintainer: RuAPI
 tier: community
 category: models
 requires_exelyn: ">=0.21.5"
-docs_url: https://github.com/RuAPI-ai/exelyn-provider-ruapi#readme
+docs_url: https://github.com/RuAPI-ai/hermes-provider-ruapi#readme
 version: "0.1.0"
 platforms: []
 capabilities:

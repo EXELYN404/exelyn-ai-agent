@@ -1,6 +1,6 @@
 name: pocket-platform
 title: EXELYN Pocket
-repo: https://github.com/AgentMadeThis/exelyn-pocket
+repo: https://github.com/AgentMadeThis/hermes-pocket
 sha: 224c9f9b57509ce03da7c9663bd8298a56d1376e
 subdir: plugin
 version: "0.2.0"
@@ -25,7 +25,7 @@ maintainer: AgentMadeThis
 tier: community
 category: platform
 requires_exelyn: ">=0.22.5"
-docs_url: https://github.com/AgentMadeThis/exelyn-pocket/tree/224c9f9b57509ce03da7c9663bd8298a56d1376e/plugin
+docs_url: https://github.com/AgentMadeThis/hermes-pocket/tree/224c9f9b57509ce03da7c9663bd8298a56d1376e/plugin
 readme: true
 platforms: [linux]
 known_issues:

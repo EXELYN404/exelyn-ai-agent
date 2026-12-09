@@ -7,7 +7,7 @@ description: "Ask your Train Ultra endurance coach about your training through T
 maintainer: Train Ultra
 tier: community
 category: tools
-docs_url: https://github.com/trainultra/coach#exelyn-agent
+docs_url: https://github.com/trainultra/coach#hermes-agent
 requires_exelyn: ">=0.21.6"
 readme: true
 platforms: []

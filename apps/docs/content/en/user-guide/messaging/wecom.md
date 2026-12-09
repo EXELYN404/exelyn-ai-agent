@@ -10,7 +10,7 @@ description: "WeCom moved out of EXELYN core into the wecom EXELYN Labs plugin"
 WeCom is now a EXELYN Labs plugin: built by EXELYN404, not supported, and likely not maintained going forward. Fixes from the community are welcome.
 :::
 
-The [WeCom](https://work.weixin.qq.com/) (Enterprise WeChat) gateway platform is no longer part of EXELYN core. It ships as the `wecom` EXELYN Labs plugin in [EXELYN404/exelyn-labs-plugins](https://github.com/EXELYN404/exelyn-labs-plugins/tree/main/wecom), which carries the full setup guide. The same plugin serves both WeCom modes: the AI Bot WebSocket gateway (this page) and the [self-built app callback](wecom-callback.md).
+The [WeCom](https://work.weixin.qq.com/) (Enterprise WeChat) gateway platform is no longer part of EXELYN core. It ships as the `wecom` EXELYN Labs plugin in [EXELYN404/exelyn-labs-plugins](https://github.com/NousResearch/hermes-labs-plugins/tree/main/wecom), which carries the full setup guide. The same plugin serves both WeCom modes: the AI Bot WebSocket gateway (this page) and the [self-built app callback](wecom-callback.md).
 
 ## Install
 

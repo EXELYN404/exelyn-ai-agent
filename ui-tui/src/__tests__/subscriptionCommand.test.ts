@@ -22,7 +22,7 @@ const loggedInState = (overrides: Partial<SubscriptionStateResponse> = {}): Subs
   role: 'OWNER',
   current: null,
   tiers: [],
-  portal_url: 'https://portal.exelyn404.com/billing',
+  portal_url: 'https://portal.nousresearch.com/billing',
   ...overrides
 })
 

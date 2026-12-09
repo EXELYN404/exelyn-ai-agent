@@ -1,6 +1,6 @@
 name: waveformer
 title: Waveformer AI
-repo: https://github.com/yavarb/exelyn-waveformer
+repo: https://github.com/yavarb/hermes-waveformer
 sha: a1501f3a4543560bb22785272b200c7203bdca0f
 version: "1.0.0"
 description: >-
@@ -23,7 +23,7 @@ maintainer: yavarb
 tier: community
 category: models
 requires_exelyn: ">=0.22.5"
-docs_url: https://github.com/yavarb/exelyn-waveformer#readme
+docs_url: https://github.com/yavarb/hermes-waveformer#readme
 platforms: []
 capabilities:
   provides_tools: []

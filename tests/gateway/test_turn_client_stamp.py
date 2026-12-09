@@ -13,7 +13,7 @@ import pytest
 
 from tests.fixtures.storage_seed import seed_session
 
-DESKTOP = {'name': 'exelyn-desktop', 'version': '2.1.0', 'kind': 'desktop'}
+DESKTOP = {'name': 'hermes-desktop', 'version': '2.1.0', 'kind': 'desktop'}
 
 
 def _peer():

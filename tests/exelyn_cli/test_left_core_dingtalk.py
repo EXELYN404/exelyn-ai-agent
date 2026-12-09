@@ -262,7 +262,7 @@ def test_no_channels_install_takes_the_labs_plugin_for_a_set_up_dingtalk_home(mo
     from exelyn_cli.plugin_catalog import PluginCatalogEntry
     from exelyn_constants import get_exelyn_home
 
-    entry = PluginCatalogEntry(name="dingtalk", repo="https://github.com/EXELYN404/exelyn-labs-plugins",
+    entry = PluginCatalogEntry(name="dingtalk", repo="https://github.com/NousResearch/hermes-labs-plugins",
                                sha="1" * 40, description="DingTalk.", maintainer="EXELYN404", tier="community",
                                category="platform")
     monkeypatch.setattr(plugin_catalog, "load_catalog_live", lambda: [entry])

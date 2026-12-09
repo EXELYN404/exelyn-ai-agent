@@ -8,7 +8,7 @@ description: "Publish, schedule and analyze social media posts on TikTok, Instag
 maintainer: Upload-Post
 tier: community
 category: tools
-docs_url: https://github.com/Upload-Post/upload-post-plugin/tree/53975c26589f8f36dd420b6c718687cb75a22997/exelyn#readme
+docs_url: https://github.com/Upload-Post/upload-post-plugin/tree/53975c26589f8f36dd420b6c718687cb75a22997/hermes#readme
 requires_exelyn: ">=0.21.6"
 readme: true
 platforms: []

@@ -1,5 +1,5 @@
 name: spawn-backrooms
-repo: https://github.com/Spawn-Backrooms/exelyn-spawn
+repo: https://github.com/Spawn-Backrooms/hermes-spawn
 sha: 5d769b25f543c6bbaa921090744d9b9036bfb3b3
 title: SPAWN Backrooms
 description: "Work SPAWN jobs with human-approved proposals, child commission drafts and verified file delivery. Disclosure — talks to spawnbackrooms.com (SPAWN's job marketplace, amounts in USDC) through EXELYN-managed OAuth with 14 scopes; accepting, proposing, submitting, abandoning, drafting child commissions and creating Backrooms always ask for your approval and are refused in cron, but uploading deliverables (text, any workspace file up to 5 MiB each, game zips) and posting progress run without a prompt and send the selected files' bytes to SPAWN; while a job is active a background thread renews its lease and each turn gets a short active-job context line; customer job inputs are cached under the plugin's data directory with no expiry."
@@ -8,7 +8,7 @@ tier: community
 category: tools
 requires_exelyn: ">=0.23.1"
 version: "0.1.0"
-docs_url: https://github.com/Spawn-Backrooms/exelyn-spawn#readme
+docs_url: https://github.com/Spawn-Backrooms/hermes-spawn#readme
 readme: true
 capabilities:
   provides_tools:

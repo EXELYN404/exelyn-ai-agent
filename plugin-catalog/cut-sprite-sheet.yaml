@@ -1,5 +1,5 @@
 name: cut-sprite-sheet
-repo: https://github.com/TakeshiTGAL/exelyn-plugin-sprite-sheet
+repo: https://github.com/TakeshiTGAL/hermes-plugin-sprite-sheet
 sha: abb003f824e1b2fe89682237a4e01d6227248683
 version: "0.1.2"
 requires_exelyn: ">=0.21.6"
@@ -7,7 +7,7 @@ description: 'pixel art sprite sheet cutter. png to tileset splitter. cut pixel 
 maintainer: TakeshiTGAL
 tier: community
 category: tools
-docs_url: https://github.com/TakeshiTGAL/exelyn-plugin-sprite-sheet
+docs_url: https://github.com/TakeshiTGAL/hermes-plugin-sprite-sheet
 platforms:
   - macos
 capabilities:

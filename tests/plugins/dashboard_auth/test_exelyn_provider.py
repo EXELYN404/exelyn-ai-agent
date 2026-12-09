@@ -152,7 +152,7 @@ class TestPluginRegister:
         self, monkeypatch
     ):
         """Phase 7 follow-up: EXELYN_DASHBOARD_PORTAL_URL is optional —
-        defaults to the production EXELYN Portal. The user shouldn't have
+        defaults to the production Hermes Portal. The user shouldn't have
         to set it for the common production deployment path."""
         monkeypatch.setenv("EXELYN_DASHBOARD_OAUTH_CLIENT_ID", "agent:inst1")
         monkeypatch.delenv("EXELYN_DASHBOARD_PORTAL_URL", raising=False)
@@ -161,7 +161,7 @@ class TestPluginRegister:
         ctx.register_dashboard_auth_provider.assert_called_once()
         registered = ctx.register_dashboard_auth_provider.call_args.args[0]
         assert isinstance(registered, exelyn_plugin.EXELYNDashboardAuthProvider)
-        assert registered._portal_url == "https://portal.exelyn404.com"
+        assert registered._portal_url == "https://portal.nousresearch.com"
         # Skip reason cleared on successful registration.
         assert exelyn_plugin.LAST_SKIP_REASON == ""
 
@@ -174,7 +174,7 @@ class TestPluginRegister:
         ctx = MagicMock()
         exelyn_plugin.register(ctx)
         registered = ctx.register_dashboard_auth_provider.call_args.args[0]
-        assert registered._portal_url == "https://portal.exelyn404.com"
+        assert registered._portal_url == "https://portal.nousresearch.com"
 
 # ---------------------------------------------------------------------------
 # Plugin entry point: config.yaml + env-override precedence
@@ -224,7 +224,7 @@ class TestConfigYamlSource:
         assert registered._client_id == "agent:from-config"
         # Defaults to production portal URL when neither config nor env
         # specifies one.
-        assert registered._portal_url == "https://portal.exelyn404.com"
+        assert registered._portal_url == "https://portal.nousresearch.com"
 
     def test_env_overrides_config_client_id(self, patch_config, monkeypatch):
         """Env wins. Critical for Fly.io: the Portal injects
@@ -253,7 +253,7 @@ class TestStartLogin:
 
     def test_redirect_url_targets_portal_authorize(self, provider):
         result = provider.start_login(
-            redirect_uri="https://exelyn.fly.dev/auth/callback"
+            redirect_uri="https://hermes.fly.dev/auth/callback"
         )
         assert result.redirect_url.startswith(
             "https://portal.example.com/oauth/authorize?"
@@ -261,13 +261,13 @@ class TestStartLogin:
 
     def test_authorize_url_has_required_params(self, provider):
         result = provider.start_login(
-            redirect_uri="https://exelyn.fly.dev/auth/callback"
+            redirect_uri="https://hermes.fly.dev/auth/callback"
         )
         parsed = urllib.parse.urlparse(result.redirect_url)
         params = dict(urllib.parse.parse_qsl(parsed.query))
         assert params["response_type"] == "code"
         assert params["client_id"] == "agent:inst1"
-        assert params["redirect_uri"] == "https://exelyn.fly.dev/auth/callback"
+        assert params["redirect_uri"] == "https://hermes.fly.dev/auth/callback"
         assert params["scope"] == "agent_dashboard:access"
         assert params["code_challenge_method"] == "S256"
         assert "state" in params
@@ -275,7 +275,7 @@ class TestStartLogin:
 
     def test_code_verifier_in_cookie_payload_43_to_128_chars(self, provider):
         result = provider.start_login(
-            redirect_uri="https://exelyn.fly.dev/auth/callback"
+            redirect_uri="https://hermes.fly.dev/auth/callback"
         )
         assert "exelyn_session_pkce" in result.cookie_payload
         pkce = result.cookie_payload["exelyn_session_pkce"]
@@ -288,7 +288,7 @@ class TestStartLogin:
 
     def test_state_in_cookie_payload_matches_url_param(self, provider):
         result = provider.start_login(
-            redirect_uri="https://exelyn.fly.dev/auth/callback"
+            redirect_uri="https://hermes.fly.dev/auth/callback"
         )
         parsed = urllib.parse.urlparse(result.redirect_url)
         params = dict(urllib.parse.parse_qsl(parsed.query))
@@ -298,10 +298,10 @@ class TestStartLogin:
 
     def test_two_calls_produce_different_state_and_verifier(self, provider):
         a = provider.start_login(
-            redirect_uri="https://exelyn.fly.dev/auth/callback"
+            redirect_uri="https://hermes.fly.dev/auth/callback"
         )
         b = provider.start_login(
-            redirect_uri="https://exelyn.fly.dev/auth/callback"
+            redirect_uri="https://hermes.fly.dev/auth/callback"
         )
         assert a.cookie_payload["exelyn_session_pkce"] != b.cookie_payload[
             "exelyn_session_pkce"
@@ -313,7 +313,7 @@ class TestStartLogin:
         # accepted; this client-side fast-fail must not reject self-hosted
         # dashboards reached over plain HTTP (LAN IPs, internal hostnames,
         # TLS-terminating reverse proxies). Should not raise.
-        provider.start_login(redirect_uri="http://exelyn.fly.dev/auth/callback")
+        provider.start_login(redirect_uri="http://hermes.fly.dev/auth/callback")
         provider.start_login(redirect_uri="http://192.168.1.50:8080/auth/callback")
         provider.start_login(redirect_uri="http://my-internal-host/auth/callback")
 
@@ -360,7 +360,7 @@ class TestCompleteLogin:
                 code="abc",
                 state="state-val",
                 code_verifier="vfy",
-                redirect_uri="https://exelyn.fly.dev/auth/callback",
+                redirect_uri="https://hermes.fly.dev/auth/callback",
             )
         assert isinstance(session, Session)
         assert session.user_id == "usr_abc"
@@ -379,7 +379,7 @@ class TestCompleteLogin:
             with pytest.raises(InvalidCodeError, match="invalid_grant"):
                 provider.complete_login(
                     code="bad", state="s", code_verifier="v",
-                    redirect_uri="https://exelyn.fly.dev/auth/callback",
+                    redirect_uri="https://hermes.fly.dev/auth/callback",
                 )
 
     def test_500_raises_provider_error(self, provider):
@@ -389,7 +389,7 @@ class TestCompleteLogin:
             with pytest.raises(ProviderError, match="500"):
                 provider.complete_login(
                     code="x", state="s", code_verifier="v",
-                    redirect_uri="https://exelyn.fly.dev/auth/callback",
+                    redirect_uri="https://hermes.fly.dev/auth/callback",
                 )
 
     def test_missing_access_token_raises(self, provider):
@@ -398,7 +398,7 @@ class TestCompleteLogin:
             with pytest.raises(ProviderError, match="access_token"):
                 provider.complete_login(
                     code="x", state="s", code_verifier="v",
-                    redirect_uri="https://exelyn.fly.dev/auth/callback",
+                    redirect_uri="https://hermes.fly.dev/auth/callback",
                 )
 
     def test_unexpected_token_type_raises(self, provider, rsa_keypair):
@@ -410,7 +410,7 @@ class TestCompleteLogin:
             with pytest.raises(ProviderError, match="token_type"):
                 provider.complete_login(
                     code="x", state="s", code_verifier="v",
-                    redirect_uri="https://exelyn.fly.dev/auth/callback",
+                    redirect_uri="https://hermes.fly.dev/auth/callback",
                 )
 
     def test_network_error_raises_provider_error(self, provider):
@@ -421,7 +421,7 @@ class TestCompleteLogin:
             with pytest.raises(ProviderError, match="unreachable"):
                 provider.complete_login(
                     code="x", state="s", code_verifier="v",
-                    redirect_uri="https://exelyn.fly.dev/auth/callback",
+                    redirect_uri="https://hermes.fly.dev/auth/callback",
                 )
 
 # ---------------------------------------------------------------------------

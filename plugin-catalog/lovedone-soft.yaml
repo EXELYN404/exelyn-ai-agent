@@ -8,7 +8,7 @@ description: "Agency operations through LovedOne Soft MCP (https://api.lovedone.
 maintainer: Terahertz, Inc.
 tier: community
 category: tools
-docs_url: https://soft.lovedone.app/agents
+docs_url: https://inbox.lovedone.app/agents
 requires_exelyn: ">=0.21.6"
 readme: false
 platforms: []

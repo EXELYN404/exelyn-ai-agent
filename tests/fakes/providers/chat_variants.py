@@ -3,7 +3,7 @@
 The vendor boundary behind EXELYN' ``chat_completions`` transport as spoken by the
 routes that bend the base dialect:
 
-* OpenRouter / EXELYN Portal: a unified ``reasoning_details`` array on the assistant
+* OpenRouter / Hermes Portal: a unified ``reasoning_details`` array on the assistant
   message (streamed as ``delta.reasoning_details``) that the client must replay, and
   provider errors delivered as an ``{"error": {...}}`` chunk INSIDE a 200 SSE stream
   (an upstream ban or moderation block after the stream opened);
@@ -19,7 +19,7 @@ against the installed ``openai`` SDK's ``CompletionCreateParams`` (pydantic
 ``TypeAdapter``); every chunk is built from ``openai.types.chat.ChatCompletionChunk``.
 
 Vendor-host impersonation: routes EXELYN gates by hostname (``openrouter.ai``,
-``exelyn404.com``) are reached by configuring ``base_url: http://<vendor host>/...``
+``nousresearch.com``) are reached by configuring ``base_url: http://<vendor host>/...``
 and pointing the child's ``HTTP_PROXY`` at this server — the client sends absolute-form
 requests here, no DNS or real network involved (``https://`` URLs get a refused
 ``CONNECT``, so no request can escape to the real vendor).

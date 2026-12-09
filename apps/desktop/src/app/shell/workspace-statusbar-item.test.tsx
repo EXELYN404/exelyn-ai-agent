@@ -88,7 +88,7 @@ describe('useWorkspaceStatusbarItem', () => {
       {
         id: 'proj-1',
         label: 'EXELYN Desktop',
-        path: '/work/exelyn-desktop',
+        path: '/work/hermes-desktop',
         repos: [],
         sessionCount: 2
       },
@@ -137,7 +137,7 @@ describe('useWorkspaceStatusbarItem', () => {
   })
 
   it('offers Home from a folder chat and starts a detached Home session', async () => {
-    render(<WorkspaceBarHarness currentCwd="/work/exelyn-desktop" portal />)
+    render(<WorkspaceBarHarness currentCwd="/work/hermes-desktop" portal />)
 
     const trigger = screen.getByRole('button', { name: 'EXELYN Desktop' })
     pressAndRelease(trigger)
@@ -153,16 +153,16 @@ describe('useWorkspaceStatusbarItem', () => {
       {
         id: 'proj-1',
         label: 'EXELYN Desktop',
-        path: '/work/exelyn-desktop',
+        path: '/work/hermes-desktop',
         repos: [
           {
             groups: [
-              { id: 'main', isMain: true, label: 'main', path: '/work/exelyn-desktop', sessions: [] },
-              { id: 'retry', label: 'retry', path: '/work/exelyn-desktop-retry', sessions: [] }
+              { id: 'main', isMain: true, label: 'main', path: '/work/hermes-desktop', sessions: [] },
+              { id: 'retry', label: 'retry', path: '/work/hermes-desktop-retry', sessions: [] }
             ],
-            id: '/work/exelyn-desktop',
-            label: 'exelyn-desktop',
-            path: '/work/exelyn-desktop',
+            id: '/work/hermes-desktop',
+            label: 'hermes-desktop',
+            path: '/work/hermes-desktop',
             sessionCount: 0
           }
         ],
@@ -172,14 +172,14 @@ describe('useWorkspaceStatusbarItem', () => {
     const changeSessionCwd = vi.fn(async () => {})
 
     const { rerender } = render(
-      <WorkspaceBarHarness changeSessionCwd={changeSessionCwd} currentCwd="/work/exelyn-desktop-retry" portal />
+      <WorkspaceBarHarness changeSessionCwd={changeSessionCwd} currentCwd="/work/hermes-desktop-retry" portal />
     )
 
     pressAndRelease(screen.getByRole('button', { name: 'EXELYN Desktop' }))
     fireEvent.click(await screen.findByRole('menuitem', { name: 'EXELYN Desktop' }))
-    await waitFor(() => expect(changeSessionCwd).toHaveBeenCalledWith('/work/exelyn-desktop', undefined))
+    await waitFor(() => expect(changeSessionCwd).toHaveBeenCalledWith('/work/hermes-desktop', undefined))
 
-    rerender(<WorkspaceBarHarness changeSessionCwd={changeSessionCwd} currentCwd="/work/exelyn-desktop/" portal />)
+    rerender(<WorkspaceBarHarness changeSessionCwd={changeSessionCwd} currentCwd="/work/hermes-desktop/" portal />)
     pressAndRelease(screen.getByRole('button', { name: 'EXELYN Desktop' }))
     fireEvent.click(await screen.findByRole('menuitem', { name: 'EXELYN Desktop' }))
     expect(changeSessionCwd).toHaveBeenCalledTimes(1)
@@ -211,7 +211,7 @@ describe('useWorkspaceStatusbarItem', () => {
 
   it('hides project switching on cold or remote-owned tiles while keeping Home available', async () => {
     render(
-      <WorkspaceBarHarness currentCwd="/work/exelyn-desktop" focusedRuntimeId={null} portal primaryFocused={false} />
+      <WorkspaceBarHarness currentCwd="/work/hermes-desktop" focusedRuntimeId={null} portal primaryFocused={false} />
     )
 
     pressAndRelease(screen.getByRole('button', { name: 'EXELYN Desktop' }))

@@ -34,7 +34,7 @@ from exelyn_cli._startup_fast import project_root_str
 
 PROJECT_ROOT = Path(project_root_str())
 
-_DOCS_BASE = "https://exelyn-agent.exelyn404.com/docs"
+_DOCS_BASE = "https://hermes-agent.nousresearch.com/docs"
 _BRACKETED_PASTE_PATTERN = re.compile(r"\x1b\[\s*200~|\x1b\[\s*201~")
 
 
@@ -698,7 +698,7 @@ def _run_setup_wizard_impl(args):
     if getattr(args, 'non_interactive', False) or not is_interactive_stdin():
         print_noninteractive_setup_guidance("Running in a non-interactive environment (no TTY detected).")
         return
-    if getattr(args, "portal", False):  # one-shot EXELYN Portal setup; skips the rest
+    if getattr(args, "portal", False):  # one-shot Hermes Portal setup; skips the rest
         _run_portal_one_shot(config)
         return
     section = getattr(args, "section", None)

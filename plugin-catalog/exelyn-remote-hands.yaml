@@ -1,5 +1,5 @@
 name: exelyn-remote-hands
-repo: https://github.com/Vishnu-Aithal/exelyn-remote-hands
+repo: https://github.com/Vishnu-Aithal/hermes-remote-hands
 sha: 4eddfb84cb8899a685c8f9d870e32436bc165a72
 version: "0.5.3"
 title: EXELYN Remote Hands
@@ -8,8 +8,8 @@ maintainer: Vishnu-Aithal
 tier: community
 category: tools
 requires_exelyn: ">=0.23.0"
-docs_url: https://github.com/Vishnu-Aithal/exelyn-remote-hands/tree/4eddfb84cb8899a685c8f9d870e32436bc165a72#readme
-image: "https://raw.githubusercontent.com/Vishnu-Aithal/exelyn-remote-hands/4eddfb84cb8899a685c8f9d870e32436bc165a72/assets/cover.png"
+docs_url: https://github.com/Vishnu-Aithal/hermes-remote-hands/tree/4eddfb84cb8899a685c8f9d870e32436bc165a72#readme
+image: "https://raw.githubusercontent.com/Vishnu-Aithal/hermes-remote-hands/4eddfb84cb8899a685c8f9d870e32436bc165a72/assets/cover.png"
 readme: true
 platforms: [linux, macos]
 known_issues:

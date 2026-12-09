@@ -1,5 +1,5 @@
 name: atlas
-repo: https://github.com/zhaidarbek/exelyn-atlas
+repo: https://github.com/zhaidarbek/hermes-atlas
 sha: 8cad4e20ff9a358bcf273a1e5ca5c5e52e751955
 subdir: atlas
 title: Atlas
@@ -8,7 +8,7 @@ maintainer: zhaidarbek
 tier: community
 category: automation
 requires_exelyn: ">=0.23.0"
-docs_url: https://github.com/zhaidarbek/exelyn-atlas/blob/main/atlas/README.md
+docs_url: https://github.com/zhaidarbek/hermes-atlas/blob/main/atlas/README.md
 version: "0.1.0"
 platforms: [linux]
 known_issues:

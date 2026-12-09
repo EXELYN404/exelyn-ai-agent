@@ -1,5 +1,5 @@
 name: exelyn-share
-repo: https://github.com/Sahil-SS9/exelyn-share
+repo: https://github.com/Sahil-SS9/hermes-share
 sha: "ae150ff08016927fb4dbc4a28ba8c3a2616cb868"
 subdir: ""
 title: "Session Share"
@@ -9,12 +9,12 @@ maintainer: Sahil-SS9
 tier: community
 category: tools
 requires_exelyn: ">=0.23.2"
-docs_url: https://github.com/Sahil-SS9/exelyn-share#readme
+docs_url: https://github.com/Sahil-SS9/hermes-share#readme
 readme: true
 platforms: [linux, macos, windows]
 known_issues:
-  - "Needs `ctx.redact_text()` on the host (EXELYN404/exelyn-agent#150220). On a EXELYN without it, /share refuses by name instead of importing an internal module."
-  - "EXELYN-to-EXELYN import needs `exelyn sessions import --from exelyn` (EXELYN404/exelyn-agent#87988); until a host has it that path refuses by name. Claude Code and Codex imports work today."
+  - "Needs `ctx.redact_text()` on the host (NousResearch/hermes-agent#150220). On a EXELYN without it, /share refuses by name instead of importing an internal module."
+  - "EXELYN-to-EXELYN import needs `exelyn sessions import --from exelyn` (NousResearch/hermes-agent#87988); until a host has it that path refuses by name. Claude Code and Codex imports work today."
   - "Import from a chat platform is refused until `plugins.entries.exelyn-share.settings.allow_gateway_import` is true, because an import writes into that EXELYN's own store. Sharing and /unshare work on chat platforms without it."
   - "On a chat platform, /share covers only the calling session and /share list and /unshare see only that chat's gists, until `plugins.entries.exelyn-share.settings.allow_gateway_selectors` is true. Gists shared by 0.2.0 carry no session key, so they can be removed only from a local session (or with that setting on)."
   - "A gist is secret, not private: unlisted and not searchable, but readable by anyone with the URL."

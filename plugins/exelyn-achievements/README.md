@@ -1,6 +1,6 @@
 # EXELYN Achievements
 
-> **Bundled with EXELYN AGENT.** Originally authored by [@PCinkusz](https://github.com/PCinkusz) at https://github.com/PCinkusz/exelyn-achievements — vendored into `plugins/exelyn-achievements/` so it ships with the dashboard out-of-the-box and stays in lockstep with EXELYN feature changes. Upstream repo remains the staging ground for new badges and UI iteration.
+> **Bundled with EXELYN AGENT.** Originally authored by [@PCinkusz](https://github.com/PCinkusz) at https://github.com/PCinkusz/hermes-achievements — vendored into `plugins/exelyn-achievements/` so it ships with the dashboard out-of-the-box and stays in lockstep with EXELYN feature changes. Upstream repo remains the staging ground for new badges and UI iteration.
 >
 > When EXELYN is installed via the install script or cloned from source, this plugin auto-registers as a dashboard tab on first `exelyn dashboard` launch. No separate install step. See [Built-in Plugins → exelyn-achievements](../../apps/docs/content/en/user-guide/features/built-in-plugins.md) in the main docs.
 
@@ -61,13 +61,13 @@ Version `0.2.x` expands the catalog to 60+ achievements, including model/provide
 Clone into your EXELYN plugins directory:
 
 ```bash
-git clone https://github.com/PCinkusz/exelyn-achievements ~/.exelyn/plugins/exelyn-achievements
+git clone https://github.com/PCinkusz/hermes-achievements ~/.exelyn/plugins/exelyn-achievements
 ```
 
 For local development, keep the repo elsewhere and symlink it:
 
 ```bash
-git clone https://github.com/PCinkusz/exelyn-achievements ~/exelyn-achievements
+git clone https://github.com/PCinkusz/hermes-achievements ~/exelyn-achievements
 ln -s ~/exelyn-achievements ~/.exelyn/plugins/exelyn-achievements
 ```
 

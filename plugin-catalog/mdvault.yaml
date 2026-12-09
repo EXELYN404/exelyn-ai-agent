@@ -1,6 +1,6 @@
 name: mdvault
 title: Markdown Vault
-repo: https://github.com/kailashrajh/exelyn-mdvault
+repo: https://github.com/kailashrajh/hermes-mdvault
 sha: 46de6b47ab0772a7a6566f362304c41e1768fa6b
 subdir: plugins/mdvault
 version: "1.0.0"
@@ -20,7 +20,7 @@ maintainer: kailashrajh
 tier: community
 category: memory
 requires_exelyn: ">=0.22.0"
-docs_url: https://github.com/kailashrajh/exelyn-mdvault#readme
+docs_url: https://github.com/kailashrajh/hermes-mdvault#readme
 readme: true
 platforms: [linux, macos, windows]
 capabilities:

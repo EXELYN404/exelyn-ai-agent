@@ -15,7 +15,7 @@ afterEach(() => {
   vi.useRealTimers()
   Reflect.deleteProperty(window, 'exelynDesktop')
   delete bootstrap.__EXELYN_AUTH_REQUIRED__
-  window.document.documentElement.removeAttribute('data-exelyn-desktop-host')
+  window.document.documentElement.removeAttribute('data-hermes-desktop-host')
   window.history.replaceState(null, '', '/')
   vi.unstubAllGlobals()
   vi.restoreAllMocks()

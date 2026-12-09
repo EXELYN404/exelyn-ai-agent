@@ -180,11 +180,11 @@ async def test_a_malformed_client_in_the_hello_is_refused_before_anything_applie
 
     conn, connection, peer = await _hello_connection(tmp_path, monkeypatch)
     try:
-        await _request(connection, peer, 1, "client.capabilities", {"client": {"name": "exelyn-desktop"}})
+        await _request(connection, peer, 1, "client.capabilities", {"client": {"name": "hermes-desktop"}})
         refused = await _request(connection, peer, 2, "client.hello",
                                  {"capabilities": {"server_requests": True, "client": bad}})
         assert refused["error"]["code"] == 4001, refused
-        assert peer.client_identity == {"name": "exelyn-desktop"}
+        assert peer.client_identity == {"name": "hermes-desktop"}
         assert peer not in server_requests._answering_clients
     finally:
         server_requests.forget(peer)

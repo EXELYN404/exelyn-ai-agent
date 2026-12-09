@@ -92,8 +92,8 @@ test('collapsed local-only project counts older chats without fetching, reconcil
       sandbox.exelynHome,
       {
         ...DISCOVERY_SPLASHES_SEEN,
-        'exelyn-desktop-mode-v1': 'dark',
-        'exelyn-desktop-tips-enabled-v1': 'false',
+        'hermes-desktop-mode-v1': 'dark',
+        'hermes-desktop-tips-enabled-v1': 'false',
         'exelyn.desktop.guidance.v1': JSON.stringify({
           firstTimeSplash: 'seen',
           renameSplash: 'not_applicable',

@@ -7,7 +7,7 @@
   "author": "EXELYN404",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/EXELYN404/exelyn-agent.git"
+    "url": "git+https://github.com/NousResearch/hermes-agent.git"
   },
   "type": "module",
   "main": "dist/electron-main.mjs",

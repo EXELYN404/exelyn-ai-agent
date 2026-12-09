@@ -10,7 +10,7 @@ description: "DingTalk moved out of EXELYN core into the dingtalk EXELYN Labs pl
 DingTalk is now a EXELYN Labs plugin: built by EXELYN404, not supported, and likely not maintained going forward. Fixes from the community are welcome.
 :::
 
-The [DingTalk](https://www.dingtalk.com/) gateway platform (Stream Mode bot, AI Cards, QR-code setup) is no longer part of EXELYN core. It ships as the `dingtalk` plugin in [EXELYN404/exelyn-labs-plugins](https://github.com/EXELYN404/exelyn-labs-plugins/tree/main/dingtalk), which carries the full setup guide.
+The [DingTalk](https://www.dingtalk.com/) gateway platform (Stream Mode bot, AI Cards, QR-code setup) is no longer part of EXELYN core. It ships as the `dingtalk` plugin in [EXELYN404/exelyn-labs-plugins](https://github.com/NousResearch/hermes-labs-plugins/tree/main/dingtalk), which carries the full setup guide.
 
 ## Install
 

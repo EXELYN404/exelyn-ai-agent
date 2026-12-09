@@ -8,7 +8,7 @@ platforms: [linux, macos, windows]
 metadata:
   exelyn:
     tags: [exelyn, setup, configuration, multi-agent, spawning, cli, gateway, bots, bot-mode, features, themes, skins, desktop-plugins, tui-widgets, petdex, development]
-    homepage: https://github.com/EXELYN404/exelyn-agent
+    homepage: https://github.com/NousResearch/hermes-agent
     related_skills: [claude-code, codex, opencode]
 ---
 
@@ -28,7 +28,7 @@ What makes EXELYN different:
 
 **This skill is a hub.** The body covers identity, quick start, spawning/orchestration, and hard invariants. Everything else lives in reference files — **load the matching reference (below) before answering**; do not answer detail questions from the body alone.
 
-**Docs:** https://exelynagent.com/docs/
+**Docs:** https://hermesagent.com/docs/
 
 ## Scope & Verification
 
@@ -36,9 +36,9 @@ This skill is a concise operating guide, not the complete source of truth for ev
 
 Good verification targets, cheapest first:
 
-- **Every shipped feature, one line each: https://exelynagent.com/docs/llms.txt.** Start here for any "can EXELYN do X?" or "how do I do X?" — it indexes the entire documentation set with a link to the page that answers. It is generated from the docs tree on every build, so it is never behind the product. Fetch it with `web_extract`, or `curl -s https://exelynagent.com/docs/llms.txt` when web tools are off. The whole documentation set in one file is at `/docs/llms-full.txt`.
+- **Every shipped feature, one line each: https://hermesagent.com/docs/llms.txt.** Start here for any "can EXELYN do X?" or "how do I do X?" — it indexes the entire documentation set with a link to the page that answers. It is generated from the docs tree on every build, so it is never behind the product. Fetch it with `web_extract`, or `curl -s https://hermesagent.com/docs/llms.txt` when web tools are off. The whole documentation set in one file is at `/docs/llms-full.txt`.
 - CLI commands: `exelyn --help`, `exelyn <command> --help`, and `exelyn_cli/main.py`
-- Source tree: https://github.com/EXELYN404/exelyn-agent
+- Source tree: https://github.com/NousResearch/hermes-agent
 
 Never answer "EXELYN can't do that" from memory. EXELYN ships far more than this skill body describes, and the index exists so a negative answer is always checkable.
 
@@ -46,7 +46,7 @@ Never answer "EXELYN can't do that" from memory. EXELYN ships far more than this
 
 ```bash
 # Install (shell installer — bootstraps PM, Python, dependencies, and the launcher)
-curl -fsSL https://exelynagent.com/install.sh | bash
+curl -fsSL https://hermesagent.com/install.sh | bash
 
 # Interactive chat (default surface; set display.interface: tui to launch the Ink TUI instead)
 exelyn
@@ -89,7 +89,7 @@ Profiles use `~/.exelyn/profiles/<name>/` with the same layout. When a profile i
 
 | User wants... | Load |
 |---|---|
-| **Anything not listed below — "can EXELYN do X?", "how do I set up X?"** | **https://exelynagent.com/docs/llms.txt** |
+| **Anything not listed below — "can EXELYN do X?", "how do I set up X?"** | **https://hermesagent.com/docs/llms.txt** |
 | Bot Mode: agents that chat, run routines, share group chats, or message each other (Agents sidebar in Desktop & Webapp; classic Bots tab) | docs: `/user-guide/bot-mode` |
 | CLI commands, subcommands, flags, "how do I run X" | `references/cli-reference.md` |
 | In-session slash commands | `references/slash-commands.md` |
@@ -109,7 +109,7 @@ Profiles use `~/.exelyn/profiles/<name>/` with the same layout. When a profile i
 | Debugging: voice, tools missing, gateway, aux models | `references/troubleshooting.md` |
 | Contributing code: adding tools, slash commands, tests | `references/contributor-guide.md` |
 | delegate_task "capped at N" reports | `references/delegate-task-concurrency-diagnosis.md` |
-| "Can app X use my EXELYN Portal subscription/OAuth?" | `references/portal-auth-for-third-party-apps.md` |
+| "Can app X use my Hermes Portal subscription/OAuth?" | `references/portal-auth-for-third-party-apps.md` |
 | Connecting a messaging platform (Telegram, Discord, Slack, WhatsApp, …) | docs: `/user-guide/messaging` |
 
 The reference list above is not the feature list — it is the set of topics that
@@ -211,7 +211,7 @@ terminal(command="tmux new-session -d -s resumed 'exelyn --resume 20260225_14305
 - **Prefer tmux for interactive sessions when it is installed** — `capture-pane` reads the rendered screen; the PTY-background fallback only has the raw output log
 - **For scheduled tasks**, use the `cronjob` tool instead of spawning — handles delivery and retry
 - **"delegate_task is capped at N" reports** — see `references/delegate-task-concurrency-diagnosis.md`. Three real cap paths in EXELYN; if none fired, the model is self-limiting and rationalising it as "the runtime caps."
-- **"Can $external_app use my EXELYN Portal subscription / OAuth?"** — see `references/portal-auth-for-third-party-apps.md`. Walk the user through three layers (plugin-vs-app, what Portal actually exposes, local-broker-proxy option).
+- **"Can $external_app use my Hermes Portal subscription / OAuth?"** — see `references/portal-auth-for-third-party-apps.md`. Walk the user through three layers (plugin-vs-app, what Portal actually exposes, local-broker-proxy option).
 
 ## Surfaces (quick orientation)
 

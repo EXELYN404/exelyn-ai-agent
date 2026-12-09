@@ -18,7 +18,7 @@ def _acct(**kwargs):
     kwargs.setdefault("logged_in", True)
     kwargs.setdefault("source", "account_api")
     kwargs.setdefault("fresh", True)
-    kwargs.setdefault("portal_base_url", "https://portal.exelyn404.com")
+    kwargs.setdefault("portal_base_url", "https://portal.nousresearch.com")
     return EXELYNPortalAccountInfo(**kwargs)
 
 

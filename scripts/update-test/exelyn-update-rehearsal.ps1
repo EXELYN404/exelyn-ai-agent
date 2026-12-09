@@ -53,7 +53,7 @@ param(
   [ValidateSet('pre', 'post', 'status', 'help')]
   [string]$Command = 'help',
 
-  [string]$Source = 'https://github.com/ethernet8023/exelyn-agent.git',
+  [string]$Source = 'https://github.com/ethernet8023/hermes-agent.git',
   [string]$BackupRoot,
   [switch]$Yes
 )
@@ -61,8 +61,8 @@ param(
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version 2.0
 
-$OfficialHttps = 'https://github.com/EXELYN404/exelyn-agent.git'
-$OfficialSsh = 'git@github.com:EXELYN404/exelyn-agent.git'
+$OfficialHttps = 'https://github.com/NousResearch/hermes-agent.git'
+$OfficialSsh = 'git@github.com:NousResearch/hermes-agent.git'
 # Diff-area cap pre sets while the snapshot is alive (post restores the original).
 $ShadowStorageMax = [UInt64]128GB
 

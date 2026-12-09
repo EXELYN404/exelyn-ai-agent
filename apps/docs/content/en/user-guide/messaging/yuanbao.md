@@ -10,7 +10,7 @@ description: "Yuanbao moved out of EXELYN core into the yuanbao EXELYN Labs plug
 Yuanbao is now a EXELYN Labs plugin: built by EXELYN404, not supported, and likely not maintained going forward. Fixes from the community are welcome.
 :::
 
-The [Yuanbao](https://yuanbao.tencent.com/) gateway platform and its `yb_*` tools (`yb_query_group_info`, `yb_query_group_members`, `yb_send_dm`, `yb_search_sticker`, `yb_send_sticker`) are no longer part of EXELYN core. They ship as the `yuanbao` plugin in [EXELYN404/exelyn-labs-plugins](https://github.com/EXELYN404/exelyn-labs-plugins/tree/main/yuanbao), which carries the full setup guide.
+The [Yuanbao](https://yuanbao.tencent.com/) gateway platform and its `yb_*` tools (`yb_query_group_info`, `yb_query_group_members`, `yb_send_dm`, `yb_search_sticker`, `yb_send_sticker`) are no longer part of EXELYN core. They ship as the `yuanbao` plugin in [EXELYN404/exelyn-labs-plugins](https://github.com/NousResearch/hermes-labs-plugins/tree/main/yuanbao), which carries the full setup guide.
 
 ## Install
 

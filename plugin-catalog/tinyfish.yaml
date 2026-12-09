@@ -6,7 +6,7 @@ description: "TinyFish: the web, built into EXELYN. Free Search and Fetch power 
 maintainer: tinyfish-io
 title: TinyFish
 version: "0.2.5"
-image: https://raw.githubusercontent.com/tinyfish-io/tinyfish-web-agent-integrations/2b29d5c864d08fd9716d6f15c3eafdf487b148d3/exelyn/assets/banner.png
+image: https://raw.githubusercontent.com/tinyfish-io/tinyfish-web-agent-integrations/2b29d5c864d08fd9716d6f15c3eafdf487b148d3/hermes/assets/banner.png
 tier: verified
 category: web
 requires_exelyn: ">=0.19"

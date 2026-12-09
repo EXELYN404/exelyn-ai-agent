@@ -1,6 +1,6 @@
 name: exelyn-ios
 title: EXELYN-iOS-sim
-repo: https://github.com/akinduroifedayo/EXELYN-iOS-sim
+repo: https://github.com/akinduroifedayo/Hermes-iOS-sim
 sha: 3a184e5d847dcd1c8363224ec3175498b10988c5
 subdir: plugin
 version: "1.0.0"
@@ -10,7 +10,7 @@ tier: community
 category: desktop
 platforms:
   - macos
-docs_url: https://github.com/akinduroifedayo/EXELYN-iOS-sim/blob/3a184e5d847dcd1c8363224ec3175498b10988c5/README.md
+docs_url: https://github.com/akinduroifedayo/Hermes-iOS-sim/blob/3a184e5d847dcd1c8363224ec3175498b10988c5/README.md
 known_issues:
   - >-
     Localhost only. Never expose, forward, or tunnel the preview port.

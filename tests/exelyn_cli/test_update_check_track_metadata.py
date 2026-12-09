@@ -17,7 +17,7 @@ import pytest
 
 pytestmark = pytest.mark.real_release_channels
 
-_OFFICIAL_URL = "https://github.com/EXELYN404/exelyn-agent.git"
+_OFFICIAL_URL = "https://github.com/NousResearch/hermes-agent.git"
 
 
 def _write_yaml(path: Path, data: dict) -> None:
@@ -108,12 +108,12 @@ def checkout_env(tmp_path, monkeypatch):
     monkeypatch.setattr(source_check, "remote_git_run", local_remote_git_run)
 
     responses = {
-        "/repos/EXELYN404/exelyn-agent/releases/latest": (
+        "/repos/NousResearch/hermes-agent/releases/latest": (
             200, {"tag_name": "v0.23.6", "draft": False, "prerelease": False},
         ),
-        "/repos/EXELYN404/exelyn-agent/commits/v0.23.6": (200, {"sha": release_sha}),
-        "/repos/EXELYN404/exelyn-agent/commits/main": (200, main_tip),
-        "/repos/EXELYN404/exelyn-agent/commits/feat%2Fcustom": (200, custom_tip),
+        "/repos/NousResearch/hermes-agent/commits/v0.23.6": (200, {"sha": release_sha}),
+        "/repos/NousResearch/hermes-agent/commits/main": (200, main_tip),
+        "/repos/NousResearch/hermes-agent/commits/feat%2Fcustom": (200, custom_tip),
     }
 
     class Handler(BaseHTTPRequestHandler):
@@ -134,7 +134,7 @@ def checkout_env(tmp_path, monkeypatch):
 
     def local_open(request, *args, **kwargs):
         url = urlsplit(request.full_url)
-        assert url.hostname in {"api.github.com", "exelyn-assets.exelyn404.com", "raw.githubusercontent.com"}
+        assert url.hostname in {"api.github.com", "hermes-assets.nousresearch.com", "raw.githubusercontent.com"}
         rewritten = urllib.request.Request(
             f"http://127.0.0.1:{server.server_port}{url.path}" + (f"?{url.query}" if url.query else ""),
             headers=dict(request.header_items()),
@@ -222,7 +222,7 @@ def test_up_to_date_rest_check_exposes_root_track_across_channels_for_named_prof
     env.git("checkout", "--detach", env.main_tip)
     _write_yaml(env.root / "config.yaml", _install_config(env.repo, "canary"))
     canary_record = {
-        "schema": 1, "name": "canary", "repository": "EXELYN404/exelyn-agent",
+        "schema": 1, "name": "canary", "repository": "NousResearch/hermes-agent",
         "policy": "preview", "state": "active", "identity": {}, "nextSequence": 2,
         "head": {"buildId": "canary-build", "sequence": 1},
     }
@@ -235,13 +235,13 @@ def test_up_to_date_rest_check_exposes_root_track_across_channels_for_named_prof
                 "buildId": "canary-build",
                 "channel": "canary",
                 "sequence": 1,
-                "repository": "EXELYN404/exelyn-agent",
+                "repository": "NousResearch/hermes-agent",
                 "commit": env.main_tip,
                 "sourceVersion": "0.24.0",
                 "version": "0.24.0+canary.20261204T000000Z",
                 "identity": {},
                 "bundleEnv": {},
-                "publicBase": "https://exelyn-assets.exelyn404.com",
+                "publicBase": "https://hermes-assets.nousresearch.com",
             },
             "packages": [],
         },

@@ -533,7 +533,7 @@ export function SessionTilePane({ storedSessionId }: { storedSessionId: string }
   }, [hasMessages, ownerRoute, runtimeId, storedSessionId, storedSessionStillExists])
 
   // Gating lives in shouldResumeSessionTile (unit-tested there).
-  // eslint-disable-next-line exelyn-desktop/no-atom-mirrored-ref -- legitimate non-atom ref write (see eslint rule comment)
+  // eslint-disable-next-line hermes-desktop/no-atom-mirrored-ref -- legitimate non-atom ref write (see eslint rule comment)
   useEffect(() => {
     if (
       !shouldResumeSessionTile({

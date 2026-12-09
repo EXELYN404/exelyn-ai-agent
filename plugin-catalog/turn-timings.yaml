@@ -1,6 +1,6 @@
 name: turn-timings
 title: Turn timings
-repo: https://github.com/tapresle/exelyn-turn-timings
+repo: https://github.com/tapresle/hermes-turn-timings
 sha: 5c67f78585dfd545533e7fa4b45b6927c2c0d563
 description: Shows a live turn timer and saves completed timings in a EXELYN Desktop pane.
 maintainer: tapresle
@@ -10,7 +10,7 @@ requires_exelyn: ">=0.23.1"
 version: "0.1.0"
 platforms: [macos]
 screenshots:
-  - https://raw.githubusercontent.com/tapresle/exelyn-turn-timings/5c67f78585dfd545533e7fa4b45b6927c2c0d563/docs/turn-timings.png
+  - https://raw.githubusercontent.com/tapresle/hermes-turn-timings/5c67f78585dfd545533e7fa4b45b6927c2c0d563/docs/turn-timings.png
 capabilities:
   provides_tools: []
   provides_hooks: []

@@ -11,7 +11,7 @@ In this tutorial, you'll build a personal briefing bot that wakes up every morni
 By the end, you'll have a fully automated workflow combining **web search**, **cron scheduling**, **delegation**, and **messaging delivery** — no code required.
 
 :::tip
-This recipe hits web search, summarization, and optional TTS — all bundled in a Portal subscription. The fastest setup is `exelyn setup --portal`. See [EXELYN Portal](../integrations/exelyn-portal.md).
+This recipe hits web search, summarization, and optional TTS — all bundled in a Portal subscription. The fastest setup is `exelyn setup --portal`. See [Hermes Portal](../integrations/exelyn-portal.md).
 :::
 
 ## What We're Building

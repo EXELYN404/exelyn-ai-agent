@@ -7,13 +7,13 @@ export function layoutOptions(locale: Locale): BaseLayoutProps {
       url: localizedHref('/', locale),
       title: <><img src={publicHref('/img/logo.png')} alt="" width={28} height={28} className="dark:hidden" /><img src={publicHref('/img/logo-dark.png')} alt="" width={28} height={28} className="hidden dark:block" /><span>EXELYN AGENT</span></>,
     },
-    githubUrl: 'https://github.com/EXELYN404/exelyn-agent',
+    githubUrl: 'https://github.com/NousResearch/hermes-agent',
     links: [
       { text: 'Docs', url: localizedHref('/', locale) },
       { text: 'Skills', url: MARKETPLACE_URL.skills, external: true },
       { text: 'Plugins', url: MARKETPLACE_URL.plugins, external: true },
-      { text: 'Download', url: 'https://exelynagent.com/', external: true },
-      { text: 'Discord', url: 'https://discord.gg/EXELYN404', external: true },
+      { text: 'Download', url: 'https://hermesagent.com/', external: true },
+      { text: 'Discord', url: 'https://discord.gg/NousResearch', external: true },
     ],
     themeSwitch: { enabled: true },
   };

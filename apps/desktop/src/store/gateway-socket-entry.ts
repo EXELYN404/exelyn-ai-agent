@@ -34,7 +34,7 @@ export const ACTIVATION_LEASE_MS = SOURCE_SWITCH_DIAL_TIMEOUT_MS + 15_000
 // activation before reporting the gateway as unavailable.
 export const ACTIVE_GATEWAY_OPEN_WAIT_MS = 8_000
 
-/** A refusal only a sign-in answers (the gateway's own, or a Cloud machine's refused EXELYN login):
+/** A refusal only a sign-in answers (the gateway's own, or a Cloud machine's refused Hermes login):
  *  it parks the scope until the user's next open, so focus, wake and backoff never redial it. */
 export const parksUntilSignIn = (error: unknown): error is Error =>
   isGatewayReauthRequired(error) || cloudSignInRefusalOf(error) !== null
@@ -185,7 +185,7 @@ export const normKey = (profile: string | null | undefined): string => (profile 
 // narrow the getter to a constant across guards (it genuinely changes).
 export const isOpen = (gateway: EXELYNGateway | null): boolean => gateway?.connectionState === 'open'
 
-/** What a failed dial of a secondary throws: a Cloud machine's refused EXELYN login (from the
+/** What a failed dial of a secondary throws: a Cloud machine's refused Hermes login (from the
  *  descriptor, the ticket mint or the socket, any step) as the one typed refusal both shells share,
  *  its prompt offered when the user asked (`wake`); anything else as it came. */
 export function dialFailure(error: unknown, wake: boolean): unknown {

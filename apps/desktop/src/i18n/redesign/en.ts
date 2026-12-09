@@ -804,7 +804,7 @@ export const enRedesign: RedesignOverlay = {
     incompleteSignInTest: 'Sign in before testing this machine that uses OAuth.',
     incompleteTokenTest: 'Enter a session token before testing this machine.',
     connectExistingDesc: 'Use a remote machine with a session token or browser sign-in. No local install will start.',
-    remoteUrlPlaceholder: 'https://exelyn.example.com'
+    remoteUrlPlaceholder: 'https://hermes.example.com'
   },
   onboarding: {
     headerTitle: "Let's set up your agent"

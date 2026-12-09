@@ -1,5 +1,5 @@
 name: underwriting
-repo: https://github.com/johnnyminer/exelyn-underwriting
+repo: https://github.com/johnnyminer/hermes-underwriting
 sha: a98c126953989cbcedd00bd3572760b2bcea890a
 description: >-
   Commercial real estate underwriting that shows its work: rebuilds net operating income from the
@@ -20,7 +20,7 @@ maintainer: johnnyminer
 tier: community
 category: tools
 requires_exelyn: ">=0.22.0"
-docs_url: https://github.com/johnnyminer/exelyn-underwriting#readme
+docs_url: https://github.com/johnnyminer/hermes-underwriting#readme
 version: "0.1.1"
 platforms: []
 capabilities:

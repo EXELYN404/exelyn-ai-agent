@@ -7,7 +7,7 @@ description: "For people who market health clinics: audit who owns and controls 
 maintainer: QuiroAds
 tier: community
 category: tools
-docs_url: https://github.com/quiroads/clinic-marketing-skills#exelyn-agent
+docs_url: https://github.com/quiroads/clinic-marketing-skills#hermes-agent
 requires_exelyn: ">=0.22.0"
 readme: true
 platforms: []

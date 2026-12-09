@@ -14,7 +14,7 @@
 
 export const CLOUD_SIGNIN_IPC_KEY = '__exelynCloudSignIn__'
 
-/** What a refused EXELYN login says: the machine's row and the portal's reason. */
+/** What a refused Hermes login says: the machine's row and the portal's reason. */
 export interface CloudSignInIpcFacts {
   connectionId: string
   detail: string

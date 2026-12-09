@@ -1,6 +1,6 @@
 # @format: yaml-en @entry:1
 # exelyn plugin catalog — entry: video-xray
-# (generated draft for PR to EXELYN404/exelyn-agent plugin-catalog/)
+# (generated draft for PR to NousResearch/hermes-agent plugin-catalog/)
 
 # --- identity ---
 name: video-xray

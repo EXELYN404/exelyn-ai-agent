@@ -1,5 +1,5 @@
 name: readonly-guard
-repo: https://github.com/mciocchi/exelyn-readonly-guard
+repo: https://github.com/mciocchi/hermes-readonly-guard
 sha: "1f2d12e215fe95c7b2ecf743ef06e12f07a0ff68"
 subdir: ""
 description: >-
@@ -20,8 +20,8 @@ description: >-
 maintainer: mciocchi
 tier: community
 category: desktop
-docs_url: https://github.com/mciocchi/exelyn-readonly-guard
-image: "https://raw.githubusercontent.com/mciocchi/exelyn-readonly-guard/1f2d12e215fe95c7b2ecf743ef06e12f07a0ff68/docs/banner.png"
+docs_url: https://github.com/mciocchi/hermes-readonly-guard
+image: "https://raw.githubusercontent.com/mciocchi/hermes-readonly-guard/1f2d12e215fe95c7b2ecf743ef06e12f07a0ff68/docs/banner.png"
 version: "3.8"
 platforms: [linux, macos, windows]
 capabilities:

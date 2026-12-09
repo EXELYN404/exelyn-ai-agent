@@ -53,7 +53,7 @@
           "id": "cloud-1",
           "kind": "cloud",
           "label": "My Cloud",
-          "url": "https://agent.example.exelyn.cloud",
+          "url": "https://agent.example.hermes.cloud",
           "org": " acme ",
           "name": "inst-1"
         },
@@ -259,7 +259,7 @@
           "id": "exelyn-1",
           "kind": "cloud",
           "label": "EXELYN 1",
-          "url": "https://a1.agents.exelyn404.com",
+          "url": "https://a1.agents.nousresearch.com",
           "authMode": "oauth",
           "org": "team-a",
           "cloudAccountId": "user-1:org-a",
@@ -270,7 +270,7 @@
           "id": "by-hand",
           "kind": "cloud",
           "label": "By hand",
-          "url": "https://a2.agents.exelyn404.com",
+          "url": "https://a2.agents.nousresearch.com",
           "authMode": "oauth",
           "cloudAccountId": "user-1:org-a",
           "cloudMachineId": "agt_2",
@@ -280,7 +280,7 @@
           "id": "half",
           "kind": "cloud",
           "label": "Half link",
-          "url": "https://a3.agents.exelyn404.com",
+          "url": "https://a3.agents.nousresearch.com",
           "authMode": "oauth",
           "cloudAccountId": "user-1:org-a",
           "autoDiscovered": true
@@ -577,7 +577,7 @@
           "id": "cloud-1",
           "kind": "cloud",
           "label": "My Cloud",
-          "url": "https://agent.example.exelyn.cloud",
+          "url": "https://agent.example.hermes.cloud",
           "authMode": "oauth",
           "name": "inst-1",
           "org": "acme"
@@ -810,7 +810,7 @@
           "id": "exelyn-1",
           "kind": "cloud",
           "label": "EXELYN 1",
-          "url": "https://a1.agents.exelyn404.com",
+          "url": "https://a1.agents.nousresearch.com",
           "authMode": "oauth",
           "org": "team-a",
           "cloudAccountId": "user-1:org-a",
@@ -821,7 +821,7 @@
           "id": "by-hand",
           "kind": "cloud",
           "label": "By hand",
-          "url": "https://a2.agents.exelyn404.com",
+          "url": "https://a2.agents.nousresearch.com",
           "authMode": "oauth",
           "cloudAccountId": "user-1:org-a",
           "cloudMachineId": "agt_2"
@@ -830,7 +830,7 @@
           "id": "half",
           "kind": "cloud",
           "label": "Half link",
-          "url": "https://a3.agents.exelyn404.com",
+          "url": "https://a3.agents.nousresearch.com",
           "authMode": "oauth"
         }
       ]

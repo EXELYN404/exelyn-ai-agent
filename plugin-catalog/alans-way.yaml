@@ -9,7 +9,7 @@ maintainer: capthvnsen
 tier: community
 category: automation
 requires_exelyn: ">=0.21.5"
-docs_url: https://github.com/capthvnsen/alans-way-agents/tree/9276468d8ef4258e8fbfc42d48d0a627e4e5619e/alans-way
+docs_url: https://github.com/capthvnsen/alans-way-agents/tree/9276468d8ef4258e8fbfc42d48d0a627e4e5619e/alans-way-computer
 readme: true
 platforms: [linux, macos]
 known_issues:

@@ -1,7 +1,7 @@
 ---
 sidebar_position: 15
 title: "Subscription Proxy"
-description: "Use your EXELYN Portal subscription (or other OAuth provider) as an OpenAI-compatible endpoint for external apps"
+description: "Use your Hermes Portal subscription (or other OAuth provider) as an OpenAI-compatible endpoint for external apps"
 ---
 
 # Subscription Proxy
@@ -32,7 +32,7 @@ proxy when you just want **the model** through your subscription.
 exelyn portal
 ```
 
-This opens your browser for the EXELYN Portal OAuth flow. EXELYN stores
+This opens your browser for the Hermes Portal OAuth flow. EXELYN stores
 the refresh token in `~/.exelyn/auth.json` — the same place all EXELYN
 provider logins live.
 
@@ -43,7 +43,7 @@ exelyn proxy start
 ```
 
 ```
-Starting EXELYN proxy for EXELYN Portal
+Starting EXELYN proxy for Hermes Portal
   Listening on:  http://127.0.0.1:8645/v1
   Forwarding to: (resolved per-request from your subscription)
   Use any bearer token in the client — the proxy attaches your real credential.
@@ -72,7 +72,7 @@ automatically when the bearer approaches expiry.
 exelyn proxy providers
 ```
 
-Currently shipped: `exelyn` (EXELYN Portal) and `xai` (xAI / Grok). More
+Currently shipped: `exelyn` (Hermes Portal) and `xai` (xAI / Grok). More
 OAuth providers can be added by implementing the `UpstreamAdapter`
 interface in `exelyn_cli/proxy/adapters/`.
 
@@ -85,7 +85,7 @@ exelyn proxy status
 ```
 EXELYN proxy upstream adapters
 
-  [exelyn    ] EXELYN Portal — ready (bearer expires 2026-05-15T06:43:21Z)
+  [exelyn    ] Hermes Portal — ready (bearer expires 2026-05-15T06:43:21Z)
 ```
 
 If you see `not logged in`, run `exelyn portal`. If you see
@@ -142,7 +142,7 @@ openviking-server
 OpenViking's VLM calls now flow through your Portal subscription. The
 embedding model side still needs its own provider — Portal does serve
 `/v1/embeddings` but the model selection depends on what your tier
-supports; check `portal.exelyn404.com/models`.
+supports; check `portal.nousresearch.com/models`.
 
 ## Configuring Karakeep (or any bookmark/summarizer app)
 
@@ -185,7 +185,7 @@ this beyond your trusted network.
 Your Portal tier's RPM/TPM limits apply across the whole proxy. The
 proxy doesn't fan out or pool — it's a single bearer with your full
 subscription quota. Monitor usage at
-[portal.exelyn404.com](https://portal.exelyn404.com).
+[portal.nousresearch.com](https://portal.nousresearch.com).
 
 ## Architecture
 

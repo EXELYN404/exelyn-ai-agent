@@ -8,7 +8,7 @@ tier: community
 category: tools
 requires_exelyn: ">=0.21.6"
 version: "0.1.0"
-docs_url: https://github.com/Epistetechnician/playbox/tree/main/exelyn-plugin
+docs_url: https://github.com/Epistetechnician/playbox/tree/main/hermes-plugin
 platforms: [macos, linux]
 capabilities:
   provides_tools: []

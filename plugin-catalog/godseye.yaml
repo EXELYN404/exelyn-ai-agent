@@ -76,13 +76,13 @@ version: "0.2.10"
 screenshots:
   - https://raw.githubusercontent.com/mojomast/EOH/9d433e49645df8ee549b58467876eb1e5daa0f34/docs/images/eoh-sdr-waterfall-berlin.jpg
   - https://raw.githubusercontent.com/mojomast/EOH/9d433e49645df8ee549b58467876eb1e5daa0f34/docs/images/eoh-sdr-layers-europe.jpg
-  - https://raw.githubusercontent.com/mojomast/EOH/9d433e49645df8ee549b58467876eb1e5daa0f34/docs/screenshots/exelyn-chat-tokyo-nvg.jpg
+  - https://raw.githubusercontent.com/mojomast/EOH/9d433e49645df8ee549b58467876eb1e5daa0f34/docs/screenshots/hermes-chat-tokyo-nvg.jpg
   - https://raw.githubusercontent.com/mojomast/EOH/9d433e49645df8ee549b58467876eb1e5daa0f34/docs/screenshots/pane-full-ui.jpg
   - https://raw.githubusercontent.com/mojomast/EOH/9d433e49645df8ee549b58467876eb1e5daa0f34/docs/screenshots/live-fly-to-tokyo.jpg
-  - https://raw.githubusercontent.com/mojomast/EOH/9d433e49645df8ee549b58467876eb1e5daa0f34/docs/screenshots/hud-via-exelyn.jpg
+  - https://raw.githubusercontent.com/mojomast/EOH/9d433e49645df8ee549b58467876eb1e5daa0f34/docs/screenshots/hud-via-hermes.jpg
 platforms: []
 known_issues:
-  - "Full UI in the pane and the in-app HUD via EXELYN need two opt-in God's Eye View patches (shipped in patches/, upstream PRs #1571 and #1572); stock upstream gets the globe-only pane."
+  - https://raw.githubusercontent.com/mojomast/EOH/9d433e49645df8ee549b58467876eb1e5daa0f34/docs/images/eoh-sdr-waterfall-berlin.jpg
 capabilities:
   provides_tools:
     - godseye_view

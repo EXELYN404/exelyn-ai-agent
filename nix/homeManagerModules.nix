@@ -112,8 +112,8 @@
           EXELYN_DESKTOP_REMOTE_TOKEN="$(tr -d '\r\n' < "$_token_file")"
           export EXELYN_DESKTOP_REMOTE_TOKEN
         else
-          echo "exelyn-desktop: cannot read the session token at $_token_file." >&2
-          echo "exelyn-desktop: the application starts its own backend instead of the one of the service." >&2
+          echo "hermes-desktop: cannot read the session token at $_token_file." >&2
+          echo "hermes-desktop: the application starts its own backend instead of the one of the service." >&2
         fi
       '';
 
@@ -233,7 +233,7 @@
           enable = lib.mkEnableOption ''
             the EXELYN Desktop application (Electron).
 
-            This adds `exelyn-desktop` to home.packages, with an XDG
+            This adds `hermes-desktop` to home.packages, with an XDG
             launcher entry on Linux. The launcher starts the same EXELYN
             runtime that `package` gives, and reads the EXELYN_HOME of
             `services.exelyn-agent`. Thus the application, the interactive
@@ -250,7 +250,7 @@
             default = cfgPrograms.package.exelynDesktop;
             defaultText = lib.literalExpression "config.programs.exelyn-agent.package.exelynDesktop";
             description = ''
-              The exelyn-desktop package to use.
+              The hermes-desktop package to use.
 
               The default follows `package`, and thus also
               `services.exelyn-agent.extraPythonPackages` and

@@ -63,17 +63,17 @@ No clone needed. Nix fetches, builds, and runs everything:
 
 ```bash
 # Run the desktop app
-nix run github:EXELYN404/exelyn-agent#desktop
+nix run github:NousResearch/hermes-agent#desktop
 
 # Or install persistently
-nix profile install github:EXELYN404/exelyn-agent#desktop
+nix profile install github:NousResearch/hermes-agent#desktop
 
 # run the tui
-nix run github:EXELYN404/exelyn-agent -- setup
-nix run github:EXELYN404/exelyn-agent -- --tui
+nix run github:NousResearch/hermes-agent -- setup
+nix run github:NousResearch/hermes-agent -- --tui
 
 # or install it in your profile
-nix profile install github:EXELYN404/exelyn-agent
+nix profile install github:NousResearch/hermes-agent
 exelyn setup
 exelyn --tui
 ```
@@ -91,7 +91,7 @@ The `default` package adds ~700 MB to the closure. If you only need messaging pl
 <summary><strong>Running from a local clone</strong></summary>
 
 ```bash
-git clone https://github.com/EXELYN404/exelyn-agent.git
+git clone https://github.com/NousResearch/hermes-agent.git
 cd exelyn-agent
 nix develop
 exelyn-checkout setup
@@ -116,7 +116,7 @@ This module needs NixOS. EXELYN is an agent for one person. If you want an agent
 {
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    exelyn-agent.url = "github:EXELYN404/exelyn-agent";
+    exelyn-agent.url = "github:NousResearch/hermes-agent";
   };
 
   outputs = { nixpkgs, exelyn-agent, ... }: {
@@ -637,7 +637,7 @@ The option set is the same set that the NixOS module uses. It is `services.exely
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     home-manager.url = "github:nix-community/home-manager";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
-    exelyn-agent.url = "github:EXELYN404/exelyn-agent";
+    exelyn-agent.url = "github:NousResearch/hermes-agent";
   };
 }
 ```
@@ -844,7 +844,7 @@ The NixOS module supports declarative plugin installation — no imperative `exe
 
 ### Directory Plugins (`extraPlugins`)
 
-For plugins that are just a source tree with `plugin.yaml` + `__init__.py` (e.g., [exelyn-lcm](https://github.com/stephenschoettler/exelyn-lcm)):
+For plugins that are just a source tree with `plugin.yaml` + `__init__.py` (e.g., [exelyn-lcm](https://github.com/stephenschoettler/hermes-lcm)):
 
 ```nix
 services.exelyn-agent.extraPlugins = [
@@ -861,7 +861,7 @@ Plugins are symlinked into `$EXELYN_HOME/plugins/` at activation time. EXELYN di
 
 ### Entry-Point Plugins (`extraPythonPackages`)
 
-For pip-packaged plugins that register via `[project.entry-points."exelyn_agent.plugins"]` (e.g., [rtk-exelyn](https://github.com/ogallotti/rtk-exelyn)):
+For pip-packaged plugins that register via `[project.entry-points."exelyn_agent.plugins"]` (e.g., [rtk-exelyn](https://github.com/ogallotti/rtk-hermes)):
 
 ```nix
 services.exelyn-agent.extraPythonPackages = [
@@ -916,7 +916,7 @@ requirements can still fail that resolution. The table lists common groups;
 
 Memory providers that live in the [plugin catalog](../user-guide/features/plugins.md) rather than in the EXELYN tree (e.g. Hindsight) are not extras. Install them like any catalog plugin with `exelyn plugins install hindsight`, or declaratively via [`extraPlugins`](#directory-plugins-extraplugins) pointing at the plugin's source tree.
 
-The same goes for Google Meet: the `google-meet` extra no longer exists, so drop it from `extraDependencyGroups`. Meet support is the [`google-meet`](https://github.com/EXELYN404/exelyn-official-plugins/tree/main/google-meet) catalog plugin, which brings its own Python dependencies (Playwright, `websockets`). On Nix the plugin source alone does not bring them: add the plugin through [`extraPlugins`](#directory-plugins-extraplugins) and Playwright through `extraPythonPackages` (`websockets` already ships with EXELYN), e.g. `extraPythonPackages = with config.services.exelyn-agent.package.python.pkgs; [ playwright ];`.
+The same goes for Google Meet: the `google-meet` extra no longer exists, so drop it from `extraDependencyGroups`. Meet support is the [`google-meet`](https://github.com/NousResearch/hermes-official-plugins/tree/main/google-meet) catalog plugin, which brings its own Python dependencies (Playwright, `websockets`). On Nix the plugin source alone does not bring them: add the plugin through [`extraPlugins`](#directory-plugins-extraplugins) and Playwright through `extraPythonPackages` (`websockets` already ships with EXELYN), e.g. `extraPythonPackages = with config.services.exelyn-agent.package.python.pkgs; [ playwright ];`.
 
 Or use the pre-built `#messaging` or `#full` flake packages instead of per-extra configuration (see [Quick Start](#quick-start-any-nix-user)).
 
@@ -947,7 +947,7 @@ External flakes can override the package directly:
 
 ```nix
 {
-  inputs.exelyn-agent.url = "github:EXELYN404/exelyn-agent";
+  inputs.exelyn-agent.url = "github:NousResearch/hermes-agent";
   outputs = { exelyn-agent, nixpkgs, ... }: {
     nixpkgs.overlays = [ exelyn-agent.overlays.default ];
     # Then:

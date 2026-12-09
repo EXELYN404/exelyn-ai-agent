@@ -1,5 +1,5 @@
 name: vault-view
-repo: https://github.com/ergocogn/exelyn-desktop-plugin-vault-view
+repo: https://github.com/ergocogn/hermes-desktop-plugin-vault-view
 sha: dc60df1fa5803e3c2cf1a70dff8ee84dbee28133
 version: "0.5.5"
 title: Vault View
@@ -7,12 +7,12 @@ description: "Local Markdown vault workspace for EXELYN Desktop: visual editing,
 maintainer: ergocogn
 tier: community
 category: desktop
-docs_url: https://github.com/ergocogn/exelyn-desktop-plugin-vault-view#readme
+docs_url: https://github.com/ergocogn/hermes-desktop-plugin-vault-view#readme
 readme: true
-image: https://raw.githubusercontent.com/ergocogn/exelyn-desktop-plugin-vault-view/dc60df1fa5803e3c2cf1a70dff8ee84dbee28133/assets/banner.png
+image: https://raw.githubusercontent.com/ergocogn/hermes-desktop-plugin-vault-view/dc60df1fa5803e3c2cf1a70dff8ee84dbee28133/assets/banner.png
 screenshots:
-  - https://raw.githubusercontent.com/ergocogn/exelyn-desktop-plugin-vault-view/dc60df1fa5803e3c2cf1a70dff8ee84dbee28133/screenshots/vault-view-light.png
-  - https://raw.githubusercontent.com/ergocogn/exelyn-desktop-plugin-vault-view/dc60df1fa5803e3c2cf1a70dff8ee84dbee28133/screenshots/vault-view-settings.png
+  - https://raw.githubusercontent.com/ergocogn/hermes-desktop-plugin-vault-view/dc60df1fa5803e3c2cf1a70dff8ee84dbee28133/screenshots/vault-view-light.png
+  - https://raw.githubusercontent.com/ergocogn/hermes-desktop-plugin-vault-view/dc60df1fa5803e3c2cf1a70dff8ee84dbee28133/screenshots/vault-view-settings.png
 platforms: [linux, macos]
 capabilities:
   provides_tools: [vault_view_present_note]

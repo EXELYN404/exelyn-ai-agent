@@ -213,12 +213,12 @@ def test_exelyn_home_npmrc_steers_pm_downloads_as_it_steers_builds(bridge, monke
     from pm.artifact_mirror import pinned_source
     from pm.index_config import npm_registry
 
-    (bridge / "npmrc").write_text("registry=https://exelyn-home.invalid/npm/\n", encoding="utf-8")
+    (bridge / "npmrc").write_text("registry=https://hermes-home.invalid/npm/\n", encoding="utf-8")
     (bridge.parent / "user" / ".npmrc").write_text("registry=https://home-dir.invalid/\n", encoding="utf-8")
 
-    assert npm_registry({}) == "https://exelyn-home.invalid/npm/"
+    assert npm_registry({}) == "https://hermes-home.invalid/npm/"
     source = pinned_source("https://registry.npmjs.org/pnpm/-/pnpm-12.15.0.tgz", bridge / "pnpm.tgz", "0" * 64)
-    assert source.url == "https://exelyn-home.invalid/npm/pnpm/-/pnpm-12.15.0.tgz"
+    assert source.url == "https://hermes-home.invalid/npm/pnpm/-/pnpm-12.15.0.tgz"
 
     explicit = bridge.parent / "explicit-npmrc"
     explicit.write_text("registry=https://explicit.invalid/\n", encoding="utf-8")
@@ -231,13 +231,13 @@ def test_an_empty_userconfig_reads_as_unset_for_install_children_too(bridge, mon
     must get the file the bridge and PM's downloads read instead."""
     from exelyn_cli.source_build import source_build_env
 
-    (bridge / "npmrc").write_text("disturl=https://exelyn-file.invalid/node\n", encoding="utf-8")
+    (bridge / "npmrc").write_text("disturl=https://hermes-file.invalid/node\n", encoding="utf-8")
     (bridge.parent / "user" / ".npmrc").write_text("disturl=https://home-dir.invalid/node\n", encoding="utf-8")
     monkeypatch.setenv(name, "")
 
     env = source_build_env()
 
-    assert env["npm_config_disturl"] == "https://exelyn-file.invalid/node"
+    assert env["npm_config_disturl"] == "https://hermes-file.invalid/node"
     assert [value for key, value in env.items() if key.upper() == "NPM_CONFIG_USERCONFIG"] == [str(bridge / "npmrc")]
 
 

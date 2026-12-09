@@ -29,8 +29,8 @@ export function GenerateUnavailable({ onSetup }: GenerateUnavailableProps) {
       </Button>
       <p className="flex flex-wrap items-center justify-center gap-x-1.5 text-[0.6875rem] text-(--ui-text-tertiary)">
         <span>Grab a key from</span>
-        <ExternalLink href="https://portal.exelyn404.com" showExternalIcon={false}>
-          EXELYN Portal
+        <ExternalLink href="https://portal.nousresearch.com" showExternalIcon={false}>
+          Hermes Portal
         </ExternalLink>
         <span>·</span>
         <ExternalLink

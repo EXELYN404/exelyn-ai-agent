@@ -8,7 +8,7 @@ maintainer: felipemarts
 tier: community
 category: memory
 requires_exelyn: ">=0.23.1"
-docs_url: https://github.com/felipemarts/chanda/tree/cb702d8a4aaa6ca64be56bb6b6f33dec56096428/adapters/exelyn#readme
+docs_url: https://github.com/felipemarts/chanda/tree/cb702d8a4aaa6ca64be56bb6b6f33dec56096428/adapters/hermes#readme
 readme: false
 capabilities:
   provides_tools: []

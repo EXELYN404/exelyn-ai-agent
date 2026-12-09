@@ -36,7 +36,7 @@ export class BrowserApiError extends Error {
 }
 
 /**
- * The serving gateway's relay refused a EXELYN Cloud machine because this EXELYN's EXELYN login
+ * The serving gateway's relay refused a EXELYN Cloud machine because this EXELYN's Hermes login
  * cannot open it (409 `cloud_signin_required`): only a new EXELYN sign-in helps. Still an HTTP error
  * (callers that read a 409 keep reading it), worded for its cause instead of the raw body.
  */
@@ -94,7 +94,7 @@ function cloudSignInRefusal(response: Response, text: string, announce: boolean)
 }
 
 /**
- * The relayed Cloud machines whose EXELYN login the serving gateway's relay refused, by the relay's
+ * The relayed Cloud machines whose Hermes login the serving gateway's relay refused, by the relay's
  * base path. A background read (`passive`: the roster and Bots polls) of one is answered from its
  * refusal and never sent, so an open tab does not keep asking for a machine only a sign-in can open;
  * a request the user makes still goes, and the first one that gets through lifts the park.
@@ -111,7 +111,7 @@ export function forgetParkedSignIn(basePath: string): void {
 const typedIpcRefusals = new WeakMap<object, CloudSignInRequiredError>()
 
 /**
- * The one reader of a refused EXELYN login, for both shells: the typed error itself (the Webapp's
+ * The one reader of a refused Hermes login, for both shells: the typed error itself (the Webapp's
  * relay refusal), or Desktop main's structured IPC rejection (`@exelyn/shared` cloud-signin-ipc).
  * Never text: a remote's error message or body that mentions the marker stays an ordinary error.
  */

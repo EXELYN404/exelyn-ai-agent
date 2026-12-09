@@ -90,7 +90,7 @@ test('clampDataUrlReadMaxMb defaults and bounds the attach size preference', () 
 })
 
 test('attachment data URL helper reads bytes above the preview default without changing that limit', async () => {
-  const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'exelyn-desktop-large-attachment-'))
+  const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'hermes-desktop-large-attachment-'))
   const source = path.join(tempDir, 'large.bin')
   const previewLimit = dataUrlReadMaxBytesFromMb(DATA_URL_READ_DEFAULT_MAX_MB)
   const content = Buffer.alloc(previewLimit + 1024, 0x5a)
@@ -792,7 +792,7 @@ test('path helpers reject blank non-string NUL and Windows device syntax', async
 })
 
 test('resolveRequestedPathForIpc resolves relative paths from the trimmed base directory', () => {
-  const baseDir = path.join(os.tmpdir(), 'exelyn-desktop-base')
+  const baseDir = path.join(os.tmpdir(), 'hermes-desktop-base')
 
   assert.equal(
     resolveRequestedPathForIpc('notes.txt', {
@@ -817,7 +817,7 @@ test('resolveRequestedPathForIpc expands ~ to the home directory', () => {
 })
 
 test('resolveReadableFileForIpc validates existence type size and sensitivity', async () => {
-  const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'exelyn-desktop-hardening-'))
+  const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'hermes-desktop-hardening-'))
 
   try {
     const textPath = path.join(tempDir, 'notes.txt')
@@ -897,7 +897,7 @@ test('resolveReadableFileForIpc validates existence type size and sensitivity', 
 })
 
 test('resolveReadableFileForIpc blocks common sensitive files', async () => {
-  const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'exelyn-desktop-sensitive-'))
+  const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'hermes-desktop-sensitive-'))
 
   try {
     const sshDir = path.join(tempDir, '.ssh')
@@ -926,7 +926,7 @@ test('resolveReadableFileForIpc blocks common sensitive files', async () => {
 })
 
 test('resolveReadableFileForIpc blocks EXELYN credential stores in the home and every profile', async () => {
-  const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'exelyn-desktop-creds-'))
+  const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'hermes-desktop-creds-'))
   const exelynHome = path.join(tempDir, 'exelyn-home')
 
   try {
@@ -987,7 +987,7 @@ function trySymlink(target: string, link: string, type?: 'dir' | 'file' | 'junct
 }
 
 test('resolveReadableFileForIpc blocks a link outside the home that resolves to a EXELYN store', async () => {
-  const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'exelyn-desktop-creds-link-'))
+  const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'hermes-desktop-creds-link-'))
   const exelynHome = path.join(tempDir, 'exelyn-home')
 
   try {
@@ -1009,7 +1009,7 @@ test('resolveReadableFileForIpc blocks a link outside the home that resolves to 
 })
 
 test('resolveReadableFileForIpc blocks relocated EXELYN stores read through their real path', async () => {
-  const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'exelyn-desktop-creds-moved-'))
+  const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'hermes-desktop-creds-moved-'))
   const exelynHome = path.join(tempDir, 'exelyn-home')
   const workHome = path.join(tempDir, 'data', 'work-home')
   const vaultDir = path.join(tempDir, 'data', 'vault')
@@ -1060,7 +1060,7 @@ test('resolveReadableFileForIpc blocks relocated EXELYN stores read through thei
 })
 
 test('sensitiveFileBlockReason re-resolves relocated EXELYN stores at most once per window', () => {
-  const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'exelyn-desktop-creds-ttl-'))
+  const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'hermes-desktop-creds-ttl-'))
   const exelynHome = path.join(tempDir, 'exelyn-home')
   const vaultDir = path.join(tempDir, 'data', 'vault')
   const notes = path.join(tempDir, 'project', 'notes.md')
@@ -1099,7 +1099,7 @@ test('sensitiveFileBlockReason re-resolves relocated EXELYN stores at most once 
 })
 
 test('resolveReadableFileForIpc blocks symlinks whose realpath is sensitive', async () => {
-  const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'exelyn-desktop-realpath-'))
+  const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'hermes-desktop-realpath-'))
 
   try {
     const envPath = path.join(tempDir, '.env')
@@ -1125,7 +1125,7 @@ test('resolveReadableFileForIpc blocks symlinks whose realpath is sensitive', as
 })
 
 test('resolveDirectoryForIpc accepts directories and rejects invalid directory targets', async () => {
-  const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'exelyn-desktop-dir-'))
+  const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'hermes-desktop-dir-'))
 
   try {
     const directory = path.join(tempDir, 'project')
@@ -1146,7 +1146,7 @@ test('resolveDirectoryForIpc accepts directories and rejects invalid directory t
 })
 
 test('resolveDirectoryForIpc accepts directory symlinks or junctions', async () => {
-  const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'exelyn-desktop-dir-link-'))
+  const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'hermes-desktop-dir-link-'))
 
   try {
     const directory = path.join(tempDir, 'actual-project')

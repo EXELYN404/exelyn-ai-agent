@@ -42,7 +42,7 @@ import agent.auxiliary_client as aux
 
 AUX_MODEL = "z-ai/glm-5.3-flash"
 FALLBACK_MODEL = "fallback-model"
-EXELYN_HOST = "inference-api.exelyn404.com"
+EXELYN_HOST = "inference-api.nousresearch.com"
 
 
 class _ApiError(Exception):

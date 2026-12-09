@@ -101,7 +101,7 @@ export function AgentSettingsView(props: AgentSettingsViewProps) {
 
       return true
     } catch (err) {
-      // A refused EXELYN login reads as the sign-in prompt's own words, and offers that prompt.
+      // A refused Hermes login reads as the sign-in prompt's own words, and offers that prompt.
       setError(offerCloudSignInRefusal(err)?.message ?? (err instanceof Error ? err.message : t.errors.genericFailure))
 
       return false
@@ -212,7 +212,7 @@ function AgentSettingsContent({
   // The router's own navigation runs through window.history; the guard module stops it before
   // React Router renders the next route and asks THIS page, through the callback it armed with.
   // The draft never unmounts. Another mounted agent page arms and releases only its own entry.
-  // eslint-disable-next-line exelyn-desktop/no-atom-mirrored-ref -- the ref holds this page's guard release handle, not an atom mirror
+  // eslint-disable-next-line hermes-desktop/no-atom-mirrored-ref -- the ref holds this page's guard release handle, not an atom mirror
   useEffect(() => {
     if (!dirty) {
       return

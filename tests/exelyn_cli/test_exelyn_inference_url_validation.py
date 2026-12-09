@@ -1,4 +1,4 @@
-"""Regression tests for EXELYN Portal inference_base_url host-allowlist validation.
+"""Regression tests for Hermes Portal inference_base_url host-allowlist validation.
 
 A poisoned ``inference_base_url`` from a Portal refresh response (network
 MITM, malicious response injection) would otherwise be persisted to
@@ -42,7 +42,7 @@ class TestValidatorRules:
         """Sanity check: DEFAULT_EXELYN_INFERENCE_URL must itself validate.
 
         If anyone retargets the default away from
-        ``inference-api.exelyn404.com``, they MUST update the allowlist
+        ``inference-api.nousresearch.com``, they MUST update the allowlist
         in the same change — otherwise the allowlist would reject the
         Portal's own legitimate default and break every install.
         """
@@ -54,7 +54,7 @@ class TestValidatorRules:
 
 class TestHealsPoisonedStoredValue:
     """A stored inference_base_url that is NOT in the allowlist (e.g. a
-    stale ``stg-inference-api.exelyn404.com`` persisted before the
+    stale ``stg-inference-api.nousresearch.com`` persisted before the
     allowlist existed) must be HEALED back to the production default on
     the next refresh — not silently retained.
 
@@ -70,7 +70,7 @@ class TestHealsPoisonedStoredValue:
         from exelyn_cli import auth
         import exelyn_cli.auth_exelyn as exelyn_cli_auth_exelyn
 
-        poisoned = "https://stg-inference-api.exelyn404.com/v1"
+        poisoned = "https://stg-inference-api.nousresearch.com/v1"
         state = {
             "access_token": "tok",
             "refresh_token": "rtok",
@@ -131,7 +131,7 @@ class TestEnvOverrideWins:
     override is a runtime overlay, never written to auth.json).
     """
 
-    STAGING = "https://stg-inference-api.exelyn404.com/v1"
+    STAGING = "https://stg-inference-api.nousresearch.com/v1"
 
     def _patch_no_refresh(self, monkeypatch, auth, state):
         import exelyn_cli.auth_exelyn as exelyn_cli_auth_exelyn

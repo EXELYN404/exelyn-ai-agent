@@ -1,6 +1,6 @@
 name: reka-provider
 title: Reka
-repo: https://github.com/reka-ai/reka-exelyn
+repo: https://github.com/reka-ai/reka-hermes
 sha: e3410cb9dfe6dabe7a5c12eb67c7ca2f0cc488f8
 subdir: reka-provider
 description: >-
@@ -20,7 +20,7 @@ maintainer: reka-ai
 tier: verified
 category: models
 requires_exelyn: ">=0.21.6"
-docs_url: https://developer.reka.ai/integrations/agents#exelyn
+docs_url: https://developer.reka.ai/integrations/agents#hermes
 version: "1.1.0"
 readme: true
 platforms: []

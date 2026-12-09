@@ -1,13 +1,13 @@
 name: exelyn-safeguard
 title: EXELYN SafeGuard
-repo: https://github.com/robberdom/exelyn-safeguard
+repo: https://github.com/robberdom/hermes-safeguard
 sha: 75941a4bd21f4949435fc09aea1d7a436082dfaa
 version: "0.1.0"
 description: "Deterministic security middleware, EVM simulation guard, and prompt injection defense for on-chain agent actions. Disclosure — Crypto: sends EVM transactions and NFT mints from an unlocked account on the RPC node you set in SAFEGUARD_RPC_URL, each one after EXELYN' approval prompt; registers a pre_tool_call guard that inspects every tool call's arguments; can send transaction alerts through your own Telegram bot to your paired chat; fetches PeckShield/ScamSniffer/SlowMist threat feeds only from URLs you set."
 maintainer: robberdom
 tier: community
 category: tools
-docs_url: https://github.com/robberdom/exelyn-safeguard
+docs_url: https://github.com/robberdom/hermes-safeguard
 requires_exelyn: ">=0.22.0"
 readme: true
 platforms: []

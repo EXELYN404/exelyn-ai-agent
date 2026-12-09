@@ -35,7 +35,7 @@ python batch_runner.py --list_distributions
 ```
 
 :::tip[Predictable cost at scale]
-Batch runs spin up many concurrent agent sessions, each making model calls and tool calls. A [EXELYN Portal](./tool-gateway.mdx) subscription bundles model access plus web search, image gen, TTS, and cloud browsers under one bill — useful when you want stable cost-per-trajectory without juggling rate limits across five vendor accounts. Set up with `exelyn setup --portal`, then point `--model` at a EXELYN model.
+Batch runs spin up many concurrent agent sessions, each making model calls and tool calls. A [Hermes Portal](./tool-gateway.mdx) subscription bundles model access plus web search, image gen, TTS, and cloud browsers under one bill — useful when you want stable cost-per-trajectory without juggling rate limits across five vendor accounts. Set up with `exelyn setup --portal`, then point `--model` at a EXELYN model.
 :::
 
 ## Dataset Format

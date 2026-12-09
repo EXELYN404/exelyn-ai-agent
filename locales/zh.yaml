@@ -586,7 +586,7 @@ gateway:
     unknown_subcommand: "未知的 /usage 子命令：`{args}`。请尝试 `/usage` 或 `/usage reset [--force]`。"
     reset_wrong_provider: "存储的用量重置仅在 openai-codex 提供商上可用。请先使用 `/model` 切换。"
   credits:
-    not_logged_in: "未登录 EXELYN Portal。登录后即可查看额度余额并充值。"
+    not_logged_in: "未登录 Hermes Portal。登录后即可查看额度余额并充值。"
   verbose:
     not_enabled: "`/verbose` 命令未在消息平台启用。\n\n请在 `config.yaml` 中启用：\n```yaml\ndisplay:\n  tool_progress_command: true\n```"
     mode_off: "⚙️ 工具进度：**OFF** — 不显示任何工具活动。"
@@ -899,7 +899,7 @@ gateway:
     db_then_restart: "{action} 然后执行 `exelyn {profile_arg}gateway restart`。"
     db_unavailable: "⚠️ 会话数据库不可用——消息可能无法保存，/resume 将为空。原因：{cause}。{action}"
   exelyn_grant:
-    expiring: "⚠️ 此网关的 EXELYN Portal 登录将于 {when} 过期（约 {days} 天后）。之后，这里的 EXELYN 模型和 Tool Gateway 工具将无法使用。如需续期，请私信我发送 /login，或在主机上运行 `exelyn auth add exelyn --type oauth`。"
+    expiring: "⚠️ 此网关的 Hermes Portal 登录将于 {when} 过期（约 {days} 天后）。之后，这里的 EXELYN 模型和 Tool Gateway 工具将无法使用。如需续期，请私信我发送 /login，或在主机上运行 `exelyn auth add exelyn --type oauth`。"
   cron_store:
     unwritable: "⚠️ Cron 存储 {store} 自 {since} 起无法写入（{error}）。在恢复可写之前，计划任务将被跳过。修复方法：{fix}。"
     recovered: "✅ Cron 存储 {store} 已恢复可写；跳过了 {skipped} 次运行，每个任务将补跑一次。"
@@ -1727,7 +1727,7 @@ cli:
     subcommand_usage: "用法：/billing [topup|upgrade]"
     load_failed: "{label}：{error}"
     load_failed_label: "无法加载账单信息"
-    not_logged_in: "尚未登录 EXELYN Portal。"
+    not_logged_in: "尚未登录 Hermes Portal。"
     run_portal_then: "运行 `exelyn portal` 登录，然后 {cmd}。"
     org_line: "组织：{org}"
     org_line_role: "组织：{org} · {role}"
@@ -2494,7 +2494,7 @@ cli:
     empty_base_url: "⚠️  提供方解析器返回了空的 base URL。请检查提供方配置，或运行：exelyn setup"
     switching_to_fallback: "⚠️  {reason}——正在切换到备用：{provider} / {model}"
     first_run_no_provider: "☤ 尚未配置推理提供方——我们来解决这个问题。"
-    first_run_pick_provider: "你将选择一个提供方（EXELYN Portal OAuth 最快，无需 API 密钥）和一个模型。"
+    first_run_pick_provider: "你将选择一个提供方（Hermes Portal OAuth 最快，无需 API 密钥）和一个模型。"
     first_run_prompt: "现在设置提供方吗？[Y/n]："
     first_run_skipped: "已跳过。可随时运行 'exelyn model' 或 'exelyn setup'。"
     first_run_cancelled: "设置已取消。可随时运行 'exelyn model'。"

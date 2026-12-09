@@ -28,7 +28,7 @@ export async function resolveRemoteOauthTicket(
   try {
     return await deps.mintGatewayWsTicket(baseUrl, headers)
   } catch (error) {
-    // A Cloud machine's refused EXELYN login reaches the renderer as itself (the one sign-in prompt),
+    // A Cloud machine's refused Hermes login reaches the renderer as itself (the one sign-in prompt),
     // never reworded as a hand-added gateway's own "not signed in"; a stopped one, never as a
     // "could not reach" the renderer would wait out as a cold start.
     if (isCloudSignInRequired(error) || isCloudMachineNotRunning(error)) {

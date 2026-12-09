@@ -1,5 +1,5 @@
 name: exelyn-windows-startup
-repo: https://github.com/Yicheng-Mark/exelyn-windows-plugins
+repo: https://github.com/Yicheng-Mark/hermes-windows-plugins
 sha: a2162423aeaa5f5b1379a9290de810ea48f9d12e
 subdir: windows-startup
 description: >-
@@ -27,7 +27,7 @@ maintainer: Yicheng-Mark
 tier: community
 category: tools
 requires_exelyn: ">=0.21.4"
-docs_url: https://github.com/Yicheng-Mark/exelyn-windows-plugins/tree/main/windows-startup
+docs_url: https://github.com/Yicheng-Mark/hermes-windows-plugins/tree/main/windows-startup
 version: "0.1.0"
 platforms:
 - windows

@@ -19,7 +19,7 @@ screenshots:
 readme: true
 platforms: []
 known_issues:
-  - "A Kanban worker that has finished can read as Working for up to ten minutes, because EXELYN leaves the worker's session open after the task run ends."
+  - https://raw.githubusercontent.com/AIEngineerX/Olympus/501d8d980b9268db584a2797e2562272caa59f35/screenshots/agents.png
   - "While a worker runs, Now shows its task but not the tool it is using."
   - "At 390 px the confirm popup for a control can overflow its row by a pixel."
 capabilities:

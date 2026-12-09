@@ -1,6 +1,6 @@
 name: sentinel-vision
 version: "0.1.0"
-repo: https://github.com/StarAtNyte/exelyn-sentinel
+repo: https://github.com/StarAtNyte/hermes-sentinel
 sha: 059c91740ee65dd3df55c9744c4c76ecb28654d9
 subdir: sentinel-vision
 title: Sentinel Vision
@@ -9,12 +9,12 @@ maintainer: StarAtNyte
 tier: community
 category: automation
 requires_exelyn: ">=0.22.5"
-docs_url: https://github.com/StarAtNyte/exelyn-sentinel/blob/059c91740ee65dd3df55c9744c4c76ecb28654d9/sentinel-vision/README.md
+docs_url: https://github.com/StarAtNyte/hermes-sentinel/blob/059c91740ee65dd3df55c9744c4c76ecb28654d9/sentinel-vision/README.md
 platforms: []
 readme: true
 screenshots:
-  - https://raw.githubusercontent.com/StarAtNyte/exelyn-sentinel/059c91740ee65dd3df55c9744c4c76ecb28654d9/sentinel-vision/docs/images/live-test-alert.jpg
-  - https://raw.githubusercontent.com/StarAtNyte/exelyn-sentinel/059c91740ee65dd3df55c9744c4c76ecb28654d9/sentinel-vision/docs/images/pane-preview-wide.png
+  - https://raw.githubusercontent.com/StarAtNyte/hermes-sentinel/059c91740ee65dd3df55c9744c4c76ecb28654d9/sentinel-vision/docs/images/live-test-alert.jpg
+  - https://raw.githubusercontent.com/StarAtNyte/hermes-sentinel/059c91740ee65dd3df55c9744c4c76ecb28654d9/sentinel-vision/docs/images/pane-preview-wide.png
 known_issues:
   - "Registers a /sentinel slash command, which another listed plugin (SENTINEL OS) also uses; the two conflict only if both are installed."
   - "Outside the classic CLI, alerts are only delivered after you add plugins.entries.sentinel-vision.allow_gateway_injection: true to config.yaml; /sentinel status shows the exact snippet when delivery is refused."

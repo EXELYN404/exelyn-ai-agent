@@ -1,5 +1,5 @@
 name: radar
-repo: https://github.com/Dieguezar/exelyn-radar
+repo: https://github.com/Dieguezar/hermes-radar
 sha: 80435faed9ced7c48523f125d4f05ed806ef6efb
 subdir: ""
 title: Radar
@@ -8,14 +8,14 @@ maintainer: Dieguezar
 tier: community
 category: desktop
 requires_exelyn: ">=0.22.0"
-docs_url: https://github.com/Dieguezar/exelyn-radar#readme
+docs_url: https://github.com/Dieguezar/hermes-radar#readme
 version: "0.8.0"
-image: https://raw.githubusercontent.com/Dieguezar/exelyn-radar/80435faed9ced7c48523f125d4f05ed806ef6efb/docs/banner.png
+image: https://raw.githubusercontent.com/Dieguezar/hermes-radar/80435faed9ced7c48523f125d4f05ed806ef6efb/docs/banner.png
 screenshots:
-  - https://raw.githubusercontent.com/Dieguezar/exelyn-radar/80435faed9ced7c48523f125d4f05ed806ef6efb/docs/fullpage-en.png
-  - https://raw.githubusercontent.com/Dieguezar/exelyn-radar/80435faed9ced7c48523f125d4f05ed806ef6efb/docs/floating-hud.png
-  - https://raw.githubusercontent.com/Dieguezar/exelyn-radar/80435faed9ced7c48523f125d4f05ed806ef6efb/docs/pip-os.png
-  - https://raw.githubusercontent.com/Dieguezar/exelyn-radar/80435faed9ced7c48523f125d4f05ed806ef6efb/docs/fullpage-es.png
+  - https://raw.githubusercontent.com/Dieguezar/hermes-radar/80435faed9ced7c48523f125d4f05ed806ef6efb/docs/fullpage-en.png
+  - https://raw.githubusercontent.com/Dieguezar/hermes-radar/80435faed9ced7c48523f125d4f05ed806ef6efb/docs/floating-hud.png
+  - https://raw.githubusercontent.com/Dieguezar/hermes-radar/80435faed9ced7c48523f125d4f05ed806ef6efb/docs/pip-os.png
+  - https://raw.githubusercontent.com/Dieguezar/hermes-radar/80435faed9ced7c48523f125d4f05ed806ef6efb/docs/fullpage-es.png
 platforms:
   - linux
   - windows

@@ -21,7 +21,7 @@ def _assert_exelyn_identity_headers(headers):
     plus Perplexity's integration header."""
     from exelyn_cli.version_info import get_version_info
 
-    assert headers["HTTP-Referer"] == "https://exelyn-agent.exelyn404.com"
+    assert headers["HTTP-Referer"] == "https://hermes-agent.nousresearch.com"
     assert headers["X-Title"] == "EXELYN AGENT"
     assert headers["User-Agent"] == f"EXELYNAgent/{get_version_info().base_version}"
     assert headers["X-Pplx-Integration"] == "exelyn-agent"

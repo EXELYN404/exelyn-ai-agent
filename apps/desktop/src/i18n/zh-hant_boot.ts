@@ -53,7 +53,7 @@ export const zhHantBoot = {
       cloudDownTitle: 'EXELYN Cloud 代理已停機',
       cloudDownDescription:
         '此閘道連線的 EXELYN 託管雲端代理正在回傳伺服器錯誤。無法在此處重新啟動——請檢查其狀態、切換至本機閘道，或取得支援。',
-      cloudDownHint: '使用下方按鈕開啟 EXELYN Portal（檢視執行個體狀態與操作）或加入 Discord 取得支援。',
+      cloudDownHint: '使用下方按鈕開啟 Hermes Portal（檢視執行個體狀態與操作）或加入 Discord 取得支援。',
       cloudDownCheckPortal: '查看 Portal 狀態',
       cloudDownDiscord: '在 Discord 取得協助',
       hideRecentLogs: '隱藏最近記錄',
@@ -255,7 +255,7 @@ export const zhHantBoot = {
     remoteSetupDesc: '輸入閘道 URL。EXELYN Desktop 會偵測需要權杖還是瀏覽器登入。',
     remoteUrlTitle: '閘道 URL',
     remoteUrlDesc: '使用 EXELYN 閘道的基礎 URL；遠端位址請包含 https://。',
-    remoteUrlPlaceholder: 'https://gateway.example.com/exelyn',
+    remoteUrlPlaceholder: 'https://gateway.example.com/hermes',
     probing: '正在偵測閘道驗證方式...',
     probeError: '無法連線到該 EXELYN 閘道。',
     identityProvider: '您的身分提供者',

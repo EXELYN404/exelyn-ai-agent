@@ -1,5 +1,5 @@
 name: margin
-repo: https://github.com/pratikpoddar/exelyn-margin
+repo: https://github.com/pratikpoddar/hermes-margin
 sha: 29a84672f49fdf295e6a27af1bbcd27a14e0c47a
 version: "0.1.0"
 requires_exelyn: ">=0.22.7"
@@ -8,7 +8,7 @@ description: "Comment @exelyn on highlighted text in Google Docs, Slides or Shee
 maintainer: pratikpoddar
 tier: community
 category: platform
-docs_url: https://github.com/pratikpoddar/exelyn-margin#readme
+docs_url: https://github.com/pratikpoddar/hermes-margin#readme
 readme: true
 platforms: []
 known_issues:

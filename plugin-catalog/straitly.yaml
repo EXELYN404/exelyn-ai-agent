@@ -1,6 +1,6 @@
 name: straitly
 title: Straitly
-repo: https://github.com/Straitly-ai/exelyn-straitly
+repo: https://github.com/Straitly-ai/hermes-straitly
 sha: 42e12b63c77da5fd4f39956b38378e58af312d7c
 description: >-
   Straitly OpenAI-compatible AI gateway: one API key for 100+ models including Claude, GPT,
@@ -20,7 +20,7 @@ description: >-
 maintainer: Straitly-ai
 tier: community
 category: models
-docs_url: https://github.com/Straitly-ai/exelyn-straitly#readme
+docs_url: https://github.com/Straitly-ai/hermes-straitly#readme
 version: "0.1.0"
 capabilities:
   provides_tools: []

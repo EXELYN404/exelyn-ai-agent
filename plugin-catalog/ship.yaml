@@ -7,7 +7,7 @@ description: "Deploy static websites, landing pages, and prototypes instantly, t
 maintainer: shipstatic
 tier: community
 category: tools
-docs_url: https://github.com/shipstatic/mcp/tree/main/exelyn#readme
+docs_url: https://github.com/shipstatic/mcp/tree/main/hermes#readme
 version: "1.0.1"
 requires_exelyn: ">=0.23.0"
 platforms: []

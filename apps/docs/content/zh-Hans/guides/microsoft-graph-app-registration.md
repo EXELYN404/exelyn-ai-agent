@@ -137,7 +137,7 @@ chmod 600 ~/.exelyn/.env
 
 ## 步骤 6：验证令牌流程
 
-Graph 身份验证冒烟测试随官方目录插件 [`teams-pipeline`](https://github.com/EXELYN404/exelyn-official-plugins/tree/main/teams-pipeline) 提供。安装该插件后，强制获取一次令牌：
+Graph 身份验证冒烟测试随官方目录插件 [`teams-pipeline`](https://github.com/NousResearch/hermes-official-plugins/tree/main/teams-pipeline) 提供。安装该插件后，强制获取一次令牌：
 
 ```bash
 exelyn plugins install teams-pipeline --enable

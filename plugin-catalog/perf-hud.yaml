@@ -1,5 +1,5 @@
 name: perf-hud
-repo: https://github.com/g3org3yo/exelyn-perf-hud
+repo: https://github.com/g3org3yo/hermes-perf-hud
 sha: bb97f8f73175a22b75f21204cf9fd4394f18077b
 version: "1.0.0"
 title: Perf HUD
@@ -8,16 +8,16 @@ maintainer: g3org3yo
 tier: community
 category: desktop
 requires_exelyn: ">=0.22.5"
-docs_url: https://github.com/g3org3yo/exelyn-perf-hud/blob/bb97f8f73175a22b75f21204cf9fd4394f18077b/README.md
+docs_url: https://github.com/g3org3yo/hermes-perf-hud/blob/bb97f8f73175a22b75f21204cf9fd4394f18077b/README.md
 platforms: [linux, macos, windows]
-image: https://raw.githubusercontent.com/g3org3yo/exelyn-perf-hud/bb97f8f73175a22b75f21204cf9fd4394f18077b/docs/screenshots/chip.png
+image: https://raw.githubusercontent.com/g3org3yo/hermes-perf-hud/bb97f8f73175a22b75f21204cf9fd4394f18077b/docs/screenshots/chip.png
 screenshots:
-  - https://raw.githubusercontent.com/g3org3yo/exelyn-perf-hud/bb97f8f73175a22b75f21204cf9fd4394f18077b/docs/screenshots/chip.png
-  - https://raw.githubusercontent.com/g3org3yo/exelyn-perf-hud/bb97f8f73175a22b75f21204cf9fd4394f18077b/docs/screenshots/popover.png
+  - https://raw.githubusercontent.com/g3org3yo/hermes-perf-hud/bb97f8f73175a22b75f21204cf9fd4394f18077b/docs/screenshots/chip.png
+  - https://raw.githubusercontent.com/g3org3yo/hermes-perf-hud/bb97f8f73175a22b75f21204cf9fd4394f18077b/docs/screenshots/popover.png
 known_issues:
   - "Turns counts completed turns, so one long turn can show `Turns 0` beside a high `LLM calls` (an agent loop is many calls, one turn). `LLM calls` and `Agent steps*` count per call."
-  - "The status-bar chip appears after one desktop restart, because the desktop half is materialised into `<EXELYN_HOME>/desktop-plugins/` at app startup. The backend half (hooks, history, REST) is live as soon as the plugin is enabled."
-  - "Verified by hand on Windows with a packaged EXELYN Desktop build. Linux and macOS run the same code and the same plugin directories, but were not exercised on those platforms."
+  - https://raw.githubusercontent.com/g3org3yo/hermes-perf-hud/bb97f8f73175a22b75f21204cf9fd4394f18077b/docs/screenshots/chip.png
+  - https://raw.githubusercontent.com/g3org3yo/hermes-perf-hud/bb97f8f73175a22b75f21204cf9fd4394f18077b/docs/screenshots/popover.png
   - "If `dashboard.turn_isolation` runs turns in a compute-host child process, the child keeps its own in-memory counters: live events still reach the desktop, but `/snapshot` in the parent will not include them. History is on shared disk, so `/history` stays complete."
   - "TTFT needs `first_chunk_at`; providers or non-streaming paths that do not report it show a dash for those calls instead of an invented sample."
 capabilities:

@@ -7,7 +7,7 @@ description: "Transcribe audio and video files to text with speaker labels throu
 maintainer: Transcribo
 tier: community
 category: tools
-docs_url: https://github.com/santigamo/transcribo-skill#install-in-exelyn-agent
+docs_url: https://github.com/santigamo/transcribo-skill#install-in-hermes-agent
 requires_exelyn: ">=0.21.6"
 readme: true
 platforms: []

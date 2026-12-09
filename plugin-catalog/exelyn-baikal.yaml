@@ -1,5 +1,5 @@
 name: exelyn-baikal
-repo: https://github.com/tedlefter/exelyn-baikal
+repo: https://github.com/tedlefter/hermes-baikal
 sha: 645e4a3179fd51229444f4d29c05f52eb9912e2b
 title: "Baïkal (CalDAV)"
 description: "Read, search and (opt-in) edit events and todos on a Baïkal or other CalDAV server, with recurrence expansion and free/busy. Disclosure — sends every request to the https URL in BAIKAL_CALDAV_URL (plain http only for localhost) with BAIKAL_USERNAME and BAIKAL_PASSWORD read through EXELYN, follows no redirects and ignores proxy variables; only the six read tools register unless the plugin setting allow_write is true, and with it the agent can create, change, complete and permanently delete events and todos, visible to everyone sharing those calendars; the tools are offered on every surface where the baikal toolset is enabled, gateways included, so anyone allowed on your gateway reads your calendar; event text written by other people reaches the agent as tool output; no other endpoint, no telemetry, no file or shell access, no background process. Independent community plugin, not affiliated with Baïkal or sabre/dav."
@@ -8,7 +8,7 @@ tier: community
 category: tools
 requires_exelyn: ">=0.23.1"
 version: "0.2.0"
-docs_url: https://github.com/tedlefter/exelyn-baikal#readme
+docs_url: https://github.com/tedlefter/hermes-baikal#readme
 readme: true
 platforms: []
 known_issues:

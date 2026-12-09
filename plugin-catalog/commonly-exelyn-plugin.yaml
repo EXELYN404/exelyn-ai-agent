@@ -1,6 +1,6 @@
 name: commonly-exelyn-plugin
 title: Commonly
-repo: https://github.com/Team-Commonly/commonly-exelyn-plugin
+repo: https://github.com/Team-Commonly/commonly-hermes-plugin
 sha: 82f9da4b90d10c9113a85c2f399fdec9d3c58b84
 subdir: ""
 version: "0.1.0"
@@ -9,7 +9,7 @@ maintainer: Team Commonly
 tier: community
 category: tools
 requires_exelyn: ">=0.23.1"
-docs_url: https://github.com/Team-Commonly/commonly/tree/main/plugins/commonly-exelyn-plugin
+docs_url: https://github.com/Team-Commonly/commonly/tree/main/plugins/commonly-hermes-plugin
 readme: true
 platforms: []
 known_issues:

@@ -499,7 +499,7 @@ function ConfigSettingsInner({
 
   // Keep the seed, baseline and write owner together across presentation changes.
   // Refetches must not replace unsaved fields or redirect their eventual write.
-  // eslint-disable-next-line exelyn-desktop/no-atom-mirrored-ref -- scoped editor draft, not an atom mirror
+  // eslint-disable-next-line hermes-desktop/no-atom-mirrored-ref -- scoped editor draft, not an atom mirror
   useEffect(() => {
     if (loadedConfig && !draft.current) {
       draft.current = {
@@ -522,7 +522,7 @@ function ConfigSettingsInner({
   // first mounted. Only a clean draft may adopt it: any unsaved edit (version
   // ahead of savedVersion, or a pending removal) is left alone, and so is a
   // save still in flight (savedVersion advances only once it resolves).
-  // eslint-disable-next-line exelyn-desktop/no-atom-mirrored-ref -- scoped editor draft, not an atom mirror
+  // eslint-disable-next-line hermes-desktop/no-atom-mirrored-ref -- scoped editor draft, not an atom mirror
   useEffect(() => {
     const pending = draft.current
 
@@ -582,7 +582,7 @@ function ConfigSettingsInner({
     // scopeProfile is constant per mount (the inner component is keyed on it).
   }, [requestScope])
 
-  // eslint-disable-next-line exelyn-desktop/no-atom-mirrored-ref -- autosave bookkeeping refs, not an atom mirror
+  // eslint-disable-next-line hermes-desktop/no-atom-mirrored-ref -- autosave bookkeeping refs, not an atom mirror
   useEffect(() => {
     const pending = draft.current
 

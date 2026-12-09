@@ -1,4 +1,4 @@
-"""Image routing for models served through EXELYN Portal.
+"""Image routing for models served through Hermes Portal.
 
 models.dev has no EXELYN catalog, so the capability lookup answered "unknown" for
 every Portal model and ``image_input_mode: auto`` described each attachment

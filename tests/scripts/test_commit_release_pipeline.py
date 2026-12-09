@@ -31,7 +31,7 @@ COMMIT = "0123456" + "a" * 33
 COMMIT_TAG = "commit.20261026T180000Z-v0.33.0"
 # What a pre-claim tree's tagless --commit Termux build stamps (build_deb.sh).
 LEGACY_DEB_VERSION = f"0.33.0+commit{COMMIT[:12]}"
-PUBLIC_BASE = "https://exelyn-assets.exelyn404.com"
+PUBLIC_BASE = "https://hermes-assets.nousresearch.com"
 
 
 def _load_render_module():
@@ -251,10 +251,10 @@ def test_commit_claim_page_lists_all_downloadable_assets_commit_link_and_bundle_
     ]
     bundle_env = {"EXELYN_PREVIEW_FULL_CONNECTORS": "1", "EXELYN_HOME": None}
     page = render.render_page(
-        COMMIT_TAG, {}, PUBLIC_BASE, repo="EXELYN404/exelyn-agent",
+        COMMIT_TAG, {}, PUBLIC_BASE, repo="NousResearch/hermes-agent",
         commit=COMMIT, bundle_env=bundle_env, commit_files=files,
     )
-    assert f'href="https://github.com/EXELYN404/exelyn-agent/commit/{COMMIT}"' in page
+    assert f'href="https://github.com/NousResearch/hermes-agent/commit/{COMMIT}"' in page
     assert "Bundle environment" in page and "EXELYN_PREVIEW_FULL_CONNECTORS" in page and "Unset" in page
     for expected in (".msixbundle", "-win-x64.msix", "-win-arm64.msix",
                      "-mac-arm64.dmg", "-mac-arm64.zip", ".deb"):

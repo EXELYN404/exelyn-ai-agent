@@ -1,6 +1,6 @@
 name: fledge
 title: Fledge
-repo: https://github.com/12burb/exelyn-fledge
+repo: https://github.com/12burb/hermes-fledge
 sha: 4fa935b5bd3dce420c8266c4b2ebce3c13414fec
 version: "0.1.0"
 description: >-
@@ -38,7 +38,7 @@ maintainer: 12burb
 tier: community
 category: tools
 requires_exelyn: ">=0.22.7"
-docs_url: https://github.com/12burb/exelyn-fledge#readme
+docs_url: https://github.com/12burb/hermes-fledge#readme
 platforms: []
 capabilities:
   provides_tools: []

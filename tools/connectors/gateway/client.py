@@ -477,7 +477,7 @@ def return_to_args(*, op: Optional[str] = None) -> dict[str, Any]:
     announces itself to its backend with ``EXELYN_DESKTOP_DEV_SERVER``."""
     if session_platform() != "desktop":
         return {}
-    target = "exelyn-desktop-dev" if os.environ.get("EXELYN_DESKTOP_DEV_SERVER") else "exelyn-desktop"
+    target = "hermes-desktop-dev" if os.environ.get("EXELYN_DESKTOP_DEV_SERVER") else "hermes-desktop"
     return {"return_to": target, "op": op} if op else {"return_to": target}
 
 

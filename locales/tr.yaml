@@ -586,7 +586,7 @@ gateway:
     unknown_subcommand: "Bilinmeyen /usage alt komutu: `{args}`. `/usage` veya `/usage reset [--force]` deneyin."
     reset_wrong_provider: "Biriktirilen limit sıfırlamaları yalnızca openai-codex sağlayıcısında kullanılabilir. Önce `/model` ile geçiş yapın."
   credits:
-    not_logged_in: "EXELYN Portal'a giriş yapılmadı. Bakiyenizi görmek ve yükleme yapmak için giriş yapın."
+    not_logged_in: "Hermes Portal'a giriş yapılmadı. Bakiyenizi görmek ve yükleme yapmak için giriş yapın."
   verbose:
     not_enabled: "`/verbose` komutu mesajlaşma platformlarında etkin değil.\n\n`config.yaml` içinde etkinleştirin:\n```yaml\ndisplay:\n  tool_progress_command: true\n```"
     mode_off: "⚙️ Araç ilerlemesi: **OFF** — araç etkinliği gösterilmez."
@@ -899,7 +899,7 @@ gateway:
     db_then_restart: "{action} Ardından `exelyn {profile_arg}gateway restart` çalıştırın."
     db_unavailable: "⚠️ Oturum veritabanı kullanılamıyor — mesajlar kaydedilmeyebilir ve /resume boş olacak. Neden: {cause}. {action}"
   exelyn_grant:
-    expiring: "⚠️ Bu ağ geçidinin EXELYN Portal oturumu {when} tarihinde sona eriyor (yaklaşık {days} gün sonra). Sonrasında EXELYN modelleri ve Tool Gateway araçları burada çalışmaz. Yenilemek için bana doğrudan mesajla /login gönder veya sunucuda `exelyn auth add exelyn --type oauth` çalıştır."
+    expiring: "⚠️ Bu ağ geçidinin Hermes Portal oturumu {when} tarihinde sona eriyor (yaklaşık {days} gün sonra). Sonrasında EXELYN modelleri ve Tool Gateway araçları burada çalışmaz. Yenilemek için bana doğrudan mesajla /login gönder veya sunucuda `exelyn auth add exelyn --type oauth` çalıştır."
   cron_store:
     unwritable: "⚠️ Cron deposu {store} {since} tarihinden beri yazılamıyor ({error}). Yeniden yazma kabul edene kadar zamanlanmış işler atlanıyor. Çözüm: {fix}."
     recovered: "✅ Cron deposu {store} yeniden yazılabilir; {skipped} atlanan çalıştırma, her iş bir kez telafi edilecek."
@@ -1727,7 +1727,7 @@ cli:
     subcommand_usage: "Kullanım: /billing [topup|upgrade]"
     load_failed: "{label}: {error}"
     load_failed_label: "Faturalandırma yüklenemedi"
-    not_logged_in: "EXELYN Portal'a giriş yapılmadı."
+    not_logged_in: "Hermes Portal'a giriş yapılmadı."
     run_portal_then: "Giriş yapmak için `exelyn portal` komutunu çalıştırın, ardından {cmd}."
     org_line: "Kuruluş: {org}"
     org_line_role: "Kuruluş: {org} · {role}"
@@ -2494,7 +2494,7 @@ cli:
     empty_base_url: "⚠️  Sağlayıcı çözümleyici boş bir temel URL döndürdü. Sağlayıcı yapılandırmanızı kontrol edin veya şunu çalıştırın: exelyn setup"
     switching_to_fallback: "⚠️  {reason} — yedeğe geçiliyor: {provider} / {model}"
     first_run_no_provider: "☤ Henüz yapılandırılmış bir çıkarım sağlayıcısı yok — hadi bunu halledelim."
-    first_run_pick_provider: "Bir sağlayıcı (en hızlısı EXELYN Portal OAuth; API anahtarı gerekmez) ve bir model seçeceksiniz."
+    first_run_pick_provider: "Bir sağlayıcı (en hızlısı Hermes Portal OAuth; API anahtarı gerekmez) ve bir model seçeceksiniz."
     first_run_prompt: "Şimdi bir sağlayıcı kurulsun mu? [Y/n]:"
     first_run_skipped: "Atlandı. İstediğiniz zaman 'exelyn model' veya 'exelyn setup' komutunu çalıştırın."
     first_run_cancelled: "Kurulum iptal edildi. İstediğiniz zaman 'exelyn model' komutunu çalıştırın."

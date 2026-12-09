@@ -20,7 +20,7 @@ EXELYN 可在 Windows 10 和 Windows 11 上原生运行——无需 WSL、Cygwin
 打开 **PowerShell**（或 Windows Terminal）并运行：
 
 ```powershell
-iex (irm https://exelynagent.com/install.ps1)
+iex (irm https://hermesagent.com/install.ps1)
 ```
 
 无需管理员权限。安装程序会写入 `%LOCALAPPDATA%\exelyn\`，并将 `exelyn` 添加到你的**用户 PATH**——安装完成后打开新终端即可使用。
@@ -28,7 +28,7 @@ iex (irm https://exelynagent.com/install.ps1)
 **安装程序选项：**
 
 ```powershell
-& ([scriptblock]::Create((irm https://exelynagent.com/install.ps1))) -NonInteractive -Branch main
+& ([scriptblock]::Create((irm https://hermesagent.com/install.ps1))) -NonInteractive -Branch main
 ```
 
 | 参数 | 用途 |
@@ -78,7 +78,7 @@ PM 通过 `pm/lock.json` 管理工具版本，不使用旧的 winget/分层 pip 
 可选依赖由 PM 管理，不再调用 `install.ps1 -Ensure`。
 
 :::tip[在 Windows 上跳过繁琐的提供商配置]
-在 Windows 上，逐个配置工具 API key（Firecrawl、FAL、Browser Use、OpenAI TTS）是获得可用 agent 摩擦最大的部分。[EXELYN Portal](./features/tool-gateway.md) 订阅通过一次 OAuth 登录即可覆盖模型**以及**所有这些工具。安装程序完成后，运行 `exelyn setup --portal` 完成配置。
+在 Windows 上，逐个配置工具 API key（Firecrawl、FAL、Browser Use、OpenAI TTS）是获得可用 agent 摩擦最大的部分。[Hermes Portal](./features/tool-gateway.md) 订阅通过一次 OAuth 登录即可覆盖模型**以及**所有这些工具。安装程序完成后，运行 `exelyn setup --portal` 完成配置。
 :::
 
 ## 功能矩阵

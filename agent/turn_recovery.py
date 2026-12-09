@@ -358,13 +358,13 @@ def _print_exelyn_401_diagnostics(agent: Any, api_error: Exception) -> None:
             return
     except Exception:
         pass
-    if not _print_exelyn_entitlement_guidance(agent, "EXELYN model access"):
+    if not _print_exelyn_entitlement_guidance(agent, "Hermes model access"):
         _plines(agent, "   Most likely: Portal OAuth expired, account out of credits, or agent key revoked.")
     _plines(
         agent,
         "   Troubleshooting:",
         "     • Re-authenticate: exelyn auth add exelyn",
-        "     • Check credits / billing: https://portal.exelyn404.com",
+        "     • Check credits / billing: https://portal.nousresearch.com",
         f"     • Verify stored credentials: {display_exelyn_home()}/auth.json",
         "     • Switch providers temporarily: /model <model> --provider openrouter",
     )
@@ -399,7 +399,7 @@ def _print_anthropic_401_diagnostics(agent: Any, key: Any) -> None:
         f"     • Check ANTHROPIC_TOKEN in {_dhh}/.env for EXELYN-managed OAuth/setup tokens",
         f"     • Check ANTHROPIC_API_KEY in {_dhh}/.env for API keys or legacy token values",
         "     • For API keys: verify at https://platform.claude.com/settings/keys",
-        "     • EXELYN login (OAuth): run 'exelyn auth add anthropic' to sign in again, then retry",
+        "     • Hermes login (OAuth): run 'exelyn auth add anthropic' to sign in again, then retry",
         "     • Inspect what EXELYN holds: exelyn auth list anthropic",
         "     • Legacy cleanup: exelyn config set ANTHROPIC_TOKEN \"\"",
         "     • Clear stale keys: exelyn config set ANTHROPIC_API_KEY \"\"",
@@ -716,7 +716,7 @@ def recover_after_classification(
             "messages with image parts found; surfacing original error."
         )
 
-    # Route rejecting a reasoning disable: a reasoning-mandatory route (EXELYN Portal / OpenRouter,
+    # Route rejecting a reasoning disable: a reasoning-mandatory route (Hermes Portal / OpenRouter,
     # e.g. GLM-5.3) 400s on ``reasoning: {enabled: false}``; a chat-only OpenAI-compatible relay
     # 400s on the ``reasoning_effort: none`` the title/continuation disable projects (#114460).
     # The catalog guard in the provider profile normally swallows the first, but a process that
@@ -874,7 +874,7 @@ def _print_nonretryable_auth_guidance(
         model=model, unverified=classified.billing_unverified,
     ):
         return
-    if provider == "exelyn" and _print_exelyn_entitlement_guidance(agent, "EXELYN model access"):
+    if provider == "exelyn" and _print_exelyn_entitlement_guidance(agent, "Hermes model access"):
         return
     if provider in {"openai-codex", "xai-oauth", "exelyn"} and (
         status_code == 401 or _is_xai_bad_credentials_403(provider, status_code, api_error)
@@ -897,18 +897,18 @@ def _print_nonretryable_auth_guidance(
         else:  # exelyn
             _vlines(
                 agent,
-                "   💡 EXELYN Portal OAuth token was rejected (HTTP 401). Your token may be",
+                "   💡 Hermes Portal OAuth token was rejected (HTTP 401). Your token may be",
                 "      expired, revoked, or your account may be out of credits. To fix:",
                 "      1. Re-authenticate: exelyn portal",
-                "      2. Check your portal account: https://portal.exelyn404.com",
+                "      2. Check your portal account: https://portal.nousresearch.com",
             )
-            # ``:free`` is OpenRouter slug syntax; EXELYN Portal will reject the model
+            # ``:free`` is OpenRouter slug syntax; Hermes Portal will reject the model
             # name even after a successful re-auth.
             if isinstance(model, str) and model.endswith(":free"):
                 _vlines(
                     agent,
                     f"      ⚠️  Note: `{model}` looks like an OpenRouter slug (`:free` suffix).",
-                    "         EXELYN Portal won't recognize that model name. Either switch to a",
+                    "         Hermes Portal won't recognize that model name. Either switch to a",
                     f"         EXELYN catalog model, or run `/model openrouter:{model}` to use OpenRouter.",
                 )
         return
@@ -1962,7 +1962,7 @@ def route_classified_error(
         if agent._try_activate_fallback(reason=classified.reason):
             return _fallback_break()
 
-    # EXELYN Portal: a genuine account-level 429 is recorded to a shared file so ALL
+    # Hermes Portal: a genuine account-level 429 is recorded to a shared file so ALL
     # sessions back off; is_genuine_exelyn_rate_limit excludes upstream 429s.
     if (
         is_rate_limited

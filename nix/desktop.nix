@@ -44,7 +44,7 @@ let
     "--add-flags"
     "--enable-features=WaylandWindowDecorations"
     "--add-flags"
-    "${placeholder "out"}/share/exelyn-desktop"
+    "${placeholder "out"}/share/hermes-desktop"
   ]
   ++ lib.concatLists (
     lib.mapAttrsToList (name: value: [
@@ -67,7 +67,7 @@ let
     else if stdenv.hostPlatform.isLinux then
       "linux"
     else
-      throw "exelyn-desktop: unsupported host platform for node-pty staging";
+      throw "hermes-desktop: unsupported host platform for node-pty staging";
 
   targetArch =
     if stdenv.hostPlatform.isAarch64 then
@@ -75,7 +75,7 @@ let
     else if stdenv.hostPlatform.isx86_64 then
       "x64"
     else
-      throw "exelyn-desktop: unsupported host arch for node-pty staging";
+      throw "hermes-desktop: unsupported host arch for node-pty staging";
 
   # Build the renderer (dist/ + electron/ + package.json).
   renderer = exelynNpmLib.buildPnpmPackage {
@@ -90,7 +90,7 @@ let
       "scripts/msix-shared.mjs"
       "scripts/release-content-types.json"
     ];
-    pname = "exelyn-desktop-renderer";
+    pname = "hermes-desktop-renderer";
 
     # node-gyp's build interpreter.
     nativeBuildInputs = [ python3 ];
@@ -169,7 +169,7 @@ in
 
 # Electron wrapper: nixpkgs' electron binary pointed at the renderer dir.
 stdenv.mkDerivation {
-  pname = "exelyn-desktop";
+  pname = "hermes-desktop";
   inherit (renderer) version;
 
   dontUnpack = true;
@@ -183,8 +183,8 @@ stdenv.mkDerivation {
   installPhase = ''
     runHook preInstall
 
-    mkdir -p $out/share/exelyn-desktop $out/bin
-    cp -r ${renderer}/* $out/share/exelyn-desktop/
+    mkdir -p $out/share/hermes-desktop $out/bin
+    cp -r ${renderer}/* $out/share/hermes-desktop/
 
     # Standard nixpkgs pattern for electron-builder apps: patch process.resourcesPath
     # to point to the app's directory. In Nix, unpackaged electron defaults this
@@ -193,20 +193,20 @@ stdenv.mkDerivation {
     # entry stub into dist/electron-chunk-*.mjs, so patch every matching bundle and
     # fail closed if none contain it.
     patched=0
-    for f in "$out"/share/exelyn-desktop/dist/electron-*.mjs; do
+    for f in "$out"/share/hermes-desktop/dist/electron-*.mjs; do
       if [ -f "$f" ] && grep -Fq "process.resourcesPath" "$f"; then
         substituteInPlace "$f" \
-          --replace-fail "process.resourcesPath" "'$out/share/exelyn-desktop'"
+          --replace-fail "process.resourcesPath" "'$out/share/hermes-desktop'"
         patched=$((patched + 1))
       fi
     done
     if [ "$patched" -eq 0 ]; then
-      echo "ERROR: process.resourcesPath not found in any $out/share/exelyn-desktop/dist/electron-*.mjs file" >&2
+      echo "ERROR: process.resourcesPath not found in any $out/share/hermes-desktop/dist/electron-*.mjs file" >&2
       exit 1
     fi
 
     # Wrap the nixpkgs electron binary to launch our app.
-    makeWrapper ${lib.getExe electron} $out/bin/exelyn-desktop \
+    makeWrapper ${lib.getExe electron} $out/bin/hermes-desktop \
       ${lib.escapeShellArgs wrapperArgs}
 
     # XDG launcher entry
@@ -215,7 +215,7 @@ stdenv.mkDerivation {
       $out/share/icons/hicolor/1024x1024/apps/exelyn.png
     export PYTHONPATH=$(mktemp -d)
     cp ${../exelyn_cli/linux_desktop_entry.py} "$PYTHONPATH/linux_desktop_entry.py"
-    export DESKTOP_EXEC="$out/bin/exelyn-desktop"
+    export DESKTOP_EXEC="$out/bin/hermes-desktop"
     export DESKTOP_ICON="$out/share/icons/hicolor/1024x1024/apps/exelyn.png"
     entry_name=$(python3 -c 'from linux_desktop_entry import DESKTOP_ENTRY_NAME; print(DESKTOP_ENTRY_NAME)')
     python3 -c 'import os; from linux_desktop_entry import render_desktop_entry; print(render_desktop_entry(os.environ["DESKTOP_EXEC"], os.environ["DESKTOP_ICON"]))' > "$out/share/applications/$entry_name"
@@ -228,9 +228,9 @@ stdenv.mkDerivation {
 
   meta = with lib; {
     description = "Native Electron desktop shell for EXELYN AGENT";
-    homepage = "https://github.com/EXELYN404/exelyn-agent";
+    homepage = "https://github.com/NousResearch/hermes-agent";
     license = licenses.mit;
     platforms = platforms.unix;
-    mainProgram = "exelyn-desktop";
+    mainProgram = "hermes-desktop";
   };
 }

@@ -1,6 +1,6 @@
 name: weeny-cloud
 title: Weeny Cloud
-repo: https://github.com/weeny-cloud/exelyn-plugin
+repo: https://github.com/weeny-cloud/hermes-plugin
 sha: 267a408bb58665f5709071f28c7331f47a37dc08
 version: "0.1.0"
 maintainer: weeny-cloud

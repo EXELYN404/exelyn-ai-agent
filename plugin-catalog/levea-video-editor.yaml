@@ -9,7 +9,7 @@ tier: community
 category: tools
 version: "1.1.5"
 requires_exelyn: ">=0.21.6"
-docs_url: "https://github.com/brajendrak00068/agentic-ai-video-production/blob/81ffe1aa5388e205f6b304c5f7108f6a2c430ee3/exelyn-plugin/README.md"
+docs_url: "https://github.com/brajendrak00068/agentic-ai-video-production/blob/81ffe1aa5388e205f6b304c5f7108f6a2c430ee3/hermes-plugin/README.md"
 image: "https://raw.githubusercontent.com/brajendrak00068/agentic-ai-video-production/81ffe1aa5388e205f6b304c5f7108f6a2c430ee3/assets/logo-dark.png"
 readme: true
 capabilities:

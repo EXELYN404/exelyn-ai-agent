@@ -1,5 +1,5 @@
 name: cost-forecast
-repo: https://github.com/mr-jude-justin/exelyn-plugin
+repo: https://github.com/mr-jude-justin/hermes-plugin
 sha: "dce09d9bf4fca14467246cb90ee87b6ef34c792b"
 subdir: plugin
 version: "0.1.0"
@@ -9,7 +9,7 @@ maintainer: mr-jude-justin
 tier: community
 category: tools
 requires_exelyn: ">=0.23.0"
-docs_url: https://github.com/mr-jude-justin/exelyn-plugin/blob/dce09d9bf4fca14467246cb90ee87b6ef34c792b/plugin/README.md
+docs_url: https://github.com/mr-jude-justin/hermes-plugin/blob/dce09d9bf4fca14467246cb90ee87b6ef34c792b/plugin/README.md
 readme: true
 platforms: []
 capabilities:

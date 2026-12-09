@@ -1,5 +1,5 @@
 name: jev-curator
-repo: https://github.com/anpicasso/exelyn-jev-curator
+repo: https://github.com/anpicasso/hermes-jev-curator
 sha: ed2f40d33743c315f3e9de9579841750a28f5b78
 subdir: plugin
 description: >-
@@ -17,8 +17,8 @@ maintainer: anpicasso
 tier: community
 category: automation
 requires_exelyn: ">=0.23.1"
-docs_url: https://github.com/anpicasso/exelyn-jev-curator/blob/ed2f40d33743c315f3e9de9579841750a28f5b78/README.md
-image: https://raw.githubusercontent.com/anpicasso/exelyn-jev-curator/ed2f40d33743c315f3e9de9579841750a28f5b78/docs/banner.png
+docs_url: https://github.com/anpicasso/hermes-jev-curator/blob/ed2f40d33743c315f3e9de9579841750a28f5b78/README.md
+image: https://raw.githubusercontent.com/anpicasso/hermes-jev-curator/ed2f40d33743c315f3e9de9579841750a28f5b78/docs/banner.png
 version: "0.1.1"
 platforms: []
 capabilities:

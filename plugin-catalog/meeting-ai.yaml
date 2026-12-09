@@ -7,7 +7,7 @@ description: "Meeting.ai records your meetings and writes the notes; this plugin
 maintainer: Meeting.ai
 tier: community
 category: tools
-docs_url: https://github.com/meeting-ai/skills#exelyn-agent
+docs_url: https://github.com/meeting-ai/skills#hermes-agent
 requires_exelyn: ">=0.21.6"
 readme: true
 platforms: []

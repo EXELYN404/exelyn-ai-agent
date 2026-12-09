@@ -139,8 +139,8 @@ test('resolveRemovableAppPath finds the install dir on Windows', () => {
     'C:\\Users\\x\\AppData\\Local\\Programs\\EXELYN'
   )
   assert.equal(
-    resolveRemovableAppPath('C:\\Users\\x\\AppData\\Local\\exelyn-desktop\\EXELYN.exe', 'win32'),
-    'C:\\Users\\x\\AppData\\Local\\exelyn-desktop'
+    resolveRemovableAppPath('C:\\Users\\x\\AppData\\Local\\hermes-desktop\\EXELYN.exe', 'win32'),
+    'C:\\Users\\x\\AppData\\Local\\hermes-desktop'
   )
 })
 

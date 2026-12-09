@@ -1,6 +1,6 @@
 """``exelyn dashboard register`` — register a self-hosted dashboard OAuth client.
 
-Automates the EXELYN Portal ``/local-dashboards`` flow: resolve a fresh EXELYN access token, POST
+Automates the Hermes Portal ``/local-dashboards`` flow: resolve a fresh EXELYN access token, POST
 ``{portal}/api/oauth/self-hosted-client`` (the ``agent:`` prefix is applied server-side),
 write ``EXELYN_DASHBOARD_OAUTH_CLIENT_ID`` (+ portal/public URL when warranted) into ``.env``
 idempotently, then print the gate-engagement hint.
@@ -19,7 +19,7 @@ from urllib.parse import urlparse
 
 from exelyn_cli.urllib_security import open_credentialed_url
 
-_DEFAULT_PORTAL = "https://portal.exelyn404.com"
+_DEFAULT_PORTAL = "https://portal.nousresearch.com"
 
 # Docker-style adjective_noun names; the portal keys on row id, so collisions are harmless.
 _NAME_ADJECTIVES = (
@@ -84,7 +84,7 @@ def _register_self_hosted_client(
         except Exception:
             detail = ""
         if exc.code == 401:
-            message = ("EXELYN Portal rejected the access token (401). "
+            message = ("Hermes Portal rejected the access token (401). "
                        "Try `exelyn auth add exelyn` to re-authenticate.")
         elif exc.code == 403:
             message = detail or "Your account is not permitted to register a self-hosted dashboard."
@@ -92,7 +92,7 @@ def _register_self_hosted_client(
             message = f"Portal returned HTTP {exc.code}" + (f": {detail}" if detail else "")
         raise RuntimeError(message) from exc
     except urllib.error.URLError as exc:
-        raise RuntimeError(f"Could not reach EXELYN Portal at {portal_base_url}: {exc.reason}") from exc
+        raise RuntimeError(f"Could not reach Hermes Portal at {portal_base_url}: {exc.reason}") from exc
     if not isinstance(payload, dict) or not payload.get("client_id"):
         raise RuntimeError("Portal returned an unexpected response (no client_id).")
     return payload
@@ -109,7 +109,7 @@ def _print_post_register_hint(
     if public_url:
         print("    EXELYN_DASHBOARD_PUBLIC_URL=" + str(public_url))
     print(
-        "\n  Heads up — EXELYN login only *engages* on a non-loopback bind. A plain\n"
+        "\n  Heads up — Hermes login only *engages* on a non-loopback bind. A plain\n"
         "  `exelyn dashboard` (localhost) leaves the gate off and serves locally\n"
         "  without auth, which is fine for your own machine.\n")
     if custom_redirect_uri:
@@ -118,12 +118,12 @@ def _print_post_register_hint(
         except Exception:
             host = "your-host"
         print(
-            "  To require EXELYN login on your registered host, run the dashboard\n"
+            "  To require Hermes login on your registered host, run the dashboard\n"
             f"  bound publicly (it must be reachable at https://{host}) and log in\n"
             "  at its /login page.")
     else:
         print(
-            "  To require EXELYN login (e.g. exposing on your LAN or a public host):\n"
+            "  To require Hermes login (e.g. exposing on your LAN or a public host):\n"
             "    exelyn dashboard --host 0.0.0.0\n"
             "  …then log in at the dashboard's /login page.")
     print(
@@ -163,7 +163,7 @@ def _public_url_from_redirect(redirect_uri: Optional[str]) -> str:
 
 
 def cmd_dashboard_register(args) -> None:
-    """Register a self-hosted dashboard OAuth client with EXELYN Portal."""
+    """Register a self-hosted dashboard OAuth client with Hermes Portal."""
     from exelyn_cli.auth import AuthError, resolve_exelyn_access_token
     from exelyn_cli.config import is_managed, save_env_value
     # Managed installs get the client id stamped in by the orchestrator (save_env_value refuses).
@@ -176,10 +176,10 @@ def cmd_dashboard_register(args) -> None:
         access_token = resolve_exelyn_access_token()
     except Exception as exc:
         if isinstance(exc, AuthError) and getattr(exc, "relogin_required", False):
-            print("✗ You're not logged into EXELYN Portal.\n"
+            print("✗ You're not logged into Hermes Portal.\n"
                   "  Run `exelyn setup` (or `exelyn auth add exelyn`) first, then retry.")
         else:
-            print(f"✗ Could not resolve a EXELYN Portal access token: {exc}")
+            print(f"✗ Could not resolve a Hermes Portal access token: {exc}")
         sys.exit(1)
     # An explicitly supplied portal (flag or env) is persisted in place; an inferred one is
     # written only if absent so .env isn't cluttered for the common production case.

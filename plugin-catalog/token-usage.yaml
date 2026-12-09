@@ -1,5 +1,5 @@
 name: token-usage
-repo: https://github.com/priyankarpal/exelyn-agent-token-usages
+repo: https://github.com/priyankarpal/hermes-agent-token-usages
 sha: 365660ea9faaa78bfa4cd1c186ef427c91e98eb8
 description: "Token usage analytics from the local EXELYN database (~/.exelyn/state.db) — lifetime totals, per-model breakdown, per-session details, cache/reasoning tokens, API call counts and estimated cost. No network, no auth, no EXELYN Desktop required. Fully config-driven. Disclosure — reads the EXELYN session database (state.db) read-only for token counts and cost totals, and config.yaml for its own `token_plugin` settings; no network, no writes."
 maintainer: priyankarpal

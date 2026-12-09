@@ -1,6 +1,6 @@
 """A Cloud agent's first remote config read, in a cold process, with the EXELYN credential.
 
-In Cloud mode (no ``GATEWAY_RELAY_IDP_*``) the plane bearer is the EXELYN Portal access token from the
+In Cloud mode (no ``GATEWAY_RELAY_IDP_*``) the plane bearer is the Hermes Portal access token from the
 profile's ``auth.json``. Resolving it imports ``exelyn_cli.auth`` inside the profile's first fetch;
 that import discovers model providers, and provider discovery reads config (the gate on
 pip-installed provider plugins). That read used to wait on the fetch's own lock forever, so a Cloud
@@ -46,7 +46,7 @@ def _iso(offset_s: float) -> str:
 
 def _auth_json(plane: StubPlane, *, expired: bool) -> dict:
     exelyn = {"access_token": "expired-token" if expired else EXELYN_TOKEN, "refresh_token": "exelyn-refresh-1",
-            "client_id": "exelyn-cli-vps", "portal_base_url": plane.url,
+            "client_id": "hermes-cli-vps", "portal_base_url": plane.url,
             "expires_at": _iso(-3600 if expired else 3600)}
     return {"version": 1, "active_provider": "exelyn", "providers": {"exelyn": exelyn}}
 

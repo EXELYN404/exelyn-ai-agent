@@ -1,5 +1,5 @@
 name: tensorfold
-repo: https://github.com/atakann/exelyn-tensorfold
+repo: https://github.com/atakann/hermes-tensorfold
 sha: 2d8bf58b5b7684092b86877271b8ffaba88d0326
 description: >-
   TensorFold's native server (github.com/ashhart/TensorFold) as a EXELYN model provider (`--provider
@@ -15,7 +15,7 @@ maintainer: atakann
 tier: community
 category: models
 requires_exelyn: ">=0.23.0"
-docs_url: https://github.com/atakann/exelyn-tensorfold
+docs_url: https://github.com/atakann/hermes-tensorfold
 version: "0.1.0"
 platforms: []
 capabilities:

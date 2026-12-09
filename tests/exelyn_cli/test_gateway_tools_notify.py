@@ -299,7 +299,7 @@ def test_idle_cli_paints_a_turn_another_surface_sent_and_never_its_own(capsys):
         own_sub = dict(client.calls)["prompt.submit"]["submission_id"]
         conn.state(SID).queued_inputs.clear()  # that /queue turn already ran and was painted here
         rows = [{"admission_id": "adm-desk", "status": "queued", "input_id": "desk-sub", "text": "DESK ASK",
-                 "client": {"name": "exelyn-desktop", "kind": "desktop"}, "automation": False},
+                 "client": {"name": "hermes-desktop", "kind": "desktop"}, "automation": False},
                 {"admission_id": "adm-own", "status": "queued", "input_id": own_sub, "text": "OWN ASK"},
                 {"admission_id": "adm-auto", "status": "queued", "input_id": "auto", "text": "AUTO ASK",
                  "automation": True},

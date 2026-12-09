@@ -20,7 +20,7 @@ import type { UiPreferencesBridge } from './sync'
 // real native writer on a real file.
 const TRANSLUCENCY = 'exelyn.desktop.translucency.v2'
 const AUTO_SPEAK = 'exelyn.desktop.autoSpeakReplies'
-const THEME = 'exelyn-desktop-theme-v2'
+const THEME = 'hermes-desktop-theme-v2'
 const KEYBINDS = 'exelyn.desktop.keybinds'
 const HAPTICS_MUTED = 'exelyn.desktop.hapticsMuted'
 

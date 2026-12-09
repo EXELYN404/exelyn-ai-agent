@@ -1,5 +1,5 @@
 name: exelyn-wslc-sandbox
-repo: https://github.com/Yicheng-Mark/exelyn-windows-plugins
+repo: https://github.com/Yicheng-Mark/hermes-windows-plugins
 sha: 5bad3fb2baf04ce6befecfefce6d14f4c9c98934
 subdir: wslc-sandbox
 version: "0.1.0"
@@ -8,7 +8,7 @@ maintainer: Yicheng-Mark
 tier: community
 category: tools
 requires_exelyn: ">=0.21.3"
-docs_url: https://github.com/Yicheng-Mark/exelyn-windows-plugins/tree/main/wslc-sandbox
+docs_url: https://github.com/Yicheng-Mark/hermes-windows-plugins/tree/main/windows-ports
 platforms: [windows]
 known_issues:
   - "container_disk is reported but not enforced: wslc has no --storage-opt."

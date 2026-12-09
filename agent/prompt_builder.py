@@ -178,7 +178,7 @@ EXELYN_AGENT_HELP_GUIDANCE = (
     # persona (no EXELYN identity line) still learns from "EXELYN AGENT itself" + "your own features" what it runs on.
     "For help with EXELYN AGENT itself — configuring, setting up, using, extending, or troubleshooting it — "
     "or to understand your own features, tools, or capabilities, the documentation at "
-    "https://exelyn-agent.exelyn404.com/docs is your "
+    "https://hermes-agent.nousresearch.com/docs is your "
     "authoritative reference and always holds the latest, most up-to-date information. The `exelyn-agent` "
     "skill has the actual commands and proven workflows — load it with skill_view(name='exelyn-agent') "
     "before configuring, modifying, or troubleshooting EXELYN so you don't guess or invent workarounds."
@@ -188,7 +188,7 @@ EXELYN_AGENT_HELP_GUIDANCE = (
 EXELYN_AGENT_HELP_GUIDANCE_NO_SKILLS = (
     "For help with EXELYN AGENT itself — configuring, setting up, using, extending, or troubleshooting it — "
     "or to understand your own features, tools, or capabilities, the documentation at "
-    "https://exelyn-agent.exelyn404.com/docs is the "
+    "https://hermes-agent.nousresearch.com/docs is the "
     "authoritative reference and always holds the latest, most up-to-date information. Point the user there "
     "(or read it yourself if you have a way to fetch web content)."
 )

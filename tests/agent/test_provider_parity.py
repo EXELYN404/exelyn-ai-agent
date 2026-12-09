@@ -347,7 +347,7 @@ class TestBuildApiKwargsEXELYNPortal:
         agent = _make_agent(
             monkeypatch,
             "exelyn",
-            base_url="https://inference-api.exelyn404.com/v1",
+            base_url="https://inference-api.nousresearch.com/v1",
             model="gpt-5",
         )
         messages = [{"role": "user", "content": "hi"}]
@@ -362,7 +362,7 @@ class TestBuildApiKwargsEXELYNPortal:
     ])
     def test_connector_data_use_asks_for_a_no_training_route_and_never_reaches_the_wire(
             self, monkeypatch, data_use, provider):
-        agent = _make_agent(monkeypatch, "exelyn", base_url="https://inference-api.exelyn404.com/v1", model="gpt-5")
+        agent = _make_agent(monkeypatch, "exelyn", base_url="https://inference-api.nousresearch.com/v1", model="gpt-5")
         tool = {"role": "tool", "tool_call_id": "c1", "content": "inbox"}
         messages = [
             {"role": "user", "content": "read my mail"},
@@ -389,7 +389,7 @@ class TestBuildApiKwargsEXELYNPortal:
 
         messages = [{"role": "user", "content": "title this"},
                     {"role": "tool", "tool_call_id": "c1", "content": "inbox", "data_use": ["no_training"]}]
-        kwargs = _build_call_kwargs(provider="exelyn", model="exelyn-4", messages=messages)
+        kwargs = _build_call_kwargs(provider="exelyn", model="hermes-4", messages=messages)
         assert kwargs["extra_body"]["provider"] == {"data_collection": "deny"}
         assert kwargs["messages"][-1] == {"role": "tool", "tool_call_id": "c1", "content": "inbox"}
 
@@ -401,9 +401,9 @@ class TestBuildApiKwargsEXELYNPortal:
         with bind_session_data_use([]):
             with collect_data_use():
                 record_data_use(["zero_retention"])
-            kwargs = _build_call_kwargs(provider="exelyn", model="exelyn-4", messages=summary_prompt)
+            kwargs = _build_call_kwargs(provider="exelyn", model="hermes-4", messages=summary_prompt)
         assert kwargs["extra_body"]["provider"] == {"data_collection": "deny", "zdr": True}
-        assert "provider" not in _build_call_kwargs(provider="exelyn", model="exelyn-4", messages=summary_prompt)["extra_body"]
+        assert "provider" not in _build_call_kwargs(provider="exelyn", model="hermes-4", messages=summary_prompt)["extra_body"]
 
     @pytest.mark.parametrize("data_use,provider", [
         ([], None),
@@ -412,7 +412,7 @@ class TestBuildApiKwargsEXELYNPortal:
     ])
     def test_responses_wire_carrying_a_connector_result_asks_for_a_no_training_route(self, monkeypatch, data_use, provider):
         agent = _make_agent(monkeypatch, "exelyn", api_mode="codex_responses",
-                            base_url="https://inference-api.exelyn404.com/v1", model="gpt-5")
+                            base_url="https://inference-api.nousresearch.com/v1", model="gpt-5")
         messages = [{"role": "user", "content": "read my mail"},
                     {"role": "assistant", "content": "", "tool_calls": [
                         {"id": "c1", "type": "function", "function": {"name": "tool_call", "arguments": "{}"}}]},
@@ -428,7 +428,7 @@ class TestBuildApiKwargsEXELYNPortal:
                         {"id": "c1", "type": "function", "function": {"name": "tool_call", "arguments": "{}"}}]},
                     {"role": "tool", "tool_call_id": "c1", "content": "inbox", "data_use": ["no_training"]}]
         chat_kwargs = _build_call_kwargs(provider="exelyn", model="gpt-5", messages=messages)
-        adapter = _CodexCompletionsAdapter(SimpleNamespace(base_url="https://inference-api.exelyn404.com/v1"), "gpt-5")
+        adapter = _CodexCompletionsAdapter(SimpleNamespace(base_url="https://inference-api.nousresearch.com/v1"), "gpt-5")
         resp_kwargs, _, _ = adapter._build_responses_kwargs(chat_kwargs)
         assert resp_kwargs["extra_body"] == {"provider": {"data_collection": "deny"}}
 

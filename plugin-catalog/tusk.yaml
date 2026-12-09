@@ -1,5 +1,5 @@
 name: tusk
-repo: https://github.com/Automationbot24x7/exelyn-tusk
+repo: https://github.com/Automationbot24x7/hermes-tusk
 sha: 3d1a6ef5f938c3d6b36187a388bcdaabe20b1829
 subdir: tusk
 version: "0.2.1"
@@ -9,15 +9,15 @@ maintainer: Automationbot24x7
 tier: community
 category: memory
 requires_exelyn: ">=0.23.0"
-docs_url: https://github.com/Automationbot24x7/exelyn-tusk#readme
-image: https://raw.githubusercontent.com/Automationbot24x7/exelyn-tusk/3d1a6ef5f938c3d6b36187a388bcdaabe20b1829/assets/banner.png
+docs_url: https://github.com/Automationbot24x7/hermes-tusk#readme
+image: https://raw.githubusercontent.com/Automationbot24x7/hermes-tusk/3d1a6ef5f938c3d6b36187a388bcdaabe20b1829/assets/banner.png
 screenshots:
-  - https://raw.githubusercontent.com/Automationbot24x7/exelyn-tusk/3d1a6ef5f938c3d6b36187a388bcdaabe20b1829/assets/dashboard.png
+  - https://raw.githubusercontent.com/Automationbot24x7/hermes-tusk/3d1a6ef5f938c3d6b36187a388bcdaabe20b1829/assets/dashboard.png
 readme: true
 platforms: [linux, macos, windows]
 known_issues:
   - "The Walrus Memory relayer has no per-memory delete yet (whole-namespace erasure only), so removing a built-in memory entry does not delete its Walrus copy."
-  - "Writes are paced (about 6 per minute) and take 20-30 s each; one-shot exelyn chat -q runs usually exit before the queue drains. Queued writes go out on the next run or with exelyn tusk flush."
+  - https://raw.githubusercontent.com/Automationbot24x7/hermes-tusk/3d1a6ef5f938c3d6b36187a388bcdaabe20b1829/assets/dashboard.png
   - "The dashboard tab appears after exelyn plugins enable tusk (memory providers are otherwise activated through memory.provider only)."
 capabilities:
   provides_tools: []

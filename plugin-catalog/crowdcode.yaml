@@ -8,12 +8,12 @@ maintainer: sr33j
 tier: community
 category: automation
 requires_exelyn: ">=0.23.0"
-docs_url: https://github.com/sr33j/crowdcode-mcp/tree/main/plugins/exelyn
+docs_url: https://github.com/sr33j/crowdcode-mcp/tree/main/plugins/hermes
 version: "0.2.2"
-image: https://raw.githubusercontent.com/sr33j/crowdcode-mcp/d23d30f20cc44c704955ff7bb5161068084124b2/plugins/exelyn/docs/banner.png
+image: https://raw.githubusercontent.com/sr33j/crowdcode-mcp/d23d30f20cc44c704955ff7bb5161068084124b2/plugins/hermes/docs/banner.png
 screenshots:
-  - https://raw.githubusercontent.com/sr33j/crowdcode-mcp/d23d30f20cc44c704955ff7bb5161068084124b2/plugins/exelyn/docs/approval.png
-  - https://raw.githubusercontent.com/sr33j/crowdcode-mcp/d23d30f20cc44c704955ff7bb5161068084124b2/plugins/exelyn/docs/dashboard.png
+  - https://raw.githubusercontent.com/sr33j/crowdcode-mcp/d23d30f20cc44c704955ff7bb5161068084124b2/plugins/hermes/docs/approval.png
+  - https://raw.githubusercontent.com/sr33j/crowdcode-mcp/d23d30f20cc44c704955ff7bb5161068084124b2/plugins/hermes/docs/dashboard.png
 platforms: []
 capabilities:
   provides_tools:

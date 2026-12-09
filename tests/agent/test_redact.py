@@ -1734,10 +1734,10 @@ class TestWebappLaunchLinks:
     def test_the_browser_credential_in_a_link_is_masked(self):
         from agent.redact import redact_terminal_output
 
-        link = "http://127.0.0.1:9120/?profile=work#exelyn-session=" + self.CREDENTIAL
+        link = "http://127.0.0.1:9120/?profile=work#hermes-session=" + self.CREDENTIAL
         out = redact_terminal_output(f"Open this link in your browser:\n  {link}\n", "exelyn webapp")
         assert self.CREDENTIAL not in out
-        assert "http://127.0.0.1:9120/?profile=work#exelyn-session=" in out
+        assert "http://127.0.0.1:9120/?profile=work#hermes-session=" in out
 
     def test_a_launch_ticket_is_masked(self):
         from agent.redact import redact_terminal_output

@@ -11,7 +11,7 @@ type HostWindow = Window & {
 
 describe('isBrowserHostedDesktop', () => {
   beforeEach(() => {
-    document.documentElement.removeAttribute('data-exelyn-desktop-host')
+    document.documentElement.removeAttribute('data-hermes-desktop-host')
     const win = window as HostWindow
     delete win.__EXELYN_SESSION_TOKEN__
     delete win.__EXELYN_AUTH_REQUIRED__

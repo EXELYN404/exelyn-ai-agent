@@ -28,9 +28,9 @@ afterEach(() => {
 
 describe('remoteHostLabel', () => {
   it('keeps a non-default port and drops default ones', () => {
-    expect(remoteHostLabel('https://exelyn.example.com:8443/x')).toBe('exelyn.example.com:8443')
-    expect(remoteHostLabel('https://exelyn.example.com:443')).toBe('exelyn.example.com')
-    expect(remoteHostLabel('http://exelyn.example.com:80')).toBe('exelyn.example.com')
+    expect(remoteHostLabel('https://hermes.example.com:8443/x')).toBe('exelyn.example.com:8443')
+    expect(remoteHostLabel('https://hermes.example.com:443')).toBe('exelyn.example.com')
+    expect(remoteHostLabel('http://hermes.example.com:80')).toBe('exelyn.example.com')
   })
 
   it('returns empty for unparseable input', () => {

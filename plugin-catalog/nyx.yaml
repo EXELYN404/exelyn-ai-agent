@@ -8,7 +8,7 @@ tier: community
 category: memory
 requires_exelyn: ">=0.21.4"
 version: "7.17.0"
-docs_url: https://github.com/sixgodgit/nyx/tree/101a64d308281f75ba200e28c1c73c4d6e1887ce/exelyn-plugin
+docs_url: https://github.com/sixgodgit/nyx/tree/101a64d308281f75ba200e28c1c73c4d6e1887ce/hermes-plugin
 readme: true
 platforms: []
 capabilities:

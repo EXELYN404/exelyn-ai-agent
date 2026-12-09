@@ -127,7 +127,7 @@ describe('the About task rankings help popover', () => {
     fireEvent.focus(trigger)
     const link = screen.getByRole('link', { name: 'View EXELYN Bench (opens in a new tab)' })
 
-    expect(link.getAttribute('href')).toBe('https://portal.exelyn404.com/bench')
+    expect(link.getAttribute('href')).toBe('https://portal.nousresearch.com/bench')
     expect(link.getAttribute('target')).toBe('_blank')
     expect(link.getAttribute('rel')).toBe('noopener noreferrer')
     expect(link.querySelector('svg')).toBeTruthy()

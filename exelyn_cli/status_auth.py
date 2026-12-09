@@ -133,7 +133,7 @@ def _render_auth_providers(ctx):
     if exelyn_status.get("free_tier"):
         # Free tier: never rendered as an account login (no account ids, no refresh row).
         from exelyn_cli.anon_auth import FREE_TIER_LABEL, GUEST_MODEL, UPGRADE_HINT
-        _status._row("EXELYN Portal", True, f"{FREE_TIER_LABEL} · {GUEST_MODEL}")
+        _status._row("Hermes Portal", True, f"{FREE_TIER_LABEL} · {GUEST_MODEL}")
         _status._detail("", UPGRADE_HINT)
         inference_url = exelyn_status.get("inference_base_url")
         if inference_url:
@@ -142,7 +142,7 @@ def _render_auth_providers(ctx):
             _oauth_block(name, statuses.get(getter, {}), hint, rows)
         return
     exelyn_error = exelyn_status.get("error")
-    _status._row("EXELYN Portal", logged_in,
+    _status._row("Hermes Portal", logged_in,
          "logged in" if logged_in else "not logged in (EXELYN inference key configured)" if inference
          else "not logged in (run: exelyn portal)")
     portal_url = exelyn_status.get("portal_base_url") or "(unknown)"
@@ -167,14 +167,14 @@ def _render_exelyn_gateway(ctx):
     if managed_exelyn_tools_enabled():
         features = get_exelyn_subscription_features(ctx.config)
         _status._section("EXELYN Tool Gateway")
-        print("  EXELYN Portal   ✓ managed tools available" if features.exelyn_auth_present
-              else "  EXELYN Portal   ✗ not logged in")
+        print("  Hermes Portal   ✓ managed tools available" if features.exelyn_auth_present
+              else "  Hermes Portal   ✗ not logged in")
         for f in features.items():
             state = next((text(f) for match, text in _FEATURE_STATES if match(f, features.exelyn_auth_present)),
                          "not configured")
             _status._row(f.label, f.available or f.active or f.managed_by_exelyn, state, 15, " ")
     elif ctx.exelyn_logged_in or ctx.exelyn_inference_present:
-        # EXELYN OAuth without entitlement, or an opaque inference key without Portal account
+        # Hermes OAuth without entitlement, or an opaque inference key without Portal account
         # information, cannot enable the Tool Gateway.
         _status._section("EXELYN Tool Gateway")
         message = format_exelyn_portal_entitlement_message(

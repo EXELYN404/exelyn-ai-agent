@@ -266,7 +266,7 @@ function CanonicalRoomView({ binding: initialBinding, visible, onBack, onReplace
   // The Send in progress, which a Stop pressed now must cover; `settled` says whether it may have posted.
   const sending = useRef<SendRun | null>(null)
 
-  // eslint-disable-next-line exelyn-desktop/no-atom-mirrored-ref -- mounted lifetime, not a reactive store mirror
+  // eslint-disable-next-line hermes-desktop/no-atom-mirrored-ref -- mounted lifetime, not a reactive store mirror
   useEffect(() => {
     alive.current = true
 
@@ -275,7 +275,7 @@ function CanonicalRoomView({ binding: initialBinding, visible, onBack, onReplace
 
   // Send stays locked until the journal is read: a pending intent must never be sent twice. A
   // failed read only reads again; it never writes, so a journal that recovers keeps its intent.
-  // eslint-disable-next-line exelyn-desktop/no-atom-mirrored-ref -- journal hydration, not a reactive store mirror
+  // eslint-disable-next-line hermes-desktop/no-atom-mirrored-ref -- journal hydration, not a reactive store mirror
   useEffect(() => {
     let cancelled = false
     setJournalError('')
@@ -412,7 +412,7 @@ function CanonicalRoomView({ binding: initialBinding, visible, onBack, onReplace
     }
   }
 
-  // eslint-disable-next-line exelyn-desktop/no-atom-mirrored-ref -- the shown view's poll timer, socket lease and push listeners
+  // eslint-disable-next-line hermes-desktop/no-atom-mirrored-ref -- the shown view's poll timer, socket lease and push listeners
   useEffect(() => {
     if (!visible) {return}
     let cancelled = false

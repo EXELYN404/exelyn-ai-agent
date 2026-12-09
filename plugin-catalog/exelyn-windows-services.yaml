@@ -1,5 +1,5 @@
 name: exelyn-windows-services
-repo: https://github.com/Yicheng-Mark/exelyn-windows-plugins
+repo: https://github.com/Yicheng-Mark/hermes-windows-plugins
 sha: 1d1027f864aa3c1388eac08e6eee84fb862fbe91
 subdir: windows-services
 description: >-
@@ -30,7 +30,7 @@ maintainer: Yicheng-Mark
 tier: community
 category: tools
 requires_exelyn: ">=0.21.4"
-docs_url: https://github.com/Yicheng-Mark/exelyn-windows-plugins/tree/main/windows-services
+docs_url: https://github.com/Yicheng-Mark/hermes-windows-plugins/tree/main/windows-services
 version: "0.1.0"
 platforms:
 - windows

@@ -1,4 +1,4 @@
-"""Tests for EXELYN Portal reasoning-capability metadata.
+"""Tests for Hermes Portal reasoning-capability metadata.
 
 The Portal serves OpenRouter's catalog schema, so it reuses
 ``parse_openrouter_reasoning_capabilities`` and the same cache-only tri-state
@@ -93,9 +93,9 @@ class TestEXELYNModelReasoningCapabilities:
         from exelyn_cli.models_reasoning_caps import exelyn_catalog_url
 
         monkeypatch.setenv(
-            "EXELYN_INFERENCE_BASE_URL", "https://staging.exelyn404.com/v1"
+            "EXELYN_INFERENCE_BASE_URL", "https://staging.nousresearch.com/v1"
         )
-        assert exelyn_catalog_url() == "https://staging.exelyn404.com/v1/models"
+        assert exelyn_catalog_url() == "https://staging.nousresearch.com/v1/models"
 
         monkeypatch.delenv("EXELYN_INFERENCE_BASE_URL")
         assert exelyn_catalog_url().endswith("/v1/models")

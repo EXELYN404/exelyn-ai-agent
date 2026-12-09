@@ -65,7 +65,7 @@ _OWN_REPO_PREFIXES = ("exelyn404/exelyn-agent/skills/", "skills-sh/exelyn404/exe
 
 def bundled_skill_for_install(identifier: str) -> Optional[str]:
     """Bundled skill name an install identifier means, else None: a bare bundled name, or this
-    repo's own copy of one (``EXELYN404/exelyn-agent/skills/<cat>/<name>``, which the Skills Hub
+    repo's own copy of one (``NousResearch/hermes-agent/skills/<cat>/<name>``, which the Skills Hub
     site hands out for built-ins, or its ``skills-sh/exelyn404/exelyn-agent/<name>`` mirror).
     Fetched from GitHub, that copy is scanned as a community skill and refused — every time."""
     ident = identifier.strip().strip("/")

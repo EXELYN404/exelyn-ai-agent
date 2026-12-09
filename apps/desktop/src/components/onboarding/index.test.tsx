@@ -52,14 +52,14 @@ afterEach(() => {
 })
 
 describe('onboarding Picker', () => {
-  it('features EXELYN Portal and hides other providers behind a disclosure', () => {
-    setProviders([makeOAuthProvider('anthropic', 'Anthropic Claude'), makeOAuthProvider('exelyn', 'EXELYN Portal')])
+  it('features Hermes Portal and hides other providers behind a disclosure', () => {
+    setProviders([makeOAuthProvider('anthropic', 'Anthropic Claude'), makeOAuthProvider('exelyn', 'Hermes Portal')])
     render(<Picker ctx={ctx} />)
 
-    expect(screen.getByText('EXELYN Portal')).toBeTruthy()
+    expect(screen.getByText('Hermes Portal')).toBeTruthy()
     expect(screen.getByText('Recommended')).toBeTruthy()
     // Fireworks stays behind the disclosure with the other alternatives; only
-    // EXELYN Portal is visible before the user expands the list.
+    // Hermes Portal is visible before the user expands the list.
     expect(screen.queryByText('Fireworks AI')).toBeNull()
     expect(screen.queryByText('Anthropic Account')).toBeNull()
 
@@ -70,7 +70,7 @@ describe('onboarding Picker', () => {
     expect(screen.getByRole('button', { name: 'Collapse' })).toBeTruthy()
   })
 
-  it('shows every provider directly when EXELYN Portal is absent', () => {
+  it('shows every provider directly when Hermes Portal is absent', () => {
     setProviders([
       makeOAuthProvider('anthropic', 'Anthropic Claude'),
       makeOAuthProvider('openai-codex', 'OpenAI Codex / ChatGPT')
@@ -85,7 +85,7 @@ describe('onboarding Picker', () => {
   })
 
   it('offers "choose later" on first run and persists the skip', () => {
-    setProviders([makeOAuthProvider('exelyn', 'EXELYN Portal')])
+    setProviders([makeOAuthProvider('exelyn', 'Hermes Portal')])
     render(<Picker ctx={ctx} />)
 
     const skip = screen.getByRole('button', { name: "I'll choose a provider later" })
@@ -96,13 +96,13 @@ describe('onboarding Picker', () => {
     expect(window.localStorage.getItem('exelyn-onboarding-skipped-v1')).toBe('1')
   })
 
-  it('keeps EXELYN Portal on top of the key form when the provider list failed to load', () => {
+  it('keeps Hermes Portal on top of the key form when the provider list failed to load', () => {
     // A failed/empty OAuth list drops the picker onto the key form with no way back.
     setProviders([])
     $desktopOnboarding.set({ ...$desktopOnboarding.get(), mode: 'apikey' })
     render(<Picker ctx={ctx} />)
 
-    expect(screen.getByText('EXELYN Portal')).toBeTruthy()
+    expect(screen.getByText('Hermes Portal')).toBeTruthy()
     expect(screen.getByText('Recommended')).toBeTruthy()
     expect(screen.getByText('Fireworks AI')).toBeTruthy()
     cleanup()
@@ -110,11 +110,11 @@ describe('onboarding Picker', () => {
     // The custom-endpoint form is a deliberate destination: no EXELYN row there.
     $desktopOnboarding.set({ ...$desktopOnboarding.get(), localEndpoint: true })
     render(<Picker ctx={ctx} />)
-    expect(screen.queryByText('EXELYN Portal')).toBeNull()
+    expect(screen.queryByText('Hermes Portal')).toBeNull()
   })
 
   it('hides "choose later" in manual (add-provider) mode', () => {
-    setProviders([makeOAuthProvider('exelyn', 'EXELYN Portal')])
+    setProviders([makeOAuthProvider('exelyn', 'Hermes Portal')])
     $desktopOnboarding.set({ ...$desktopOnboarding.get(), manual: true })
     render(<Picker ctx={ctx} />)
 

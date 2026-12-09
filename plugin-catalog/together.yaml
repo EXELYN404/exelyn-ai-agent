@@ -1,6 +1,6 @@
 name: together
 title: Together AI
-repo: https://github.com/Nutlope/exelyn-together-provider
+repo: https://github.com/Nutlope/hermes-together-provider
 sha: 9e5396afc4ccdb071c9db9fa1aee6564bb4d713e
 description: >-
   Chat with Together AI models using your API key, with live model discovery filtered
@@ -12,7 +12,7 @@ description: >-
 maintainer: Nutlope
 tier: verified
 category: models
-docs_url: https://github.com/Nutlope/exelyn-together-provider#readme
+docs_url: https://github.com/Nutlope/hermes-together-provider#readme
 version: "1.1.0"
 readme: true
 capabilities:

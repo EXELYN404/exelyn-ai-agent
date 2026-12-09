@@ -20,10 +20,10 @@ screenshots:
 known_issues:
   - "Still images only. Video generation is not included."
   - "Region notes are guidance, not masks: other parts of an image can change and pixel preservation is not guaranteed."
-  - "Generation uses your EXELYN image provider and may consume credits or allowance; cost and exact model can be unknown. A failed or lost call is shown as possibly billed and is never retried."
-  - "Needs EXELYN's mcp extra. If tool search hides image_generate, remove only that name from the profile's effective tools.tool_search.defer list (see the README); Retake never changes config for you."
-  - "Optional model picker is hidden on stock EXELYN v0.23.1; it appears only if EXELYN exposes the image-selection listing."
-  - "Screenshots are real EXELYN Desktop captures with AI-generated demo art. Mac acceptance includes user-reported checks; Linux used a renderer harness plus one real revision, and native Linux input and upload acceptance is not claimed."
+  - "https://raw.githubusercontent.com/wevial/retake/fd0ae37d586f876cfe2b0297e363bfe0f23a8d3b/docs/images/1-project-overview.png"
+  - "https://raw.githubusercontent.com/wevial/retake/fd0ae37d586f876cfe2b0297e363bfe0f23a8d3b/docs/images/2-mark-a-change.png"
+  - "https://raw.githubusercontent.com/wevial/retake/fd0ae37d586f876cfe2b0297e363bfe0f23a8d3b/docs/images/3-compare-versions.png"
+  - "https://raw.githubusercontent.com/wevial/retake/fd0ae37d586f876cfe2b0297e363bfe0f23a8d3b/docs/images/4-version-lineage.png"
 capabilities:
   provides_tools: []
   provides_hooks: []

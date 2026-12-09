@@ -1,6 +1,6 @@
 name: gpu-monitor
 title: "GPU Monitor"
-repo: https://github.com/Lazzdaycod/exelyn-lang-it
+repo: https://github.com/Lazzdaycod/hermes-lang-it
 sha: 77e4eadbe49c0dfb59c084b567380208b96fe97d
 subdir: plugins/gpu-monitor
 description: >-
@@ -15,7 +15,7 @@ tier: community
 category: desktop
 requires_exelyn: ">=0.21.6"
 version: "1.0.0"
-docs_url: https://github.com/Lazzdaycod/exelyn-lang-it/tree/main/plugins/gpu-monitor
+docs_url: https://github.com/Lazzdaycod/hermes-lang-it/tree/main/plugins/gpu-monitor
 platforms: [windows]
 capabilities:
   provides_tools: [get_gpu_usage]

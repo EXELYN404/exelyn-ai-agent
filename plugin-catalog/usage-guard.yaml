@@ -1,4 +1,4 @@
-# Catalog entry for EXELYN404/exelyn-agent: plugin-catalog/usage-guard.yaml
+# Catalog entry for NousResearch/hermes-agent: plugin-catalog/usage-guard.yaml
 # Pinned to the release commit of v0.6.0. Bump sha and version together.
 name: usage-guard
 repo: https://github.com/mister-ideas/usage-guard
@@ -17,7 +17,7 @@ category: automation
 requires_exelyn: ">=0.21.6"
 version: "0.6.0"
 known_issues:
-  - "Multi-profile gateways: EXELYN dispatches plugin slash commands in the gateway's launch profile, so `/usage-guard` can report that profile's limit and reading. The guard itself and the Desktop chip use the served profile."
+  - https://raw.githubusercontent.com/mister-ideas/usage-guard/06c10bffc6f65e142e14fa63c0506b1a72533cc1/docs/media/shot-chip.png
 capabilities:
   provides_tools: []
   provides_hooks:

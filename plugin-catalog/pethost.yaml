@@ -8,7 +8,7 @@ version: "1.9.1"
 maintainer: pethost-dev
 tier: community
 category: platform
-docs_url: https://github.com/pethost-dev/plugin/tree/main/exelyn#readme
+docs_url: https://github.com/pethost-dev/plugin/tree/main/hermes#readme
 readme: true
 # The package is a skill and an HTTPS connection; validated with v0.21.6 and v0.22.5 on Linux amd64.
 platforms: []

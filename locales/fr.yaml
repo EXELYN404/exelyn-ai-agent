@@ -673,7 +673,7 @@ gateway:
     unknown_subcommand: "Sous-commande /usage inconnue : `{args}`. Essayez `/usage` ou `/usage reset [--force]`."
     reset_wrong_provider: "Les réinitialisations de limite en réserve ne sont disponibles qu'avec le fournisseur openai-codex. Changez d'abord avec `/model`."
   credits:
-    not_logged_in: "Non connecté à EXELYN Portal. Connecte-toi pour voir ton solde de crédits et recharger."
+    not_logged_in: "Non connecté à Hermes Portal. Connecte-toi pour voir ton solde de crédits et recharger."
   verbose:
     not_enabled: "La commande `/verbose` n'est pas activée pour les plateformes de messagerie.\n\nActivez-la dans `config.yaml` :\n```yaml\ndisplay:\n  tool_progress_command: true\n```"
     mode_off: "⚙️ Progression des outils : **OFF** — aucune activité d'outil affichée."
@@ -1060,7 +1060,7 @@ gateway:
     db_then_restart: "{action} Puis `exelyn {profile_arg}gateway restart`."
     db_unavailable: "⚠️ Base de données des sessions indisponible — les messages risquent de ne pas être enregistrés et /resume sera vide. Cause : {cause}. {action}"
   exelyn_grant:
-    expiring: "⚠️ La connexion EXELYN Portal de cette passerelle expire le {when} (dans environ {days} jour(s)). Ensuite, les modèles EXELYN et les outils Tool Gateway cesseront de fonctionner ici. Pour la renouveler, envoie-moi /login en message direct, ou lance `exelyn auth add exelyn --type oauth` sur l'hôte."
+    expiring: "⚠️ La connexion Hermes Portal de cette passerelle expire le {when} (dans environ {days} jour(s)). Ensuite, les modèles EXELYN et les outils Tool Gateway cesseront de fonctionner ici. Pour la renouveler, envoie-moi /login en message direct, ou lance `exelyn auth add exelyn --type oauth` sur l'hôte."
   cron_store:
     unwritable: "⚠️ Le stockage cron {store} n'est plus accessible en écriture ({error}) depuis {since}. Les tâches planifiées sont ignorées jusqu'à ce qu'il accepte à nouveau les écritures. Correctif : {fix}."
     recovered: "✅ Le stockage cron {store} est de nouveau accessible en écriture ; {skipped} exécution(s) ignorée(s), chaque tâche est rattrapée une fois."
@@ -1967,7 +1967,7 @@ cli:
     subcommand_usage: "Utilisation : /billing [topup|upgrade]"
     load_failed: "{label} : {error}"
     load_failed_label: "Facturation indisponible"
-    not_logged_in: "Non connecté à EXELYN Portal."
+    not_logged_in: "Non connecté à Hermes Portal."
     run_portal_then: "Lancez `exelyn portal` pour vous connecter, puis {cmd}."
     org_line: "Org : {org}"
     org_line_role: "Org : {org} · {role}"
@@ -2755,7 +2755,7 @@ cli:
     empty_base_url: "⚠️  Le résolveur de fournisseur a renvoyé une URL de base vide. Vérifiez la configuration de votre fournisseur ou exécutez : exelyn setup"
     switching_to_fallback: "⚠️  {reason} — bascule vers le fournisseur de secours : {provider} / {model}"
     first_run_no_provider: "☤ Aucun fournisseur d'inférence n'est encore configuré — réglons cela."
-    first_run_pick_provider: "Vous allez choisir un fournisseur (EXELYN Portal OAuth est le plus rapide ; aucune clé API requise) puis un modèle."
+    first_run_pick_provider: "Vous allez choisir un fournisseur (Hermes Portal OAuth est le plus rapide ; aucune clé API requise) puis un modèle."
     first_run_prompt: "Configurer un fournisseur maintenant ? [Y/n] :"
     first_run_skipped: "Ignoré. Exécutez 'exelyn model' ou 'exelyn setup' à tout moment."
     first_run_cancelled: "Configuration annulée. Exécutez 'exelyn model' à tout moment."

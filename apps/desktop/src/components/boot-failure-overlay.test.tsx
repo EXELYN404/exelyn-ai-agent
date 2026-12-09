@@ -256,14 +256,14 @@ describe('BootFailureOverlay', () => {
   })
 
   it('recovers a cloud connection through the portal cascade instead of native OAuth', async () => {
-    const gatewayUrl = 'https://agent-1.agents.exelyn404.com'
+    const gatewayUrl = 'https://agent-1.agents.nousresearch.com'
     const logout = vi.fn().mockResolvedValue({ ok: true, connected: false })
     const nativeLogin = vi.fn().mockResolvedValue({ ok: true, connected: false })
-    const cloudStatus = vi.fn().mockResolvedValue({ portalBaseUrl: 'https://portal.exelyn404.com', signedIn: false })
+    const cloudStatus = vi.fn().mockResolvedValue({ portalBaseUrl: 'https://portal.nousresearch.com', signedIn: false })
 
     const cloudLogin = vi.fn().mockResolvedValue({
       ok: true,
-      portalBaseUrl: 'https://portal.exelyn404.com',
+      portalBaseUrl: 'https://portal.nousresearch.com',
       signedIn: true
     })
 
@@ -307,12 +307,12 @@ describe('BootFailureOverlay', () => {
     remoteAuthMode: 'oauth',
     remoteOauthConnected: false,
     remoteTokenSet: false,
-    remoteUrl: 'https://agent-1.agents.exelyn404.com'
+    remoteUrl: 'https://agent-1.agents.nousresearch.com'
   }
 
   const cloudReauthDeps = (cloud: Record<string, unknown>) => ({
     cloud: {
-      status: vi.fn().mockResolvedValue({ portalBaseUrl: 'https://portal.exelyn404.com', signedIn: false }),
+      status: vi.fn().mockResolvedValue({ portalBaseUrl: 'https://portal.nousresearch.com', signedIn: false }),
       ...cloud
     },
     oauthLogoutConnectionConfig: vi.fn().mockResolvedValue({ ok: true, connected: false }),
@@ -369,7 +369,7 @@ describe('BootFailureOverlay', () => {
 
   it('while the cloud browser sign-in is pending, offers Copy sign-in link (once a URL exists) and Cancel sign-in', async () => {
     let finishLogin!: (value: unknown) => void
-    const url = 'https://portal.exelyn404.com/oauth/authorize?client_id=exelyn-desktop'
+    const url = 'https://portal.nousresearch.com/oauth/authorize?client_id=hermes-desktop'
     const writeText = vi.fn().mockResolvedValue(undefined)
     Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText } })
 
@@ -452,7 +452,7 @@ describe('BootFailureOverlay', () => {
   it('shows the EXELYN Cloud down recovery when the backend flags isCloudBackendDown', async () => {
     const restore = stubDesktop(remoteToken)
     $desktopBoot.set({
-      error: 'EXELYN Cloud agent ares-3009.agents.exelyn404.com is down (HTTP 503: server-side fault).',
+      error: 'EXELYN Cloud agent ares-3009.agents.nousresearch.com is down (HTTP 503: server-side fault).',
       fakeMode: false,
       isCloudBackendDown: true,
       message: 'boot failed',
@@ -519,7 +519,7 @@ describe('BootFailureOverlay', () => {
 
       fireEvent.click(screen.getByRole('button', { name: /reinstall the app/i }))
       await waitFor(() =>
-        expect(openExternal).toHaveBeenCalledWith('https://exelyn-agent.exelyn404.com/docs/user-guide/desktop')
+        expect(openExternal).toHaveBeenCalledWith('https://hermes-agent.nousresearch.com/docs/user-guide/desktop')
       )
     } finally {
       restore()
@@ -624,7 +624,7 @@ describe('BootFailureOverlay', () => {
       expect(screen.queryByRole('button', { name: /use local gateway/i })).toBeNull()
       expect(screen.queryByText(en.boot.failure.remoteFailureHint)).toBeNull()
     } finally {
-      globalThis.document.documentElement.removeAttribute('data-exelyn-desktop-host')
+      globalThis.document.documentElement.removeAttribute('data-hermes-desktop-host')
       restore()
     }
   })
@@ -665,7 +665,7 @@ describe('BootFailureOverlay', () => {
       expect(screen.queryByRole('button', { name: /gateway settings/i })).toBeNull()
       expect(screen.queryByRole('button', { name: /use local gateway/i })).toBeNull()
     } finally {
-      globalThis.document.documentElement.removeAttribute('data-exelyn-desktop-host')
+      globalThis.document.documentElement.removeAttribute('data-hermes-desktop-host')
       restoreCloud()
     }
   })
@@ -689,7 +689,7 @@ describe('BootFailureOverlay', () => {
       await waitFor(() => expect(reload).toHaveBeenCalledTimes(1))
       expect(resetBootstrap).not.toHaveBeenCalled()
     } finally {
-      globalThis.document.documentElement.removeAttribute('data-exelyn-desktop-host')
+      globalThis.document.documentElement.removeAttribute('data-hermes-desktop-host')
       Object.defineProperty(window, 'location', originalLocation)
       restore()
     }
@@ -721,7 +721,7 @@ describe('BootFailureOverlay', () => {
         '2026-12-06 01:02:03,001 [browser warn] first warning\n2026-12-06 01:02:03,002 [browser error] second error'
       )
     } finally {
-      globalThis.document.documentElement.removeAttribute('data-exelyn-desktop-host')
+      globalThis.document.documentElement.removeAttribute('data-hermes-desktop-host')
       restore()
     }
   })

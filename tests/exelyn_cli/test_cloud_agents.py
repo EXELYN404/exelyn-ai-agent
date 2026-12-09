@@ -1,7 +1,7 @@
 """``/api/cloud/agents*``: the Webapp and Desktop's provider account list, connect to and start
 the signed-in account's EXELYN Cloud machines through this install's own EXELYN sign-in.
 
-A real HTTP server stands in for EXELYN Portal; the routes, the token resolution and the HTTP client
+A real HTTP server stands in for Hermes Portal; the routes, the token resolution and the HTTP client
 are the production ones.
 """
 
@@ -143,7 +143,7 @@ def test_signed_out_install_is_told_to_sign_in_not_a_server_error(client, portal
         # Not 401: that status means "your dashboard session was refused" to every dashboard client.
         assert response.status_code == 409, (path, response.text)
         assert response.json()["detail"]["code"] == "portal_signin_required"
-    assert "Sign in to EXELYN Portal" in response.json()["detail"]["message"]
+    assert "Sign in to Hermes Portal" in response.json()["detail"]["message"]
     assert portal[1] == []
 
 

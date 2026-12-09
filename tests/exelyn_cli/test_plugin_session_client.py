@@ -98,7 +98,7 @@ def test_a_plugins_prompt_section_sees_the_client_in_either_isolation_mode(tmp_p
             manager._plugin_host().shutdown()
 
 
-DESKTOP = {'name': 'exelyn-desktop', 'version': '2.1.0', 'kind': 'desktop'}
+DESKTOP = {'name': 'hermes-desktop', 'version': '2.1.0', 'kind': 'desktop'}
 WEBAPP = {'name': 'exelyn-webapp', 'kind': 'webapp'}
 
 TURN_PLUGIN = '''
@@ -237,7 +237,7 @@ def test_turn_hooks_read_their_own_turn_s_client_and_viewers_while_two_sessions_
             'name': label['name'], 'kind': label['kind'], 'basis': basis, 'can_alert': can_alert}, line
         assert 0 <= viewer['idle_seconds'] < 60, line
         active_by_name = {c['name']: c for c in line['active_clients'] if c['name']}
-        assert set(active_by_name) == {'exelyn-desktop', 'exelyn-webapp'}, line
+        assert set(active_by_name) == {'hermes-desktop', 'exelyn-webapp'}, line
         for expected_label, expected_basis, expected_alert in reports.values():
             entry = active_by_name[expected_label['name']]
             assert {key: entry[key] for key in ('name', 'kind', 'basis', 'can_alert')} == {
@@ -246,7 +246,7 @@ def test_turn_hooks_read_their_own_turn_s_client_and_viewers_while_two_sessions_
             assert 0 <= entry['idle_seconds'] < 60, line
         ctx_client, ctx_viewers, ctx_active = line['ctx']  # read a moment later: only the idle time moved
         assert ctx_client == label and [v['name'] for v in ctx_viewers] == [label['name']], line
-        assert {c['name'] for c in ctx_active if c['name']} == {'exelyn-desktop', 'exelyn-webapp'}, line
+        assert {c['name'] for c in ctx_active if c['name']} == {'hermes-desktop', 'exelyn-webapp'}, line
 
 
 def test_outside_a_gateway_turn_and_in_a_messaging_turn_there_is_no_client_or_viewer():
@@ -330,7 +330,7 @@ def _local_turn_vars():
 
 
 _ROUTE = 's'  # ``LiveSession(source, 's')``: the live session's route
-_DESKTOP_VIEWER = {'name': 'exelyn-desktop', 'kind': 'desktop', 'idle_seconds': None, 'basis': None, 'can_alert': None}
+_DESKTOP_VIEWER = {'name': 'hermes-desktop', 'kind': 'desktop', 'idle_seconds': None, 'basis': None, 'can_alert': None}
 
 
 @pytest.mark.asyncio

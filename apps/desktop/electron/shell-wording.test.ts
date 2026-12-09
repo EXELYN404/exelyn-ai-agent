@@ -35,7 +35,7 @@ const KEEPS: Record<string, string> = {
 function cloudDownMessage(): string {
   const error = Object.assign(new Error('upstream unavailable'), { statusCode: 503 })
 
-  return makeEXELYNCloudBackendDownError('https://ares-3009.agents.exelyn404.com', error)!.message
+  return makeEXELYNCloudBackendDownError('https://ares-3009.agents.nousresearch.com', error)!.message
 }
 
 function plainTextRefusal(): string {

@@ -1,5 +1,5 @@
 name: litexelyn
-repo: https://github.com/wjgoarxiv/litexelyn
+repo: https://github.com/wjgoarxiv/lithermes
 sha: 3a0d3ee1cd521f5c37e5be2da97fde21f2667d1e
 subdir: packages/litexelyn-installer/assets/litexelyn-plugin
 description: "Adds lit to EXELYN AGENT so a request is planned, built with tests and recorded checks, reviewed, and closed with a handoff note. 40 skills. MIT. Disclosure — adds per-turn workflow context and output marks through EXELYN hooks (including a ⛔ LIT: not done line when a reply claims completion while a goal's gate is closed or a lit session never opened one, and a pre_verify hook that asks the agent to keep going while the gate is closed) and writes its plans, goals, test baseline, handoff cards and run state under the workspace's .exelyn/litexelyn/ (default-on knowledge capture, opt-out: LITEXELYN_WIKIFY_CAPTURE=0); after every terminal command it appends a signed note there with a redacted 100-character preview of the command and its exit code, and when a goal is open it reads the workspace's git state (rev-parse, ls-tree, ls-files) and scans its test files; keeps a per-install signing key at ~/.exelyn/litexelyn/litgoal.key; a new session reads other sessions' goal files in the same workspace to offer a resume (LITEXELYN_GOAL_RESUME=0 turns it off); a read-only dashboard route, limited to folders inside the home directory and sending no CORS headers, feeds a EXELYN Desktop goal pane; /lit-adhd reads recent EXELYN session titles, asks and tool names from ~/.exelyn/state.db read-only with the sqlite3 CLI; /lit-hijack downloads the URLs and files you name (web pages, PDFs, X posts via api.fxtwitter.com, git clones of github.com repos and gists) into the workspace; bundled skill runtimes install from their own lockfiles when a skill asks; the processes the plugin starts (git, node, a prose detector, pdftotext) get an allowlist environment without provider keys; reads EXELYN internals read-only (context compressor, config defaults, model metadata, command registry, working-folder helpers), which can break on a EXELYN release."
@@ -8,7 +8,7 @@ tier: community
 category: automation
 version: "1.0.38"
 requires_exelyn: ">=0.21.3"
-docs_url: https://github.com/wjgoarxiv/litexelyn
+docs_url: https://github.com/wjgoarxiv/lithermes
 capabilities:
   provides_tools:
     - goal_status

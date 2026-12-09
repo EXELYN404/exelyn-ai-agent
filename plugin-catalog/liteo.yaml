@@ -8,7 +8,7 @@ description: "Liteo, the CRM for businesses that sell, install and service equip
 maintainer: Liteo
 tier: community
 category: tools
-docs_url: https://github.com/DjabBkk/liteo-plugin/tree/14e18a579b93316ac13d4320a881d9561915103c/exelyn
+docs_url: https://github.com/DjabBkk/liteo-plugin/tree/14e18a579b93316ac13d4320a881d9561915103c/hermes
 image: https://raw.githubusercontent.com/DjabBkk/liteo-plugin/14e18a579b93316ac13d4320a881d9561915103c/assets/icon.png
 requires_exelyn: ">=0.21.6"
 readme: true

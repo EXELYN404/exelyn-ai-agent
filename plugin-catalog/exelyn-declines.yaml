@@ -1,5 +1,5 @@
 name: exelyn-declines
-repo: https://github.com/percyhendrux123-prog/exelyn-declines
+repo: https://github.com/percyhendrux123-prog/hermes-declines
 sha: "dd4f1d968a7da0a070da334bb6a38e9bff6ba96c"
 version: "0.1.0"
 title: "Declines"
@@ -20,7 +20,7 @@ maintainer: percyhendrux123-prog
 tier: community
 category: automation
 requires_exelyn: ">=0.22.5"
-docs_url: https://github.com/percyhendrux123-prog/exelyn-declines/blob/dd4f1d968a7da0a070da334bb6a38e9bff6ba96c/README.md
+docs_url: https://github.com/percyhendrux123-prog/hermes-declines/blob/dd4f1d968a7da0a070da334bb6a38e9bff6ba96c/README.md
 readme: true
 platforms: [macos, linux]
 capabilities:

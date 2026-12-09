@@ -19,7 +19,7 @@ import { firstTimeCopy } from './first-time-copy'
 import { FirstTimeSplash } from './first-time-splash'
 
 const copy = firstTimeCopy('en').splash
-const CLOUD = 'https://atlas.agents.exelyn404.com'
+const CLOUD = 'https://atlas.agents.nousresearch.com'
 
 function live(patch: Partial<EXELYNConnection>): EXELYNConnection {
   return { baseUrl: 'http://127.0.0.1:9119', mode: 'local', token: '', wsUrl: '', logs: [], ...patch } as EXELYNConnection
@@ -77,9 +77,9 @@ describe('which cloud machine the nudge opens', () => {
   })
 
   it('falls back to a saved cloud machine: the primary, then the last used, then the first', () => {
-    const a = entry({ id: 'a', kind: 'cloud', url: 'https://a.agents.exelyn404.com' })
-    const b = entry({ id: 'b', kind: 'cloud', url: 'https://b.agents.exelyn404.com' })
-    const c = entry({ id: 'c', kind: 'cloud', url: 'https://c.agents.exelyn404.com' })
+    const a = entry({ id: 'a', kind: 'cloud', url: 'https://a.agents.nousresearch.com' })
+    const b = entry({ id: 'b', kind: 'cloud', url: 'https://b.agents.nousresearch.com' })
+    const c = entry({ id: 'c', kind: 'cloud', url: 'https://c.agents.nousresearch.com' })
 
     expect(cloudWebAppUrl(live({}), registry([LOCAL, a, b, c], { primary: 'c', lastUsed: 'b' }))).toBe(c.url)
     expect(cloudWebAppUrl(live({}), registry([LOCAL, a, b, c], { lastUsed: 'b' }))).toBe(b.url)
@@ -107,14 +107,14 @@ describe('which cloud machine the nudge opens', () => {
   it('has none for local only, SSH only, or a cloud entry without an http(s) address', () => {
     expect(cloudWebAppUrl(live({}), registry([LOCAL]))).toBeNull()
     expect(cloudWebAppUrl(live({ baseUrl: 'http://127.0.0.1:9200', mode: 'remote', remoteKind: 'ssh' }), registry([SSH]))).toBeNull()
-    expect(cloudWebAppUrl(live({ baseUrl: 'ftp://x.agents.exelyn404.com', mode: 'remote', remoteKind: 'cloud' }), null)).toBeNull()
+    expect(cloudWebAppUrl(live({ baseUrl: 'ftp://x.agents.nousresearch.com', mode: 'remote', remoteKind: 'cloud' }), null)).toBeNull()
     expect(cloudWebAppUrl(live({}), registry([entry({ id: 'x', kind: 'cloud', url: 'not a url' })]))).toBeNull()
     expect(cloudWebAppUrl(live({}), registry([entry({ id: 'x', kind: 'cloud' })]))).toBeNull()
     expect(cloudWebAppUrl(null, null)).toBeNull()
   })
 
   it('normalizes the address like a saved remote URL', () => {
-    expect(webAppUrl(' https://atlas.agents.exelyn404.com/app//?x=1#y ')).toBe(`${CLOUD}/app`)
+    expect(webAppUrl(' https://atlas.agents.nousresearch.com/app//?x=1#y ')).toBe(`${CLOUD}/app`)
     expect(webAppUrl('javascript:alert(1)')).toBeNull()
   })
 })

@@ -1,5 +1,5 @@
 name: exelyn-shaperotator
-repo: https://github.com/RobertBarnettProjects/exelyn-shaperotator
+repo: https://github.com/RobertBarnettProjects/hermes-shaperotator
 sha: 'f539a07961a3703fdc827e312be05c409f862bad'
 version: "0.2.0"
 title: ShapeRotator — part and assembly design in real CAD
@@ -34,14 +34,14 @@ maintainer: RobertBarnettProjects
 tier: community
 category: tools
 requires_exelyn: ">=0.22.7"
-docs_url: https://github.com/RobertBarnettProjects/exelyn-shaperotator#readme
+docs_url: https://github.com/RobertBarnettProjects/hermes-shaperotator#readme
 platforms: [windows, linux, macos]
 screenshots:
-  - https://raw.githubusercontent.com/RobertBarnettProjects/exelyn-shaperotator/f539a07961a3703fdc827e312be05c409f862bad/docs/kart-ga-drawing.jpg
-  - https://raw.githubusercontent.com/RobertBarnettProjects/exelyn-shaperotator/f539a07961a3703fdc827e312be05c409f862bad/docs/bracket-detail-drawing.jpg
-  - https://raw.githubusercontent.com/RobertBarnettProjects/exelyn-shaperotator/f539a07961a3703fdc827e312be05c409f862bad/docs/click-a-face.gif
-  - https://raw.githubusercontent.com/RobertBarnettProjects/exelyn-shaperotator/f539a07961a3703fdc827e312be05c409f862bad/docs/numbers-check.png
-  - https://raw.githubusercontent.com/RobertBarnettProjects/exelyn-shaperotator/f539a07961a3703fdc827e312be05c409f862bad/docs/freecad-drawing-sample.png
+  - https://raw.githubusercontent.com/RobertBarnettProjects/hermes-shaperotator/f539a07961a3703fdc827e312be05c409f862bad/docs/kart-ga-drawing.jpg
+  - https://raw.githubusercontent.com/RobertBarnettProjects/hermes-shaperotator/f539a07961a3703fdc827e312be05c409f862bad/docs/bracket-detail-drawing.jpg
+  - https://raw.githubusercontent.com/RobertBarnettProjects/hermes-shaperotator/f539a07961a3703fdc827e312be05c409f862bad/docs/click-a-face.gif
+  - https://raw.githubusercontent.com/RobertBarnettProjects/hermes-shaperotator/f539a07961a3703fdc827e312be05c409f862bad/docs/numbers-check.png
+  - https://raw.githubusercontent.com/RobertBarnettProjects/hermes-shaperotator/f539a07961a3703fdc827e312be05c409f862bad/docs/freecad-drawing-sample.png
 capabilities:
   provides_tools:
     - cad_standard

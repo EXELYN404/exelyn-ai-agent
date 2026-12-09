@@ -31,7 +31,7 @@ const NVIDIA_APP: ConnectionOperationTarget = {
   kind: 'plugin',
   name: 'nvidia-app',
   platforms: ['windows'],
-  repo: 'https://github.com/EXELYN404/exelyn-nvidia',
+  repo: 'https://github.com/NousResearch/hermes-nvidia',
   sha: SHA,
   state: 'pending',
   subdir: 'nvidia-app',

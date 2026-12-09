@@ -1,6 +1,6 @@
 ---
 title: "EXELYN Tool Gateway"
-description: "One subscription, every tool. Web search, image generation, TTS, and cloud browsers — all routed through EXELYN Portal with no extra API keys."
+description: "One subscription, every tool. Web search, image generation, TTS, and cloud browsers — all routed through Hermes Portal with no extra API keys."
 sidebar_label: "Tool Gateway"
 sidebar_position: 2
 ---
@@ -9,10 +9,10 @@ sidebar_position: 2
 
 **One subscription. Every tool built in.**
 
-The Tool Gateway is included with every paid [EXELYN Portal](https://portal.exelyn404.com) subscription. It routes EXELYN' tool calls — web search, image generation, text-to-speech, and cloud browser automation — through infrastructure EXELYN already runs, so you don't have to sign up with a web search vendor, FAL, OpenAI, Browser Use, or anyone else just to make your agent useful.
+The Tool Gateway is included with every paid [Hermes Portal](https://portal.nousresearch.com) subscription. It routes EXELYN' tool calls — web search, image generation, text-to-speech, and cloud browser automation — through infrastructure EXELYN already runs, so you don't have to sign up with a web search vendor, FAL, OpenAI, Browser Use, or anyone else just to make your agent useful.
 
 <div style={{display: 'flex', gap: '1rem', flexWrap: 'wrap', margin: '1.5rem 0'}}>
-  <a href="https://portal.exelyn404.com/manage-subscription" style={{background: 'var(--color-fd-primary)', color: 'white', padding: '0.75rem 1.5rem', borderRadius: '6px', textDecoration: 'none', fontWeight: 'bold'}}>Start or manage subscription →</a>
+  <a href="https://portal.nousresearch.com/manage-subscription" style={{background: 'var(--color-fd-primary)', color: 'white', padding: '0.75rem 1.5rem', borderRadius: '6px', textDecoration: 'none', fontWeight: 'bold'}}>Start or manage subscription →</a>
 </div>
 
 ## What's included
@@ -20,7 +20,7 @@ The Tool Gateway is included with every paid [EXELYN Portal](https://portal.exel
 | | Tool | What you get |
 |---|---|---|
 | 🔍 | **Web search & extract** | Agent-grade web search and full-page extraction, managed by EXELYN. No rate limits to worry about — the gateway handles scaling. |
-| 🎨 | **Image generation** | One **EXELYN Subscription** row spanning the FAL catalog, the native Krea models, and EXELYN Portal image models: **Krea 3**, **FLUX 2**, **GPT Image**, **Nano Banana**, **Seedream**, **Ideogram**, **Recraft**, **Qwen**, **Krea 2**, and more. Pick the model once in `exelyn tools`, which shows the live list. |
+| 🎨 | **Image generation** | One **EXELYN Subscription** row spanning the FAL catalog, the native Krea models, and Hermes Portal image models: **Krea 3**, **FLUX 2**, **GPT Image**, **Nano Banana**, **Seedream**, **Ideogram**, **Recraft**, **Qwen**, **Krea 2**, and more. Pick the model once in `exelyn tools`, which shows the live list. |
 | 🔊 | **Text-to-speech** | OpenAI TTS voices wired into the `text_to_speech` tool. Drop voice notes into Telegram, generate audio for pipelines, narrate anything. |
 | 🌐 | **Cloud browser automation** | Headless cloud Chromium sessions via Browser Use, driven by `browser_exec` over CDP — no Browserbase account required. |
 
@@ -32,7 +32,7 @@ Building an agent that can actually *do things* means stitching together 5+ API 
 
 - **One bill.** Pay EXELYN; we handle the rest.
 - **One signup.** No web search, FAL, Browser Use, or OpenAI audio accounts to manage.
-- **One key.** Your EXELYN Portal OAuth covers every tool.
+- **One key.** Your Hermes Portal OAuth covers every tool.
 - **Same quality.** Same backends the direct-key route uses — just fronted by us.
 
 Bring your own keys anytime — per-tool, whenever you want to. The gateway isn't a lock-in, it's a shortcut.
@@ -42,11 +42,11 @@ Bring your own keys anytime — per-tool, whenever you want to. The gateway isn'
 There are three ways in — pick whichever fits where you are:
 
 ```bash
-exelyn setup --portal     # Fresh install: EXELYN OAuth + set EXELYN as provider + turn on the Tool Gateway in one go
+exelyn setup --portal     # Fresh install: Hermes OAuth + set EXELYN as provider + turn on the Tool Gateway in one go
 ```
 
 ```bash
-exelyn model              # Switch your inference provider to EXELYN Portal — EXELYN then offers to turn on the gateway for all tools
+exelyn model              # Switch your inference provider to Hermes Portal — EXELYN then offers to turn on the gateway for all tools
 ```
 
 ```bash
@@ -55,7 +55,7 @@ exelyn tools              # Enable the gateway per-tool — pick "EXELYN Subscri
 
 `exelyn setup --portal` and `exelyn model` are the all-at-once paths: log in once, optionally flip every tool to the gateway. `exelyn tools` is the à la carte path — turn on just the tools you want, one at a time.
 
-**You don't have to log in first.** With `exelyn tools`, the EXELYN-managed backends (Web search, Image, Video, TTS, Browser) are always listed, even if you've never signed into EXELYN Portal. Select one and EXELYN runs the Portal login right there if you aren't already authenticated — no need to run `exelyn model` beforehand. If your EXELYN OAuth is already active, selecting the backend enables it immediately with no extra prompt. This path only logs you in and turns on the one tool you picked — it does **not** switch your inference provider, and it does **not** prompt you to enable the gateway for every other tool.
+**You don't have to log in first.** With `exelyn tools`, the EXELYN-managed backends (Web search, Image, Video, TTS, Browser) are always listed, even if you've never signed into Hermes Portal. Select one and EXELYN runs the Portal login right there if you aren't already authenticated — no need to run `exelyn model` beforehand. If your Hermes OAuth is already active, selecting the backend enables it immediately with no extra prompt. This path only logs you in and turns on the one tool you picked — it does **not** switch your inference provider, and it does **not** prompt you to enable the gateway for every other tool.
 
 Check what's active at any time:
 
@@ -69,7 +69,7 @@ exelyn status --full      # Full system status (Tool Gateway is one section)
 
 ```
 ◆ EXELYN Tool Gateway
-  EXELYN Portal     ✓ managed tools available
+  Hermes Portal     ✓ managed tools available
   Web tools       ✓ active via EXELYN subscription
   Image gen       ✓ active via EXELYN subscription
   TTS             ✓ active via EXELYN subscription
@@ -80,7 +80,7 @@ Tools marked "active via EXELYN subscription" are going through the gateway. Any
 
 ## Eligibility
 
-The Tool Gateway is a **paid-subscription** feature. [Upgrade your plan](https://portal.exelyn404.com/manage-subscription) to unlock the gateway.
+The Tool Gateway is a **paid-subscription** feature. [Upgrade your plan](https://portal.nousresearch.com/manage-subscription) to unlock the gateway.
 
 Some accounts are also entitled to a **free tool pool** — a small managed-tool allowance that covers gateway tool calls without a paid subscription. When a free pool is available, the gateway surfaces it and shows a setup prompt on first use, so you can opt in and start using managed tools right away.
 
@@ -107,15 +107,15 @@ Switch any tool at any time via:
 exelyn tools          # Interactive picker for each tool category
 ```
 
-Select the tool, pick **EXELYN Subscription** as the provider (or any direct provider you prefer). No config editing required. If you aren't logged into EXELYN Portal yet, picking **EXELYN Subscription** kicks off the Portal login inline — you don't need to authenticate through `exelyn model` first.
+Select the tool, pick **EXELYN Subscription** as the provider (or any direct provider you prefer). No config editing required. If you aren't logged into Hermes Portal yet, picking **EXELYN Subscription** kicks off the Portal login inline — you don't need to authenticate through `exelyn model` first.
 
 ## Using individual image models
 
 The model is chosen once, in `exelyn tools` → Image Generation, and stored in `config.yaml` as `image_gen.model`. Every `image_generate` call uses that stored model — the tool has no model parameter, so there is no per-call override. Leave it unset and a paid subscription gets Krea 3; the free tool pool gets FLUX 2 Klein 9B.
 
-The **EXELYN Subscription** row has one model picker that lists every model once. The stored id decides which gateway serves the request: a native Krea id (`krea-3`, `krea-2-medium`, `krea-2-large`, `krea-2-medium-turbo`) goes to the Krea gateway, a FAL catalog id goes to FAL, and any other id goes to EXELYN Portal. The selection is still just `image_gen.provider: exelyn` plus the model id.
+The **EXELYN Subscription** row has one model picker that lists every model once. The stored id decides which gateway serves the request: a native Krea id (`krea-3`, `krea-2-medium`, `krea-2-large`, `krea-2-medium-turbo`) goes to the Krea gateway, a FAL catalog id goes to FAL, and any other id goes to Hermes Portal. The selection is still just `image_gen.provider: exelyn` plus the model id.
 
-**Krea 3** (generates and edits existing images — up to 4 reference images, `thinking` and `resolution` controls), **Krea 2** (Medium, Large, Medium Turbo — up to 10 style-reference images, optional Enhance upscale) and the EXELYN Portal image models sit in that same picker rather than behind rows of their own. They need a paid subscription — the free tool pool funds the FAL models only. The Krea-via-FAL ids (`fal-ai/krea/v2/...`) stay on the direct FAL.ai row. If the Krea gateway refuses a request before starting a job (unreachable, or 429 after the gateway's own retries), EXELYN reruns it on the FAL default model and the result says so in `fallback_from`; set `image_gen.krea.fallback_to_fal: false` to turn that off. Requests with source images never fall back.
+**Krea 3** (generates and edits existing images — up to 4 reference images, `thinking` and `resolution` controls), **Krea 2** (Medium, Large, Medium Turbo — up to 10 style-reference images, optional Enhance upscale) and the Hermes Portal image models sit in that same picker rather than behind rows of their own. They need a paid subscription — the free tool pool funds the FAL models only. The Krea-via-FAL ids (`fal-ai/krea/v2/...`) stay on the direct FAL.ai row. If the Krea gateway refuses a request before starting a job (unreachable, or 429 after the gateway's own retries), EXELYN reruns it on the FAL default model and the result says so in `fallback_from`; set `image_gen.krea.fallback_to_fal: false` to turn that off. Requests with source images never fall back.
 
 Model ids, speeds, and prices live on the [Image Generation](./image-generation.md#supported-models) page. The set evolves — `exelyn tools` → Image Generation shows the current live list.
 
@@ -126,7 +126,7 @@ Connectors are hosted apps such as Gmail that the agent reaches through the EXEL
 - **Names.** Each account has a name of 1 to 32 characters: lowercase letters, digits or `-`, starting with a letter or digit. An unnamed account shows the app's own account label.
 - **No default.** No account is the default. When you ask the agent to use an app with several named accounts, it must say which one.
 - **The agent names new accounts.** It picks the name from what you said and asks if it is unsure. It then tells you the name it chose, for example "EXELYN named this Gmail account work. Rename it anytime." The desktop app, the TUI and the classic CLI show that line.
-- **Rename.** Rename an account anytime, or ask the agent to. Renaming needs a EXELYN Portal version that supports it; until then you see "This EXELYN Portal cannot rename connector accounts yet."
+- **Rename.** Rename an account anytime, or ask the agent to. Renaming needs a Hermes Portal version that supports it; until then you see "This Hermes Portal cannot rename connector accounts yet."
 - **Reconnect deletes nothing.** Reconnecting a broken account replaces it with a new one under the same name. The old one is kept as retired (disabled). Retired accounts stay listed but folded away.
 - **Remove is yours.** You remove an account yourself, one at a time. The agent never removes one.
 
@@ -139,7 +139,7 @@ Manage accounts in any of these places:
 - The desktop app's **Connectors** page.
 - The TUI: `/connectors` (see [Slash Commands](../../reference/slash-commands.md#tools--skills)).
 - The CLI: `exelyn connectors` (see [CLI Commands](../../reference/cli-commands.md#exelyn-connectors)).
-- [EXELYN Portal](https://portal.exelyn404.com).
+- [Hermes Portal](https://portal.nousresearch.com).
 
 ---
 
@@ -238,7 +238,7 @@ Tools routed through the gateway stop working until you renew or swap in direct 
 
 ### Can I see usage or costs per tool?
 
-Yes — the [EXELYN Portal dashboard](https://portal.exelyn404.com) breaks usage down by tool so you can see what's driving your bill.
+Yes — the [Hermes Portal dashboard](https://portal.nousresearch.com) breaks usage down by tool so you can see what's driving your bill.
 
 ### Is Modal (serverless terminal) included?
 

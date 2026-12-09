@@ -219,7 +219,7 @@ describe('WebAccessSettings', () => {
     ...OFF,
     enabled: true,
     mode: 'public',
-    public_url: 'https://exelyn.example.org'
+    public_url: 'https://hermes.example.org'
   }
 
   it('picks up a web access change saved elsewhere when the window regains focus', async () => {
@@ -231,13 +231,13 @@ describe('WebAccessSettings', () => {
 
     expect(await screen.findByText('Restart needed')).toBeTruthy()
     // The address choice follows the saved config, not the one the pane opened with.
-    expect(screen.getByDisplayValue('https://exelyn.example.org')).toBeTruthy()
+    expect(screen.getByDisplayValue('https://hermes.example.org')).toBeTruthy()
   })
 
   it('keeps an unsaved address choice through a refetch that changes nothing', async () => {
     renderPane(OFF)
     fireEvent.click(await screen.findByRole('button', { name: 'My own URL' }))
-    fireEvent.change(screen.getByPlaceholderText('https://exelyn.example.com'), {
+    fireEvent.change(screen.getByPlaceholderText('https://hermes.example.com'), {
       target: { value: 'https://typed.example.net' }
     })
     mocked.getWebAccessStatus.mockClear()
@@ -427,11 +427,11 @@ describe('WebAccessSettings', () => {
 
     expect(screen.queryByText(/192\.168\.1\.50/)).toBeNull()
 
-    fireEvent.change(screen.getByPlaceholderText('https://exelyn.example.com'), {
-      target: { value: 'https://exelyn.tail.ts.net' }
+    fireEvent.change(screen.getByPlaceholderText('https://hermes.example.com'), {
+      target: { value: 'https://hermes.tail.ts.net' }
     })
 
-    expect(screen.getByText('https://exelyn.tail.ts.net')).toBeTruthy()
+    expect(screen.getByText('https://hermes.tail.ts.net')).toBeTruthy()
   })
 
   it('says that network access is not encrypted', async () => {

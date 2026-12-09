@@ -6,7 +6,7 @@ maintainer: Lazy Ads
 tier: community
 category: tools
 requires_exelyn: ">=0.22.0"
-docs_url: https://lazyads.ai/exelyn
+docs_url: https://lazyads.ai/hermes
 version: "1.0.0"
 title: Lazy Ads
 image: https://raw.githubusercontent.com/camerondwills/lazyads-mcp/df6443b9e15559923b5b62b3c88dda2181d679e8/assets/banner.png

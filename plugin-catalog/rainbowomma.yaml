@@ -11,8 +11,8 @@ tier: community
 category: tools
 version: "0.1.0"
 requires_exelyn: ">=0.22.5"
-docs_url: https://github.com/aviv27-dev/RainbowOMMA/blob/c1961dff1e6c661f46d090d00ed30c13c6074f92/exelyn-plugin/rainbowomma/README.md
-image: https://raw.githubusercontent.com/aviv27-dev/RainbowOMMA/c1961dff1e6c661f46d090d00ed30c13c6074f92/exelyn-plugin/assets/overview.jpg
+docs_url: https://github.com/aviv27-dev/RainbowOMMA/blob/c1961dff1e6c661f46d090d00ed30c13c6074f92/hermes-plugin/rainbowomma/README.md
+image: https://raw.githubusercontent.com/aviv27-dev/RainbowOMMA/c1961dff1e6c661f46d090d00ed30c13c6074f92/hermes-plugin/assets/overview.jpg
 readme: true
 platforms: [macos]
 capabilities:

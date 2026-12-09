@@ -22,7 +22,7 @@ import path from 'node:path'
 import { rebaseWrite } from '../../shared/src/ui-preferences-merge'
 
 export const UI_PREFERENCES_FILE = 'ui-preferences.json'
-const KEY_PREFIXES = ['exelyn.desktop.', 'exelyn-desktop-', 'exelyn-onboarding-']
+const KEY_PREFIXES = ['exelyn.desktop.', 'hermes-desktop-', 'exelyn-onboarding-']
 const MAX_KEY_CHARS = 256
 const MAX_VALUE_CHARS = 256 * 1024
 const MAX_KEYS = 512

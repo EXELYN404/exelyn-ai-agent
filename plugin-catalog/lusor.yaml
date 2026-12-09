@@ -27,7 +27,7 @@ maintainer: Lusor
 tier: community
 category: automation
 requires_exelyn: ">=0.22.0"
-docs_url: https://docs.lusor.ai/connect/exelyn
+docs_url: https://docs.lusor.ai/connect/hermes
 version: "1.0.0"
 platforms: []
 known_issues:

@@ -7,7 +7,7 @@ maintainer: eksis
 tier: community
 category: tools
 requires_exelyn: ">=0.22.0"
-docs_url: https://docs.eksis.io/en/mcp/clients/exelyn
+docs_url: https://docs.eksis.io/en/mcp/clients/hermes
 version: "1.8.0"
 readme: true
 platforms: []

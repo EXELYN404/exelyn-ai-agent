@@ -1,6 +1,6 @@
 name: abliteratedllm
 title: AbliteratedLLM
-repo: https://github.com/abliteratedllm/exelyn-provider-abliteratedllm
+repo: https://github.com/abliteratedllm/hermes-provider-abliteratedllm
 sha: 0f5f6d975f167a1c4a9179b68ba1eda5ef510fb6
 description: >-
   AbliteratedLLM as a EXELYN model provider (`--provider abliteratedllm`, alias `abl`) over the
@@ -18,7 +18,7 @@ maintainer: abliteratedllm
 tier: community
 category: models
 requires_exelyn: ">=0.23.0"
-docs_url: https://github.com/abliteratedllm/exelyn-provider-abliteratedllm#readme
+docs_url: https://github.com/abliteratedllm/hermes-provider-abliteratedllm#readme
 version: "1.0.0"
 capabilities:
   provides_tools: []

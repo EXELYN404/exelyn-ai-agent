@@ -7,8 +7,8 @@ maintainer: Guerilla-ops
 tier: community
 category: tools
 requires_exelyn: ">=0.21.2"
-docs_url: https://github.com/Guerilla-ops/floorvault/blob/227ae4d7a6fe0abffa251c66f5bc72f464982f99/plugins/exelynvault/README.md
-image: https://raw.githubusercontent.com/Guerilla-ops/floorvault/227ae4d7a6fe0abffa251c66f5bc72f464982f99/docs/assets/exelynvault-banner.png
+docs_url: https://github.com/Guerilla-ops/floorvault/blob/227ae4d7a6fe0abffa251c66f5bc72f464982f99/plugins/hermesvault/README.md
+image: https://raw.githubusercontent.com/Guerilla-ops/floorvault/227ae4d7a6fe0abffa251c66f5bc72f464982f99/docs/assets/hermesvault-banner.png
 version: "0.4.0"
 readme: true
 platforms: []

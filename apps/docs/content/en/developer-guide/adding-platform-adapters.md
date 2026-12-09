@@ -236,7 +236,7 @@ When you call `ctx.register_platform()`, the following integration points are ha
 ### Service adapters: `trusted_inbound`, `display_tier`, `shared_env_prefixes`, `credential_exclusive`
 
 These optional `ctx.register_platform(...)` / `PlatformEntry` fields exist for adapters that bridge a
-service rather than a chat network. The [Home Assistant plugin](https://github.com/EXELYN404/exelyn-official-plugins/tree/main/homeassistant)
+service rather than a chat network. The [Home Assistant plugin](https://github.com/NousResearch/hermes-official-plugins/tree/main/homeassistant)
 is the reference consumer.
 
 | Field | Type / default | Effect |
@@ -1022,6 +1022,6 @@ async def disconnect(self):
 | Adapter | Pattern | Complexity | Good reference for |
 |---------|---------|------------|-------------------|
 | `plugins/platforms/bluebubbles/adapter.py` | REST + webhook | Medium | Simple REST API integration |
-| `weixin/adapter.py` in [exelyn-official-plugins](https://github.com/EXELYN404/exelyn-official-plugins/tree/main/weixin) | Long-poll + CDN | High | Media handling, encryption |
-| `wecom/callback_adapter.py` in [exelyn-labs-plugins](https://github.com/EXELYN404/exelyn-labs-plugins/tree/main/wecom) | Callback/webhook | Medium | HTTP server, AES crypto, multi-app |
+| `weixin/adapter.py` in [exelyn-official-plugins](https://github.com/NousResearch/hermes-official-plugins/tree/main/weixin) | Long-poll + CDN | High | Media handling, encryption |
+| `wecom/callback_adapter.py` in [exelyn-labs-plugins](https://github.com/NousResearch/hermes-labs-plugins/tree/main/wecom) | Callback/webhook | Medium | HTTP server, AES crypto, multi-app |
 | `plugins/platforms/irc/adapter.py` | Long-poll + IRC protocol | High | Full-featured plugin adapter with scoped token lock |

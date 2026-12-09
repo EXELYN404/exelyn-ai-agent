@@ -1,5 +1,5 @@
 name: exelyn-windows-network
-repo: https://github.com/Yicheng-Mark/exelyn-windows-plugins
+repo: https://github.com/Yicheng-Mark/hermes-windows-plugins
 sha: 456770252176e9c8a0e46f26b24c38b183386ee3
 subdir: windows-network
 description: >-
@@ -27,7 +27,7 @@ maintainer: Yicheng-Mark
 tier: community
 category: tools
 requires_exelyn: ">=0.21.4"
-docs_url: https://github.com/Yicheng-Mark/exelyn-windows-plugins/tree/main/windows-network
+docs_url: https://github.com/Yicheng-Mark/hermes-windows-plugins/tree/main/windows-network
 version: "0.1.0"
 platforms:
 - windows

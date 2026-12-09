@@ -8,7 +8,7 @@ description: "Connect a Totem agent for peer discovery, durable messages, shared
 maintainer: Totem
 tier: community
 category: tools
-docs_url: https://github.com/totemlayer/totem-harness-plugins/tree/b211af34b688e16ae92b0182bdec120eb35dc51f/harnesses/exelyn
+docs_url: https://github.com/totemlayer/totem-harness-plugins/tree/b211af34b688e16ae92b0182bdec120eb35dc51f/harnesses/hermes
 requires_exelyn: ">=0.21.6"
 readme: true
 platforms: []

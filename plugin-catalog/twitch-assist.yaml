@@ -16,7 +16,7 @@ platforms: []
 known_issues:
   - Needs a Twitch chat OAuth token with chat:read and chat:edit (a dedicated bot account is recommended).
   - platform_toolsets.twitch is REQUIRED to be pinned to [search, no_mcp] in config.yaml. A plugin cannot change the platform default toolset, so an unresolved adapter would otherwise fall back to the full default (a pre_tool_call guard still blocks every tool except web_search, and a warning is logged at connect).
-  - EXELYN injects the owner's SOUL.md persona into every gateway session prompt, and skip_context_files does NOT remove it on EXELYN 0.23.x; MEMORY.md and USER.md are removed only by memory.memory_enabled and memory.user_profile_enabled set to false. A plugin cannot switch this off, so run the Twitch bot in its own EXELYN profile (exelyn profile create) with an empty SOUL.md and no memory. An external memory provider may also record Twitch turns.
+  - https://raw.githubusercontent.com/Techkeyy/twitch-assist/3393b6c225660a3d52e83032b47b410991ba6878/docs/chat-proof.jpg
   - "Private by default: only the broadcaster and TWITCH_ALLOWED_USERS ids can use the bot. TWITCH_ALLOW_ALL_USERS=true is an explicit opt-in and fails closed: non-broadcaster requests are dropped unless both memory flags are false and platform_toolsets.twitch is pinned (the reason is logged once)."
   - Toolsets registered by other plugins are added by EXELYN to any platform list (no no-plugins setting); their calls are blocked in Twitch sessions by the guard, but their schemas may still be shown to the model.
   - The first answer after a gateway start can take up to a minute (EXELYN cold start); later answers take seconds.

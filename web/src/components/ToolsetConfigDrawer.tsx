@@ -302,7 +302,7 @@ export function ToolsetConfigDrawer({ toolset, profile, onClose, onChanged }: Pr
                       )}
                       {provider.requires_exelyn_auth && (
                         <Badge tone="outline" className="text-xs">
-                          EXELYN Portal
+                          Hermes Portal
                         </Badge>
                       )}
                     </div>

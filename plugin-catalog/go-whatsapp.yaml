@@ -1,5 +1,5 @@
 name: go-whatsapp
-repo: https://github.com/anpicasso/exelyn-go-whatsapp
+repo: https://github.com/anpicasso/hermes-go-whatsapp
 sha: 8441931cf7a16f60d10b1b61e1ed669a589a09a1
 version: "0.6.0"
 requires_exelyn: ">=0.23.1"
@@ -19,8 +19,8 @@ description: >-
 maintainer: anpicasso
 tier: community
 category: tools
-docs_url: https://github.com/anpicasso/exelyn-go-whatsapp/blob/8441931cf7a16f60d10b1b61e1ed669a589a09a1/README.md
-image: https://raw.githubusercontent.com/anpicasso/exelyn-go-whatsapp/8441931cf7a16f60d10b1b61e1ed669a589a09a1/docs/banner.png
+docs_url: https://github.com/anpicasso/hermes-go-whatsapp/blob/8441931cf7a16f60d10b1b61e1ed669a589a09a1/README.md
+image: https://raw.githubusercontent.com/anpicasso/hermes-go-whatsapp/8441931cf7a16f60d10b1b61e1ed669a589a09a1/docs/banner.png
 platforms:
   - linux
   - macos

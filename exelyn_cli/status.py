@@ -429,7 +429,7 @@ _SECTIONS = (
 
 def show_status(args):
     """One-screen summary by default; ``--full``/``--deep`` print every section."""
-    # Shared by section renderers: config, --deep, and the EXELYN login facts Auth Providers derives
+    # Shared by section renderers: config, --deep, and the Hermes login facts Auth Providers derives
     # for the later EXELYN Tool Gateway section.
     ctx = SimpleNamespace(deep=getattr(args, 'deep', False), config={}, exelyn_logged_in=False,
                           exelyn_inference_present=False, exelyn_account_info=None)

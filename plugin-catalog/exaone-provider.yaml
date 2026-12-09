@@ -8,7 +8,7 @@ maintainer: ykoh42
 tier: community
 category: models
 requires_exelyn: ">=0.23.3"
-docs_url: https://github.com/ykoh42/exaone-integrations/tree/main/packages/exelyn-exaone#readme
+docs_url: https://github.com/ykoh42/exaone-integrations/tree/main/packages/hermes-exaone#readme
 version: "0.1.0"
 platforms: []
 capabilities:

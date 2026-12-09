@@ -13,7 +13,7 @@ required_credential_files:
 metadata:
   exelyn:
     tags: [Google, Gmail, Calendar, Drive, Sheets, Docs, Contacts, Email, OAuth]
-    homepage: https://github.com/EXELYN404/exelyn-agent
+    homepage: https://github.com/NousResearch/hermes-agent
     related_skills: [himalaya]
 ---
 

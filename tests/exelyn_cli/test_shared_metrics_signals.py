@@ -427,7 +427,7 @@ def _codex_start(status, body):
     (_codex_start(503, "<html>503</html>"), ("failed", "network")),
     (_guest_sign_in(400, {"error": "authorization_pending"}), ("abandoned", "none")),
     (_guest_sign_in(503, "<html>503 unavailable</html>"), ("failed", "network")),
-], ids=["exelyn-pending", "exelyn-503", "xai-denied", "xai-expired", "xai-refused", "codex-401", "codex-down",
+], ids=["exelyn-pending", "hermes-503", "xai-denied", "xai-expired", "xai-refused", "codex-401", "codex-down",
         "codex-503", "guest-pending", "guest-503"])
 def test_wire_failures_keep_the_producers_class_to_the_recorded_end(marks, monkeypatch, producer, ending):
     """Real poll loops / start route / free-tier sign-in against wire responses: a lapse or a decline

@@ -8,7 +8,7 @@ description: "Work in your EmailFig email marketing account through EmailFig's h
 maintainer: EmailFig
 tier: community
 category: tools
-docs_url: https://github.com/EmailFig/mcp/tree/main/exelyn
+docs_url: https://github.com/EmailFig/mcp/tree/main/hermes
 requires_exelyn: ">=0.21.6"
 readme: true
 platforms: []

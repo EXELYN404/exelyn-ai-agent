@@ -13,7 +13,7 @@ docs_url: https://github.com/EmotionalThrifty/arachne-flow#readme
 screenshots:
   - https://raw.githubusercontent.com/EmotionalThrifty/arachne-flow/b15bd0f459dde30ebe5cb2d91ebab3ed8c82ddda/docs/screenshots/workflow-image-cache.png
   - https://raw.githubusercontent.com/EmotionalThrifty/arachne-flow/b15bd0f459dde30ebe5cb2d91ebab3ed8c82ddda/docs/screenshots/3d-viewer.png
-  - https://raw.githubusercontent.com/EmotionalThrifty/arachne-flow/b15bd0f459dde30ebe5cb2d91ebab3ed8c82ddda/docs/screenshots/build-with-exelyn.png
+  - https://raw.githubusercontent.com/EmotionalThrifty/arachne-flow/b15bd0f459dde30ebe5cb2d91ebab3ed8c82ddda/docs/screenshots/build-with-hermes.png
 platforms: []
 capabilities:
   provides_tools:

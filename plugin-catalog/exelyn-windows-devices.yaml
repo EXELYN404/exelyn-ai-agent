@@ -1,5 +1,5 @@
 name: exelyn-windows-devices
-repo: https://github.com/Yicheng-Mark/exelyn-windows-plugins
+repo: https://github.com/Yicheng-Mark/hermes-windows-plugins
 sha: 125c0399da5506f92482e316ccbbd6bee5a4697e
 subdir: windows-devices
 description: >-
@@ -28,7 +28,7 @@ maintainer: Yicheng-Mark
 tier: community
 category: tools
 requires_exelyn: ">=0.21.4"
-docs_url: https://github.com/Yicheng-Mark/exelyn-windows-plugins/tree/main/windows-devices
+docs_url: https://github.com/Yicheng-Mark/hermes-windows-plugins/tree/main/windows-devices
 version: "0.1.0"
 platforms:
 - windows

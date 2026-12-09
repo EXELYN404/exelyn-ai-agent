@@ -57,7 +57,7 @@ def test_auth_surface_names_oauth_vs_api_key_recovery():
     carries the kind + display label so the client never guesses from the slug."""
     oauth = build_error_surface_from_result(_failed_result("auth"), provider="exelyn")
     assert oauth["auth_kind"] == "oauth"
-    assert oauth["provider_label"] == "EXELYN Portal"
+    assert oauth["provider_label"] == "Hermes Portal"
 
     key = build_error_surface_from_result(_failed_result("auth"), provider="openrouter")
     assert key["auth_kind"] == "api_key"
@@ -246,7 +246,7 @@ def test_exception_auth_status_routes_to_auth_layer():
 def test_exception_auth_error_marks_provider_and_auth_kind():
     from exelyn_cli.auth import AuthError
 
-    direct = AuthError("EXELYN is not logged into EXELYN Portal.", provider="exelyn",
+    direct = AuthError("EXELYN is not logged into Hermes Portal.", provider="exelyn",
                        code="exelyn_auth_missing", relogin_required=True)
     surface = build_error_surface_from_exception(direct, model="google/gemini-4-neon")
     assert surface == {
@@ -255,7 +255,7 @@ def test_exception_auth_error_marks_provider_and_auth_kind():
         "retryable": False,
         "provider": "exelyn",
         "model": "google/gemini-4-neon",
-        "provider_label": "EXELYN Portal",
+        "provider_label": "Hermes Portal",
         "auth_kind": "oauth",
     }
 
@@ -387,7 +387,7 @@ def test_exception_rate_limited_and_transient_auth_errors_do_not_blame_credentia
     assert "resets_at" not in codex_surface
 
     outage = AuthError(
-        "EXELYN Portal is temporarily unavailable.",
+        "Hermes Portal is temporarily unavailable.",
         provider="exelyn",
         code="temporarily_unavailable",
         retryable=True,
@@ -399,7 +399,7 @@ def test_exception_rate_limited_and_transient_auth_errors_do_not_blame_credentia
     assert outage_surface["provider"] == "exelyn" and "auth_kind" not in outage_surface
 
     edge_challenge = AuthError(
-        "EXELYN Portal's edge firewall challenged the token refresh (HTTP 429, x-vercel-mitigated=challenge).",
+        "Hermes Portal's edge firewall challenged the token refresh (HTTP 429, x-vercel-mitigated=challenge).",
         provider="exelyn",
         code="upstream_blocked",
         retryable=True,
@@ -424,7 +424,7 @@ def test_exception_rate_limited_and_transient_auth_errors_do_not_blame_credentia
     with pytest.raises(AuthError) as exc_info:
         _refresh_access_token(
             client=_RateLimitedRefreshClient(),
-            portal_base_url="https://portal.exelyn404.com",
+            portal_base_url="https://portal.nousresearch.com",
             client_id="exelyn-cli",
             refresh_token="refresh-still-valid",
         )

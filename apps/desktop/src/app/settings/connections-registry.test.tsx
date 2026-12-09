@@ -229,7 +229,7 @@ describe('ConnectionsRegistrySection', () => {
     fireEvent.click(screen.getByRole('button', { name: 'EXELYN Cloud' }))
     fireEvent.change(screen.getByPlaceholderText('Homelab'), { target: { value: 'Team cloud' } })
     fireEvent.change(screen.getByPlaceholderText('http://homelab.lan:9119'), {
-      target: { value: 'https://team.exelyn.cloud' }
+      target: { value: 'https://team.hermes.cloud' }
     })
 
     // Cloud never takes a pasted token: no token box, a sign-in button instead.
@@ -241,7 +241,7 @@ describe('ConnectionsRegistrySection', () => {
     // draft must sign in on the legacy shared portal jar, which is the jar the
     // saved cloud entry reads — never a private per-connection jar.
     await waitFor(() =>
-      expect(oauthLoginConnectionConfig).toHaveBeenCalledWith('https://team.exelyn.cloud', {
+      expect(oauthLoginConnectionConfig).toHaveBeenCalledWith('https://team.hermes.cloud', {
         connectionId: null,
         label: 'Team cloud',
         authMode: 'oauth',
@@ -256,7 +256,7 @@ describe('ConnectionsRegistrySection', () => {
       authMode: 'oauth',
       kind: 'cloud',
       label: 'Team cloud',
-      url: 'https://team.exelyn.cloud'
+      url: 'https://team.hermes.cloud'
     })
     expect(save.mock.calls[0][0].token).toBeUndefined()
   })

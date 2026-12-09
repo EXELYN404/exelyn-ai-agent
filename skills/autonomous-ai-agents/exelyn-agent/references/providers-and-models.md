@@ -2,7 +2,7 @@
 
 Set via `exelyn model` (picker) or `exelyn setup`. 35+ provider profiles ship as
 plugins under `plugins/model-providers/`; user plugins of the same name override.
-Full docs: https://exelynagent.com/docs/integrations/providers
+Full docs: https://hermesagent.com/docs/integrations/providers
 
 ### Providers
 
@@ -27,7 +27,7 @@ Full docs: https://exelynagent.com/docs/integrations/providers
 | bedrock / vertex / azure-foundry | Cloud SDK / key | AWS SDK creds / Vertex ADC / `AZURE_FOUNDRY_API_KEY` |
 | custom | Config | `model.base_url` + `model.api_key` in config.yaml |
 
-GitHub Copilot (`copilot`, `copilot-acp`) is a labs plugin, not core: `exelyn plugins install github-copilot`, then `exelyn auth add copilot` (https://github.com/EXELYN404/exelyn-labs-plugins/tree/main/github-copilot).
+GitHub Copilot (`copilot`, `copilot-acp`) is a labs plugin, not core: `exelyn plugins install github-copilot`, then `exelyn auth add copilot` (https://github.com/NousResearch/hermes-labs-plugins/tree/main/github-copilot).
 
 Multiple credentials per provider pool and rotate automatically (`exelyn auth`).
 Fallback chain when the primary fails: `exelyn fallback add|remove|list`.

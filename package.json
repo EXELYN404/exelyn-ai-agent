@@ -22,13 +22,13 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/EXELYN404/EXELYN-AGENT.git"
+    "url": "git+https://github.com/EXELYN404/exelyn-ai-agent.git"
   },
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/EXELYN404/EXELYN-AGENT/issues"
+    "url": "https://github.com/EXELYN404/exelyn-ai-agent/issues"
   },
-  "homepage": "https://github.com/EXELYN404/EXELYN-AGENT#readme",
+  "homepage": "https://github.com/EXELYN404/exelyn-ai-agent#readme",
   "devDependencies": {
     "eslint-plugin-perfectionist": "5.12.1",
     "eslint-plugin-unused-imports": "4.4.1",

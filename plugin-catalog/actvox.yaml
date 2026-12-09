@@ -8,7 +8,7 @@ description: "Make EXELYN a team member in an ActVox workspace: on a schedule it
 maintainer: ActVox
 tier: community
 category: automation
-docs_url: https://github.com/ActVox/actvox-plugins/tree/main/exelyn
+docs_url: https://github.com/ActVox/actvox-plugins/tree/main/hermes
 requires_exelyn: ">=0.22.5"
 readme: true
 platforms: []

@@ -127,7 +127,7 @@ describe('a Webapp tab resuming a row its sidebar listed', () => {
     delete win.__EXELYN_DASHBOARD_PROFILE__
     clearWebappSession()
     Reflect.deleteProperty(win, 'exelynDesktop')
-    document.documentElement.removeAttribute('data-exelyn-desktop-host')
+    document.documentElement.removeAttribute('data-hermes-desktop-host')
     sockets.length = 0
     vi.unstubAllGlobals()
     vi.restoreAllMocks()

@@ -1,6 +1,6 @@
 """Concurrent EXELYN 401 recovery must not stampede the shared OAuth grant.
 
-Sep 2 2026 incident: ~120 subagent processes shared one EXELYN OAuth pool entry
+Sep 2 2026 incident: ~120 subagent processes shared one Hermes OAuth pool entry
 whose access token hit its hourly expiry. Every process got a 401, every
 process force-refreshed, and each rotation invalidated the token a sibling had
 just adopted — 81 refreshes and ~540 401s in eight minutes. Processes that
@@ -116,7 +116,7 @@ def test_agent_401_refresh_passes_failed_bearer_as_stale_hint(monkeypatch):
     agent.provider = "exelyn"
     agent.api_mode = "chat_completions"
     agent.api_key = "jwt-that-just-401d"
-    agent.base_url = "https://inference-api.exelyn404.com/v1"
+    agent.base_url = "https://inference-api.nousresearch.com/v1"
     agent._client_kwargs = {}
     monkeypatch.setattr(agent, "_replace_primary_openai_client", lambda **k: True)
 

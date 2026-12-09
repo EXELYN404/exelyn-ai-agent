@@ -15,7 +15,7 @@ afterEach(() => {
   clearNotifications()
   clearWebappSession()
   Reflect.deleteProperty(window, 'exelynDesktop')
-  document.documentElement.removeAttribute('data-exelyn-desktop-host')
+  document.documentElement.removeAttribute('data-hermes-desktop-host')
   $connection.set(null)
   vi.unstubAllGlobals()
   vi.restoreAllMocks()

@@ -28,37 +28,37 @@ const PREVIEW = {
   teamName: 'EXELYN Desktop',
   title: 'Linear issue link previews',
   updatedAt: '2026-12-05T08:00:44Z',
-  url: 'https://linear.app/exelyn/issue/HADESK-455/linear-issue-link-previews',
+  url: 'https://linear.app/hermes/issue/HADESK-455/linear-issue-link-previews',
   workspace: 'exelyn'
 }
 
 describe('parseLinearIssueUrl', () => {
   it.each([
-    ['https://linear.app/exelyn/issue/HADESK-455', '', ''],
-    ['https://linear.app/exelyn/issue/HADESK-455/', '', ''],
-    ['https://linear.app/exelyn/issue/HADESK-455/linear-issue-link-previews', 'linear-issue-link-previews', ''],
-    ['https://linear.app/exelyn/issue/HADESK-455/link-previews#comment-3f2a9c1e', 'link-previews', 'comment-3f2a9c1e'],
-    ['https://linear.app/exelyn/issue/HADESK-455?view=board', '', ''],
-    ['https://linear.app/EXELYN/issue/hadesk-455', '', ''],
-    ['http://www.linear.app/exelyn/issue/HADESK-455', '', '']
+    ['https://linear.app/hermes/issue/HADESK-455', '', ''],
+    ['https://linear.app/hermes/issue/HADESK-455/', '', ''],
+    ['https://linear.app/hermes/issue/HADESK-455/linear-issue-link-previews', 'linear-issue-link-previews', ''],
+    ['https://linear.app/hermes/issue/HADESK-455/link-previews#comment-3f2a9c1e', 'link-previews', 'comment-3f2a9c1e'],
+    ['https://linear.app/hermes/issue/HADESK-455?view=board', '', ''],
+    ['https://linear.app/Hermes/issue/hadesk-455', '', ''],
+    ['http://www.linear.app/hermes/issue/HADESK-455', '', '']
   ])('parses %s', (href, slug, fragment) => {
     expect(parseLinearIssueUrl(href)).toEqual({ fragment, identifier: 'HADESK-455', slug, workspace: 'exelyn' })
   })
 
   it.each([
-    'https://linear.app/exelyn/project/desktop-polish',
-    'https://linear.app/exelyn/issue/HADESK-0',
-    'https://linear.app/exelyn/issue/HADESK-012',
-    'https://linear.app/exelyn/issue/455',
-    'https://linear.app/exelyn/issue/1ABC-4',
-    'https://linear.app/exelyn/issue/TOOLONGTEAMK-4',
-    'https://linear.app/-exelyn/issue/HADESK-455',
+    'https://linear.app/hermes/project/desktop-polish',
+    'https://linear.app/hermes/issue/HADESK-0',
+    'https://linear.app/hermes/issue/HADESK-012',
+    'https://linear.app/hermes/issue/455',
+    'https://linear.app/hermes/issue/1ABC-4',
+    'https://linear.app/hermes/issue/TOOLONGTEAMK-4',
+    'https://linear.app/-hermes/issue/HADESK-455',
     'https://linear.app/her.mes/issue/HADESK-455',
-    'https://linear.app/exelyn/issue/HADESK-455/slug/extra',
-    'https://linear.app.evil.example/exelyn/issue/HADESK-455',
-    'https://app.linear.app/exelyn/issue/HADESK-455',
-    'https://user:pw@linear.app/exelyn/issue/HADESK-455',
-    'https://linear.app:8443/exelyn/issue/HADESK-455',
+    'https://linear.app/hermes/issue/HADESK-455/slug/extra',
+    'https://linear.app.evil.example/hermes/issue/HADESK-455',
+    'https://app.linear.app/hermes/issue/HADESK-455',
+    'https://user:pw@linear.app/hermes/issue/HADESK-455',
+    'https://linear.app:8443/hermes/issue/HADESK-455',
     'ftp://linear.app/exelyn/issue/HADESK-455',
     'linear.app/exelyn/issue/HADESK-455',
     '',
@@ -69,12 +69,12 @@ describe('parseLinearIssueUrl', () => {
 })
 
 describe('isRestatedLinearIssueLabel', () => {
-  const ref = parseLinearIssueUrl('https://linear.app/exelyn/issue/HADESK-455/link-previews')!
+  const ref = parseLinearIssueUrl('https://linear.app/hermes/issue/HADESK-455/link-previews')!
 
   it.each([
     '',
-    'https://linear.app/exelyn/issue/HADESK-455',
-    'https://linear.app/exelyn/issue/HADESK-455/link-previews#comment-1',
+    'https://linear.app/hermes/issue/HADESK-455',
+    'https://linear.app/hermes/issue/HADESK-455/link-previews#comment-1',
     'linear.app/EXELYN/issue/hadesk-455',
     'HADESK-455',
     'hadesk-455'
@@ -88,7 +88,7 @@ describe('isRestatedLinearIssueLabel', () => {
     'HADESK-4550',
     'HADESK-456',
     'https://linear.app/other/issue/HADESK-455',
-    'https://linear.app/exelyn/issue/HADESK-456'
+    'https://linear.app/hermes/issue/HADESK-456'
   ])('keeps %j', label => {
     expect(isRestatedLinearIssueLabel(label, ref)).toBe(false)
   })

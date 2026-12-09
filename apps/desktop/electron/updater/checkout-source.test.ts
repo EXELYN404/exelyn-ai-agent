@@ -111,7 +111,7 @@ function channelRecord(channel: 'stable' | 'canary', sequence: number): FixtureR
   return {
     schema: 1,
     name: channel,
-    repository: 'EXELYN404/exelyn-agent',
+    repository: 'NousResearch/hermes-agent',
     policy: channel === 'stable' ? 'stable-release' : 'canary-release',
     state: 'active',
     revision: 1,
@@ -161,7 +161,7 @@ function buildManifest(
       schema: 1,
       buildId: id,
       channel,
-      repository: 'EXELYN404/exelyn-agent',
+      repository: 'NousResearch/hermes-agent',
       commit: sha,
       sourceVersion: releaseTagVersion(tag)!.split('+')[0],
       releaseTag: tag,
@@ -170,7 +170,7 @@ function buildManifest(
       windowsVersion: `0.0.${sequence}.0`,
       identity,
       bundleEnv: {},
-      publicBase: 'https://exelyn-assets.exelyn404.com'
+      publicBase: 'https://hermes-assets.nousresearch.com'
     },
     packages: [
       {
@@ -259,16 +259,16 @@ it('carries each install channel from Python publication checks into the source 
         })
       )
       responses.set(`/${manifestKey(channel)}`, body)
-      responses.set(`/repos/EXELYN404/exelyn-agent/releases/tags/${tags[channel]}`, {
+      responses.set(`/repos/NousResearch/hermes-agent/releases/tags/${tags[channel]}`, {
         tag_name: tags[channel],
         draft: false,
         prerelease: channel === 'canary'
       })
-      responses.set(`/repos/EXELYN404/exelyn-agent/commits/${tags[channel]}`, { sha })
+      responses.set(`/repos/NousResearch/hermes-agent/commits/${tags[channel]}`, { sha })
     }
 
     // Stable IS the latest published GitHub release; no R2 record is consulted for it.
-    responses.set('/repos/EXELYN404/exelyn-agent/releases/latest', {
+    responses.set('/repos/NousResearch/hermes-agent/releases/latest', {
       tag_name: tags.stable,
       draft: false,
       prerelease: false
@@ -299,7 +299,7 @@ def install():
     passthrough = original_build().open
     def local(request, *args, **kwargs):
         parsed = urlsplit(request.full_url if isinstance(request, urllib.request.Request) else request)
-        assert parsed.hostname in ('exelyn-assets.exelyn404.com', 'api.github.com')
+        assert parsed.hostname in ('hermes-assets.nousresearch.com', 'api.github.com')
         url = 'http://127.0.0.1:${address.port}' + parsed.path + ('?' + parsed.query if parsed.query else '')
         # ChannelReader compares response.geturl() against the ORIGINAL request url:
         # wrap so the redirect detector still sees the un-rewritten authority.

@@ -9,7 +9,7 @@ maintainer: metavert-io
 tier: community
 category: tools
 requires_exelyn: ">=0.22.3"
-docs_url: https://github.com/metavert-io/metacomputer/blob/main/docs/exelyn.md
+docs_url: https://github.com/metavert-io/metacomputer/blob/main/docs/hermes.md
 readme: true
 platforms: [macos]
 capabilities:

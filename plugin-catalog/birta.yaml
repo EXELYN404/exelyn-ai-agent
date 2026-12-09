@@ -10,8 +10,8 @@ category: tools
 version: "1.1.2"
 # Skills are named birta:<skill> from EXELYN 0.22.6; older releases hash the namespace.
 requires_exelyn: ">=0.22.6"
-docs_url: https://github.com/birtadev/plugins/tree/main/exelyn
-image: https://raw.githubusercontent.com/birtadev/plugins/c94100ac13d1dcdfac9ad82f282f7034119296fb/exelyn/assets/banner.png
+docs_url: https://github.com/birtadev/plugins/tree/main/hermes
+image: https://raw.githubusercontent.com/birtadev/plugins/c94100ac13d1dcdfac9ad82f282f7034119296fb/hermes/assets/banner.png
 platforms: [linux, macos, windows]
 capabilities:
   provides_tools: []

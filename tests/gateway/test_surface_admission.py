@@ -103,8 +103,8 @@ async def test_voice_turn_is_admitted_and_scoped_to_its_own_turn(tmp_path, monke
     assert seen == [('spoken', True, ''), ('typed', False, '')]
 
 @pytest.mark.parametrize('client, committed', [
-    ({'name': 'exelyn-desktop', 'version': '2.1.0', 'kind': 'desktop'},
-     {'name': 'exelyn-desktop', 'version': '2.1.0', 'kind': 'desktop'}),
+    ({'name': 'hermes-desktop', 'version': '2.1.0', 'kind': 'desktop'},
+     {'name': 'hermes-desktop', 'version': '2.1.0', 'kind': 'desktop'}),
     ({'name': 'a-watch', 'kind': 'watch'}, {'name': 'a-watch'}),  # a kind this owner does not know
 ])
 def test_the_owner_stamped_client_is_committed_restored_and_never_a_note(client, committed):
@@ -117,7 +117,7 @@ def test_the_owner_stamped_client_is_committed_restored_and_never_a_note(client,
     assert submit_surface_fields({'text': 'x', 'client': client}) == {}
 
 
-_BAD_CLIENTS = [{'name': 'Not A Name'}, 'exelyn-desktop', {'name': 'exelyn-desktop', 'extra': 1}]
+_BAD_CLIENTS = [{'name': 'Not A Name'}, 'hermes-desktop', {'name': 'hermes-desktop', 'extra': 1}]
 
 
 @pytest.mark.parametrize('client', [{'name': 'a-watch', 'kind': 'watch'}, *_BAD_CLIENTS])

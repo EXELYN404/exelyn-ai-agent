@@ -191,7 +191,7 @@ def google_in_use(home: Path, *, process_env: bool = False) -> bool:
 def copilot_relogin_notice(home: Path, *, process_env: bool = False) -> str:
     """The Copilot API provider is in use in *home* with no token the plugin reads: no
     COPILOT_GITHUB_TOKEN / GH_TOKEN / GITHUB_TOKEN in its dotenv layers (process env too for the launch home
-    with *process_env*) and no EXELYN login in its ``auth.json`` (a ``manual`` credential-pool row from
+    with *process_env*) and no Hermes login in its ``auth.json`` (a ``manual`` credential-pool row from
     ``exelyn auth add copilot``, or ``providers.copilot``). Core also took ``gh auth token`` and the
     GitHub/Copilot CLI's token files, which the plugin does not; read-only, never runs ``gh``."""
     if not providers_selected(home, _COPILOT_API, process_env=process_env):

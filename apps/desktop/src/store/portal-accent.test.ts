@@ -68,7 +68,7 @@ describe('the redesign’s accent', () => {
     const { PORTAL_ACCENT_KEY } = await load()
 
     expect(isSharedPreferenceKey(PORTAL_ACCENT_KEY)).toBe(true)
-    expect(isSharedPreferenceKey('exelyn-desktop-mode-v1')).toBe(true)
+    expect(isSharedPreferenceKey('hermes-desktop-mode-v1')).toBe(true)
   })
 
   it('reads a damaged stored value as the blue', async () => {

@@ -13,7 +13,7 @@ description: >-
 maintainer: ashmoonori-afk
 tier: community
 category: memory
-docs_url: https://github.com/ashmoonori-afk/birkin-mnemosyne/tree/63a34526973fc9ad0e5a030a474c67a5fca873e7/integrations/exelyn
+docs_url: https://github.com/ashmoonori-afk/birkin-mnemosyne/tree/63a34526973fc9ad0e5a030a474c67a5fca873e7/integrations/hermes
 capabilities:
   provides_tools: []
   provides_hooks: []

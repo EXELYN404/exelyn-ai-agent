@@ -170,8 +170,8 @@ test('Portal custom skin keeps split-pane backdrops uniform, scales composer tex
       sandbox.exelynHome,
       {
         ...DISCOVERY_SPLASHES_SEEN,
-        'exelyn-desktop-mode-v1': 'light',
-        'exelyn-desktop-theme-v2': 'noir',
+        'hermes-desktop-mode-v1': 'light',
+        'hermes-desktop-theme-v2': 'noir',
         'exelyn.desktop.chat-text-scale.v1': '110',
         'exelyn.desktop.interfaceMode.v1': 'advanced'
       },

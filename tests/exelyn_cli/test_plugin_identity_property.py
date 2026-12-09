@@ -195,7 +195,7 @@ def test_every_plugin_list_reader_gives_the_loaders_verdict(
     monkeypatch.setattr(plugins_discovery, "scan_directory", _cached_bundled_scan)
 
     row = next((f for f in LEFT_CORE if f.plugin == plugin), None)
-    entry = entry_from_mapping({"name": plugin, "repo": "https://github.com/EXELYN404/exelyn-official-plugins",
+    entry = entry_from_mapping({"name": plugin, "repo": "https://github.com/NousResearch/hermes-official-plugins",
                                 "sha": "a" * 40, "description": "d", "maintainer": "EXELYN404",
                                 "tier": "official", "default": True}, plugin)
     rng = random.Random(f"plugin-identity-{plugin}")

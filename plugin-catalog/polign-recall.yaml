@@ -8,7 +8,7 @@ description: "Recall by Polign memory provider. A new statement replaces the old
 maintainer: Polign
 tier: community
 category: memory
-docs_url: https://github.com/Polign/polign/tree/main/plugins/exelyn#readme
+docs_url: https://github.com/Polign/polign/tree/main/plugins/hermes#readme
 readme: true
 capabilities:
   provides_tools: []

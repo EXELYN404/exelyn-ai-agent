@@ -1,6 +1,6 @@
 name: infer
 title: Infer
-repo: https://github.com/tarunspandit/exelyn-infer
+repo: https://github.com/tarunspandit/hermes-infer
 sha: f2a5f79f097888427a7de59ee5c86407c0299a57
 description: >-
   Infer by Flow7 as a EXELYN model provider (`--provider infer`): GPT, Claude, Gemini, Grok and
@@ -26,7 +26,7 @@ maintainer: tarunspandit
 tier: community
 category: models
 requires_exelyn: ">=0.23.0"
-docs_url: https://github.com/tarunspandit/exelyn-infer#readme
+docs_url: https://github.com/tarunspandit/hermes-infer#readme
 version: "0.1.1"
 known_issues:
   - "Not tested against Infer itself: the checks ran inside EXELYN and against a local stand-in for Infer's chat endpoint."

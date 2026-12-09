@@ -1,6 +1,6 @@
 name: rapid-mlx
 title: Rapid-MLX
-repo: https://github.com/raullenchai/exelyn-plugin-rapid-mlx
+repo: https://github.com/raullenchai/hermes-plugin-rapid-mlx
 sha: 0287a4482bc18ae81d6308330ceb40f26b6e5d23
 description: >-
   Managed Rapid-MLX runtime and model library for EXELYN Desktop/CLI on Apple Silicon.
@@ -19,7 +19,7 @@ version: "0.1.0"
 requires_exelyn: ">=0.23.0"
 platforms:
   - macos
-docs_url: https://github.com/raullenchai/exelyn-plugin-rapid-mlx/blob/0287a4482bc18ae81d6308330ceb40f26b6e5d23/README.md
+docs_url: https://github.com/raullenchai/hermes-plugin-rapid-mlx/blob/0287a4482bc18ae81d6308330ceb40f26b6e5d23/README.md
 readme: true
 known_issues:
   - Requires macOS 15+ on Apple Silicon and existing Python 3.12 on the inference host.

@@ -218,8 +218,8 @@ async function verifyRtlTrailingEdge(page: Page): Promise<void> {
 test('global nav Release to collapse pill tracks pointer Y beside the dragged rail edge', async () => {
   await withWebapp('nav-drag-pill', async (sandbox, _provider, browser) => {
     seedUiPreferences(sandbox.exelynHome, {
-      'exelyn-desktop-mode-v1': 'dark',
-      'exelyn-desktop-tips-enabled-v1': 'false',
+      'hermes-desktop-mode-v1': 'dark',
+      'hermes-desktop-tips-enabled-v1': 'false',
       'exelyn.desktop.guidance.v1': JSON.stringify(GUIDANCE)
     })
     const context = await browser.newContext({ viewport: { height: 860, width: 1280 } })

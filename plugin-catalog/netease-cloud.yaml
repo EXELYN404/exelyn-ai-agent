@@ -1,5 +1,5 @@
 name: netease-cloud
-repo: https://github.com/BoosterCore/exelyn-netease-cloud
+repo: https://github.com/BoosterCore/hermes-netease-cloud
 sha: 2e6a5a192e0021ec976a2bd060a2836dd6eb39f2
 version: "0.5.0"
 title: NetEase Cloud Music
@@ -8,16 +8,16 @@ maintainer: BoosterCore
 tier: community
 category: desktop
 requires_exelyn: ">=0.21.5"
-docs_url: https://github.com/BoosterCore/exelyn-netease-cloud/blob/2e6a5a192e0021ec976a2bd060a2836dd6eb39f2/README.md
+docs_url: https://github.com/BoosterCore/hermes-netease-cloud/blob/2e6a5a192e0021ec976a2bd060a2836dd6eb39f2/README.md
 platforms: [linux, macos, windows]
-image: https://raw.githubusercontent.com/BoosterCore/exelyn-netease-cloud/2e6a5a192e0021ec976a2bd060a2836dd6eb39f2/docs/banner.png
+image: https://raw.githubusercontent.com/BoosterCore/hermes-netease-cloud/2e6a5a192e0021ec976a2bd060a2836dd6eb39f2/docs/banner.png
 screenshots:
-  - https://raw.githubusercontent.com/BoosterCore/exelyn-netease-cloud/2e6a5a192e0021ec976a2bd060a2836dd6eb39f2/docs/screenshots/01-now-playing.png
-  - https://raw.githubusercontent.com/BoosterCore/exelyn-netease-cloud/2e6a5a192e0021ec976a2bd060a2836dd6eb39f2/docs/screenshots/02-lyrics.png
-  - https://raw.githubusercontent.com/BoosterCore/exelyn-netease-cloud/2e6a5a192e0021ec976a2bd060a2836dd6eb39f2/docs/screenshots/03-search-songs.png
-  - https://raw.githubusercontent.com/BoosterCore/exelyn-netease-cloud/2e6a5a192e0021ec976a2bd060a2836dd6eb39f2/docs/screenshots/04-search-playlists.png
-  - https://raw.githubusercontent.com/BoosterCore/exelyn-netease-cloud/2e6a5a192e0021ec976a2bd060a2836dd6eb39f2/docs/screenshots/05-my-playlists.png
-  - https://raw.githubusercontent.com/BoosterCore/exelyn-netease-cloud/2e6a5a192e0021ec976a2bd060a2836dd6eb39f2/docs/screenshots/06-liked-tracks.png
+  - https://raw.githubusercontent.com/BoosterCore/hermes-netease-cloud/2e6a5a192e0021ec976a2bd060a2836dd6eb39f2/docs/screenshots/01-now-playing.png
+  - https://raw.githubusercontent.com/BoosterCore/hermes-netease-cloud/2e6a5a192e0021ec976a2bd060a2836dd6eb39f2/docs/screenshots/02-lyrics.png
+  - https://raw.githubusercontent.com/BoosterCore/hermes-netease-cloud/2e6a5a192e0021ec976a2bd060a2836dd6eb39f2/docs/screenshots/03-search-songs.png
+  - https://raw.githubusercontent.com/BoosterCore/hermes-netease-cloud/2e6a5a192e0021ec976a2bd060a2836dd6eb39f2/docs/screenshots/04-search-playlists.png
+  - https://raw.githubusercontent.com/BoosterCore/hermes-netease-cloud/2e6a5a192e0021ec976a2bd060a2836dd6eb39f2/docs/screenshots/05-my-playlists.png
+  - https://raw.githubusercontent.com/BoosterCore/hermes-netease-cloud/2e6a5a192e0021ec976a2bd060a2836dd6eb39f2/docs/screenshots/06-liked-tracks.png
 known_issues:
   - "QR and SMS sign-in can be blocked by NetEase risk control (「检测到当前设备环境异常」/「安全风险」); the panel then shows an 打开验证页面 button for NetEase's official unblock page, or paste the MUSIC_U cookie on the 账号 tab instead (README has a 3-step Chinese guide)."
   - "Playlists load the first 1000 tracks; the panel shows the real total (e.g. 共1859首·显示前1000)."

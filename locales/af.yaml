@@ -586,7 +586,7 @@ gateway:
     unknown_subcommand: "Onbekende /usage subopdrag: `{args}`. Probeer `/usage` of `/usage reset [--force]`."
     reset_wrong_provider: "Gebankte gebruikslimiet-terugstellings is slegs beskikbaar op die openai-codex verskaffer. Skakel eers oor met `/model`."
   credits:
-    not_logged_in: "Nie by EXELYN Portal aangemeld nie. Meld aan om jou kredietsaldo te sien en op te laai."
+    not_logged_in: "Nie by Hermes Portal aangemeld nie. Meld aan om jou kredietsaldo te sien en op te laai."
   verbose:
     not_enabled: "Die `/verbose`-opdrag is nie vir boodskapplatforms geaktiveer nie.\n\nAktiveer dit in `config.yaml`:\n```yaml\ndisplay:\n  tool_progress_command: true\n```"
     mode_off: "⚙️ Gereedskap-vordering: **AF** — geen gereedskap-aktiwiteit word vertoon nie."
@@ -899,7 +899,7 @@ gateway:
     db_then_restart: "{action} Dan `exelyn {profile_arg}gateway restart`."
     db_unavailable: "⚠️ Sessie-databasis onbeskikbaar — boodskappe word moontlik nie gestoor nie en /resume sal leeg wees. Oorsaak: {cause}. {action}"
   exelyn_grant:
-    expiring: "⚠️ Hierdie gateway se EXELYN Portal-aanmelding verval {when} (oor sowat {days} dag(e)). Daarna werk EXELYN-modelle en Tool Gateway-gereedskap nie meer hier nie. Stuur /login vir my in 'n direkte boodskap om dit te hernu, of voer `exelyn auth add exelyn --type oauth` op die gasheer uit."
+    expiring: "⚠️ Hierdie gateway se Hermes Portal-aanmelding verval {when} (oor sowat {days} dag(e)). Daarna werk EXELYN-modelle en Tool Gateway-gereedskap nie meer hier nie. Stuur /login vir my in 'n direkte boodskap om dit te hernu, of voer `exelyn auth add exelyn --type oauth` op die gasheer uit."
   cron_store:
     unwritable: "⚠️ Cron-winkel {store} is nie skryfbaar nie ({error}) sedert {since}. Geskeduleerde take word oorgeslaan totdat dit weer skryfwerk aanvaar. Regstelling: {fix}."
     recovered: "✅ Cron-winkel {store} is weer skryfbaar; {skipped} oorgeslane lopie(s), elke taak haal een keer in."
@@ -1727,7 +1727,7 @@ cli:
     subcommand_usage: "Gebruik: /billing [topup|upgrade]"
     load_failed: "{label}: {error}"
     load_failed_label: "Kon nie faktureringsinligting laai nie"
-    not_logged_in: "Nie by EXELYN Portal aangemeld nie."
+    not_logged_in: "Nie by Hermes Portal aangemeld nie."
     run_portal_then: "Voer `exelyn portal` uit om aan te meld, en dan {cmd}."
     org_line: "Org: {org}"
     org_line_role: "Org: {org} · {role}"
@@ -2494,7 +2494,7 @@ cli:
     empty_base_url: "⚠️  Verskaffer-oplosser het 'n leë basis-URL teruggegee. Gaan jou verskaffer-konfigurasie na of voer uit: exelyn setup"
     switching_to_fallback: "⚠️  {reason} — skakel oor na terugval: {provider} / {model}"
     first_run_no_provider: "☤ Geen inferensie-verskaffer is nog opgestel nie — kom ons stel dit reg."
-    first_run_pick_provider: "Jy sal 'n verskaffer kies (EXELYN Portal OAuth is die vinnigste; geen API-sleutel nodig) en 'n model."
+    first_run_pick_provider: "Jy sal 'n verskaffer kies (Hermes Portal OAuth is die vinnigste; geen API-sleutel nodig) en 'n model."
     first_run_prompt: "Stel nou 'n verskaffer op? [J/n]:"
     first_run_skipped: "Oorgeslaan. Voer enige tyd 'exelyn model' of 'exelyn setup' uit."
     first_run_cancelled: "Opstelling gekanselleer. Voer enige tyd 'exelyn model' uit."

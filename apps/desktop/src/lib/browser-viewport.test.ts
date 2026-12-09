@@ -46,7 +46,7 @@ afterEach(() => {
   dispose?.()
   dispose = undefined
   root.remove()
-  document.documentElement.removeAttribute('data-exelyn-desktop-host')
+  document.documentElement.removeAttribute('data-hermes-desktop-host')
   document.documentElement.removeAttribute('data-virtual-keyboard')
   document.documentElement.removeAttribute('data-viewport-short')
   document.documentElement.style.removeProperty('zoom')
@@ -118,7 +118,7 @@ describe('browser visible viewport', () => {
   })
 
   it('leaves native/missing-API hosts alone and releases coalesced listeners and layout on teardown', () => {
-    document.documentElement.removeAttribute('data-exelyn-desktop-host')
+    document.documentElement.removeAttribute('data-hermes-desktop-host')
     installBrowserViewport()()
     resize(400)
     expect(root.hasAttribute('data-browser-viewport')).toBe(false)

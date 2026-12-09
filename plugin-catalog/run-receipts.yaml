@@ -1,5 +1,5 @@
 name: run-receipts
-repo: https://github.com/percyhendrux123-prog/exelyn-run-receipts
+repo: https://github.com/percyhendrux123-prog/hermes-run-receipts
 sha: "cae67eb97ac8f922c478f2c60da9f31093d7afc8"
 version: "0.1.0"
 title: "Run receipts"
@@ -19,7 +19,7 @@ maintainer: percyhendrux123-prog
 tier: community
 category: automation
 requires_exelyn: ">=0.22.5"
-docs_url: https://github.com/percyhendrux123-prog/exelyn-run-receipts/blob/cae67eb97ac8f922c478f2c60da9f31093d7afc8/README.md
+docs_url: https://github.com/percyhendrux123-prog/hermes-run-receipts/blob/cae67eb97ac8f922c478f2c60da9f31093d7afc8/README.md
 readme: true
 platforms: [macos, linux]
 capabilities:

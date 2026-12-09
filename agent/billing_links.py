@@ -63,7 +63,7 @@ _BY_SLUG: dict[str, _Provider] = {slug: p for p in _PROVIDERS for slug in p.slug
 
 def is_exelyn_inference_route(provider: str, base_url: str) -> bool:
     """True when the failing route is the EXELYN-managed inference gateway."""
-    return (provider or "").strip().lower() == "exelyn" or base_url_host_matches(str(base_url or ""), "inference-api.exelyn404.com")
+    return (provider or "").strip().lower() == "exelyn" or base_url_host_matches(str(base_url or ""), "inference-api.nousresearch.com")
 
 
 def _exelyn_billing_url() -> Optional[str]:
@@ -72,7 +72,7 @@ def _exelyn_billing_url() -> Optional[str]:
         from exelyn_cli.exelyn_account import exelyn_portal_billing_url
         return exelyn_portal_billing_url(None)
     except Exception:
-        return "https://portal.exelyn404.com/billing"
+        return "https://portal.nousresearch.com/billing"
 
 
 def _resolve_provider_link(slug: str, base_url: str) -> tuple[str, Optional[str]]:
@@ -91,6 +91,6 @@ def build_billing_block(*, provider: str, base_url: str, model: str, message: st
     slug = (provider or "").strip().lower()
     model = (model or "").strip()
     if is_exelyn_inference_route(slug, base_url):
-        return BillingBlock(slug or "exelyn", "EXELYN Portal", model, _exelyn_billing_url(), True, message or "")
+        return BillingBlock(slug or "exelyn", "Hermes Portal", model, _exelyn_billing_url(), True, message or "")
     label, url = _resolve_provider_link(slug, base_url)
     return BillingBlock(slug, label, model, url, False, message or "")

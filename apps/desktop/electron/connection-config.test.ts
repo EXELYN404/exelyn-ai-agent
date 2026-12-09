@@ -123,17 +123,17 @@ test('remoteRequestMatchesBaseUrl treats HTTPS and WSS as the same gateway origi
   assert.equal(
     remoteRequestMatchesBaseUrl(
       'wss://exelyn.example.com/gateway/api/ws?ticket=abc',
-      'https://exelyn.example.com/gateway'
+      'https://hermes.example.com/gateway'
     ),
     true
   )
-  assert.equal(remoteRequestMatchesBaseUrl('ws://exelyn.example.com/api/ws', 'http://exelyn.example.com'), true)
+  assert.equal(remoteRequestMatchesBaseUrl('ws://exelyn.example.com/api/ws', 'http://hermes.example.com'), true)
   assert.equal(
-    remoteRequestMatchesBaseUrl('wss://exelyn.example.com/other/api/ws', 'https://exelyn.example.com/gateway'),
+    remoteRequestMatchesBaseUrl('wss://exelyn.example.com/other/api/ws', 'https://hermes.example.com/gateway'),
     false
   )
   assert.equal(
-    remoteRequestMatchesBaseUrl('wss://other.example.com/gateway/api/ws', 'https://exelyn.example.com/gateway'),
+    remoteRequestMatchesBaseUrl('wss://other.example.com/gateway/api/ws', 'https://hermes.example.com/gateway'),
     false
   )
 })
@@ -174,12 +174,12 @@ test('profileRemoteOverride ignores local or url-less profile entries', () => {
 test('profileRemoteOverride returns the per-profile remote with defaulted auth mode', () => {
   const config = {
     profiles: {
-      coder: { mode: 'remote', url: '  https://coder.example.com/exelyn  ', token: { value: 'sek' } }
+      coder: { mode: 'remote', url: '  https://coder.example.com/hermes  ', token: { value: 'sek' } }
     }
   }
 
   assert.deepEqual(profileRemoteOverride(config, 'coder'), {
-    url: 'https://coder.example.com/exelyn',
+    url: 'https://coder.example.com/hermes',
     authMode: 'token',
     token: { value: 'sek' }
   })
@@ -219,12 +219,12 @@ test('profileRemoteOverride treats a cloud entry as a remote override', () => {
   // entry would (Q6) — the override must be returned, not dropped.
   const config = {
     profiles: {
-      coder: { mode: 'cloud', url: 'https://agent-1.agents.exelyn404.com', authMode: 'oauth' }
+      coder: { mode: 'cloud', url: 'https://agent-1.agents.nousresearch.com', authMode: 'oauth' }
     }
   }
 
   assert.deepEqual(profileRemoteOverride(config, 'coder'), {
-    url: 'https://agent-1.agents.exelyn404.com',
+    url: 'https://agent-1.agents.nousresearch.com',
     authMode: 'oauth',
     token: undefined
   })
@@ -257,11 +257,11 @@ test('SSH remains separate from URL-shaped remote modes and preserves an explici
 
 test('profileRemoteOverride preserves an explicit remote profile mapping on a URL override', () => {
   const config = {
-    profiles: { gris: { mode: 'remote', url: 'https://agent.example.com/exelyn', remoteProfile: 'main-gris' } }
+    profiles: { gris: { mode: 'remote', url: 'https://agent.example.com/hermes', remoteProfile: 'main-gris' } }
   }
 
   assert.deepEqual(profileRemoteOverride(config, 'gris'), {
-    url: 'https://agent.example.com/exelyn',
+    url: 'https://agent.example.com/hermes',
     authMode: 'token',
     token: undefined,
     remoteProfile: 'main-gris'
@@ -1193,12 +1193,12 @@ test('resolveProfileApiRequest keeps a stored local profile off a remote primary
 
 test('normalizeRemoteBaseUrl strips trailing slashes, hash, and query', () => {
   assert.equal(normalizeRemoteBaseUrl('https://gw.example.com/'), 'https://gw.example.com')
-  assert.equal(normalizeRemoteBaseUrl('https://gw.example.com/exelyn/'), 'https://gw.example.com/exelyn')
-  assert.equal(normalizeRemoteBaseUrl('https://gw.example.com/exelyn?x=1#frag'), 'https://gw.example.com/exelyn')
+  assert.equal(normalizeRemoteBaseUrl('https://gw.example.com/hermes/'), 'https://gw.example.com/hermes')
+  assert.equal(normalizeRemoteBaseUrl('https://gw.example.com/hermes?x=1#frag'), 'https://gw.example.com/hermes')
 })
 
 test('normalizeRemoteBaseUrl preserves a path prefix', () => {
-  assert.equal(normalizeRemoteBaseUrl('https://host/exelyn'), 'https://host/exelyn')
+  assert.equal(normalizeRemoteBaseUrl('https://host/hermes'), 'https://host/hermes')
 })
 
 test('normalizeRemoteBaseUrl rejects empty input', () => {
@@ -1220,7 +1220,7 @@ test('normalizeRemoteBaseUrl auto-prepends http:// for scheme-less host:port inp
   assert.equal(normalizeRemoteBaseUrl('mini.tailnet-1234.ts.net:9119'), 'http://mini.tailnet-1234.ts.net:9119')
   assert.equal(normalizeRemoteBaseUrl('localhost:9119'), 'http://localhost:9119')
   assert.equal(normalizeRemoteBaseUrl('gw.example.com'), 'http://gw.example.com')
-  assert.equal(normalizeRemoteBaseUrl('gw.example.com/exelyn/'), 'http://gw.example.com/exelyn')
+  assert.equal(normalizeRemoteBaseUrl('gw.example.com/exelyn/'), 'http://gw.example.com/hermes')
 })
 
 test('normalizeRemoteBaseUrl still rejects explicit non-http(s) schemes after scheme-less handling', () => {
@@ -1239,7 +1239,7 @@ test('buildGatewayWsUrl uses ws for http', () => {
 })
 
 test('buildGatewayWsUrl honors a path prefix', () => {
-  assert.equal(buildGatewayWsUrl('https://host/exelyn', 't'), 'wss://host/exelyn/api/ws?token=t')
+  assert.equal(buildGatewayWsUrl('https://host/hermes', 't'), 'wss://host/exelyn/api/ws?token=t')
 })
 
 test('buildGatewayWsUrl url-encodes the token', () => {
@@ -1249,7 +1249,7 @@ test('buildGatewayWsUrl url-encodes the token', () => {
 // --- buildGatewayWsUrlWithTicket (oauth) ---
 
 test('buildGatewayWsUrlWithTicket uses ?ticket= not ?token=', () => {
-  const url = buildGatewayWsUrlWithTicket('https://gw.example.com/exelyn', 'tkt-9')
+  const url = buildGatewayWsUrlWithTicket('https://gw.example.com/hermes', 'tkt-9')
   assert.equal(url, 'wss://gw.example.com/exelyn/api/ws?ticket=tkt-9')
   assert.ok(!url.includes('token='))
 })
@@ -1620,7 +1620,7 @@ test('gatewayTicketFailure only copies an integer statusCode, not a message pref
 //   1. Cloud + OAuth ticket mint + 503  -> actionable Cloud-down error
 //   2. Cloud + OAuth ticket mint + 401  -> reauth (never Cloud-down)
 test('OAuth ticket-mint 503 surfaces the Cloud-down error (startup boundary)', () => {
-  const baseUrl = 'https://ares-3009.agents.exelyn404.com'
+  const baseUrl = 'https://ares-3009.agents.nousresearch.com'
   const ticketErr = new Error('upstream unavailable') as any
   ticketErr.statusCode = 503
 
@@ -1640,7 +1640,7 @@ test('OAuth ticket-mint 503 surfaces the Cloud-down error (startup boundary)', (
 })
 
 test('OAuth ticket-mint 401 stays on the reauth path (never Cloud-down)', () => {
-  const baseUrl = 'https://ares-3009.agents.exelyn404.com'
+  const baseUrl = 'https://ares-3009.agents.nousresearch.com'
   const ticketErr = new Error('Unauthorized') as any
   ticketErr.statusCode = 401
 

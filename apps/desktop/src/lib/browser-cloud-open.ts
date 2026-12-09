@@ -16,12 +16,12 @@ import { CLOUD_WAKE_TIMEOUT_MS } from '@/lib/with-timeout'
  * request the user made, so a sleeping machine wakes on it (INTENT: user requests wake, background
  * never does). It is an ordinary request through the relay, so it waits as long as the machine's
  * cold start takes (bounded by CLOUD_WAKE_TIMEOUT_MS) instead of the socket's 15 s open budget, and
- * a pass the portal refuses to this EXELYN's EXELYN login comes back typed (409
+ * a pass the portal refuses to this EXELYN's Hermes login comes back typed (409
  * `cloud_signin_required`, `CloudSignInRequiredError`), which a socket refused before its handshake
  * cannot carry.
  */
 
-/** What the open must stop on: a refused EXELYN login, or this page's own sign-in gate. Anything
+/** What the open must stop on: a refused Hermes login, or this page's own sign-in gate. Anything
  *  else (a timeout, a relay error) is left to the dial, which reports it as it always has. */
 const stopsTheOpen = (error: unknown) =>
   error instanceof CloudSignInRequiredError ||

@@ -136,7 +136,7 @@ describe('AboutSettings', (): void => {
   })
 
   it('hides the EXELYN Cloud backend update card and never checks it', (): void => {
-    $connection.set({ ...connection('remote'), baseUrl: 'https://lab.agents.exelyn404.com', remoteKind: 'cloud' })
+    $connection.set({ ...connection('remote'), baseUrl: 'https://lab.agents.nousresearch.com', remoteKind: 'cloud' })
     render(<AboutSettings />)
 
     expect(screen.getByText(en.updates.latestBody)).toBeTruthy()
@@ -386,7 +386,7 @@ describe('AboutSettings', (): void => {
     it('does not label a Cloud-owned remote backend as this computer', (): void => {
       $connection.set({
         ...connection('remote'),
-        baseUrl: 'https://lab.agents.exelyn404.com',
+        baseUrl: 'https://lab.agents.nousresearch.com',
         remoteKind: 'cloud'
       })
       $desktopVersion.set({ ...$desktopVersion.get()!, appVersion: '0.22.0', backendVersion: '0.70.0' })

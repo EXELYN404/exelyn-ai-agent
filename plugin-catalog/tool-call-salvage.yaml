@@ -1,5 +1,5 @@
 name: tool-call-salvage
-repo: https://github.com/Julientalbot/exelyn-tool-call-salvage
+repo: https://github.com/Julientalbot/hermes-tool-call-salvage
 sha: eae346510d680c3e6de211ef254e69b29ab95e4a
 version: "0.2.0"
 title: Tool Call Salvage
@@ -18,7 +18,7 @@ maintainer: Julientalbot
 tier: community
 category: models
 requires_exelyn: ">=0.21.0"
-docs_url: https://github.com/Julientalbot/exelyn-tool-call-salvage/blob/eae346510d680c3e6de211ef254e69b29ab95e4a/README.md
+docs_url: https://github.com/Julientalbot/hermes-tool-call-salvage/blob/eae346510d680c3e6de211ef254e69b29ab95e4a/README.md
 capabilities:
   provides_tools: []
   provides_hooks: [transform_llm_output]

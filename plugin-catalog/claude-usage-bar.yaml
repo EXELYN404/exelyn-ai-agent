@@ -1,5 +1,5 @@
 name: claude-usage-bar
-repo: https://github.com/AndreaB321/exelyn-claude-usage-bar
+repo: https://github.com/AndreaB321/hermes-claude-usage-bar
 sha: 47791ef0151e1aedfa3d0a64045e45bd0a8d7a9a
 version: "0.3.0"
 title: Claude Usage Bar
@@ -7,11 +7,11 @@ description: "Add-on for the quota plugin (requires quota >= 3.0.0): shows Claud
 maintainer: AndreaB321
 tier: community
 category: desktop
-docs_url: https://github.com/AndreaB321/exelyn-claude-usage-bar#readme
+docs_url: https://github.com/AndreaB321/hermes-claude-usage-bar#readme
 readme: true
-image: https://raw.githubusercontent.com/AndreaB321/exelyn-claude-usage-bar/47791ef0151e1aedfa3d0a64045e45bd0a8d7a9a/docs/images/banner.png
+image: https://raw.githubusercontent.com/AndreaB321/hermes-claude-usage-bar/47791ef0151e1aedfa3d0a64045e45bd0a8d7a9a/docs/images/banner.png
 screenshots:
-  - https://raw.githubusercontent.com/AndreaB321/exelyn-claude-usage-bar/47791ef0151e1aedfa3d0a64045e45bd0a8d7a9a/docs/images/statusbar.png
+  - https://raw.githubusercontent.com/AndreaB321/hermes-claude-usage-bar/47791ef0151e1aedfa3d0a64045e45bd0a8d7a9a/docs/images/statusbar.png
 requires_exelyn: ">=0.23.0"
 platforms: []
 capabilities:

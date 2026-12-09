@@ -1,13 +1,13 @@
 name: exelyn-exelyn-prices
-repo: https://github.com/Adolanium/exelyn-exelyn-prices
+repo: https://github.com/Adolanium/hermes-nous-prices
 sha: 617d32f70d7217f623e0f6f0c7eb1fcbdee8a69e
 version: "0.1.4"
-image: https://raw.githubusercontent.com/Adolanium/exelyn-exelyn-prices/617d32f70d7217f623e0f6f0c7eb1fcbdee8a69e/assets/catalog-banner.png
-description: Browse EXELYN Portal model prices and account balances in EXELYN Desktop.
+image: https://raw.githubusercontent.com/Adolanium/hermes-nous-prices/617d32f70d7217f623e0f6f0c7eb1fcbdee8a69e/assets/catalog-banner.png
+description: Browse Hermes Portal model prices and account balances in EXELYN Desktop.
 maintainer: Adolanium
 tier: community
 category: desktop
-docs_url: https://github.com/Adolanium/exelyn-exelyn-prices#readme
+docs_url: https://github.com/Adolanium/hermes-nous-prices#readme
 capabilities:
   provides_tools: []
   provides_hooks: []

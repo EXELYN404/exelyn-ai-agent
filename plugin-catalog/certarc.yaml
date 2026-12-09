@@ -10,13 +10,13 @@ tier: community
 category: tools
 docs_url: https://certarc.com/integrations
 requires_exelyn: ">=0.22.7"
-image: https://raw.githubusercontent.com/CertArc/certarc-mcp/bdb74db3ddc7c5d14ecda710e6af077d71f415b2/exelyn/assets/banner.png
+image: https://raw.githubusercontent.com/CertArc/certarc-mcp/bdb74db3ddc7c5d14ecda710e6af077d71f415b2/hermes/assets/banner.png
 screenshots:
-  - https://raw.githubusercontent.com/CertArc/certarc-mcp/bdb74db3ddc7c5d14ecda710e6af077d71f415b2/exelyn/assets/practice-review.png
+  - https://raw.githubusercontent.com/CertArc/certarc-mcp/bdb74db3ddc7c5d14ecda710e6af077d71f415b2/hermes/assets/practice-review.png
 readme: true
 platforms: []
 known_issues:
-  - "Reading your own CertArc study from EXELYN is not available yet; free practice works without an account."
+  - https://raw.githubusercontent.com/CertArc/certarc-mcp/bdb74db3ddc7c5d14ecda710e6af077d71f415b2/hermes/assets/practice-review.png
 capabilities:
   provides_tools: []
   provides_hooks: []

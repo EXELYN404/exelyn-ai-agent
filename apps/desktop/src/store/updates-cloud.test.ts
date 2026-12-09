@@ -46,14 +46,14 @@ beforeEach(() => {
 
 afterEach(() => {
   vi.unstubAllGlobals()
-  document.documentElement.removeAttribute('data-exelyn-desktop-host')
+  document.documentElement.removeAttribute('data-hermes-desktop-host')
 })
 
 describe('update entry points under EXELYN Cloud', () => {
   it('a Webapp tab served by a Cloud agent checks, applies and opens nothing', async () => {
     document.documentElement.dataset.exelynDesktopHost = 'browser'
-    vi.stubGlobal('location', new URL('https://lab--app.agents.exelyn404.com/'))
-    setConnection(remote('https://lab--app.agents.exelyn404.com'))
+    vi.stubGlobal('location', new URL('https://lab--app.agents.nousresearch.com/'))
+    setConnection(remote('https://lab--app.agents.nousresearch.com'))
 
     await updates.checkUpdates({ force: true })
     await updates.checkBackendUpdates({ force: true })
@@ -71,7 +71,7 @@ describe('update entry points under EXELYN Cloud', () => {
   })
 
   it('native Desktop connected to a Cloud agent still updates its own app, never the agent', async () => {
-    setConnection(remote('https://lab.agents.exelyn404.com'))
+    setConnection(remote('https://lab.agents.nousresearch.com'))
 
     await updates.checkBackendUpdates({ force: true })
     expect(await updates.applyBackendUpdate()).toMatchObject({ ok: false, error: 'cloud-managed' })
@@ -85,7 +85,7 @@ describe('update entry points under EXELYN Cloud', () => {
   })
 
   it('the generic Update command on Desktop connected to Cloud updates this app and skips the agent', async () => {
-    setConnection(remote('https://lab.agents.exelyn404.com'))
+    setConnection(remote('https://lab.agents.nousresearch.com'))
     updates.$updateStatus.set({ supported: true, behind: 2, targetSha: 'a' })
 
     updates.startActiveUpdate()
@@ -98,7 +98,7 @@ describe('update entry points under EXELYN Cloud', () => {
   it('a Cloud-served tab running older code than its agent offers Reload, not an updater', () => {
     document.documentElement.dataset.exelynDesktopHost = 'browser'
     const reload = vi.fn()
-    vi.stubGlobal('location', Object.assign(new URL('https://lab--app.agents.exelyn404.com/'), { reload }))
+    vi.stubGlobal('location', Object.assign(new URL('https://lab--app.agents.nousresearch.com/'), { reload }))
 
     updates.reportBackendContract(updates.REQUIRED_BACKEND_CONTRACT + 1)
     const toast = notifySpy.mock.calls.at(-1)?.[0] as { action: { onClick: () => void } }

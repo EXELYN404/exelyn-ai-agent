@@ -1,5 +1,5 @@
 name: exelyn-superagent
-repo: https://github.com/AirKyzzZ/exelyn-superagent
+repo: https://github.com/AirKyzzZ/hermes-superagent
 sha: "83544d7c0ef58587567ffa59de1d573df68dc85a"
 title: EXELYN Superagent
 requires_exelyn: ">=0.22.7"
@@ -9,8 +9,8 @@ platforms: [linux, macos]
 maintainer: AirKyzzZ
 tier: community
 category: automation
-docs_url: https://github.com/AirKyzzZ/exelyn-superagent#readme
-image: https://raw.githubusercontent.com/AirKyzzZ/exelyn-superagent/83544d7c0ef58587567ffa59de1d573df68dc85a/assets/cover.png
+docs_url: https://github.com/AirKyzzZ/hermes-superagent#readme
+image: https://raw.githubusercontent.com/AirKyzzZ/hermes-superagent/83544d7c0ef58587567ffa59de1d573df68dc85a/assets/cover.png
 capabilities:
   provides_tools: [superagent_dispatch, superagent_forward, superagent_cancel, superagent_status, superagent_report, superagent_tick, superagent_digest]
   provides_hooks: [pre_tool_call, post_tool_call, pre_gateway_dispatch, pre_llm_call]

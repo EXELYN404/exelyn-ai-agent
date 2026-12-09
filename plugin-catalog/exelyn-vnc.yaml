@@ -1,5 +1,5 @@
 name: exelyn-vnc
-repo: https://github.com/YAN-XBT/exelyn-vnc
+repo: https://github.com/YAN-XBT/hermes-vnc
 sha: 2f1f8b906746dba670c526b06c87aa2859730d34
 title: EXELYN VNC
 version: "0.2.5"
@@ -8,19 +8,19 @@ maintainer: YAN-XBT
 tier: community
 category: tools
 requires_exelyn: ">=0.23.0"
-docs_url: https://github.com/YAN-XBT/exelyn-vnc
+docs_url: https://github.com/YAN-XBT/hermes-vnc
 platforms:
   - linux
   - macos
   - windows
-image: https://raw.githubusercontent.com/YAN-XBT/exelyn-vnc/2f1f8b906746dba670c526b06c87aa2859730d34/assets/banner.jpg
+image: https://raw.githubusercontent.com/YAN-XBT/hermes-vnc/2f1f8b906746dba670c526b06c87aa2859730d34/assets/banner.jpg
 screenshots:
-  - https://raw.githubusercontent.com/YAN-XBT/exelyn-vnc/2f1f8b906746dba670c526b06c87aa2859730d34/docs/screenshots/01-remote-desktop.png
-  - https://raw.githubusercontent.com/YAN-XBT/exelyn-vnc/2f1f8b906746dba670c526b06c87aa2859730d34/docs/screenshots/02-live-pane.png
-  - https://raw.githubusercontent.com/YAN-XBT/exelyn-vnc/2f1f8b906746dba670c526b06c87aa2859730d34/docs/screenshots/03-agent-chat.png
+  - https://raw.githubusercontent.com/YAN-XBT/hermes-vnc/2f1f8b906746dba670c526b06c87aa2859730d34/docs/screenshots/01-remote-desktop.png
+  - https://raw.githubusercontent.com/YAN-XBT/hermes-vnc/2f1f8b906746dba670c526b06c87aa2859730d34/docs/screenshots/02-live-pane.png
+  - https://raw.githubusercontent.com/YAN-XBT/hermes-vnc/2f1f8b906746dba670c526b06c87aa2859730d34/docs/screenshots/03-agent-chat.png
 known_issues:
   - "Needs a VNC server on the machine you want to drive (TightVNC, UltraVNC, TigerVNC, x11vnc, macOS Screen Sharing, or a cloud VM's VNC endpoint). Nothing is installed on the target beyond that."
-  - "Enable the plugin, do not just install it: python_dependencies are installed by `exelyn plugins enable exelyn-vnc`, and enabling builds a new pm environment that an already-running gateway or CLI does not switch to. Install, enable, then restart the host — otherwise the tool reports vncdotool is not installed even though the environment now has it."
+  - https://raw.githubusercontent.com/YAN-XBT/hermes-vnc/2f1f8b906746dba670c526b06c87aa2859730d34/docs/screenshots/01-remote-desktop.png
   - "Pixels only: RFB has no accessibility tree, so every action is by coordinate; focus_app, set_value and click-by-element answer unsupported_action, while list_apps and list_windows return empty lists rather than inventing an inventory."
   - "Typing covers printable ASCII; text outside Latin-1 (Cyrillic, Greek, CJK) is refused with unsupported_text, because RFB's cut-text message is Latin-1."
   - "capture_max_width trades click precision for tokens: click coordinates stay in native desktop space, so a downscaled frame makes the model multiply what it reads off the image. Native (0) is the default."

@@ -8,7 +8,7 @@ maintainer: Proxy
 tier: community
 category: tools
 requires_exelyn: ">=0.21.6"
-docs_url: https://github.com/proxy-intell/proxy-agent-plugins/tree/main/exelyn#readme
+docs_url: https://github.com/proxy-intell/proxy-agent-plugins/tree/main/hermes#readme
 version: "1.0.1"
 readme: true
 platforms: []

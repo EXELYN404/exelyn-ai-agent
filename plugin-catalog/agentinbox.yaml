@@ -1,5 +1,5 @@
 name: agentinbox
-repo: https://github.com/agentinboxhq/exelyn-plugin
+repo: https://github.com/agentinboxhq/hermes-plugin
 sha: 7b8385cce34f2dcb177d6242f0cf6f3af1b1c307
 description: "Agent Inbox for EXELYN: messages to your agent on Telegram, Slack or email, from you and the contacts it listens to, start EXELYN, and its answer goes back in the same conversation. EXELYN's approval prompts go to you as Allow and Deny buttons, and its tools ask people, write to your contacts and read the conversations. Disclosure — connects this EXELYN gateway to the Agent Inbox hosted service (agentinbox.md), which decides who may message your agent; messages, EXELYN' replies, the text of approval prompts (including the commands EXELYN wants to run) and this computer's name are sent to Agent Inbox, the operator approves commands from their phone, and a contact the operator gives full access can approve and run anything in their own conversation. Contacts otherwise get only the tools listed in `platforms.agentinbox.contacts_can_use` (none by default). No telemetry."
 maintainer: agentinboxhq

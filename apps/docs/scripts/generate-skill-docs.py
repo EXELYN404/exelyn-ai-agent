@@ -248,7 +248,7 @@ def rewrite_relative_links(body: str, meta: dict[str, Any]) -> str:
     pointing to the file in the repo.
     """
     source_dir = "skills" if meta["source_kind"] == "bundled" else "optional-skills"
-    base = f"https://github.com/EXELYN404/exelyn-agent/blob/main/{source_dir}/{meta['rel_path']}"
+    base = f"https://github.com/NousResearch/hermes-agent/blob/main/{source_dir}/{meta['rel_path']}"
 
     def sub_link(m: re.Match) -> str:
         text = m.group(1)
@@ -442,7 +442,7 @@ def render_skill_page(
         compare_line = (
             f"Want the full side-by-side? Read "
             f"[EXELYN AGENT vs {compare_target}]"
-            f"(https://exelynagent.com/compare/{meta['slug']}).\n\n"
+            f"(https://hermesagent.com/compare/{meta['slug']}).\n\n"
         )
 
     # Frontmatter for Docusaurus

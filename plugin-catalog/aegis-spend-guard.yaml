@@ -1,5 +1,5 @@
 name: aegis-spend-guard
-repo: https://github.com/georgeonweb3/exelyn-aegis-spend-guard
+repo: https://github.com/georgeonweb3/hermes-aegis-spend-guard
 sha: e4465cb94275f5b2396ef1e20c36bf2f39aafb2e
 title: Aegis Spend Guard
 description: >-
@@ -27,7 +27,7 @@ description: >-
 maintainer: georgeonweb3
 tier: community
 category: tools
-docs_url: https://github.com/georgeonweb3/exelyn-aegis-spend-guard#readme
+docs_url: https://github.com/georgeonweb3/hermes-aegis-spend-guard#readme
 requires_exelyn: ">=0.23.0"
 version: "1.1.2"
 platforms: []

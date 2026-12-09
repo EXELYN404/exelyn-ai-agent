@@ -8,7 +8,7 @@ maintainer: projectvail
 tier: community
 category: tools
 requires_exelyn: ">=0.23.0"
-docs_url: https://github.com/projectvail/vail-agent-assurance#install-in-exelyn
+docs_url: https://github.com/projectvail/vail-agent-assurance#install-in-hermes
 version: "0.4.0"
 platforms: []
 readme: true

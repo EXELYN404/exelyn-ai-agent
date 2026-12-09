@@ -1,5 +1,5 @@
 name: exelyn-ark
-repo: https://github.com/medomohamed22/exelyn-ark
+repo: https://github.com/medomohamed22/hermes-ark
 sha: a23e529c1f636aa49d974576cdc5cb15fc8242d3
 description: >-
   Encrypted, versioned backups of your whole EXELYN — memory, SOUL, skills, config, cron, sessions and
@@ -27,12 +27,12 @@ maintainer: medomohamed22
 tier: community
 category: tools
 requires_exelyn: ">=0.21.6"
-docs_url: https://github.com/medomohamed22/exelyn-ark#readme
+docs_url: https://github.com/medomohamed22/hermes-ark#readme
 version: "0.6.3"
-image: https://raw.githubusercontent.com/medomohamed22/exelyn-ark/a23e529c1f636aa49d974576cdc5cb15fc8242d3/docs/media/banner.png
+image: https://raw.githubusercontent.com/medomohamed22/hermes-ark/a23e529c1f636aa49d974576cdc5cb15fc8242d3/docs/media/banner.png
 screenshots:
-  - https://raw.githubusercontent.com/medomohamed22/exelyn-ark/a23e529c1f636aa49d974576cdc5cb15fc8242d3/docs/media/restore-preview.png
-  - https://raw.githubusercontent.com/medomohamed22/exelyn-ark/a23e529c1f636aa49d974576cdc5cb15fc8242d3/docs/media/chat-guard.png
+  - https://raw.githubusercontent.com/medomohamed22/hermes-ark/a23e529c1f636aa49d974576cdc5cb15fc8242d3/docs/media/restore-preview.png
+  - https://raw.githubusercontent.com/medomohamed22/hermes-ark/a23e529c1f636aa49d974576cdc5cb15fc8242d3/docs/media/chat-guard.png
 platforms: []
 capabilities:
   provides_tools:

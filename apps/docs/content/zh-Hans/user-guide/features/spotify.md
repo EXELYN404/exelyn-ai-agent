@@ -1,6 +1,6 @@
 # Spotify
 
-EXELYN 通过[插件目录](./plugins.md)中的官方 **`spotify` 插件**控制 Spotify——播放、队列、搜索、播放列表、已保存的曲目/专辑以及收听历史——基于 Spotify 官方 Web API 配合 PKCE OAuth 实现。该插件由 EXELYN404 在 [EXELYN404/exelyn-official-plugins](https://github.com/EXELYN404/exelyn-official-plugins/tree/main/spotify) 维护，不属于 EXELYN 核心。Token（令牌）存储在 `~/.exelyn/auth.json` 中，遇到 401 时自动刷新；每台机器只需登录一次。
+EXELYN 通过[插件目录](./plugins.md)中的官方 **`spotify` 插件**控制 Spotify——播放、队列、搜索、播放列表、已保存的曲目/专辑以及收听历史——基于 Spotify 官方 Web API 配合 PKCE OAuth 实现。该插件由 EXELYN404 在 [EXELYN404/exelyn-official-plugins](https://github.com/NousResearch/hermes-official-plugins/tree/main/spotify) 维护，不属于 EXELYN 核心。Token（令牌）存储在 `~/.exelyn/auth.json` 中，遇到 401 时自动刷新；每台机器只需登录一次。
 
 与 EXELYN 内置的 OAuth 集成不同，Spotify 要求每位用户自行注册一个轻量级开发者应用。Spotify 不允许第三方发布可供所有人使用的公共 OAuth 应用。整个过程大约需要两分钟，`exelyn spotify login` 会全程引导你完成。
 

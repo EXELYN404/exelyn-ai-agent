@@ -1,4 +1,4 @@
-"""Tests for normalized EXELYN Portal account entitlement helpers."""
+"""Tests for normalized Hermes Portal account entitlement helpers."""
 
 from __future__ import annotations
 
@@ -297,7 +297,7 @@ def test_member_spend_cap_exceeded_message(monkeypatch):
     assert info.paid_service_access_info.member_spend_cap_usd == 500.0
     assert info.paid_service_access_info.member_spend_usd == 520.51
 
-    msg = format_exelyn_portal_entitlement_message(info, capability="EXELYN model access")
+    msg = format_exelyn_portal_entitlement_message(info, capability="Hermes model access")
     assert msg is not None
     # Must mention spend cap, not "no active subscription or usable credits"
     assert "spend cap" in msg
@@ -325,7 +325,7 @@ def test_member_spend_cap_exceeded_without_amounts(monkeypatch):
     monkeypatch.setattr("exelyn_cli.exelyn_account._fetch_exelyn_account_info", lambda *a, **kw: payload)
 
     info = get_exelyn_portal_account_info(force_fresh=True)
-    msg = format_exelyn_portal_entitlement_message(info, capability="EXELYN model access")
+    msg = format_exelyn_portal_entitlement_message(info, capability="Hermes model access")
     assert msg is not None
     assert "spend cap" in msg
     assert "no active subscription" not in msg

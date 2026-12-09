@@ -1,6 +1,6 @@
 name: exelyn-guard
 title: EXELYN Guard
-repo: https://github.com/elianjuan-g/exelyn-guard
+repo: https://github.com/elianjuan-g/hermes-guard
 sha: 6b8a32db62a4944f2b1c3757bd64e998b638e0c1
 version: "1.1.2"
 description: >-
@@ -11,7 +11,7 @@ maintainer: elianjuan-g
 tier: community
 category: tools
 requires_exelyn: ">=0.21.5"
-docs_url: https://github.com/elianjuan-g/exelyn-guard
+docs_url: https://github.com/elianjuan-g/hermes-guard
 known_issues:
   - "Quarantine release is manual re-send; there is no one-click release. release/delete are owner-only slash commands (/guard-release, /guard-delete); the model tool cannot call them."
   - "Talking about jailbreak phrases — for example, quoting one to discuss it — can be flagged, because the scanner sees the pattern, not the intent."

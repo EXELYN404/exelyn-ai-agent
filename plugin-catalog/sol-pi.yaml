@@ -1,6 +1,6 @@
 name: sol-pi
 title: SoL-Pi for EXELYN
-repo: https://github.com/kvnloo/sol-pi-exelyn
+repo: https://github.com/kvnloo/sol-pi-hermes
 sha: "a2a3328cda3704a74846f2f646b70c50bad79b21"
 subdir: ""
 readme: true
@@ -24,7 +24,7 @@ maintainer: kvnloo
 tier: community
 category: memory
 requires_exelyn: ">=0.23.0"
-docs_url: https://github.com/kvnloo/sol-pi-exelyn/blob/a2a3328cda3704a74846f2f646b70c50bad79b21/README.md
+docs_url: https://github.com/kvnloo/sol-pi-hermes/blob/a2a3328cda3704a74846f2f646b70c50bad79b21/README.md
 version: "0.2.0"
 capabilities:
   provides_tools: [obs_recall, sol_pi_write, sol_pi_patch]

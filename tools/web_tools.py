@@ -117,7 +117,7 @@ def _get_backend() -> str:
 
 def _autodetect_backend() -> Optional[str]:
     """Autodetect rungs above the keyless tier, or None. Explicit user credentials beat the managed-gateway
-    probe (a EXELYN OAuth token's tier may not grant web access; the gateway then fails at runtime with no
+    probe (a Hermes OAuth token's tier may not grant web access; the gateway then fails at runtime with no
     fallback). Free tiers trail paid."""
     backend_candidates = (
         ("tavily", _has_env("TAVILY_API_KEY")), ("perplexity", _has_env("PERPLEXITY_API_KEY")),

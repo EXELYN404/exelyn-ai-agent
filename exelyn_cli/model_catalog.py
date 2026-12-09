@@ -24,7 +24,7 @@ from utils import atomic_json_write
 logger = logging.getLogger(__name__)
 
 DEFAULT_CATALOG_URL = (
-    "https://exelyn-agent.exelyn404.com/docs/api/model-catalog.json")
+    "https://hermes-agent.nousresearch.com/docs/api/model-catalog.json")
 # The docs site sits behind Vercel, which occasionally 403s non-browser clients (bot
 # challenge); the raw GitHub copy is the same manifest and is not bot-gated.
 # Order matters: the manifest lives in the docs app's public tree, so its raw
@@ -32,8 +32,8 @@ DEFAULT_CATALOG_URL = (
 # released clients fetch it and a web redirect cannot repair a raw path.
 # scripts/build_model_catalog.py keeps the two byte-identical.
 DEFAULT_CATALOG_FALLBACK_URLS: tuple[str, ...] = (
-    "https://raw.githubusercontent.com/EXELYN404/exelyn-agent/main/apps/docs/public/api/model-catalog.json",
-    "https://raw.githubusercontent.com/EXELYN404/exelyn-agent/main/website/static/api/model-catalog.json",
+    "https://raw.githubusercontent.com/NousResearch/hermes-agent/main/apps/docs/public/api/model-catalog.json",
+    "https://raw.githubusercontent.com/NousResearch/hermes-agent/main/website/static/api/model-catalog.json",
 )
 DEFAULT_TTL_MINUTES = 20
 # Legacy key, honoured only when the user set it explicitly; ``ttl_minutes`` is the shipped default.
@@ -296,7 +296,7 @@ def refresh_interval_seconds() -> float:
 
 def refresh_catalogs() -> bool:
     """Force-refresh every remote catalog the picker reads (manifest, OpenRouter live list, and the
-    EXELYN Portal recommendations for a EXELYN account, the only reader), writing each disk cache so the
+    Hermes Portal recommendations for a EXELYN account, the only reader), writing each disk cache so the
     next ``/model`` open in ANY process sees them. Blocking; run it off the event loop."""
     if not _load_catalog_config()["enabled"]:
         return False
@@ -361,7 +361,7 @@ def get_curated_openrouter_models() -> list[tuple[str, str]] | None:
 
 
 def get_curated_exelyn_models() -> list[str] | None:
-    """EXELYN Portal's curated model ids from the manifest."""
+    """Hermes Portal's curated model ids from the manifest."""
     return [mid for mid, _ in _block_ids(_get_provider_block("exelyn"))] or None
 
 

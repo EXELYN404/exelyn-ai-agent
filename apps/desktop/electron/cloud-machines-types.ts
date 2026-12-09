@@ -3,7 +3,7 @@
  *
  * A EXELYN sign-in is pinned to ONE team, so the unit is an *account*: one person in one team.
  * The gateway the app is attached to (the local gateway for Desktop, the serving gateway for the
- * Webapp) holds the install's own EXELYN login, lists its machines and is the only writer of the
+ * Webapp) holds the install's own Hermes login, lists its machines and is the only writer of the
  * auto-saved `cloud` connections. The renderer implements this bridge once over those routes
  * (src/lib/cloud-machines-client.ts) for both shells.
  */
@@ -79,7 +79,7 @@ export interface CloudOrg {
   role: string
 }
 
-/** One signed-in EXELYN Portal account: a person (`userId`, the token's `sub`) in one team. */
+/** One signed-in Hermes Portal account: a person (`userId`, the token's `sub`) in one team. */
 export interface CloudAccount {
   /** Stable key `${userId}:${org.id}`; the IPC handle for every per-account call. */
   id: string
@@ -89,7 +89,7 @@ export interface CloudAccount {
   org: CloudOrg
   /** True when the sign-in granted `agents:write` (create and start machines). */
   canCreate: boolean
-  /** Which sign-in this account is: `install` = the EXELYN install's own EXELYN login (the
+  /** Which sign-in this account is: `install` = the EXELYN install's own Hermes login (the
    *  model-provider sign-in the gateway holds; removed only with `exelyn auth logout exelyn`). */
   source: 'install'
   /** False while the portal cannot mint machine tokens for this account's sign-in (no Cloud

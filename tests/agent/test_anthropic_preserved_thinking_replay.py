@@ -15,7 +15,7 @@ from tests.fixtures.storage_seed import seed_session
 from tests.gateway.fixtures.storage_handles import close_storage_handles, storage_handle
 
 ANTHROPIC = ("anthropic", "https://api.anthropic.com")
-EXELYN = ("exelyn", "https://inference-api.exelyn404.com/v1/messages")
+EXELYN = ("exelyn", "https://inference-api.nousresearch.com/v1/messages")
 OPENROUTER = ("openrouter", "https://openrouter.ai/api/v1")
 KIMI = ("anthropic", "https://api.kimi.com/coding")
 
@@ -198,7 +198,7 @@ _PRESERVED = [
     # Future ids keep by default; known last-turn-only generations and non-Claude ids do not.
     ("claude-fable-5-2", True), ("claude-mythos-6", True), ("claude-newfamily-7", True),
     ("claude-haiku-5", False), ("claude-3-7-sonnet-20250219", False), ("claude-sonnet-4", False),
-    ("exelyn-4-405b", False),
+    ("hermes-4-405b", False),
 ]
 # case -> (model, route, number of growing thinking blocks that must reach the wire)
 _ACCOUNTING_CASES = {

@@ -1,7 +1,7 @@
 # Native plugin.yaml and catalog entry schemas differ: this nesting is intentional.
 name: exelyn-guardian
 title: EXELYN Guardian
-repo: "https://github.com/Oluseyix/exelyn-guardian"
+repo: "https://github.com/Oluseyix/hermes-guardian"
 sha: "bde45f63859985440c8ee4763e365073e659d4c1"
 version: "0.2.0"
 maintainer: "Oluseyix"

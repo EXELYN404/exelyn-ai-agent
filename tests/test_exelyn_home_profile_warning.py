@@ -1,6 +1,6 @@
 """Tests for get_exelyn_home() profile-mode fallback warning.
 
-Regression test for https://github.com/EXELYN404/exelyn-agent/issues/18594.
+Regression test for https://github.com/NousResearch/hermes-agent/issues/18594.
 
 When EXELYN_HOME is unset but an active_profile file indicates a non-default
 profile is active, get_exelyn_home() should:

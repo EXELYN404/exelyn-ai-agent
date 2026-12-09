@@ -100,7 +100,7 @@ export function useGatewayRequest() {
   const connectionRef = useRef<DesktopConnection | null>(null)
   const gatewayStateRef = useRef(gatewayState)
 
-  // eslint-disable-next-line exelyn-desktop/no-atom-mirrored-ref -- legitimate non-atom ref write (see eslint rule comment)
+  // eslint-disable-next-line hermes-desktop/no-atom-mirrored-ref -- legitimate non-atom ref write (see eslint rule comment)
   useEffect(() => {
     gatewayStateRef.current = gatewayState
   }, [gatewayState])

@@ -9,7 +9,7 @@ from providers.base import OMIT_TEMPERATURE, LazyHeaders, ProviderProfile
 KIMI_CODE_BASE_URL = "https://api.kimi.com/coding"
 
 _HEADERS = {
-    "HTTP-Referer": "https://exelyn-agent.exelyn404.com",
+    "HTTP-Referer": "https://hermes-agent.nousresearch.com",
     "X-Title": "EXELYN AGENT",
     "User-Agent": lambda: exelyn_user_agent("EXELYNAgent"),
     # Exclude brotli: httpx's brotlicffi backend has a streaming decode bug on

@@ -117,7 +117,7 @@ describe('BillingSettings', () => {
     expect(screen.getByRole('button', { name: /Buy credits/ })).toBeTruthy()
 
     fireEvent.click(screen.getByRole('button', { name: /Buy credits/ }))
-    expect(apiMocks.openExternal).toHaveBeenCalledWith('https://portal.exelyn404.com/billing')
+    expect(apiMocks.openExternal).toHaveBeenCalledWith('https://portal.nousresearch.com/billing')
     expect(apiMocks.charge).not.toHaveBeenCalled()
     client.clear()
   })
@@ -139,7 +139,7 @@ describe('BillingSettings', () => {
     const buy = screen.getByRole('button', { name: /Buy credits/ })
     expect(buy.hasAttribute('disabled')).toBe(false)
     fireEvent.click(buy)
-    expect(apiMocks.openExternal).toHaveBeenCalledWith('https://portal.exelyn404.com/billing')
+    expect(apiMocks.openExternal).toHaveBeenCalledWith('https://portal.nousresearch.com/billing')
   })
 
   it('renders no false no-payment-method warning and links every money row to the portal', async () => {
@@ -157,7 +157,7 @@ describe('BillingSettings', () => {
     expect(screen.queryByRole('spinbutton', { name: 'Custom payment amount' })).toBeNull()
 
     fireEvent.click(screen.getByRole('button', { name: 'Manage payment method' }))
-    expect(apiMocks.openExternal).toHaveBeenCalledWith('https://portal.exelyn404.com/billing')
+    expect(apiMocks.openExternal).toHaveBeenCalledWith('https://portal.nousresearch.com/billing')
     expect(apiMocks.charge).not.toHaveBeenCalled()
   })
 
@@ -170,7 +170,7 @@ describe('BillingSettings', () => {
     expect(screen.queryByRole('button', { name: 'Save' })).toBeNull()
 
     fireEvent.click(manage)
-    expect(apiMocks.openExternal).toHaveBeenCalledWith('https://portal.exelyn404.com/billing')
+    expect(apiMocks.openExternal).toHaveBeenCalledWith('https://portal.nousresearch.com/billing')
     expect(apiMocks.updateAutoReload).not.toHaveBeenCalled()
   })
 
@@ -577,7 +577,7 @@ describe('BillingSettings', () => {
     const manage = within(row).getByRole('button', { name: 'Manage' })
     expect(manage.hasAttribute('disabled')).toBe(false)
     fireEvent.click(manage)
-    expect(apiMocks.openExternal).toHaveBeenCalledWith('https://portal.exelyn404.com/billing')
+    expect(apiMocks.openExternal).toHaveBeenCalledWith('https://portal.nousresearch.com/billing')
   })
 
   it('shows the Link payment method and Portal actions in the redesign Account & Plan view', async () => {

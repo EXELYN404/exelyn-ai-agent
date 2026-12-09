@@ -1,6 +1,6 @@
 name: mflow
 title: mFlow
-repo: https://github.com/vladyslavpatrick/mflow-exelyn
+repo: https://github.com/vladyslavpatrick/mflow-hermes
 sha: 9e6428e78413a0fd7b3afdbb29d5001378acad24
 description: >-
   Manage mFlow (m-flow.io) from EXELYN: boards and tasks, Knowledge Base/ADRs, and
@@ -19,7 +19,7 @@ description: >-
 maintainer: vladyslavpatrick
 tier: community
 category: tools
-docs_url: https://github.com/vladyslavpatrick/mflow-exelyn#readme
+docs_url: https://github.com/vladyslavpatrick/mflow-hermes#readme
 version: "0.1.0"
 platforms: []
 capabilities:

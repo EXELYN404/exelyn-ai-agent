@@ -7,7 +7,7 @@ description: "Run an Affiliateo business from EXELYN through Affiliateo's hosted
 maintainer: Affiliateo
 tier: community
 category: tools
-docs_url: https://github.com/affiliateo/agent#exelyn-agent
+docs_url: https://github.com/affiliateo/agent#hermes-agent
 requires_exelyn: ">=0.23.0"
 readme: true
 platforms: []

@@ -8,8 +8,8 @@ description: "Find the videos that outgrow their author. Onda watches the Instag
 maintainer: getondaru
 tier: community
 category: tools
-docs_url: https://github.com/getondaru/onda/tree/main/exelyn
-image: https://raw.githubusercontent.com/getondaru/onda/c9c0b1380cf52a6cef8006e8766335db5ffe3096/assets/exelyn-banner.jpg
+docs_url: https://github.com/getondaru/onda/tree/main/hermes
+image: https://raw.githubusercontent.com/getondaru/onda/c9c0b1380cf52a6cef8006e8766335db5ffe3096/assets/hermes-banner.jpg
 readme: true
 platforms: []
 capabilities:

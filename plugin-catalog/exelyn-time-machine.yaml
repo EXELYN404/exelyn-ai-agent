@@ -1,5 +1,5 @@
 name: exelyn-time-machine
-repo: https://github.com/ddaikodaiko/exelyn-time-machine
+repo: https://github.com/ddaikodaiko/hermes-time-machine
 sha: 78ce6f538892217cbe6f51f258897da63d3a882c
 version: "0.3.0"
 title: EXELYN Time Machine
@@ -8,13 +8,13 @@ maintainer: ddaikodaiko
 tier: community
 category: tools
 requires_exelyn: ">=0.23.0"
-docs_url: https://github.com/ddaikodaiko/exelyn-time-machine#readme
-image: https://raw.githubusercontent.com/ddaikodaiko/exelyn-time-machine/78ce6f538892217cbe6f51f258897da63d3a882c/docs/assets/banner.png
+docs_url: https://github.com/ddaikodaiko/hermes-time-machine#readme
+image: https://raw.githubusercontent.com/ddaikodaiko/hermes-time-machine/78ce6f538892217cbe6f51f258897da63d3a882c/docs/assets/banner.png
 screenshots:
-  - https://raw.githubusercontent.com/ddaikodaiko/exelyn-time-machine/78ce6f538892217cbe6f51f258897da63d3a882c/docs/assets/dashboard.png
-  - https://raw.githubusercontent.com/ddaikodaiko/exelyn-time-machine/78ce6f538892217cbe6f51f258897da63d3a882c/docs/assets/approval.png
-  - https://raw.githubusercontent.com/ddaikodaiko/exelyn-time-machine/78ce6f538892217cbe6f51f258897da63d3a882c/docs/assets/rollback.png
-  - https://raw.githubusercontent.com/ddaikodaiko/exelyn-time-machine/78ce6f538892217cbe6f51f258897da63d3a882c/docs/assets/remembers.png
+  - https://raw.githubusercontent.com/ddaikodaiko/hermes-time-machine/78ce6f538892217cbe6f51f258897da63d3a882c/docs/assets/dashboard.png
+  - https://raw.githubusercontent.com/ddaikodaiko/hermes-time-machine/78ce6f538892217cbe6f51f258897da63d3a882c/docs/assets/approval.png
+  - https://raw.githubusercontent.com/ddaikodaiko/hermes-time-machine/78ce6f538892217cbe6f51f258897da63d3a882c/docs/assets/rollback.png
+  - https://raw.githubusercontent.com/ddaikodaiko/hermes-time-machine/78ce6f538892217cbe6f51f258897da63d3a882c/docs/assets/remembers.png
 platforms: [linux, macos, windows]
 capabilities:
   provides_tools:

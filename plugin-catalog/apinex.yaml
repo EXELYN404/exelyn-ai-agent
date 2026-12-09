@@ -1,6 +1,6 @@
 name: apinex
 title: APInex
-repo: https://github.com/Apinex-AI/exelyn-provider-apinex
+repo: https://github.com/Apinex-AI/hermes-provider-apinex
 sha: "4097c6e311a214b91171d5035ab7684bcf9cdb3e"
 subdir: apinex
 description: >-
@@ -21,12 +21,12 @@ maintainer: Apinex-AI
 tier: community
 category: models
 requires_exelyn: ">=0.21.5"
-docs_url: https://apinex.bond/integrations/exelyn?utm_source=exelyn&utm_medium=plugin
+docs_url: https://apinex.bond/integrations/hermes?utm_source=hermes&utm_medium=plugin
 version: "0.1.0"
-image: https://raw.githubusercontent.com/Apinex-AI/exelyn-provider-apinex/4097c6e311a214b91171d5035ab7684bcf9cdb3e/assets/banner.png
+image: https://raw.githubusercontent.com/Apinex-AI/hermes-provider-apinex/4097c6e311a214b91171d5035ab7684bcf9cdb3e/assets/banner.png
 screenshots:
-- https://raw.githubusercontent.com/Apinex-AI/exelyn-provider-apinex/4097c6e311a214b91171d5035ab7684bcf9cdb3e/assets/screenshot-01.png
-- https://raw.githubusercontent.com/Apinex-AI/exelyn-provider-apinex/4097c6e311a214b91171d5035ab7684bcf9cdb3e/assets/screenshot-02.png
+- https://raw.githubusercontent.com/Apinex-AI/hermes-provider-apinex/4097c6e311a214b91171d5035ab7684bcf9cdb3e/assets/screenshot-01.png
+- https://raw.githubusercontent.com/Apinex-AI/hermes-provider-apinex/4097c6e311a214b91171d5035ab7684bcf9cdb3e/assets/screenshot-02.png
 readme: true
 platforms: []
 capabilities:

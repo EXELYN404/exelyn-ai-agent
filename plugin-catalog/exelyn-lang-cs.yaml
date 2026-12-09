@@ -1,5 +1,5 @@
 name: exelyn-lang-cs
-repo: https://github.com/ostravajih/exelyn-lang-cs
+repo: https://github.com/ostravajih/hermes-lang-cs
 sha: 821e00b2f45e46e43a064f46c53a061be8f40722
 title: Czech (Čeština) Language Pack
 description: >-
@@ -21,7 +21,7 @@ maintainer: ostravajih
 tier: community
 category: general
 requires_exelyn: ">=0.21.6"
-docs_url: https://github.com/ostravajih/exelyn-lang-cs#readme
+docs_url: https://github.com/ostravajih/hermes-lang-cs#readme
 version: "1.0.1"
 platforms: []
 capabilities:

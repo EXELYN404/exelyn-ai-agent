@@ -83,9 +83,9 @@ it('applies a saved startup reauth error on finishBootOverlay for foreground pri
   expect(state.failDesktopBoot).toHaveBeenCalledWith(WEBAPP_LAUNCH_REQUIRED)
 })
 
-// A Cloud machine as the window's primary: its refused EXELYN login (Desktop's IPC message) stops the
+// A Cloud machine as the window's primary: its refused Hermes login (Desktop's IPC message) stops the
 // automatic redials as a sign-in verdict and shows the one Sign in again prompt, not a lost connection.
-it("latches a Cloud machine's refused EXELYN login on the primary and offers the EXELYN sign-in", async () => {
+it("latches a Cloud machine's refused Hermes login on the primary and offers the EXELYN sign-in", async () => {
   const { listenForCloudSignIn } = await import('@/lib/cloud-signin')
   const stop = listenForCloudSignIn(() => undefined)
   const reauth = createPrimaryReauthState({

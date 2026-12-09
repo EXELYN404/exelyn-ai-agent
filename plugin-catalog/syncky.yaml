@@ -8,11 +8,11 @@ maintainer: syncky
 tier: community
 category: tools
 requires_exelyn: ">=0.23.2"
-docs_url: https://syncky.app/guides/exelyn
+docs_url: https://syncky.app/guides/hermes
 version: "0.3.3"
 platforms: [linux, macos]
 known_issues:
-  - "The MCP server and the skill share the agent home ~/.syncky-agent. Where EXELYN gives its terminal and MCP servers different home directories (some container setups), use the manual MCP setup with an explicit SYNCKY_AGENT_HOME from https://syncky.app/guides/exelyn."
+  - "The MCP server and the skill share the agent home ~/.syncky-agent. Where EXELYN gives its terminal and MCP servers different home directories (some container setups), use the manual MCP setup with an explicit SYNCKY_AGENT_HOME from https://syncky.app/guides/hermes."
 capabilities:
   provides_tools: []
   provides_hooks: []

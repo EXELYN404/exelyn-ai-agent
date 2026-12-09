@@ -74,14 +74,14 @@ class TestFirecrawlClientConfig:
 
     def test_tool_gateway_domain_builds_firecrawl_gateway_origin(self):
         """Shared gateway domain should derive the Firecrawl vendor hostname."""
-        with patch.dict(os.environ, {"TOOL_GATEWAY_DOMAIN": "exelyn404.com"}):
+        with patch.dict(os.environ, {"TOOL_GATEWAY_DOMAIN": "nousresearch.com"}):
             with patch("tools.managed_tool_gateway.read_exelyn_access_token", return_value="exelyn-token"):
                 with patch("plugins.web.firecrawl.provider.Firecrawl") as mock_fc:
                     from plugins.web.firecrawl.provider import _get_firecrawl_client
                     result = _get_firecrawl_client()
                     mock_fc.assert_called_once_with(
                         api_key="exelyn-token",
-                        api_url="https://firecrawl-gateway.exelyn404.com",
+                        api_url="https://firecrawl-gateway.nousresearch.com",
                     )
                     assert result is mock_fc.return_value
 
@@ -382,7 +382,7 @@ class TestBackendSelection:
             assert _get_backend() == "firecrawl"
 
     def test_managed_gateway_does_not_preempt_explicit_exa(self):
-        """Regression: a EXELYN OAuth token (managed gateway "ready") must NOT
+        """Regression: a Hermes OAuth token (managed gateway "ready") must NOT
         beat an explicitly configured EXA_API_KEY in the fallback path.
         Free EXELYN tiers don't include web search, so the user's deliberate
         Exa setup would fail at runtime with "no subscription" if the
@@ -394,7 +394,7 @@ class TestBackendSelection:
             assert _get_backend() == "exa"
 
     def test_managed_gateway_does_not_preempt_explicit_tavily(self):
-        """A EXELYN OAuth token must not beat an explicit TAVILY_API_KEY."""
+        """A Hermes OAuth token must not beat an explicit TAVILY_API_KEY."""
         from tools.web_tools import _get_backend
         with patch("tools.web_tools._load_web_config", return_value={}), \
              patch("tools.web_tools._is_tool_gateway_ready", return_value=True), \

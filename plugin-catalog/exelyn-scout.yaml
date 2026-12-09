@@ -1,6 +1,6 @@
 name: exelyn-scout
 title: EXELYN Scout
-repo: https://github.com/Shizoqua/exelyn-scout
+repo: https://github.com/Shizoqua/hermes-scout
 sha: b7de7ab58e8bda7897e8c96a2dac9c23efe21793
 subdir: exelyn_scout
 version: "0.6.0"
@@ -9,13 +9,13 @@ maintainer: Shizoqua
 tier: community
 category: tools
 requires_exelyn: ">=0.21.0"
-docs_url: https://shizoqua.github.io/exelyn-scout/
-image: https://raw.githubusercontent.com/Shizoqua/exelyn-scout/b7de7ab58e8bda7897e8c96a2dac9c23efe21793/docs/banner.png
+docs_url: https://shizoqua.github.io/hermes-scout/
+image: https://raw.githubusercontent.com/Shizoqua/hermes-scout/b7de7ab58e8bda7897e8c96a2dac9c23efe21793/docs/banner.png
 screenshots:
-  - https://raw.githubusercontent.com/Shizoqua/exelyn-scout/b7de7ab58e8bda7897e8c96a2dac9c23efe21793/docs/screenshots/exact-search.png
-  - https://raw.githubusercontent.com/Shizoqua/exelyn-scout/b7de7ab58e8bda7897e8c96a2dac9c23efe21793/docs/screenshots/doctor.png
-  - https://raw.githubusercontent.com/Shizoqua/exelyn-scout/b7de7ab58e8bda7897e8c96a2dac9c23efe21793/docs/screenshots/scout-command.png
-  - https://raw.githubusercontent.com/Shizoqua/exelyn-scout/b7de7ab58e8bda7897e8c96a2dac9c23efe21793/docs/screenshots/benchmark.png
+  - https://raw.githubusercontent.com/Shizoqua/hermes-scout/b7de7ab58e8bda7897e8c96a2dac9c23efe21793/docs/screenshots/exact-search.png
+  - https://raw.githubusercontent.com/Shizoqua/hermes-scout/b7de7ab58e8bda7897e8c96a2dac9c23efe21793/docs/screenshots/doctor.png
+  - https://raw.githubusercontent.com/Shizoqua/hermes-scout/b7de7ab58e8bda7897e8c96a2dac9c23efe21793/docs/screenshots/scout-command.png
+  - https://raw.githubusercontent.com/Shizoqua/hermes-scout/b7de7ab58e8bda7897e8c96a2dac9c23efe21793/docs/screenshots/benchmark.png
 readme: true
 platforms: []
 capabilities:

@@ -27,7 +27,7 @@ def _terminal_exelyn_state():
     """On-disk shape after a terminal quarantine: tokens cleared, marker set."""
     return {
         "portal_base_url": "https://portal.example.com",
-        "client_id": "exelyn-cli-vps",
+        "client_id": "hermes-cli-vps",
         "last_auth_error": {
             "provider": "exelyn",
             "code": "invalid_grant",
@@ -39,7 +39,7 @@ def _terminal_exelyn_state():
 def _healthy_exelyn_state():
     return {
         "portal_base_url": "https://portal.example.com",
-        "client_id": "exelyn-cli-vps",
+        "client_id": "hermes-cli-vps",
         "access_token": "live-at",
         "refresh_token": "live-rt",
     }
@@ -56,7 +56,7 @@ _FRESH_SEED = json.dumps({
     "providers": {
         "exelyn": {
             "portal_base_url": "https://portal.example.com",
-            "client_id": "exelyn-cli-vps",
+            "client_id": "hermes-cli-vps",
             "access_token": "FRESH-at",
             "refresh_token": "FRESH-rt",
         }
@@ -101,7 +101,7 @@ def test_timezone_less_local_timestamp_is_incomparable(tmp_path):
     seed = json.dumps({
         "providers": {
             "exelyn": {
-                "client_id": "exelyn-cli-vps",
+                "client_id": "hermes-cli-vps",
                 "access_token": "FRESH-at",
                 "refresh_token": "FRESH-rt",
                 "obtained_at": "2026-07-14T19:05:00Z",
@@ -115,7 +115,7 @@ def test_timezone_less_local_timestamp_is_incomparable(tmp_path):
 def test_terminal_entry_missing_marker_is_not_terminal(tmp_path):
     """No last_auth_error at all (e.g. a merely-expired but not-quarantined
     entry) → not terminal, no re-seed."""
-    auth = _write_auth(tmp_path, {"exelyn": {"client_id": "exelyn-cli-vps"}})
+    auth = _write_auth(tmp_path, {"exelyn": {"client_id": "hermes-cli-vps"}})
     assert mod.reseed_if_terminal(auth, _FRESH_SEED) == "not_terminal"
 
 

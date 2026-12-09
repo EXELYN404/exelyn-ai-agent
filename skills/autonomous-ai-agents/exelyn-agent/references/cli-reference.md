@@ -1,7 +1,7 @@
 # EXELYN CLI Reference
 
 Live sources when anything looks stale: `exelyn --help`, `exelyn <command> --help`,
-https://exelynagent.com/docs/reference/cli-commands
+https://hermesagent.com/docs/reference/cli-commands
 
 ### Global Flags
 
@@ -79,7 +79,7 @@ exelyn gateway run|install|start|stop|restart|status|setup
 ```
 
 20+ platforms: Telegram, Discord, Slack, WhatsApp (Baileys + Business Cloud API), iMessage (Photon — `exelyn photon setup`), Signal, Email, SMS, Matrix, Mattermost, Teams, LINE, SimpleX, ntfy, Google Chat, Home Assistant, DingTalk, Feishu, WeCom, Weixin, API Server, Webhooks. Open WebUI connects via the API Server adapter. Most adapters ship under `plugins/platforms/`.
-Docs: https://exelynagent.com/docs/user-guide/messaging/
+Docs: https://hermesagent.com/docs/user-guide/messaging/
 
 ### Sessions
 
@@ -119,7 +119,7 @@ Multiple credentials per provider form a pool that rotates automatically and ski
 exelyn desktop / gui        Native desktop app
 exelyn dashboard            Web admin panel + embedded chat (--stop / --status)
 exelyn proxy                OpenAI-compatible local proxy backed by an OAuth provider
-exelyn portal               Quick setup / sign in via EXELYN Portal
+exelyn portal               Quick setup / sign in via Hermes Portal
 exelyn kanban <verb>        Multi-agent work-queue board
 exelyn project              Named multi-folder workspaces (see references/projects-and-folders.md)
 exelyn skin list|use|set    Switch/tweak skins (see references/themes.md)
@@ -142,10 +142,10 @@ Plugin- and provider-supplied subcommands (e.g. `exelyn photon setup`) only appe
 
 | Looking for... | Location |
 |---|---|
-| Config options | `exelyn config edit` · [Configuration docs](https://exelynagent.com/docs/user-guide/configuration) |
-| Tools / toolsets | `exelyn tools list` · [Tools reference](https://exelynagent.com/docs/reference/tools-reference) |
-| Skills catalog | `exelyn skills browse` · [Skills catalog](https://exelynagent.com/docs/reference/skills-catalog) |
-| Provider setup | `exelyn model` · [Providers guide](https://exelynagent.com/docs/integrations/providers) |
-| Env variables | `exelyn config env-path` · [Env vars reference](https://exelynagent.com/docs/reference/environment-variables) |
+| Config options | `exelyn config edit` · [Configuration docs](https://hermesagent.com/docs/user-guide/configuration) |
+| Tools / toolsets | `exelyn tools list` · [Tools reference](https://hermesagent.com/docs/reference/tools-reference) |
+| Skills catalog | `exelyn skills browse` · [Skills catalog](https://hermesagent.com/docs/reference/skills-catalog) |
+| Provider setup | `exelyn model` · [Providers guide](https://hermesagent.com/docs/integrations/providers) |
+| Env variables | `exelyn config env-path` · [Env vars reference](https://hermesagent.com/docs/reference/environment-variables) |
 | Gateway logs | `~/.exelyn/logs/gateway.log` (or `exelyn logs`) |
 | Sessions | `exelyn sessions browse` (reads state.db) |

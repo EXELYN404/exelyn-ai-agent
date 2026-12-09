@@ -359,7 +359,7 @@ class TestAllowPrivateUrlsIntegration:
     @pytest.mark.parametrize("ip, url", [
         ("192.168.1.1", "http://router.local"),
         # 198.18.x.x (benchmark / OpenWrt proxy range) must pass too
-        ("198.18.23.183", "https://exelyn404.com"),
+        ("198.18.23.183", "https://nousresearch.com"),
     ])
     def test_private_ip_allowed_when_toggle_on(self, monkeypatch, ip, url):
         monkeypatch.setenv("EXELYN_ALLOW_PRIVATE_URLS", "true")

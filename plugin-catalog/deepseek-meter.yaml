@@ -1,5 +1,5 @@
 name: deepseek-meter
-repo: https://github.com/samieshmil-blip/exelyn-deepseek-meter
+repo: https://github.com/samieshmil-blip/hermes-deepseek-meter
 sha: 3cec7c8c1a899bb66b4622fa03ca1adf8cb6cb65
 description: >-
   DeepSeek account meter for the EXELYN status bar: the live account balance
@@ -16,7 +16,7 @@ description: >-
 maintainer: samieshmil-blip
 tier: community
 category: desktop
-docs_url: https://github.com/samieshmil-blip/exelyn-deepseek-meter#readme
+docs_url: https://github.com/samieshmil-blip/hermes-deepseek-meter#readme
 version: "1.0.1"
 platforms: []
 capabilities:
@@ -25,6 +25,6 @@ capabilities:
   provides_middleware: []
   requires_env: [DEEPSEEK_API_KEY]
 screenshots:
-  - https://raw.githubusercontent.com/samieshmil-blip/exelyn-deepseek-meter/3cec7c8c1a899bb66b4622fa03ca1adf8cb6cb65/docs/hero.png
-  - https://raw.githubusercontent.com/samieshmil-blip/exelyn-deepseek-meter/3cec7c8c1a899bb66b4622fa03ca1adf8cb6cb65/docs/locales.png
+  - https://raw.githubusercontent.com/samieshmil-blip/hermes-deepseek-meter/3cec7c8c1a899bb66b4622fa03ca1adf8cb6cb65/docs/hero.png
+  - https://raw.githubusercontent.com/samieshmil-blip/hermes-deepseek-meter/3cec7c8c1a899bb66b4622fa03ca1adf8cb6cb65/docs/locales.png
 requires_exelyn: ">=0.23.0"

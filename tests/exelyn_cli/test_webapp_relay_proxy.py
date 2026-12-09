@@ -130,7 +130,7 @@ def test_only_the_relay_reads_the_background_marker_and_it_never_leaves_this_gat
 
 @pytest.mark.parametrize("reason", ["insufficient_scope", "portal_signin_required", "org_selection_required"])
 def test_a_cloud_pass_refused_to_this_exelyn_login_asks_the_browser_to_sign_in_again(webapp, monkeypatch, reason):
-    """The portal refusing this install's EXELYN login a machine pass (no Cloud scope, an expired
+    """The portal refusing this install's Hermes login a machine pass (no Cloud scope, an expired
     login, no team) is answered promptly and typed with its cause, never sent on and never a
     generic reconnect."""
     from exelyn_cli.cloud_agents import passes

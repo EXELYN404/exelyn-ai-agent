@@ -1,6 +1,6 @@
 name: cortive
 title: Cortive Memory
-repo: https://github.com/KadenDevAi/exelyn-cortive
+repo: https://github.com/KadenDevAi/hermes-cortive
 sha: 3eb2f4935994c6b7ea0d7067428d3051f9388fc6
 version: "0.1.0"
 description: >-
@@ -20,10 +20,10 @@ description: >-
 maintainer: KadenDevAi
 tier: community
 category: memory
-docs_url: https://github.com/KadenDevAi/exelyn-cortive/blob/3eb2f4935994c6b7ea0d7067428d3051f9388fc6/README.md
-image: https://raw.githubusercontent.com/KadenDevAi/exelyn-cortive/3eb2f4935994c6b7ea0d7067428d3051f9388fc6/docs/banner.png
+docs_url: https://github.com/KadenDevAi/hermes-cortive/blob/3eb2f4935994c6b7ea0d7067428d3051f9388fc6/README.md
+image: https://raw.githubusercontent.com/KadenDevAi/hermes-cortive/3eb2f4935994c6b7ea0d7067428d3051f9388fc6/docs/banner.png
 screenshots:
-  - https://raw.githubusercontent.com/KadenDevAi/exelyn-cortive/3eb2f4935994c6b7ea0d7067428d3051f9388fc6/docs/recall.png
+  - https://raw.githubusercontent.com/KadenDevAi/hermes-cortive/3eb2f4935994c6b7ea0d7067428d3051f9388fc6/docs/recall.png
 platforms:
   - macos
 capabilities:
@@ -32,7 +32,7 @@ capabilities:
   provides_middleware: []
   requires_env: []
 known_issues:
-  - Needs the Cortive app (free beta, Apple silicon, macOS 14+) from https://github.com/KadenDevAi/cortive-releases; select it with `exelyn config set memory.provider cortive`.
+  - https://raw.githubusercontent.com/KadenDevAi/hermes-cortive/3eb2f4935994c6b7ea0d7067428d3051f9388fc6/docs/recall.png
   - Meaning search needs Cortive 0.2.0 or later running; otherwise search and recall match words only, and automatic recall waits for messages that refer to saved material.
   - Voice recordings have no transcript, so the agent can find them but not read what was said.
 requires_exelyn: ">=0.21.5"

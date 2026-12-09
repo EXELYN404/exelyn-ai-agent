@@ -1,5 +1,5 @@
 name: tmux-watch
-repo: https://github.com/Dofeyna/exelyn-tmux-watch
+repo: https://github.com/Dofeyna/hermes-tmux-watch
 sha: "b048fdbce4e4f9241ca6e325f544db02c5107bce"
 version: "0.1.0"
 title: "Tmux Watch"
@@ -22,13 +22,13 @@ tier: community
 category: desktop
 requires_exelyn: ">=0.21.0"
 platforms: [linux, macos]
-docs_url: https://github.com/Dofeyna/exelyn-tmux-watch#readme
+docs_url: https://github.com/Dofeyna/hermes-tmux-watch#readme
 readme: true
 screenshots:
-  - https://raw.githubusercontent.com/Dofeyna/exelyn-tmux-watch/b048fdbce4e4f9241ca6e325f544db02c5107bce/docs/pane.png
-  - https://raw.githubusercontent.com/Dofeyna/exelyn-tmux-watch/b048fdbce4e4f9241ca6e325f544db02c5107bce/docs/chip.png
+  - https://raw.githubusercontent.com/Dofeyna/hermes-tmux-watch/b048fdbce4e4f9241ca6e325f544db02c5107bce/docs/pane.png
+  - https://raw.githubusercontent.com/Dofeyna/hermes-tmux-watch/b048fdbce4e4f9241ca6e325f544db02c5107bce/docs/chip.png
 known_issues:
-  - "When Desktop connects to a remote EXELYN, the pane is installed per Desktop machine; tick the desktop component on each one."
+  - https://raw.githubusercontent.com/Dofeyna/hermes-tmux-watch/b048fdbce4e4f9241ca6e325f544db02c5107bce/docs/pane.png
   - "A 5-second snapshot view, not a live PTY: it never sends keys into a session."
   - "Possibly stuck means the screen has not changed for 5 minutes, so a session that is simply idle (a quiet shell) is flagged the same way."
 capabilities:

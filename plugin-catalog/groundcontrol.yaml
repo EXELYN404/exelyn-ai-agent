@@ -1,5 +1,5 @@
 name: groundcontrol
-repo: https://github.com/teckedd-code2save/exelyn-groundcontrol
+repo: https://github.com/teckedd-code2save/hermes-groundcontrol
 sha: d2905e9cdd710aaa20217e1c24a8091cdf8b9dcc
 version: "0.2.0"
 requires_exelyn: ">=0.17.0"
@@ -9,8 +9,8 @@ description: "Inspect deployment health, investigate deployment evidence and gui
 maintainer: teckedd-code2save
 tier: community
 screenshots:
-  - https://raw.githubusercontent.com/teckedd-code2save/exelyn-groundcontrol/d2905e9cdd710aaa20217e1c24a8091cdf8b9dcc/docs/screenshots/deployments.png
-  - https://raw.githubusercontent.com/teckedd-code2save/exelyn-groundcontrol/d2905e9cdd710aaa20217e1c24a8091cdf8b9dcc/docs/screenshots/configuration.png
+  - https://raw.githubusercontent.com/teckedd-code2save/hermes-groundcontrol/d2905e9cdd710aaa20217e1c24a8091cdf8b9dcc/docs/screenshots/deployments.png
+  - https://raw.githubusercontent.com/teckedd-code2save/hermes-groundcontrol/d2905e9cdd710aaa20217e1c24a8091cdf8b9dcc/docs/screenshots/configuration.png
 capabilities:
   provides_tools: []
   provides_hooks: []

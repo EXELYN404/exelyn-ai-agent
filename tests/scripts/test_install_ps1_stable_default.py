@@ -12,7 +12,7 @@ import subprocess
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
-OFFICIAL = "https://github.com/EXELYN404/exelyn-agent.git"
+OFFICIAL = "https://github.com/NousResearch/hermes-agent.git"
 
 pytestmark = pytest.mark.platforms("windows")
 

@@ -1,6 +1,6 @@
 name: agenttrust-seal
 title: "AgentTrust Seal"
-repo: https://github.com/Syrup-Labs-AI/exelyn-agenttrust-seal
+repo: https://github.com/Syrup-Labs-AI/hermes-agenttrust-seal
 sha: 66003a3e0216d000502b18fa7cf3748c837d01cb
 description: >-
   Seal a file and verify the seal later, so one EXELYN AGENT can prove to the next that a
@@ -17,7 +17,7 @@ maintainer: Syrup-Labs-AI
 tier: community
 category: tools
 requires_exelyn: ">=0.22.2"
-docs_url: https://github.com/Syrup-Labs-AI/exelyn-agenttrust-seal#readme
+docs_url: https://github.com/Syrup-Labs-AI/hermes-agenttrust-seal#readme
 version: "0.2.0"
 readme: true
 platforms: []

@@ -9,13 +9,13 @@ tier: community
 category: tools
 version: "1.7.1"
 requires_exelyn: ">=0.23.0"
-docs_url: https://github.com/aron98/load-lock/tree/main/plugins/exelyn#readme
-image: https://raw.githubusercontent.com/aron98/load-lock/d473315d5866f1740f633d8f46e82b2c23c19eec/plugins/exelyn/docs/banner.png
+docs_url: https://github.com/aron98/load-lock/tree/main/plugins/hermes#readme
+image: https://raw.githubusercontent.com/aron98/load-lock/d473315d5866f1740f633d8f46e82b2c23c19eec/plugins/hermes/docs/banner.png
 screenshots:
-  - https://raw.githubusercontent.com/aron98/load-lock/d473315d5866f1740f633d8f46e82b2c23c19eec/plugins/exelyn/docs/01-desktop-queued.png
-  - https://raw.githubusercontent.com/aron98/load-lock/d473315d5866f1740f633d8f46e82b2c23c19eec/plugins/exelyn/docs/02-desktop-done.png
-  - https://raw.githubusercontent.com/aron98/load-lock/d473315d5866f1740f633d8f46e82b2c23c19eec/plugins/exelyn/docs/03-pane.png
-  - https://raw.githubusercontent.com/aron98/load-lock/d473315d5866f1740f633d8f46e82b2c23c19eec/plugins/exelyn/docs/04-dashboard-tab.png
+  - https://raw.githubusercontent.com/aron98/load-lock/d473315d5866f1740f633d8f46e82b2c23c19eec/plugins/hermes/docs/01-desktop-queued.png
+  - https://raw.githubusercontent.com/aron98/load-lock/d473315d5866f1740f633d8f46e82b2c23c19eec/plugins/hermes/docs/02-desktop-done.png
+  - https://raw.githubusercontent.com/aron98/load-lock/d473315d5866f1740f633d8f46e82b2c23c19eec/plugins/hermes/docs/03-pane.png
+  - https://raw.githubusercontent.com/aron98/load-lock/d473315d5866f1740f633d8f46e82b2c23c19eec/plugins/hermes/docs/04-dashboard-tab.png
 platforms: [linux, macos]
 known_issues:
   - "Needs the load-lock CLI >= 1.7.1: `npm install -g @aron98/load-lock@1.7.1` (Node >= 20). Without it every tool returns a clear error; the auto_install setting (off by default) can fetch the pinned version with npx instead."

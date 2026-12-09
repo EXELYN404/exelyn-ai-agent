@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from exelyn_cli.dashboard_auth.registry import list_session_providers
 
-DOCS_URL = "https://exelyn-agent.exelyn404.com/docs/user-guide/features/web-dashboard#one-owner-per-exelyn"
+DOCS_URL = "https://hermes-agent.nousresearch.com/docs/user-guide/features/web-dashboard#one-owner-per-hermes"
 
 
 def multi_account_providers() -> list[str]:

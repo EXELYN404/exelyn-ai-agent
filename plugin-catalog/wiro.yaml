@@ -1,6 +1,6 @@
 name: wiro
 title: Wiro AI
-repo: https://github.com/wiroai/Wiro-EXELYN
+repo: https://github.com/wiroai/Wiro-Hermes
 sha: f7033a3f86536399e40102620c4826342113520b
 subdir: wiro
 description: >-
@@ -18,7 +18,7 @@ maintainer: wiroai
 tier: community
 category: models
 requires_exelyn: ">=0.22.6"
-docs_url: https://github.com/wiroai/Wiro-EXELYN#readme
+docs_url: https://github.com/wiroai/Wiro-Hermes#readme
 version: "2.0.2"
 capabilities:
   provides_tools: []

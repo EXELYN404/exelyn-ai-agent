@@ -19,7 +19,7 @@ screenshots:
   - https://raw.githubusercontent.com/clientamp/waiting-on-you-desktop/19526a69ca2fec816c0e663f71d5e83eea008245/assets/readme/first-run.png
 known_issues:
   - "Inline answers work only for chats open in this Desktop window; chats on another machine or profile get Open instead."
-  - "Satellites are not included in this catalog build and will return only once EXELYN ships public token routes (upstream PR #151760, issue #143507)."
+  - https://raw.githubusercontent.com/clientamp/waiting-on-you-desktop/19526a69ca2fec816c0e663f71d5e83eea008245/assets/readme/panel.png
 capabilities:
   provides_tools: [wou_list]
   provides_hooks: [post_llm_call]

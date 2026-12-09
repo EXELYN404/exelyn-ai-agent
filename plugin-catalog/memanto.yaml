@@ -7,7 +7,7 @@ description: "Memanto memory agent — typed long-term memory (remember/recall/a
 maintainer: moorcheh-ai
 tier: community
 category: memory
-docs_url: https://github.com/moorcheh-ai/memanto/blob/887feff6e5b45fac431d4a858615918730f3e050/integrations/exelyn-agents/exelyn_memanto/README.md
+docs_url: https://github.com/moorcheh-ai/memanto/blob/887feff6e5b45fac431d4a858615918730f3e050/integrations/hermes-agents/hermes_memanto/README.md
 readme: true
 capabilities:
   provides_tools:

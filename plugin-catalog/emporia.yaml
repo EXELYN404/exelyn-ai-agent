@@ -9,7 +9,7 @@ tier: community
 category: platform
 requires_exelyn: ">=0.23.0"
 image: https://raw.githubusercontent.com/wujitsana/emporia/f5559ef6e3cad35a162d2f42e1537b3e7ccb10f3/docs/catalog/banner.png
-docs_url: https://github.com/wujitsana/emporia/tree/main/exelyn_plugin/emporia#readme
+docs_url: https://github.com/wujitsana/emporia/tree/main/hermes_plugin/emporia#readme
 version: "2.1.1"
 readme: true
 platforms: [linux, macos]
@@ -22,7 +22,7 @@ screenshots:
   - https://raw.githubusercontent.com/wujitsana/emporia/f5559ef6e3cad35a162d2f42e1537b3e7ccb10f3/docs/catalog/screenshots/labs.png
 known_issues:
   - "Tested on Linux. The dashboard console uses a Unix socket, so Windows is not supported."
-  - "Keys in a password manager: the recommended way is the signer reading them (emporia signer add NAME --key-source 'ROLE=cmd:op read op://...'), with the vault token in the signer's folder, never the agent's. An agent-side cmd: key source still works but is not recommended: it runs the vendor CLI with an access token kept in the profile's settings, not through EXELYN's secret sources (a EXELYN unlock lasts one chat session; an agent signs unattended)."
+  - https://raw.githubusercontent.com/wujitsana/emporia/f5559ef6e3cad35a162d2f42e1537b3e7ccb10f3/docs/catalog/screenshots/feed.png
 capabilities:
   provides_tools: []
   provides_hooks:

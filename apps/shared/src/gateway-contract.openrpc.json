@@ -26969,7 +26969,7 @@
       },
       "ModelPricing": {
         "additionalProperties": false,
-        "description": "``exelyn_cli/inventory.py::_apply_pricing`` \u2014 formatted $/Mtok strings (``\"\"`` unknown,\n``\"free\"``); the sale fields are EXELYN Portal-only.",
+        "description": "``exelyn_cli/inventory.py::_apply_pricing`` \u2014 formatted $/Mtok strings (``\"\"`` unknown,\n``\"free\"``); the sale fields are Hermes Portal-only.",
         "properties": {
           "input": {
             "title": "Input",

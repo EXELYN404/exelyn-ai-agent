@@ -1,8 +1,8 @@
 name: limits-monitor
-repo: https://github.com/zzhan1q/exelyn-limits-monitor
+repo: https://github.com/zzhan1q/hermes-limits-monitor
 sha: "bd6810701442e2b2a91a4be2ea9811a88e1236aa"
 screenshots:
-  - https://raw.githubusercontent.com/zzhan1q/exelyn-limits-monitor/bd6810701442e2b2a91a4be2ea9811a88e1236aa/screenshots/limits-monitor.png
+  - https://raw.githubusercontent.com/zzhan1q/hermes-limits-monitor/bd6810701442e2b2a91a4be2ea9811a88e1236aa/screenshots/limits-monitor.png
 title: Limits
 description: >-
   Read-only EXELYN Desktop quota pane showing provider allowance windows exposed by EXELYN across reachable profiles. It uses the public EXELYN RPC surface and deliberately avoids direct vendor usage endpoints and credential-file access.

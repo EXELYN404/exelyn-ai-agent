@@ -34,7 +34,7 @@ describe("footer-left / footer-right slots (SidebarFooter)", () => {
       }),
     );
     expect(html).toContain("v1.2.3");
-    expect(html).toContain("exelyn404.com");
+    expect(html).toContain("nousresearch.com");
   });
 
   it("plugin content replaces the default left cell", () => {
@@ -58,7 +58,7 @@ describe("footer-left / footer-right slots (SidebarFooter)", () => {
       React.createElement(SidebarFooter, { status: null }),
     );
     expect(html).toContain("PLUGIN-RIGHT");
-    expect(html).not.toContain("exelyn404.com");
+    expect(html).not.toContain("nousresearch.com");
   });
 });
 

@@ -1,8 +1,8 @@
-# Submitted: https://github.com/EXELYN404/exelyn-agent/pull/159051
+# Submitted: https://github.com/NousResearch/hermes-agent/pull/159051
 # SHA bump 0.1.0 -> 0.2.0 (DeepSeek + per-service selection).
 # El sha fija el commit publicado; cualquier cambio de código requiere un SHA nuevo.
 name: exelyn-quota-live
-repo: https://github.com/fgvilches/exelyn-quota-live
+repo: https://github.com/fgvilches/hermes-quota-live
 sha: "e71ce9322c42c0c954cc86f69c19052aefd21de1"
 subdir: ""
 title: "EXELYN Quota Live"
@@ -13,10 +13,10 @@ category: desktop
 requires_exelyn: ">=0.23.0"
 version: "0.2.0"
 docs_url: ""
-image: https://raw.githubusercontent.com/fgvilches/exelyn-quota-live/e71ce9322c42c0c954cc86f69c19052aefd21de1/docs/screenshots/panel-cuota.png
+image: https://raw.githubusercontent.com/fgvilches/hermes-quota-live/e71ce9322c42c0c954cc86f69c19052aefd21de1/docs/screenshots/panel-cuota.png
 screenshots:
-  - https://raw.githubusercontent.com/fgvilches/exelyn-quota-live/e71ce9322c42c0c954cc86f69c19052aefd21de1/docs/screenshots/panel-cuota.png
-  - https://raw.githubusercontent.com/fgvilches/exelyn-quota-live/e71ce9322c42c0c954cc86f69c19052aefd21de1/docs/screenshots/vista-usado.png
+  - https://raw.githubusercontent.com/fgvilches/hermes-quota-live/e71ce9322c42c0c954cc86f69c19052aefd21de1/docs/screenshots/panel-cuota.png
+  - https://raw.githubusercontent.com/fgvilches/hermes-quota-live/e71ce9322c42c0c954cc86f69c19052aefd21de1/docs/screenshots/vista-usado.png
 readme: true
 platforms: []
 onboarding: false

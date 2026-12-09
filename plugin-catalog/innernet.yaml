@@ -24,7 +24,7 @@ maintainer: your-innernet
 tier: community
 category: tools
 requires_exelyn: ">=0.22.0"
-docs_url: https://innernet.live/docs/everywhere#exelyn-agent
+docs_url: https://innernet.live/docs/everywhere#hermes-agent
 readme: true
 platforms: []
 capabilities:

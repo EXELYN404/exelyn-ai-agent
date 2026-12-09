@@ -1,8 +1,8 @@
 # Catalog entry for the EXELYN AGENT Plugin Hackathon.
-# At submission time this file is added to the EXELYN404/exelyn-agent
+# At submission time this file is added to the NousResearch/hermes-agent
 # repository as `plugin-catalog/calendar-agenda.yaml` via pull request.
-# Schema: plugin-catalog/README.md in EXELYN404/exelyn-agent
-# (mirrored at https://exelyn-agent.exelyn404.com/docs/developer-guide/plugins/catalog-submission)
+# Schema: plugin-catalog/README.md in NousResearch/hermes-agent
+# (mirrored at https://hermes-agent.nousresearch.com/docs/developer-guide/plugins/catalog-submission)
 #
 # Attribution: author/maintainer is the owner himself, GitHub `sanpeita`;
 # the plugin is published as `sanpeita/exelyn-calendar-agenda`.
@@ -12,7 +12,7 @@
 
 name: calendar-agenda
 
-repo: https://github.com/sanpeita/exelyn-calendar-agenda
+repo: https://github.com/sanpeita/hermes-calendar-agenda
 
 sha: cb7faabcdcef8ada4b721730a995e5d60327018d
 

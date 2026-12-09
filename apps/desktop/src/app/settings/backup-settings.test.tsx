@@ -60,7 +60,7 @@ afterEach(() => {
   mocks.pending = false
   mocks.cloudStatus.mockReset()
   mocks.backup.mockReset()
-  window.document.documentElement.removeAttribute('data-exelyn-desktop-host')
+  window.document.documentElement.removeAttribute('data-hermes-desktop-host')
 })
 
 const renderPage = () =>

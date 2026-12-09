@@ -8,7 +8,7 @@ description: "Pipefire (pipefire.ai) is cold email software for agencies that se
 maintainer: Pipefire
 tier: community
 category: tools
-docs_url: https://github.com/mikelovatt/pipefire-cli/tree/7397c62d6f429275f1418ee2722c77df6ec1d1d5/exelyn
+docs_url: https://github.com/mikelovatt/pipefire-cli/tree/7397c62d6f429275f1418ee2722c77df6ec1d1d5/hermes
 requires_exelyn: ">=0.21.6"
 readme: true
 platforms: []

@@ -24,7 +24,7 @@ Pick whichever fits the moment. You can start a session in one and resume it in 
 
 ## Install
 
-Download the desktop package from the [EXELYN Desktop product page](https://exelynagent.com/desktop), or follow the [installation instructions for EXELYN Desktop](../getting-started/installation.md), which give each package's OS requirements and the installer to use on older systems.
+Download the desktop package from the [EXELYN Desktop product page](https://hermesagent.com/desktop), or follow the [installation instructions for EXELYN Desktop](../getting-started/installation.md), which give each package's OS requirements and the installer to use on older systems.
 
 On Linux, follow the [source install instructions](../getting-started/installation.md#linux--macos--wsl2) and run
 
@@ -51,7 +51,7 @@ classic conversational setup flow.
 
 The redesigned workspace is the default for both new and existing installations, with a global
 navigation rail beside New session, pinned chats, and chats nested under their agents.
-The layout does not require the EXELYN Portal skin: your saved skin, including custom skins,
+The layout does not require the Hermes Portal skin: your saved skin, including custom skins,
 and light/dark/system appearance continue to apply independently of the layout.
 The rail opens Chats, Agent settings (the existing Agents view), Capabilities,
 Library (Artifacts), and Routines (Scheduled jobs). Capabilities opens the existing page
@@ -116,12 +116,12 @@ For a named agent, run `exelyn -p work webapp`. Agents served by the default gat
 Binding the Webapp beyond loopback (`0.0.0.0`, `::`, or a LAN/Tailscale IP) or setting `webapp.public_url` turns on the [Webapp sign-in gate](./features/webapp-auth.md). The gateway refuses to serve the Webapp remotely until at least one sign-in provider is configured.
 
 ```bash
-# LAN / Tailscale with EXELYN Portal
+# LAN / Tailscale with Hermes Portal
 exelyn webapp register --lan
 exelyn webapp --host 0.0.0.0
 
 # Behind an HTTPS reverse proxy or tunnel (Cloudflare Tunnel, Caddy, nginx, Tailscale Serve)
-exelyn webapp register --public-url https://exelyn.example.com
+exelyn webapp register --public-url https://hermes.example.com
 exelyn webapp --host 0.0.0.0    # or omit --host (keeps 127.0.0.1) if the proxy runs on this machine
 
 # Trusted LAN / VPN with username and password
@@ -288,7 +288,7 @@ The bar along the bottom of the chat shows live session state and exposes quick 
 - **Cache hit rate and tokens per second** — off by default; turn them on from the right-click menu. Cache hit rate is the share of this session's prompt tokens served from the provider's prompt cache (cached tokens cost less, so higher is cheaper — you can watch a session get cheaper as it warms up). Tokens per second is output throughput averaged over the last 10 model calls. Both update live during a turn.
 - **Customizable items** — right-click the status bar (**Show in status bar**) to choose what appears: the context meter, cache hit rate, tokens per second, workspace, model, approvals, turn/session timers, terminal, Command Center, backend version, and more — or hide the bar entirely (**Cmd/Ctrl+Shift+S** toggles it). The workspace item's menu offers **Open containing folder** only when the focused session runs on this computer; a session on a remote machine keeps its folder there, so use **Reveal in filetree** instead. When the OS file manager cannot find a path, the app says so instead of doing nothing.
 
-Chatting against a EXELYN instance on another machine instead of the bundled local backend? See [Connecting to a remote backend](#connecting-to-a-remote-backend) below — and for the full sign-in provider reference (EXELYN Portal OAuth, username/password, deployment session tokens, self-hosted OIDC, and `webapp.public_url`), see [Webapp Authentication](./features/webapp-auth.md).
+Chatting against a EXELYN instance on another machine instead of the bundled local backend? See [Connecting to a remote backend](#connecting-to-a-remote-backend) below — and for the full sign-in provider reference (Hermes Portal OAuth, username/password, deployment session tokens, self-hosted OIDC, and `webapp.public_url`), see [Webapp Authentication](./features/webapp-auth.md).
 
 #### Fonts
 
@@ -522,7 +522,7 @@ When you have two or more [agents](./profiles.md), the config-backed settings pa
 
 The app also surfaces the broader EXELYN management surface so you don't have to drop to a terminal:
 
-- **Skills** — browse, install, and manage [skills](./features/skills.md). The Skills tab lists your installed skills with enable/disable toggles, and below them the full built-in optional-skills catalog that ships with EXELYN — each entry has a one-click **Install** button that flips the row into the installed list once it finishes. The [EXELYN Marketplace](https://exelynagent.com/marketplace)'s **Install in EXELYN** buttons open source-qualified `exelyn://skill/install?identifier=...` links that install through the same pipeline after you confirm (see [skill links](./features/skills.md#install-from-the-website)).
+- **Skills** — browse, install, and manage [skills](./features/skills.md). The Skills tab lists your installed skills with enable/disable toggles, and below them the full built-in optional-skills catalog that ships with EXELYN — each entry has a one-click **Install** button that flips the row into the installed list once it finishes. The [EXELYN Marketplace](https://hermesagent.com/marketplace)'s **Install in EXELYN** buttons open source-qualified `exelyn://skill/install?identifier=...` links that install through the same pipeline after you confirm (see [skill links](./features/skills.md#install-from-the-website)).
 - **Memory graph (Star Map)** — type `/journey` (aliases `/learning`, `/memory-graph`) in chat to open an interactive constellation of learned skills and memories over time, with a playback scrubber. Nodes can be edited or deleted right from the panel (skills are archived, memories removed). See [Learning Journey](./features/memory.md#learning-journey-journey).
 - **Cron** — view and manage [scheduled jobs](../reference/cli-commands.md#exelyn-cron). With **All agents** on, the list aggregates every agent's jobs; a job's run history and actions (pause, resume, edit, delete) always go to the agent that owns the job, whichever agent is active.
 - **Agents** — switch between [EXELYN AGENTs](./profiles.md) (isolated config/skills/sessions).
@@ -640,7 +640,7 @@ The desktop app and the EXELYN backend it talks to update on separate clocks —
 
 After any backend update, the app also re-checks its own version and warns with a one-click **Update desktop app** action if the GUI is still behind — so updating a remote backend can never silently leave you on a stale desktop build.
 
-The [manual update process](https://exelynagent.com/docs/getting-started/updating) also works with the GUI.
+The [manual update process](https://hermesagent.com/docs/getting-started/updating) also works with the GUI.
 
 ## Uninstalling
 
@@ -731,7 +731,7 @@ The connection has two halves: on the backend you protect it with an **auth prov
 
 **Pick a provider based on where the backend lives:**
 
-- **OAuth — preferred for anything reachable beyond your own machine.** This is the browser sign-in path for a VPS, public host, or other remote backend, and it is not tied to one identity provider. EXELYN404 is the common hosted option: register the Webapp with `exelyn webapp register` (or manage registrations on the Portal [`/local-dashboards`](https://portal.exelyn404.com/local-dashboards) page). A self-hosted OIDC provider works the same way.
+- **OAuth — preferred for anything reachable beyond your own machine.** This is the browser sign-in path for a VPS, public host, or other remote backend, and it is not tied to one identity provider. EXELYN404 is the common hosted option: register the Webapp with `exelyn webapp register` (or manage registrations on the Portal [`/local-dashboards`](https://portal.nousresearch.com/local-dashboards) page). A self-hosted OIDC provider works the same way.
 - **Username/password — local / trusted-network use only.** The simplest option when the backend is on the same trusted LAN or reachable only over a VPN (e.g. Tailscale). It protects a single shared credential with no external identity provider, so **do not use it for a backend exposed to the public internet** — reach for OAuth there instead.
 
 The rest of this section shows the username/password path because it's the quickest to stand up on a trusted network; for the OAuth path see [Webapp Authentication → EXELYN404](./features/webapp-auth.md#exelyn-research).
@@ -806,7 +806,7 @@ Saved connections belong to the whole app, and switching agents does not change 
 - **Signed out on every restart** — set `EXELYN_DASHBOARD_BASIC_AUTH_SECRET` to a stable value (or run `exelyn webapp password`, which writes a persistent signing secret to `config.yaml`). Without it the token-signing key is regenerated per boot, invalidating all sessions.
 - **Connection refused / times out** — the backend bound to `127.0.0.1` (the default) or a firewall/VPN is blocking the port. Bind to `0.0.0.0` or the tailscale IP and open the port to your trusted network.
 
-For all remote sign-in providers (EXELYN Portal OAuth, username/password, deployment session tokens, self-hosted OIDC, and `webapp.public_url`), see [Webapp Authentication](./features/webapp-auth.md); the env vars are catalogued under [Environment Variables → Webapp & EXELYN Desktop](../reference/environment-variables.md#web-dashboard--exelyn-desktop).
+For all remote sign-in providers (Hermes Portal OAuth, username/password, deployment session tokens, self-hosted OIDC, and `webapp.public_url`), see [Webapp Authentication](./features/webapp-auth.md); the env vars are catalogued under [Environment Variables → Webapp & EXELYN Desktop](../reference/environment-variables.md#web-dashboard--hermes-desktop).
 
 ### Window context unavailable on Windows ARM64
 
@@ -897,7 +897,7 @@ EXELYN: **one row per plugin**, with two switch columns.
   half is **not** installed in the selected agent shows **Install here**,
   which pre-fills the install dialog from the package's origin (catalog entry
   or git remote) for that agent only. Optional extras such as the
-  [Accent Picker](https://github.com/EXELYN404/exelyn-official-plugins/tree/main/accent-picker)
+  [Accent Picker](https://github.com/NousResearch/hermes-official-plugins/tree/main/accent-picker)
   install from the plugin catalog.
 - **Uninstall** — every plugin installed under the selected agent's
   `plugins/` folder (user or git install) has a trash button beside its name.
@@ -975,7 +975,7 @@ generic error toast. The card offers recovery actions matched to the failure:
   `exelyn debug share --exelyn`; secrets are always redacted, the bundle is
   viewable by EXELYN staff only and auto-deletes after 14 days). On success you
   get a private view link to paste into your support thread, plus quick links
-  to GitHub Issues, EXELYN Portal Support, and Discord. On a remote or Cloud
+  to GitHub Issues, Hermes Portal Support, and Discord. On a remote or Cloud
   connection the backend bundles its own agent/gateway logs and the local
   Desktop log is attached alongside, so support sees both halves.
 - **Copy error details** — copies a compact plain-text summary (layer, code,

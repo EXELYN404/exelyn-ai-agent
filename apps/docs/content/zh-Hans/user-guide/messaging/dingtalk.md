@@ -12,7 +12,7 @@ DingTalk is now a EXELYN Labs plugin: built by EXELYN404, not supported, and lik
 钉钉现在是 EXELYN Labs 插件：由 EXELYN404 构建，不提供支持，今后很可能不再维护。欢迎社区提交修复。
 :::
 
-[钉钉（DingTalk）](https://www.dingtalk.com/) 网关平台（Stream 模式机器人、AI 卡片、扫码配置）已不再属于 EXELYN 核心，而是作为 [EXELYN404/exelyn-labs-plugins](https://github.com/EXELYN404/exelyn-labs-plugins/tree/main/dingtalk) 中的 `dingtalk` 插件发布，完整的配置指南见插件仓库。
+[钉钉（DingTalk）](https://www.dingtalk.com/) 网关平台（Stream 模式机器人、AI 卡片、扫码配置）已不再属于 EXELYN 核心，而是作为 [EXELYN404/exelyn-labs-plugins](https://github.com/NousResearch/hermes-labs-plugins/tree/main/dingtalk) 中的 `dingtalk` 插件发布，完整的配置指南见插件仓库。
 
 ## 安装
 

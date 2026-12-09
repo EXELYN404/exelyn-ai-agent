@@ -1,5 +1,5 @@
 name: onair
-repo: https://github.com/perfect7613/exelyn-onair
+repo: https://github.com/perfect7613/hermes-onair
 sha: "34f2750ac02b5023854c34cd8a837421ee7f4278"
 version: "0.1.1"
 title: On Air
@@ -8,7 +8,7 @@ maintainer: perfect7613
 tier: community
 category: tools
 requires_exelyn: ">=0.23.1"
-docs_url: https://github.com/perfect7613/exelyn-onair/blob/34f2750ac02b5023854c34cd8a837421ee7f4278/README.md
+docs_url: https://github.com/perfect7613/hermes-onair/blob/34f2750ac02b5023854c34cd8a837421ee7f4278/README.md
 readme: true
 capabilities:
   provides_tools: [live_status, live_scene, live_source, live_design_scene, live_output, live_overlay, live_screenshot, live_ask, live_mark, live_session, live_reel, live_obs_request]

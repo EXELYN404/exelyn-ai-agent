@@ -20,8 +20,8 @@ tier: community
 category: tools
 requires_exelyn: ">=0.22.4"
 version: "0.2.1"
-docs_url: https://github.com/matebenyovszky/agentplaybooks/tree/b0b9bcc242a5b68ca2f1a6e13a4b22ca035e6264/packages/exelyn-portable/agentplaybooks-tools
-image: https://raw.githubusercontent.com/matebenyovszky/agentplaybooks/b0b9bcc242a5b68ca2f1a6e13a4b22ca035e6264/public/plugin-catalog/exelyn-tools.png
+docs_url: https://github.com/matebenyovszky/agentplaybooks/tree/b0b9bcc242a5b68ca2f1a6e13a4b22ca035e6264/packages/hermes-memory/agentplaybooks
+image: https://raw.githubusercontent.com/matebenyovszky/agentplaybooks/b0b9bcc242a5b68ca2f1a6e13a4b22ca035e6264/public/plugin-catalog/hermes-memory.png
 readme: true
 platforms: [linux, macos, windows]
 capabilities:

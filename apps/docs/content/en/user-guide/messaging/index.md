@@ -11,7 +11,7 @@ Chat with EXELYN from Telegram, Discord, Slack, WhatsApp, Signal, SMS, Email, Ho
 For the full voice feature set — including CLI microphone mode, spoken replies in messaging, and Discord voice-channel conversations — see [Voice Mode](../features/voice-mode.md) and [Use Voice Mode with EXELYN](../../guides/use-voice-mode-with-exelyn.md).
 
 :::tip
-Bots need both a model provider and tool providers (TTS, web). A [EXELYN Portal](../../integrations/exelyn-portal.md) subscription bundles all of them.
+Bots need both a model provider and tool providers (TTS, web). A [Hermes Portal](../../integrations/exelyn-portal.md) subscription bundles all of them.
 :::
 
 :::note[Connecting EXELYN Desktop]

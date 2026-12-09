@@ -7,7 +7,7 @@ description: "Reach creators on Attnn., the attention marketplace on Arc: find c
 maintainer: AQEELERRHH
 tier: community
 category: tools
-docs_url: https://github.com/AQEELERRHH/attnn/tree/main/exelyn-plugin#readme
+docs_url: https://github.com/AQEELERRHH/attnn/tree/main/hermes-plugin#readme
 version: "0.1.0"
 requires_exelyn: ">=0.21.5"
 readme: true

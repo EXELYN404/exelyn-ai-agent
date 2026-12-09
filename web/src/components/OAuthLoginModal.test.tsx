@@ -37,10 +37,10 @@ let root: Root;
 const provider = {
   cli_command: "exelyn login exelyn",
   disconnectable: true,
-  docs_url: "https://example.com/exelyn",
+  docs_url: "https://example.com/hermes",
   flow: "device_code" as const,
   id: "exelyn",
-  name: "EXELYN Portal",
+  name: "Hermes Portal",
   status: { logged_in: false },
 };
 

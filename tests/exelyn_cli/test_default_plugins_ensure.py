@@ -23,7 +23,7 @@ from exelyn_cli.plugin_catalog import entry_from_mapping
 def _entry_dict(name: str, *, tier: str = "official", sha: str = "a" * 40, default: bool = True) -> dict:
     return {
         "name": name,
-        "repo": "https://github.com/EXELYN404/exelyn-official-plugins",
+        "repo": "https://github.com/NousResearch/hermes-official-plugins",
         "sha": sha,
         "description": f"{name} desc",
         "maintainer": "EXELYN404",

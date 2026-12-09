@@ -417,9 +417,9 @@ def _add_exelyn_oauth_credential(args, provider: str) -> PooledCredential:
     if (not already_signed_in and (shared := auth_mod._read_shared_exelyn_state())
             and not is_guest_state(shared) and not exelyn_grant_expiring(shared)):
         try:
-            found = f"Found existing EXELYN OAuth credentials at {auth_mod._exelyn_shared_store_path()}"
+            found = f"Found existing Hermes OAuth credentials at {auth_mod._exelyn_shared_store_path()}"
         except RuntimeError:
-            found = "Found existing shared EXELYN OAuth credentials"
+            found = "Found existing shared Hermes OAuth credentials"
         print()
         print(found)
         do_import = _ask("Import these credentials? [Y/n]: ")
@@ -839,7 +839,7 @@ def auth_status_command(args) -> None:
     # is the refused refresh that takes the instance down (#135518).
     if status.get("grant_expiring"):
         approved = status.get("grant_obtained_at")
-        origin = f"device-code grant, approved {approved}" if approved else "reported by EXELYN Portal"
+        origin = f"device-code grant, approved {approved}" if approved else "reported by Hermes Portal"
         print(f"  grant expires: {status.get('grant_expires_at')} ({origin}) — "
               f"re-login soon with `exelyn auth add {provider} --type oauth`")
 

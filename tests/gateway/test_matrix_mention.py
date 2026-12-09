@@ -94,7 +94,7 @@ class TestIsBotMentioned:
 
 
     def test_matrix_pill_in_formatted_body(self):
-        html = '<a href="https://matrix.to/#/@exelyn:example.org">EXELYN</a> help'
+        html = '<a href="https://matrix.to/#/@hermes:example.org">EXELYN</a> help'
         assert self.adapter._is_bot_mentioned("EXELYN help", html)
 
 

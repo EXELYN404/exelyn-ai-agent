@@ -1,6 +1,6 @@
 name: sourcebind
 title: SourceBind
-repo: https://github.com/blucca/exelyn-sourcebind
+repo: https://github.com/blucca/hermes-sourcebind
 sha: "66d22478ae1526b269f968872b865e2a43843ec1"
 version: "0.1.2"
 description: >-
@@ -23,7 +23,7 @@ requires_exelyn: ">=0.23.0"
 readme: true
 platforms: []
 screenshots:
-  - https://raw.githubusercontent.com/blucca/exelyn-sourcebind/66d22478ae1526b269f968872b865e2a43843ec1/demo/cover-native.png
+  - https://raw.githubusercontent.com/blucca/hermes-sourcebind/66d22478ae1526b269f968872b865e2a43843ec1/demo/cover-native.png
 known_issues:
   - >-
     The opt-in standalone examples/native-demo.py harness imports four EXELYN

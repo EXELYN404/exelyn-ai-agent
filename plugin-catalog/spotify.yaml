@@ -1,5 +1,5 @@
 name: spotify
-repo: https://github.com/EXELYN404/exelyn-official-plugins
+repo: https://github.com/NousResearch/hermes-official-plugins
 sha: f814c83d070944b376f16b20379867d64cef3d4b
 subdir: spotify
 description: 'Spotify for EXELYN: seven tools (playback, devices, queue, search, playlists, albums,
@@ -11,8 +11,8 @@ tier: official
 category: tools
 requires_exelyn: ">=0.21.6"
 version: "2.2.1"
-image: https://raw.githubusercontent.com/EXELYN404/exelyn-official-plugins/f814c83d070944b376f16b20379867d64cef3d4b/assets/spotify.jpg
-docs_url: https://github.com/EXELYN404/exelyn-official-plugins/tree/main/spotify
+image: https://raw.githubusercontent.com/NousResearch/hermes-official-plugins/f814c83d070944b376f16b20379867d64cef3d4b/assets/spotify.jpg
+docs_url: https://github.com/NousResearch/hermes-official-plugins/tree/main/spotify
 platforms: []
 capabilities:
   provides_tools:

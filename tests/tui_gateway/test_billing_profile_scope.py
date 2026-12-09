@@ -40,8 +40,8 @@ def _home(home, label, *, expired):
         "access_token": _jwt(label), "refresh_token": f"{label}-refresh",
         "expires_at": "2000-01-01T00:00:00+00:00" if expired else "2999-01-01T00:00:00+00:00",
         "scope": "inference:invoke", "client_id": "fixture-client",
-        "portal_base_url": "https://portal.exelyn404.com",
-        "inference_base_url": "https://inference-api.exelyn404.com/v1",
+        "portal_base_url": "https://portal.nousresearch.com",
+        "inference_base_url": "https://inference-api.nousresearch.com/v1",
     }}}))
 
 

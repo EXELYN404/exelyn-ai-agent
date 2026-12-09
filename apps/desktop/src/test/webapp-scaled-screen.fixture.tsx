@@ -15,8 +15,8 @@ import { ThemeProvider } from '@/themes/context'
 const VIEWER_ID = 'scaled-screen-e2e-viewer'
 
 localStorage.clear()
-localStorage.setItem('exelyn-desktop-mode-v1', 'dark')
-localStorage.setItem('exelyn-desktop-theme-v2', 'portal')
+localStorage.setItem('hermes-desktop-mode-v1', 'dark')
+localStorage.setItem('hermes-desktop-theme-v2', 'portal')
 
 document.documentElement.dataset.shell = 'portal'
 document.documentElement.classList.add('dark')

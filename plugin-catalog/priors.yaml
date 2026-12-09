@@ -7,7 +7,7 @@ description: "Pay HTTP 402 (x402) APIs on credit: when the agent's wallet is sho
 maintainer: priors-agents
 tier: community
 category: tools
-docs_url: https://github.com/priors-agents/priors/tree/main/integrations/exelyn#readme
+docs_url: https://github.com/priors-agents/priors/tree/main/integrations/hermes#readme
 version: "0.2.0"
 requires_exelyn: ">=0.22.5"
 platforms: []

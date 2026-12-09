@@ -1,5 +1,5 @@
 name: token-speed
-repo: https://github.com/shengqiqwq-spec/exelyn-token-speed
+repo: https://github.com/shengqiqwq-spec/hermes-token-speed
 sha: 5c210d499a5671298a49c47f544f4633c68b6d91
 subdir: ""
 title: Token Speed
@@ -9,11 +9,11 @@ tier: community
 category: desktop
 version: "1.0.0"
 requires_exelyn: ">=0.23.0"
-docs_url: https://github.com/shengqiqwq-spec/exelyn-token-speed#readme
-image: https://raw.githubusercontent.com/shengqiqwq-spec/exelyn-token-speed/5c210d499a5671298a49c47f544f4633c68b6d91/assets/statusbar.png
+docs_url: https://github.com/shengqiqwq-spec/hermes-token-speed#readme
+image: https://raw.githubusercontent.com/shengqiqwq-spec/hermes-token-speed/5c210d499a5671298a49c47f544f4633c68b6d91/assets/statusbar.png
 screenshots:
-  - https://raw.githubusercontent.com/shengqiqwq-spec/exelyn-token-speed/5c210d499a5671298a49c47f544f4633c68b6d91/assets/statusbar.png
-  - https://raw.githubusercontent.com/shengqiqwq-spec/exelyn-token-speed/5c210d499a5671298a49c47f544f4633c68b6d91/assets/chip.png
+  - https://raw.githubusercontent.com/shengqiqwq-spec/hermes-token-speed/5c210d499a5671298a49c47f544f4633c68b6d91/assets/statusbar.png
+  - https://raw.githubusercontent.com/shengqiqwq-spec/hermes-token-speed/5c210d499a5671298a49c47f544f4633c68b6d91/assets/chip.png
 platforms: []
 capabilities:
   provides_tools: []

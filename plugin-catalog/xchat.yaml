@@ -1,5 +1,5 @@
 name: xchat
-repo: https://github.com/EXELYN404/exelyn-official-plugins
+repo: https://github.com/NousResearch/hermes-official-plugins
 sha: f814c83d070944b376f16b20379867d64cef3d4b
 subdir: xchat
 description: 'X Chat gateway platform: talk to EXELYN in X''s end-to-end encrypted DMs. EXELYN runs as the X
@@ -13,8 +13,8 @@ tier: official
 category: platform
 requires_exelyn: ">=0.21.5"
 version: "0.1.2"
-image: https://raw.githubusercontent.com/EXELYN404/exelyn-official-plugins/f814c83d070944b376f16b20379867d64cef3d4b/assets/xchat.jpg
-docs_url: https://github.com/EXELYN404/exelyn-official-plugins/tree/main/xchat
+image: https://raw.githubusercontent.com/NousResearch/hermes-official-plugins/f814c83d070944b376f16b20379867d64cef3d4b/assets/spotify.jpg
+docs_url: https://github.com/NousResearch/hermes-official-plugins/tree/main/spotify
 platforms: []
 capabilities:
   provides_tools: []

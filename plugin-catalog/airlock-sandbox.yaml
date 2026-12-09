@@ -1,6 +1,6 @@
 name: airlock-sandbox
 title: Airlock Sandbox
-repo: https://github.com/justrunme/exelyn-airlock-plugin
+repo: https://github.com/justrunme/hermes-airlock-plugin
 sha: a35cf831045450e4f207a6843e2cbf912151236c
 subdir: ""
 description: >-
@@ -24,8 +24,8 @@ tier: community
 category: tools
 requires_exelyn: ">=0.21.6"
 version: "0.1.2"
-image: https://raw.githubusercontent.com/justrunme/exelyn-airlock-plugin/a35cf831045450e4f207a6843e2cbf912151236c/docs/img/banner.jpg
-docs_url: https://github.com/justrunme/exelyn-airlock-plugin
+image: https://raw.githubusercontent.com/justrunme/hermes-airlock-plugin/a35cf831045450e4f207a6843e2cbf912151236c/docs/img/banner.jpg
+docs_url: https://github.com/justrunme/hermes-airlock-plugin
 platforms:
   - linux
   - macos

@@ -21,7 +21,7 @@ afterEach(() => {
   window.localStorage.clear()
   clearWebappSession()
   Reflect.deleteProperty(window, 'exelynDesktop')
-  document.documentElement.removeAttribute('data-exelyn-desktop-host')
+  document.documentElement.removeAttribute('data-hermes-desktop-host')
   vi.useRealTimers()
   vi.unstubAllGlobals()
   vi.restoreAllMocks()

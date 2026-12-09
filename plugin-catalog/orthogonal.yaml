@@ -6,10 +6,10 @@ description: "Find, price and run paid third-party APIs (web scraping and search
 maintainer: orthogonal-sh
 tier: community
 category: tools
-docs_url: https://github.com/orthogonal-sh/orthogonal-plugins/tree/main/exelyn#readme
+docs_url: https://github.com/orthogonal-sh/orthogonal-plugins/tree/main/hermes#readme
 version: "0.3.6"
 title: Orthogonal
-image: https://raw.githubusercontent.com/orthogonal-sh/orthogonal-plugins/a2ba90bd40efad811a8ddf38b720a5f86c68f46c/assets/exelyn-card.png
+image: https://raw.githubusercontent.com/orthogonal-sh/orthogonal-plugins/a2ba90bd40efad811a8ddf38b720a5f86c68f46c/assets/hermes-card.png
 readme: true
 known_issues:
   - "Needs an Orthogonal account. Sign in with `exelyn mcp add orthogonal --url https://mcp.orthogonal.com --auth oauth` then `exelyn mcp login orthogonal` (or set an API key header). That profile entry replaces the package's declaration of the same server; on EXELYN v0.23.6 and earlier it also drops the package's `trust: untrusted`, so add `trust: untrusted` to that entry (the README shows how). Paid calls spend that account's credits."

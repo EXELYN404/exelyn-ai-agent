@@ -1,12 +1,12 @@
-"""EXELYN Cloud machines held by this gateway: this install's EXELYN login, its machine listing, the
+"""EXELYN Cloud machines held by this gateway: this install's Hermes login, its machine listing, the
 auto-saved connection rows, and the machine passes the Webapp relay dials Cloud rows with.
 
 Native Desktop and the Webapp render the same Machines view over the ``/api/cloud/*`` routes
 (``exelyn_cli/web_routers/cloud.py``); the gateway is the only writer of auto-saved Cloud rows.
 
-- ``portal``: EXELYN Portal's agent API for one bearer (list, start, the RFC 8693
+- ``portal``: Hermes Portal's agent API for one bearer (list, start, the RFC 8693
   machine-pass exchange) and :class:`CloudAgentsError`.
-- ``accounts``: the install account (this install's EXELYN login) and the per-profile record of
+- ``accounts``: the install account (this install's Hermes login) and the per-profile record of
   which account each profile's install login was last.
 - ``state``: single thread-safe owner of per-account listings, access verdicts, passes and re-lists.
 - ``machines``: the Machines snapshot, re-list coordination and reconnect flow.

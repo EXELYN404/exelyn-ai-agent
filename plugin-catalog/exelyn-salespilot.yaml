@@ -1,6 +1,6 @@
 name: exelyn-salespilot
 title: SalesPilot
-repo: https://github.com/ranggaoscar/exelyn-salespilot
+repo: https://github.com/ranggaoscar/hermes-salespilot
 sha: a3cec64349fe8044af65bcd9cbac579268f6532b
 version: "1.3.1"
 description: >-
@@ -18,13 +18,13 @@ description: >-
 maintainer: ranggaoscar
 tier: community
 category: tools
-docs_url: https://github.com/ranggaoscar/exelyn-salespilot#readme
+docs_url: https://github.com/ranggaoscar/hermes-salespilot#readme
 requires_exelyn: ">=0.23.0"
 readme: true
 platforms: []
-image: https://raw.githubusercontent.com/ranggaoscar/exelyn-salespilot/a3cec64349fe8044af65bcd9cbac579268f6532b/assets/catalog-cover.png
+image: https://raw.githubusercontent.com/ranggaoscar/hermes-salespilot/a3cec64349fe8044af65bcd9cbac579268f6532b/assets/catalog-cover.png
 screenshots:
-  - https://raw.githubusercontent.com/ranggaoscar/exelyn-salespilot/a3cec64349fe8044af65bcd9cbac579268f6532b/docs/screenshots/v1.3.1/01-email-preview.png
+  - https://raw.githubusercontent.com/ranggaoscar/hermes-salespilot/a3cec64349fe8044af65bcd9cbac579268f6532b/docs/screenshots/v1.3.1/01-email-preview.png
 known_issues:
   - >-
     One mailbox per EXELYN profile: several brands share the profile's single

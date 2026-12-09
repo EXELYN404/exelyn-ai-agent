@@ -9,7 +9,7 @@ maintainer: BorjaIP
 tier: community
 category: automation
 requires_exelyn: ">=0.23.0"
-docs_url: https://github.com/BorjaIP/medha/tree/8583c7b170d49d6bbc1ae4e3094aace5d8f12dd1/exelyn#readme
+docs_url: https://github.com/BorjaIP/medha/tree/8583c7b170d49d6bbc1ae4e3094aace5d8f12dd1/hermes#readme
 readme: true
 platforms: [linux, macos]
 known_issues:

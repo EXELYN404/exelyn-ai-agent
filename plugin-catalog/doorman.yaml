@@ -1,6 +1,6 @@
 name: doorman
 title: Doorman
-repo: https://github.com/TwoRobotsinaTrenchcoat/EXELYN-Doorman
+repo: https://github.com/TwoRobotsinaTrenchcoat/Hermes-Doorman
 sha: 63e952acea779e16d4e73aa584318f3c72d2fd8c
 description: >-
   Wake-on-LAN doorman for sleeping inference backends. When an API request targets a
@@ -20,7 +20,7 @@ maintainer: TwoRobotsinaTrenchcoat
 tier: community
 category: automation
 requires_exelyn: ">=0.22"
-docs_url: https://github.com/TwoRobotsinaTrenchcoat/EXELYN-Doorman#readme
+docs_url: https://github.com/TwoRobotsinaTrenchcoat/Hermes-Doorman#readme
 version: "0.2.3"
 platforms: []
 capabilities:

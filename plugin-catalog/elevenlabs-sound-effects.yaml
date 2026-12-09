@@ -1,5 +1,5 @@
 name: elevenlabs-sound-effects
-repo: https://github.com/EXELYN404/exelyn-official-plugins
+repo: https://github.com/NousResearch/hermes-official-plugins
 sha: e7a218f26db88426ab3e7376f0e000b6e356f5e7
 subdir: elevenlabs-sound-effects
 title: ElevenLabs Sound Effects
@@ -18,8 +18,8 @@ tier: official
 category: tools
 requires_exelyn: ">=0.22.0"
 version: "1.2.0"
-image: https://raw.githubusercontent.com/EXELYN404/exelyn-official-plugins/e7a218f26db88426ab3e7376f0e000b6e356f5e7/assets/elevenlabs-sound-effects.jpg
-docs_url: https://github.com/EXELYN404/exelyn-official-plugins/tree/main/elevenlabs-sound-effects
+image: https://raw.githubusercontent.com/NousResearch/hermes-official-plugins/e7a218f26db88426ab3e7376f0e000b6e356f5e7/assets/elevenlabs-sound-effects.jpg
+docs_url: https://github.com/NousResearch/hermes-official-plugins/tree/main/elevenlabs-sound-effects
 platforms: []
 capabilities:
   provides_tools:

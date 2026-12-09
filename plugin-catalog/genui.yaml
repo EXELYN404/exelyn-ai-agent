@@ -1,5 +1,5 @@
 name: genui
-repo: https://github.com/agenticatech/genui-exelyn-hackathon
+repo: https://github.com/agenticatech/genui-hermes-hackathon
 sha: 9465bec650ec4ad78e517575822858e5c133033b
 subdir: plugin
 title: GenUI
@@ -9,18 +9,18 @@ tier: community
 category: desktop
 requires_exelyn: ">=0.22.5"
 version: "0.2.1"
-docs_url: https://github.com/agenticatech/genui-exelyn-hackathon/tree/9465bec650ec4ad78e517575822858e5c133033b/plugin#readme
-image: https://raw.githubusercontent.com/agenticatech/genui-exelyn-hackathon/9465bec650ec4ad78e517575822858e5c133033b/docs/banner.png
+docs_url: https://github.com/agenticatech/genui-hermes-hackathon/tree/9465bec650ec4ad78e517575822858e5c133033b/plugin#readme
+image: https://raw.githubusercontent.com/agenticatech/genui-hermes-hackathon/9465bec650ec4ad78e517575822858e5c133033b/docs/banner.png
 screenshots:
-  - https://raw.githubusercontent.com/agenticatech/genui-exelyn-hackathon/9465bec650ec4ad78e517575822858e5c133033b/docs/screenshots/pr_conflicts.png
-  - https://raw.githubusercontent.com/agenticatech/genui-exelyn-hackathon/9465bec650ec4ad78e517575822858e5c133033b/docs/screenshots/pr_merged.png
-  - https://raw.githubusercontent.com/agenticatech/genui-exelyn-hackathon/9465bec650ec4ad78e517575822858e5c133033b/docs/screenshots/release_rollback.png
-  - https://raw.githubusercontent.com/agenticatech/genui-exelyn-hackathon/9465bec650ec4ad78e517575822858e5c133033b/docs/screenshots/study_quiz.png
+  - https://raw.githubusercontent.com/agenticatech/genui-hermes-hackathon/9465bec650ec4ad78e517575822858e5c133033b/docs/screenshots/pr_conflicts.png
+  - https://raw.githubusercontent.com/agenticatech/genui-hermes-hackathon/9465bec650ec4ad78e517575822858e5c133033b/docs/screenshots/pr_merged.png
+  - https://raw.githubusercontent.com/agenticatech/genui-hermes-hackathon/9465bec650ec4ad78e517575822858e5c133033b/docs/screenshots/release_rollback.png
+  - https://raw.githubusercontent.com/agenticatech/genui-hermes-hackathon/9465bec650ec4ad78e517575822858e5c133033b/docs/screenshots/study_quiz.png
 readme: true
 platforms: []
 known_issues:
   - "A click in a card shows up in the chat as a JSON message from you: the Desktop SDK has no hidden send."
-  - "Cards render in EXELYN Desktop; on other platforms the agent works in text as usual."
+  - https://raw.githubusercontent.com/agenticatech/genui-hermes-hackathon/9465bec650ec4ad78e517575822858e5c133033b/docs/screenshots/pr_conflicts.png
 capabilities:
   provides_tools: [show_component, update_component, ask_user]
   provides_hooks: [pre_llm_call]

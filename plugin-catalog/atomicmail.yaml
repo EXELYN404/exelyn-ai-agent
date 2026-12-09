@@ -8,7 +8,7 @@ maintainer: Atomic-Mail
 tier: community
 category: platform
 requires_exelyn: ">=0.23.1"
-docs_url: https://github.com/Atomic-Mail/atomic-mail-agentic/tree/2b8ec2e6e91eeb121cb56bdca153f88d266895ef/integrations/exelyn-plugin
+docs_url: https://github.com/Atomic-Mail/atomic-mail-agentic/tree/2b8ec2e6e91eeb121cb56bdca153f88d266895ef/integrations/hermes-plugin
 version: "0.1.0"
 readme: true
 platforms: []

@@ -3,7 +3,7 @@
   "updated_at": "2026-12-03T09:08:46Z",
   "metadata": {
     "source": "exelyn-agent repo",
-    "docs": "https://exelyn-agent.exelyn404.com/docs/reference/model-catalog"
+    "docs": "https://hermes-agent.nousresearch.com/docs/reference/model-catalog"
   },
   "providers": {
     "openrouter": {
@@ -201,7 +201,7 @@
     },
     "exelyn": {
       "metadata": {
-        "display_name": "EXELYN Portal",
+        "display_name": "Hermes Portal",
         "note": "The entry labeled \"default\": true is the model EXELYN silently lands on when the user never picked one."
       },
       "models": [

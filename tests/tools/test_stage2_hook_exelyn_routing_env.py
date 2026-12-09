@@ -20,8 +20,8 @@ from agent.secret_scope import load_env_file
 REPO_ROOT = Path(__file__).resolve().parents[2]
 STAGE2_HOOK = REPO_ROOT / "docker" / "stage2-hook.sh"
 
-PORTAL = "https://portal.staging-exelyn404.com"
-INFERENCE = "https://stg-inference-api.exelyn404.com/v1"
+PORTAL = "https://portal.staging-nousresearch.com"
+INFERENCE = "https://stg-inference-api.nousresearch.com/v1"
 NAMES = ("EXELYN_PORTAL_BASE_URL", "EXELYN_PORTAL_BASE_URL", "EXELYN_INFERENCE_BASE_URL")
 
 
@@ -94,7 +94,7 @@ def test_container_wins_over_stale_line_then_idempotent_then_removed_when_unset(
     home = tmp_path / "home"
     home.mkdir()
     env_file = home / ".env"
-    env_file.write_text("EXELYN_PORTAL_BASE_URL=https://portal.exelyn404.com\nEXELYN_INFERENCE_BASE_URL=https://by-hand/v1\nOTHER=1\n")
+    env_file.write_text("EXELYN_PORTAL_BASE_URL=https://portal.nousresearch.com\nEXELYN_INFERENCE_BASE_URL=https://by-hand/v1\nOTHER=1\n")
 
     first = _run_sync(stage2_text, home, {"EXELYN_PORTAL_BASE_URL": PORTAL})
     assert first.returncode == 0, first.stderr

@@ -1,5 +1,5 @@
 name: exelyn-plexus
-repo: https://github.com/mr-september/exelyn-plexus
+repo: https://github.com/mr-september/hermes-plexus
 sha: e31af2f78bcd0c996310adfcd71cf70911ea9d9b
 version: "0.4.1"
 title: Plexus
@@ -7,16 +7,16 @@ description: "Your local markdown vault as a note graph, file tree and tabbed ed
 maintainer: mr-september
 tier: community
 category: desktop
-docs_url: https://github.com/mr-september/exelyn-plexus#readme
+docs_url: https://github.com/mr-september/hermes-plexus#readme
 readme: true
-image: https://raw.githubusercontent.com/mr-september/exelyn-plexus/e31af2f78bcd0c996310adfcd71cf70911ea9d9b/docs/banner.png
+image: https://raw.githubusercontent.com/mr-september/hermes-plexus/e31af2f78bcd0c996310adfcd71cf70911ea9d9b/docs/banner.png
 screenshots:
-  - https://raw.githubusercontent.com/mr-september/exelyn-plexus/e31af2f78bcd0c996310adfcd71cf70911ea9d9b/docs/screenshots/overview-dark.png
-  - https://raw.githubusercontent.com/mr-september/exelyn-plexus/e31af2f78bcd0c996310adfcd71cf70911ea9d9b/docs/screenshots/nested-folders-dark.png
-  - https://raw.githubusercontent.com/mr-september/exelyn-plexus/e31af2f78bcd0c996310adfcd71cf70911ea9d9b/docs/screenshots/editor-dark.png
-  - https://raw.githubusercontent.com/mr-september/exelyn-plexus/e31af2f78bcd0c996310adfcd71cf70911ea9d9b/docs/screenshots/preview-dark.png
-  - https://raw.githubusercontent.com/mr-september/exelyn-plexus/e31af2f78bcd0c996310adfcd71cf70911ea9d9b/docs/screenshots/search-dark.png
-  - https://raw.githubusercontent.com/mr-september/exelyn-plexus/e31af2f78bcd0c996310adfcd71cf70911ea9d9b/docs/screenshots/local-graph-dark.png
+  - https://raw.githubusercontent.com/mr-september/hermes-plexus/e31af2f78bcd0c996310adfcd71cf70911ea9d9b/docs/screenshots/overview-dark.png
+  - https://raw.githubusercontent.com/mr-september/hermes-plexus/e31af2f78bcd0c996310adfcd71cf70911ea9d9b/docs/screenshots/nested-folders-dark.png
+  - https://raw.githubusercontent.com/mr-september/hermes-plexus/e31af2f78bcd0c996310adfcd71cf70911ea9d9b/docs/screenshots/editor-dark.png
+  - https://raw.githubusercontent.com/mr-september/hermes-plexus/e31af2f78bcd0c996310adfcd71cf70911ea9d9b/docs/screenshots/preview-dark.png
+  - https://raw.githubusercontent.com/mr-september/hermes-plexus/e31af2f78bcd0c996310adfcd71cf70911ea9d9b/docs/screenshots/search-dark.png
+  - https://raw.githubusercontent.com/mr-september/hermes-plexus/e31af2f78bcd0c996310adfcd71cf70911ea9d9b/docs/screenshots/local-graph-dark.png
 capabilities:
   provides_tools: []
   provides_hooks: []

@@ -1,13 +1,13 @@
 name: exelyn-ledgerline
-repo: https://github.com/Adolanium/exelyn-ledgerline
+repo: https://github.com/Adolanium/hermes-ledgerline
 sha: 22796ae96e4149fc8d9ba5c8fa16c235bf76b88b
 version: "0.1.10"
-image: https://raw.githubusercontent.com/Adolanium/exelyn-ledgerline/22796ae96e4149fc8d9ba5c8fa16c235bf76b88b/assets/catalog-banner.png
+image: https://raw.githubusercontent.com/Adolanium/hermes-ledgerline/22796ae96e4149fc8d9ba5c8fa16c235bf76b88b/assets/catalog-banner.png
 description: "Inspect session costs and usage in EXELYN Desktop. Disclosure — reads session lists, session detail, search, usage analytics and cron targets from the gateway's core REST API through the raw window.exelynDesktop.api bridge (the plugin SDK has no route to those endpoints), and runs exelyn version, exelyn insights and exelyn send --list through the gateway's cli.exec. Only when you start them: explain and audit send the selected session's digest (tool arguments only if you tick that box) to your configured model, as a new EXELYN session or a background prompt on the focused one; alerts and test messages are sent with exelyn send to a messaging target you pick; scheduled reports create a EXELYN cron job (one agent turn per run on the default model, delivered to the target you pick) and are paused, resumed or removed through cron.manage. Budgets, dismissed tips, scans and saved answers are kept in EXELYN plugin storage on the desktop. Nothing is sent elsewhere and it exposes no tools to the model."
 maintainer: Adolanium
 tier: community
 category: desktop
-docs_url: https://github.com/Adolanium/exelyn-ledgerline#readme
+docs_url: https://github.com/Adolanium/hermes-ledgerline#readme
 capabilities:
   provides_tools: []
   provides_hooks: []

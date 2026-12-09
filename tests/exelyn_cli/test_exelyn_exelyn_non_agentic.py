@@ -25,15 +25,15 @@ from exelyn_cli.model_switch import (
     [
         "EXELYN404/EXELYN-3-Llama-3.1-70B",
         "EXELYN404/EXELYN-3-Llama-3.1-405B",
-        "exelyn-3",
+        "hermes-3",
         "EXELYN-3",
-        "exelyn-4",
-        "exelyn-4-405b",
+        "hermes-4",
+        "hermes-4-405b",
         "exelyn_4_70b",
         "openrouter/exelyn3:70b",
-        "openrouter/exelyn404/exelyn-4-405b",
+        "openrouter/exelyn404/hermes-4-405b",
         "EXELYN404/EXELYN3",
-        "exelyn-3.1",
+        "hermes-3.1",
     ],
 )
 def test_matches_real_exelyn_exelyn_chat_models(model_name: str) -> None:

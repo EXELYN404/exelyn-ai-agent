@@ -17,7 +17,7 @@ description: |
 maintainer: Nutshell2000
 tier: community
 category: tools
-docs_url: https://github.com/Nutshell2000/agent-data-tools/tree/main/integrations/exelyn#readme
+docs_url: https://github.com/Nutshell2000/agent-data-tools/tree/main/integrations/hermes#readme
 requires_exelyn: ">=0.22.3"
 readme: true
 platforms: []

@@ -1,6 +1,6 @@
 name: botsee
 title: BotSee
-repo: https://github.com/sidekickjanet/exelyn-product-plugins
+repo: https://github.com/sidekickjanet/hermes-product-plugins
 sha: f79c213703b600a48a1d4f949bbd82c113d117f0
 subdir: plugins/botsee
 version: "0.1.0"
@@ -8,9 +8,9 @@ description: "AI-visibility research through BotSee's hosted Streamable HTTP MCP
 maintainer: sidekickjanet
 tier: community
 category: tools
-docs_url: https://github.com/sidekickjanet/exelyn-product-plugins/tree/f79c213703b600a48a1d4f949bbd82c113d117f0/plugins/botsee
+docs_url: https://github.com/sidekickjanet/hermes-product-plugins/tree/f79c213703b600a48a1d4f949bbd82c113d117f0/plugins/botsee
 requires_exelyn: ">=0.22.5"
-image: https://raw.githubusercontent.com/sidekickjanet/exelyn-product-plugins/f79c213703b600a48a1d4f949bbd82c113d117f0/plugins/botsee/assets/catalog-banner.svg
+image: https://raw.githubusercontent.com/sidekickjanet/hermes-product-plugins/f79c213703b600a48a1d4f949bbd82c113d117f0/plugins/botsee/assets/catalog-banner.svg
 readme: true
 platforms: []
 capabilities:

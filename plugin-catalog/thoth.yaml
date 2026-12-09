@@ -23,7 +23,7 @@ platforms: [linux, macos]
 known_issues:
   - "Needs the Claude Code and/or Codex CLI installed and signed in; agents run on your own Claude and ChatGPT plans"
   - "Agent sandboxes have no network: for per-task installs give the project a setup command (e.g. npm ci), approved once"
-  - "Completion notices and autopilot's messages in chat need plugins.entries.thoth.allow_gateway_injection: true; without it EXELYN hears about finished runs through thoth_wait, and you follow autopilot in the side window"
+  - "https://raw.githubusercontent.com/cayden970207/thoth/289372a7019d8ade5617b1829b7b782bfb304c74/docs/screenshots/side-window.png"
   - "Browsing in your own Chrome needs Chrome 144+ with remote debugging on (chrome://inspect/#remote-debugging), and Chrome asks you to allow each run's connection"
 capabilities:
   provides_tools:

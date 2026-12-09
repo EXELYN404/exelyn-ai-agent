@@ -66,7 +66,7 @@ Watch a GitHub repo (set `GITHUB_TOKEN` in `${EXELYN_HOME:-~/.exelyn}/.env` to a
 
 ```bash
 python $EXELYN_HOME/skills/devops/watchers/scripts/watch_github.py \
-  --name exelyn-issues --repo EXELYN404/exelyn-agent --scope issues
+  --name exelyn-issues --repo NousResearch/hermes-agent --scope issues
 ```
 
 Poll an arbitrary JSON API:

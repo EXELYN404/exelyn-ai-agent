@@ -848,7 +848,7 @@ function useInPlaceRenameReset(
   onResetRef.current = onReset
   onInPlaceRenameRef.current = onInPlaceRename
 
-  // eslint-disable-next-line exelyn-desktop/no-atom-mirrored-ref -- tracks previous filePath/reloadKey props (not an atom) to detect in-place renames
+  // eslint-disable-next-line hermes-desktop/no-atom-mirrored-ref -- tracks previous filePath/reloadKey props (not an atom) to detect in-place renames
   useEffect(() => {
     const isInPlaceRename =
       prevReloadKeyRef.current === reloadKey &&

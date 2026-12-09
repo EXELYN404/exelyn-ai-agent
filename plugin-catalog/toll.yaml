@@ -8,7 +8,7 @@ description: "Safety checks before an agent buys a coin, signs a transaction or 
 maintainer: t0ll-xyz
 tier: community
 category: tools
-docs_url: https://github.com/t0ll-xyz/toll-plugins/tree/main/integrations/exelyn#readme
+docs_url: https://github.com/t0ll-xyz/toll-plugins/tree/main/integrations/hermes#readme
 requires_exelyn: ">=0.21.6"
 readme: true
 platforms: []

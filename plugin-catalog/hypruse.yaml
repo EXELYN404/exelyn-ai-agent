@@ -7,7 +7,7 @@ maintainer: IlyasKhallouki
 tier: community
 category: automation
 requires_exelyn: ">=0.23.0"
-docs_url: https://github.com/IlyasKhallouki/hypruse/blob/bcb047e4416f5fb79d29e4df0ce62f6a760a8e8c/integrations/exelyn/exelyn_hypruse/README.md
+docs_url: https://github.com/IlyasKhallouki/hypruse/blob/bcb047e4416f5fb79d29e4df0ce62f6a760a8e8c/integrations/hermes/hermes_hypruse/README.md
 version: "0.1.0"
 title: "hypruse"
 platforms:

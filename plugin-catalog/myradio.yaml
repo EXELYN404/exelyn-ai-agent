@@ -17,10 +17,10 @@ tier: community
 category: tools
 title: myradio
 requires_exelyn: ">=0.16.0"
-docs_url: https://github.com/newjordan/myradio/tree/main/integrations/exelyn#readme
-image: https://raw.githubusercontent.com/newjordan/myradio/66d611bad24f069a41b136b0672b39b9ab3cde12/docs/exelyn/banner.png
+docs_url: https://github.com/newjordan/myradio/tree/main/integrations/hermes#readme
+image: https://raw.githubusercontent.com/newjordan/myradio/66d611bad24f069a41b136b0672b39b9ab3cde12/docs/hermes/banner.png
 screenshots:
-  - https://raw.githubusercontent.com/newjordan/myradio/66d611bad24f069a41b136b0672b39b9ab3cde12/docs/exelyn/radio-card.png
+  - https://raw.githubusercontent.com/newjordan/myradio/66d611bad24f069a41b136b0672b39b9ab3cde12/docs/hermes/radio-card.png
 version: "0.2.0"
 platforms: [linux, macos]
 capabilities:

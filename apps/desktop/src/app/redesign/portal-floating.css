@@ -459,7 +459,7 @@
 
 /* A coarse pointer on the browser host: menu rows take the 44px target. */
 @media (hover: none), (pointer: coarse) {
-  html[data-exelyn-desktop-host='browser'][data-shell='portal']
+  html[data-hermes-desktop-host='browser'][data-shell='portal']
     :is(
       [data-slot='dropdown-menu-item'],
       [data-slot='dropdown-menu-checkbox-item'],

@@ -1,5 +1,5 @@
 name: chalk
-repo: https://github.com/Nnadijoshuac/EXELYN-chalk
+repo: https://github.com/Nnadijoshuac/Hermes-chalk
 sha: 694af892f33ce1c8c19676dbd71ebe7ee448e88f
 description: >-
   EXELYN teaches on a chalkboard. Ask it to explain something and EXELYN Desktop draws the lesson
@@ -19,13 +19,13 @@ maintainer: Nnadijoshuac
 tier: community
 category: desktop
 requires_exelyn: ">=0.23.1"
-docs_url: https://github.com/Nnadijoshuac/EXELYN-chalk#readme
+docs_url: https://github.com/Nnadijoshuac/Hermes-chalk#readme
 version: "0.1.0"
 title: "Chalk"
-image: https://raw.githubusercontent.com/Nnadijoshuac/EXELYN-chalk/05a66d02b830ddb255315a0df9ff527f9a82992c/docs/banner.png
+image: https://raw.githubusercontent.com/Nnadijoshuac/Hermes-chalk/05a66d02b830ddb255315a0df9ff527f9a82992c/docs/banner.png
 screenshots:
-  - https://raw.githubusercontent.com/Nnadijoshuac/EXELYN-chalk/05a66d02b830ddb255315a0df9ff527f9a82992c/docs/desktop.png
-  - https://raw.githubusercontent.com/Nnadijoshuac/EXELYN-chalk/05a66d02b830ddb255315a0df9ff527f9a82992c/docs/board.png
+  - https://raw.githubusercontent.com/Nnadijoshuac/Hermes-chalk/05a66d02b830ddb255315a0df9ff527f9a82992c/docs/desktop.png
+  - https://raw.githubusercontent.com/Nnadijoshuac/Hermes-chalk/05a66d02b830ddb255315a0df9ff527f9a82992c/docs/board.png
 platforms: []
 capabilities:
   provides_tools:

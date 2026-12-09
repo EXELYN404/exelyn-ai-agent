@@ -290,7 +290,7 @@ describe('refreshOnboarding', () => {
 
     installApiMock(api)
     // Simulate a returning user: cache is set and store is configured.
-    window.localStorage.setItem('exelyn-desktop-onboarded-v1', '1')
+    window.localStorage.setItem('hermes-desktop-onboarded-v1', '1')
     $desktopOnboarding.set(
       baseState({
         configured: true,
@@ -307,7 +307,7 @@ describe('refreshOnboarding', () => {
     expect($desktopOnboarding.get().configured).toBe(true)
     expect($desktopOnboarding.get().reason).toBeNull()
     // The cache must survive the refresh — proving we didn't downgrade.
-    expect(window.localStorage.getItem('exelyn-desktop-onboarded-v1')).toBe('1')
+    expect(window.localStorage.getItem('hermes-desktop-onboarded-v1')).toBe('1')
   })
 
   it('keeps an unknown readiness notice temporary and clears it on recovery (#124545)', async () => {
@@ -351,7 +351,7 @@ describe('refreshOnboarding', () => {
 
     expect(ready).toBe(false)
     expect($desktopOnboarding.get().configured).toBeNull()
-    expect(window.localStorage.getItem('exelyn-desktop-onboarded-v1')).toBeNull()
+    expect(window.localStorage.getItem('hermes-desktop-onboarded-v1')).toBeNull()
     // Nothing was ever verified, so there is no outage worth a toast.
     expect(notifySpy).not.toHaveBeenCalled()
   })
@@ -364,7 +364,7 @@ describe('refreshOnboarding', () => {
     // setup.ready bumped the boot generation moments ago. The runtime_check
     // answers ok:false because the external secret source (BWS) has not
     // hydrated yet — a hydration race, not a credential verdict (#124939).
-    window.localStorage.setItem('exelyn-desktop-onboarded-v1', '1')
+    window.localStorage.setItem('hermes-desktop-onboarded-v1', '1')
     $desktopOnboarding.set(baseState({ configured: true, providers: null, requested: false }))
 
     notifySetupReady()
@@ -373,14 +373,14 @@ describe('refreshOnboarding', () => {
 
     expect(ready).toBe(false)
     expect($desktopOnboarding.get().configured).toBe(true)
-    expect(window.localStorage.getItem('exelyn-desktop-onboarded-v1')).toBe('1')
+    expect(window.localStorage.getItem('hermes-desktop-onboarded-v1')).toBe('1')
   })
 
   it('still downgrades when the same ok:false arrives long after boot', async () => {
     const { notifySetupReady } = await import('@/store/live-sync')
 
     installApiMock(vi.fn())
-    window.localStorage.setItem('exelyn-desktop-onboarded-v1', '1')
+    window.localStorage.setItem('hermes-desktop-onboarded-v1', '1')
     $desktopOnboarding.set(baseState({ configured: true, providers: null, requested: false }))
 
     // Boot happened, then the grace window elapsed: an ok:false now is a real
@@ -393,7 +393,7 @@ describe('refreshOnboarding', () => {
 
       expect(ready).toBe(false)
       expect($desktopOnboarding.get().configured).toBe(false)
-      expect(window.localStorage.getItem('exelyn-desktop-onboarded-v1')).toBeNull()
+      expect(window.localStorage.getItem('hermes-desktop-onboarded-v1')).toBeNull()
     } finally {
       clock.mockRestore()
     }
@@ -423,7 +423,7 @@ describe('refreshOnboarding', () => {
     // Outside the boot window: no setup.ready bump precedes the round, so an
     // answered ok:false is a real verdict, not a hydration race.
     installApiMock(vi.fn())
-    window.localStorage.setItem('exelyn-desktop-onboarded-v1', '1')
+    window.localStorage.setItem('hermes-desktop-onboarded-v1', '1')
     $desktopOnboarding.set(
       baseState({
         configured: true,
@@ -438,7 +438,7 @@ describe('refreshOnboarding', () => {
     expect(ready).toBe(false)
     expect($desktopOnboarding.get().configured).toBe(false)
     expect($desktopOnboarding.get().reason).toContain('No usable credentials found for openrouter.')
-    expect(window.localStorage.getItem('exelyn-desktop-onboarded-v1')).toBeNull()
+    expect(window.localStorage.getItem('hermes-desktop-onboarded-v1')).toBeNull()
   })
 
   it('keeps a keyless custom runtime out of setup', async () => {
@@ -566,7 +566,7 @@ describe('OAuth onboarding', () => {
       }
 
       if (path.startsWith('/api/model/options')) {
-        return { providers: [{ models: ['exelyn/m'], name: 'EXELYN Portal', slug: 'exelyn' }] }
+        return { providers: [{ models: ['exelyn/m'], name: 'Hermes Portal', slug: 'exelyn' }] }
       }
 
       return path.startsWith('/api/model/recommended-default') ? { model: 'exelyn/m' } : { ok: true }
@@ -574,7 +574,7 @@ describe('OAuth onboarding', () => {
     vi.spyOn(window, 'open').mockReturnValue(null)
     setOnboardingSurfaceActive('onboarding', true)
 
-    await startProviderOAuth(makeOAuthProvider('exelyn', 'EXELYN Portal'), {
+    await startProviderOAuth(makeOAuthProvider('exelyn', 'Hermes Portal'), {
       requestGateway: async method =>
         // SAFETY: onboarding reads only `provider_configured` from setup.status and `ok` from the rest.
         (method === 'setup.status' ? { provider_configured: true } : { ok: true }) as never
@@ -601,7 +601,7 @@ describe('OAuth onboarding', () => {
         return {
           providers: [
             {
-              name: 'EXELYN Portal',
+              name: 'Hermes Portal',
               slug: 'exelyn',
               models: [model]
             }
@@ -642,7 +642,7 @@ describe('OAuth onboarding', () => {
       baseState({
         flow: {
           status: 'awaiting_user',
-          provider: makeOAuthProvider('exelyn', 'EXELYN Portal'),
+          provider: makeOAuthProvider('exelyn', 'Hermes Portal'),
           start: {
             auth_url: 'https://portal.example/auth',
             expires_in: 600,
@@ -652,7 +652,7 @@ describe('OAuth onboarding', () => {
           code: 'fresh-code'
         },
         reason:
-          'No access token found for EXELYN Portal login. setup.status reports configured credentials, but runtime resolution still failed.',
+          'No access token found for Hermes Portal login. setup.status reports configured credentials, but runtime resolution still failed.',
         requested: true
       })
     )
@@ -664,7 +664,7 @@ describe('OAuth onboarding', () => {
     expect(state.flow.status).toBe('confirming_model')
 
     if (state.flow.status === 'confirming_model') {
-      expect(state.flow.label).toBe('EXELYN Portal')
+      expect(state.flow.label).toBe('Hermes Portal')
       expect(state.flow.currentModel).toBe(model)
     }
 
@@ -687,7 +687,7 @@ describe('OAuth onboarding', () => {
       }
 
       if (path.startsWith('/api/model/options')) {
-        return { providers: [{ name: 'EXELYN Portal', slug: 'exelyn', models: [model] }] }
+        return { providers: [{ name: 'Hermes Portal', slug: 'exelyn', models: [model] }] }
       }
 
       if (path.startsWith('/api/model/recommended-default?')) {
@@ -720,7 +720,7 @@ describe('OAuth onboarding', () => {
       baseState({
         flow: {
           status: 'awaiting_user',
-          provider: makeOAuthProvider('exelyn', 'EXELYN Portal'),
+          provider: makeOAuthProvider('exelyn', 'Hermes Portal'),
           start: {
             auth_url: 'https://portal.example/auth',
             expires_in: 600,
@@ -811,7 +811,7 @@ describe('manual onboarding (Settings / Add provider on an already-configured in
   })
 
   it('does not flip the global default until the user confirms on the confirm card', async () => {
-    const model = 'exelyn/exelyn-5'
+    const model = 'exelyn/hermes-5'
     const calls: { body?: unknown; path: string }[] = []
 
     installApiMock(async ({ body, path }: { body?: unknown; path: string }) => {
@@ -822,7 +822,7 @@ describe('manual onboarding (Settings / Add provider on an already-configured in
       }
 
       if (path.startsWith('/api/model/options')) {
-        return { providers: [{ name: 'EXELYN Portal', slug: 'exelyn', models: [model] }] }
+        return { providers: [{ name: 'Hermes Portal', slug: 'exelyn', models: [model] }] }
       }
 
       if (path.startsWith('/api/model/recommended-default?')) {
@@ -865,7 +865,7 @@ describe('manual onboarding (Settings / Add provider on an already-configured in
         manual: true,
         flow: {
           status: 'awaiting_user',
-          provider: makeOAuthProvider('exelyn', 'EXELYN Portal'),
+          provider: makeOAuthProvider('exelyn', 'Hermes Portal'),
           start: {
             auth_url: 'https://portal.example/auth',
             expires_in: 600,
@@ -892,7 +892,7 @@ describe('manual onboarding (Settings / Add provider on an already-configured in
   })
 
   it('persists the confirmed model only when the user clicks Begin, in the profile it was started for', async () => {
-    const model = 'exelyn/exelyn-5'
+    const model = 'exelyn/hermes-5'
     const calls: { body?: unknown; path: string; profile?: string }[] = []
 
     installApiMock(async ({ body, path, profile }: { body?: unknown; path: string; profile?: string }) => {
@@ -913,7 +913,7 @@ describe('manual onboarding (Settings / Add provider on an already-configured in
           status: 'confirming_model',
           providerSlug: 'exelyn',
           currentModel: model,
-          label: 'EXELYN Portal',
+          label: 'Hermes Portal',
           saving: false
         },
         targetScope: { connectionId: null, profile: 'work' }
@@ -1290,7 +1290,7 @@ describe('device-code poll expiry', () => {
   function deviceCodeProvider() {
     // makeOAuthProvider builds a pkce provider; device-code flows need the
     // device_code branch instead.
-    return { ...makeOAuthProvider('exelyn', 'EXELYN Portal'), flow: 'device_code' as const }
+    return { ...makeOAuthProvider('exelyn', 'Hermes Portal'), flow: 'device_code' as const }
   }
 
   function deviceStart(expiresIn: number) {
@@ -1400,7 +1400,7 @@ describe('setOnboardingModel', () => {
     })
     $desktopOnboarding.set(confirmingModelState())
 
-    await setOnboardingModel('deepseek/deepseek-v4-flash-0731', 'exelyn', 'EXELYN Portal')
+    await setOnboardingModel('deepseek/deepseek-v4-flash-0731', 'exelyn', 'Hermes Portal')
 
     const flow = $desktopOnboarding.get().flow
     expect(flow.status).toBe('confirming_model')

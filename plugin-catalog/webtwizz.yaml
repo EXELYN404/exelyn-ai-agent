@@ -8,7 +8,7 @@ description: "Build, change and publish websites, web apps and mobile apps with 
 maintainer: WebTwizz
 tier: community
 category: tools
-docs_url: https://github.com/WebTwizz/agent/tree/main/exelyn
+docs_url: https://github.com/WebTwizz/agent/tree/main/hermes
 requires_exelyn: ">=0.21.6"
 readme: true
 platforms: []

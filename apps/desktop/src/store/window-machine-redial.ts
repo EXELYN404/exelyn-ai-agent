@@ -29,7 +29,7 @@ export async function redialWindowMachineForUserOpen(connectionId: null | string
 
   await redialParkedCloudWindowMachine()
 
-  // The dial met a refused EXELYN login: its Sign in again prompt is the answer, so the open stops
+  // The dial met a refused Hermes login: its Sign in again prompt is the answer, so the open stops
   // here with that refusal (the opener shows nothing beside the prompt), never on a later
   // "gateway is not connected" that would read as a second failure.
   const row = windowCloudRow()

@@ -19,11 +19,11 @@
 
 const SHARED_KEYS: ReadonlySet<string> = new Set([
   // Appearance.
-  'exelyn-desktop-theme-v2',
-  'exelyn-desktop-mode-v1',
-  'exelyn-desktop-profile-themes-v1',
-  'exelyn-desktop-profile-modes-v1',
-  'exelyn-desktop-user-themes-v1',
+  'hermes-desktop-theme-v2',
+  'hermes-desktop-mode-v1',
+  'hermes-desktop-profile-themes-v1',
+  'hermes-desktop-profile-modes-v1',
+  'hermes-desktop-user-themes-v1',
   'exelyn.desktop.backdrop.v1',
   'exelyn.desktop.chat-text-scale.v1',
   'exelyn.desktop.interfaceMode.v1',

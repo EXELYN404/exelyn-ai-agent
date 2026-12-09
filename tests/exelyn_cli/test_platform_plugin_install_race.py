@@ -56,7 +56,7 @@ _STANDIN = textwrap.dedent("""
 _DEFAULT_PASS = _STANDIN + textwrap.dedent("""
     from exelyn_cli import default_plugins
     from exelyn_cli.plugin_catalog import entry_from_mapping
-    entry = entry_from_mapping({"name": "standin", "repo": "https://github.com/EXELYN404/standin",
+    entry = entry_from_mapping({"name": "standin", "repo": "https://github.com/NousResearch/standin",
                                 "sha": "a" * 40, "tier": "official", "default": True, "category": "platform"}, "x")
     default_plugins.default_entries = lambda: [entry]
     catalog.fetch_live_catalog = lambda **kwargs: {"entries": [{}]}

@@ -363,7 +363,7 @@ export function createBrowserConnectionBridge({
 
         // The user's own open (`wake`, the store's foreground dial; the store gives bring-up the
         // source-switch budget): a Cloud machine is reached first by that request, which wakes a
-        // sleeping one within its cold start, and a refused EXELYN login comes back as itself instead
+        // sleeping one within its cold start, and a refused Hermes login comes back as itself instead
         // of a socket closed before its handshake. No other caller sends anything here, so a
         // reconnect, probe or boot read never wakes a machine (INTENT rule 3).
         if (payload.wake === true) {

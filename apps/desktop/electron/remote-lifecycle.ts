@@ -210,7 +210,7 @@ async function locateEXELYN(ssh, remoteEXELYNPath) {
     //   - version checking: `<python> --version` printed "Python x.y.z" instead of
     //     the EXELYN version, and
     //   - capability probing: `<python> serve --help` failed entirely.
-    // See https://github.com/EXELYN404/exelyn-agent/issues/74411
+    // See https://github.com/NousResearch/hermes-agent/issues/74411
     return candidate
   }
 
@@ -270,7 +270,7 @@ async function locateEXELYN(ssh, remoteEXELYNPath) {
 
   const err: any = new Error(
     'EXELYN is not installed on the remote host (could not find a `exelyn` executable). ' +
-      'Install it on the remote with:  curl -fsSL https://exelyn-agent.exelyn404.com/install.sh | sh  ' +
+      'Install it on the remote with:  curl -fsSL https://hermes-agent.nousresearch.com/install.sh | sh  ' +
       '— or set the EXELYN path explicitly in the SSH connection settings.'
   )
 

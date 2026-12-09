@@ -240,7 +240,7 @@ async def http_lifespan(app: FastAPI):
         asyncio.create_task(run_reaper(PTY_REGISTRY), name="gateway-api-pty-reaper"),
         asyncio.create_task(_dashboard_selftest_loop(), name="gateway-api-selftest"),
     ]
-    # Off the loop: resolving the EXELYN login may refresh it over the network.
+    # Off the loop: resolving the Hermes login may refresh it over the network.
     threading.Thread(target=contextvars.copy_context().run, args=(_list_cloud_machines_at_boot,),
                      name="cloud-list-at-boot", daemon=True).start()
     try:

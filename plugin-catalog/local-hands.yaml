@@ -16,8 +16,8 @@ screenshots:
   - https://raw.githubusercontent.com/noegng/local-hands/d302f63758f150c44fea947819365d3d13f9f43c/docs/status.png
 known_issues:
   - "The hands daemon runs on macOS, Linux and WSL (bash and Python 3.8+); not on native Windows."
-  - "The active machine is chosen per conversation (each gateway chat keeps its own; the CLI is one conversation) and is kept in memory: a chat returns to the default machine when EXELYN restarts."
-  - "EXELYN and its hub talk through a Unix socket: where the operating system forbids those (some sandboxes and seccomp profiles) no machine can be reached, and the hands tool, exelyn hands doctor and the command output say so."
+  - https://raw.githubusercontent.com/noegng/local-hands/d302f63758f150c44fea947819365d3d13f9f43c/docs/approval.png
+  - https://raw.githubusercontent.com/noegng/local-hands/d302f63758f150c44fea947819365d3d13f9f43c/docs/status.png
   - "Environment variables and skill files are not sent to the machine; browser and computer_use tools still act where EXELYN runs."
   - "After a cd, EXELYN may resolve relative write_file/patch paths against the machine's workspace rather than the new directory; absolute paths are exact."
   - "Needs plugins.isolation in_process (the default): EXELYN cannot hand a terminal environment across the plugin-host boundary."

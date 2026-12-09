@@ -16,7 +16,7 @@ screenshots:
   - https://raw.githubusercontent.com/tikiverse/quick-eval/ebd73221b6a966f55ab4c2128aa44aaac64007a4/docs/img/tiananmen.png
 platforms: []
 known_issues:
-  - "Local thinking models (Qwen3 and similar) can return no answer on a server with a small default token cap: EXELYN drops a custom provider's extra_body and max_tokens on plugin calls (exelyn-agent#124290, #50132). Turn thinking off on the server."
+  - https://raw.githubusercontent.com/tikiverse/quick-eval/ebd73221b6a966f55ab4c2128aa44aaac64007a4/docs/img/demo.gif
 capabilities:
   provides_tools: []
   provides_hooks: [post_llm_call]

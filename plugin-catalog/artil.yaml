@@ -8,7 +8,7 @@ maintainer: artil
 tier: community
 category: platform
 requires_exelyn: ">=0.22.3"
-docs_url: https://docs.artil.ai/exelyn
+docs_url: https://docs.artil.ai/hermes
 version: "0.4.0"
 platforms: [linux, macos]
 capabilities:

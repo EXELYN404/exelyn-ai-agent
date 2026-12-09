@@ -1,5 +1,5 @@
 name: runcrate-provider
-repo: https://github.com/runcrateai/exelyn-runcrate
+repo: https://github.com/runcrateai/hermes-runcrate
 sha: c0023f37820e05147f1dcd1cb8ebd712e6b122e2
 subdir: model-providers/runcrate
 title: "Runcrate"
@@ -8,7 +8,7 @@ maintainer: runcrateai
 tier: community
 category: models
 requires_exelyn: ">=0.21.5"
-docs_url: https://github.com/runcrateai/exelyn-runcrate#readme
+docs_url: https://github.com/runcrateai/hermes-runcrate#readme
 version: "1.0.0"
 platforms: []
 capabilities:

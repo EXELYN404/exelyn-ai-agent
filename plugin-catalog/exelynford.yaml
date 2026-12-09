@@ -1,5 +1,5 @@
 name: exelynford
-repo: https://github.com/XpycT/exelynford
+repo: https://github.com/XpycT/hermesford
 sha: cfa2555a22400edd181a0f8d1c9945d37c382ca7
 title: EXELYNFord
 description: 'An HD-2D pixel-art village page for EXELYN Desktop: every chat is a villager who walks to the
@@ -13,14 +13,14 @@ tier: community
 category: desktop
 requires_exelyn: ">=0.22.5"
 version: "1.0.0"
-docs_url: https://github.com/XpycT/exelynford
-image: https://raw.githubusercontent.com/XpycT/exelynford/cfa2555a22400edd181a0f8d1c9945d37c382ca7/assets/banner.jpg
+docs_url: https://github.com/XpycT/hermesford
+image: https://raw.githubusercontent.com/XpycT/hermesford/cfa2555a22400edd181a0f8d1c9945d37c382ca7/assets/banner.jpg
 screenshots:
-  - https://raw.githubusercontent.com/XpycT/exelynford/cfa2555a22400edd181a0f8d1c9945d37c382ca7/assets/square.jpg
-  - https://raw.githubusercontent.com/XpycT/exelynford/cfa2555a22400edd181a0f8d1c9945d37c382ca7/assets/night.jpg
-  - https://raw.githubusercontent.com/XpycT/exelynford/cfa2555a22400edd181a0f8d1c9945d37c382ca7/assets/hover.jpg
-  - https://raw.githubusercontent.com/XpycT/exelynford/cfa2555a22400edd181a0f8d1c9945d37c382ca7/assets/eastbank.jpg
-  - https://raw.githubusercontent.com/XpycT/exelynford/cfa2555a22400edd181a0f8d1c9945d37c382ca7/assets/hayhill.jpg
+  - https://raw.githubusercontent.com/XpycT/hermesford/cfa2555a22400edd181a0f8d1c9945d37c382ca7/assets/square.jpg
+  - https://raw.githubusercontent.com/XpycT/hermesford/cfa2555a22400edd181a0f8d1c9945d37c382ca7/assets/night.jpg
+  - https://raw.githubusercontent.com/XpycT/hermesford/cfa2555a22400edd181a0f8d1c9945d37c382ca7/assets/hover.jpg
+  - https://raw.githubusercontent.com/XpycT/hermesford/cfa2555a22400edd181a0f8d1c9945d37c382ca7/assets/eastbank.jpg
+  - https://raw.githubusercontent.com/XpycT/hermesford/cfa2555a22400edd181a0f8d1c9945d37c382ca7/assets/hayhill.jpg
 platforms: []
 capabilities:
   provides_tools: []

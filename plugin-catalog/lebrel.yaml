@@ -1,6 +1,6 @@
 name: lebrel
 title: Lebrel
-repo: https://github.com/LEBREL-AI/exelyn-provider-lebrel
+repo: https://github.com/LEBREL-AI/hermes-provider-lebrel
 sha: 177c8e639401e50657758e2e92c60aa248cf1235
 description: >-
   Lebrel as a EXELYN model provider (`--provider lebrel`, alias `lebrel-ai`) over its OpenAI-compatible
@@ -19,7 +19,7 @@ maintainer: LEBREL-AI
 tier: community
 category: models
 requires_exelyn: ">=0.23.0"
-docs_url: https://github.com/LEBREL-AI/exelyn-provider-lebrel#readme
+docs_url: https://github.com/LEBREL-AI/hermes-provider-lebrel#readme
 version: "1.0.0"
 capabilities:
   provides_tools: []

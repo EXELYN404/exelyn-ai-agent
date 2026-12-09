@@ -9,7 +9,7 @@ tier: community
 category: web
 requires_exelyn: ">=0.22.2"
 version: "0.1.0"
-docs_url: https://github.com/anthony-maio/pulldown/blob/ca16dc479714e59f8b361e8dd1c3714110b9da75/src/pulldown/exelyn_plugin/README.md
+docs_url: https://github.com/anthony-maio/pulldown/blob/ca16dc479714e59f8b361e8dd1c3714110b9da75/src/pulldown/hermes_plugin/README.md
 known_issues:
   - Requires a separate Python 3.10+ environment containing Pulldown 0.5.0 and a configured python_path. Rendering also requires Playwright and Chromium.
 capabilities:

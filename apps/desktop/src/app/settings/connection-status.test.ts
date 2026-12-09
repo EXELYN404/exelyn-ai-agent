@@ -25,7 +25,7 @@ describe('connectionStatus', () => {
 })
 
 // One status for every surface (`machineState`): a EXELYN Cloud machine asleep, or the window's own
-// parked on a refused EXELYN login, reads CONNECTED on the Machines page as in the sidebar and popover.
+// parked on a refused Hermes login, reads CONNECTED on the Machines page as in the sidebar and popover.
 describe('a EXELYN Cloud machine asleep or waiting on sign-in', () => {
   it('reads CONNECTED, never no-status or a pending socket', () => {
     const asleep = roster([

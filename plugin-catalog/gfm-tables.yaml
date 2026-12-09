@@ -1,6 +1,6 @@
 name: gfm-tables
 title: GFM Tables
-repo: https://github.com/rainman74/exelyn-plugins
+repo: https://github.com/rainman74/hermes-plugins
 subdir: gfm-tables
 sha: f2e190b595f2df0e4f255db13227a0fed2ea6abb
 version: "1.0.0"
@@ -8,7 +8,7 @@ description: "Keeps table replies on Telegram's native renderer. Bot API 10.1 ta
 maintainer: rainman74
 tier: community
 category: platform
-docs_url: https://github.com/rainman74/exelyn-plugins/tree/main/gfm-tables
+docs_url: https://github.com/rainman74/hermes-plugins/tree/main/gfm-tables
 requires_exelyn: ">=0.23.0"
 readme: true
 platforms: []

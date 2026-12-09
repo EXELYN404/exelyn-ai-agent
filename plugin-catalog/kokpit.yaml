@@ -7,7 +7,7 @@ maintainer: sahindemirbas
 tier: community
 category: tools
 requires_exelyn: ">=0.22.3"
-docs_url: https://github.com/sahindemirbas/kokpit/blob/main/docs/exelyn-plugin.md
+docs_url: https://github.com/sahindemirbas/kokpit/blob/main/docs/hermes-plugin.md
 version: "0.4.0"
 title: Kokpit
 capabilities:

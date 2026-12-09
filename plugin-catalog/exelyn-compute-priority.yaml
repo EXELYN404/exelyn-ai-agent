@@ -1,5 +1,5 @@
 name: exelyn-compute-priority
-repo: https://github.com/atostivint/exelyn-compute-priority
+repo: https://github.com/atostivint/hermes-compute-priority
 sha: 2a1cc9acf552dbb7ba9cf54fb8d05b461883ca39
 version: "0.3.2"
 description: >-
@@ -18,7 +18,7 @@ maintainer: atostivint
 tier: community
 category: tools
 requires_exelyn: ">=0.22.0"
-image: https://raw.githubusercontent.com/atostivint/exelyn-compute-priority/2a1cc9acf552dbb7ba9cf54fb8d05b461883ca39/docs/images/banner.png
+image: https://raw.githubusercontent.com/atostivint/hermes-compute-priority/2a1cc9acf552dbb7ba9cf54fb8d05b461883ca39/docs/images/banner.png
 readme: true
 platforms:
   - linux

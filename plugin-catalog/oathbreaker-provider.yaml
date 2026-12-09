@@ -1,6 +1,6 @@
 name: oathbreaker-provider
 title: Oathbreaker AI
-repo: https://github.com/Oathbreaker-AI/exelyn-oathbreaker
+repo: https://github.com/Oathbreaker-AI/hermes-oathbreaker
 sha: 63685cda09d12749b1f5dc4a966ed2a2567e7aa8
 description: >-
   Oathbreaker AI as a EXELYN model provider (provider `oathbreaker`, aliases `oathbreaker-ai` and
@@ -18,7 +18,7 @@ maintainer: Oathbreaker-AI
 tier: community
 category: models
 requires_exelyn: ">=0.23.1"
-docs_url: https://github.com/Oathbreaker-AI/exelyn-oathbreaker#readme
+docs_url: https://github.com/Oathbreaker-AI/hermes-oathbreaker#readme
 version: "1.2.0"
 capabilities:
   provides_tools: []

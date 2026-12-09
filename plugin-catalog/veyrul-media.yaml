@@ -9,7 +9,7 @@ maintainer: the-media-vampire
 tier: community
 category: tools
 requires_exelyn: ">=0.22.7"
-docs_url: https://github.com/the-media-vampire/veyrul-integrations/tree/02ed7b7a32ecdbb87643c068f0cf562a0c854a64/exelyn-plugin
+docs_url: https://github.com/the-media-vampire/veyrul-integrations/tree/02ed7b7a32ecdbb87643c068f0cf562a0c854a64/hermes-plugin
 readme: true
 platforms: [linux, macos, windows]
 capabilities:

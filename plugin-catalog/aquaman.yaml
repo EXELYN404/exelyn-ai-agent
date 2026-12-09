@@ -8,7 +8,7 @@ description: "Credential isolation for EXELYN. The aquaman proxy (a separate loc
 maintainer: tech4242
 tier: community
 category: tools
-docs_url: https://aquaman.sh/docs/exelyn/
+docs_url: https://aquaman.sh/docs/hermes/
 platforms: [linux, macos]
 known_issues:
   - "Needs the aquaman proxy, which is not a EXELYN plugin: `npm install -g aquaman-proxy`, then `aquaman exelyn setup` (enables the local listener and stores the provider base URLs and the local token with `exelyn config set`; needs EXELYN 0.21.4 or later) and `aquaman daemon`. Without a running proxy the plugin reports that and EXELYN starts as usual."

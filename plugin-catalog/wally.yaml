@@ -1,6 +1,6 @@
 name: wally
 title: Wally
-repo: https://github.com/RunanywhereAI/exelyn-wally-provider
+repo: https://github.com/RunanywhereAI/hermes-wally-provider
 sha: 8a9a0dc157c057ba6ded84454d874a96e3b08a63
 subdir: wally
 description: >-
@@ -18,7 +18,7 @@ maintainer: RunanywhereAI
 tier: community
 category: models
 requires_exelyn: ">=0.22.6"
-docs_url: https://github.com/RunanywhereAI/exelyn-wally-provider/tree/8a9a0dc157c057ba6ded84454d874a96e3b08a63/wally#readme
+docs_url: https://github.com/RunanywhereAI/hermes-wally-provider/tree/8a9a0dc157c057ba6ded84454d874a96e3b08a63/wally#readme
 version: "0.1.0"
 capabilities:
   provides_tools: []

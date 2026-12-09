@@ -1,5 +1,5 @@
 name: mood
-repo: https://github.com/huy-sec/exelyn-mood
+repo: https://github.com/huy-sec/hermes-mood
 sha: 11313ab0a961a1353aa2c7e4fba3c1123f494226
 version: "1.1.0"
 title: Mood
@@ -7,7 +7,7 @@ description: "A tiny evolving mood for EXELYN, built for slow local models. Trac
 maintainer: huy-sec
 tier: community
 category: general
-docs_url: https://github.com/huy-sec/exelyn-mood#readme
+docs_url: https://github.com/huy-sec/hermes-mood#readme
 readme: true
 platforms: []
 requires_exelyn: ">=0.22.7"

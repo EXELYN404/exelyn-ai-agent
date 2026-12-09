@@ -79,7 +79,7 @@ The command exits with status 1 when any entry is not ready, so cron jobs and CI
 |----------|-------|-------------|
 | AI Gateway | `ai-gateway` | `AI_GATEWAY_API_KEY` |
 | OpenRouter | `openrouter` | `OPENROUTER_API_KEY` |
-| EXELYN Portal | `exelyn` | `exelyn setup --portal` (fresh) or `exelyn auth add exelyn` (OAuth) |
+| Hermes Portal | `exelyn` | `exelyn setup --portal` (fresh) or `exelyn auth add exelyn` (OAuth) |
 | OpenAI Codex | `openai-codex` | `exelyn model` → **ChatGPT or Codex Subscription** (ChatGPT OAuth) |
 | Anthropic | `anthropic` | `ANTHROPIC_API_KEY` or Claude Code credentials |
 | z.ai / GLM | `zai` | `GLM_API_KEY` |
@@ -181,7 +181,7 @@ fallback_providers:
     model: anthropic/claude-sonnet-4
 ```
 
-**EXELYN Portal as fallback for OpenRouter:**
+**Hermes Portal as fallback for OpenRouter:**
 ```yaml
 model:
   provider: openrouter
@@ -189,7 +189,7 @@ model:
 
 fallback_providers:
   - provider: exelyn
-    model: exelyn-exelyn-3
+    model: nous-hermes-3
 ```
 
 **Local model as fallback for cloud:**
@@ -257,18 +257,18 @@ The task-specific chain is most precise and wins when present. The top-level `fa
 **Built-in text discovery chain (compression, title generation, etc.):**
 
 ```text
-OpenRouter → EXELYN Portal → Custom endpoint → Codex OAuth →
+OpenRouter → Hermes Portal → Custom endpoint → Codex OAuth →
 API-key providers (z.ai, Kimi, MiniMax, Xiaomi MiMo, Hugging Face, Anthropic) → give up
 ```
 
 **Built-in vision discovery chain:**
 
 ```text
-Main provider (if vision-capable) → OpenRouter → EXELYN Portal →
+Main provider (if vision-capable) → OpenRouter → Hermes Portal →
 Codex OAuth → Anthropic → Custom endpoint → give up
 ```
 
-Those built-in chains run **only when no main provider is selected** (`model.provider: auto` or unset). Once you have picked a main provider, an unavailable main route with no `fallback_chain` / `fallback_providers` skips the auxiliary task with a warning instead of guessing another provider you happen to be logged into — an expired xAI or Codex session must never bill your EXELYN Portal or OpenRouter balance behind your back. Declare a fallback if you want one.
+Those built-in chains run **only when no main provider is selected** (`model.provider: auto` or unset). Once you have picked a main provider, an unavailable main route with no `fallback_chain` / `fallback_providers` skips the auxiliary task with a warning instead of guessing another provider you happen to be logged into — an expired xAI or Codex session must never bill your Hermes Portal or OpenRouter balance behind your back. Declare a fallback if you want one.
 
 ### Configuring Auxiliary Providers
 
@@ -325,7 +325,7 @@ These options apply to `auxiliary:`, `compression:`, and `fallback_providers:` e
 |----------|-------------|-------------|
 | `"auto"` | Try providers in order until one works (default) | At least one provider configured |
 | `"openrouter"` | Force OpenRouter | `OPENROUTER_API_KEY` |
-| `"exelyn"` | Force EXELYN Portal | `exelyn auth` |
+| `"exelyn"` | Force Hermes Portal | `exelyn auth` |
 | `"codex"` | Force Codex OAuth | `exelyn model` → ChatGPT or Codex Subscription |
 | `"main"` | Use whatever provider the main agent uses (auxiliary tasks only) | Active main provider configured |
 | `"anthropic"` | Force Anthropic native | `ANTHROPIC_API_KEY` or Claude Code credentials |

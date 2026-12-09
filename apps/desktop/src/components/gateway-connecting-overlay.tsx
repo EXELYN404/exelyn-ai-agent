@@ -206,7 +206,7 @@ export function GatewayConnectingOverlay() {
       return () => window.clearTimeout(id)
     }
 
-    // A booted window whose primary waits on the user (a Cloud machine's refused EXELYN login, parked
+    // A booted window whose primary waits on the user (a Cloud machine's refused Hermes login, parked
     // on its Sign in again prompt) leaves too: boot is done, and the prompt must not sit behind this.
     // A Cloud primary is available while its first dial is still out (asleep or cold-starting): the
     // screen shown before the saved rows named it leaves without waiting on that dial.

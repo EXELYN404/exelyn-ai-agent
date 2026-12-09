@@ -7,7 +7,7 @@ import { DISCOVERY_SPLASHES_SEEN } from '../ui-preferences-seed'
 
 import { composer, DESKTOP_ROOT, webappLaunchLink, withWebapp } from './harness'
 
-const SKIN_KEY = 'exelyn-desktop-theme-v2'
+const SKIN_KEY = 'hermes-desktop-theme-v2'
 const FAVORITES_KEY = 'exelyn.desktop.favorite-models'
 const UI_PREFS_DELAY_MS = 1000
 

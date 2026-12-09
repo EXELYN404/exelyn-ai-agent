@@ -43,7 +43,7 @@ def _valid_manifest() -> dict:
                 ],
             },
             "exelyn": {
-                "metadata": {"display_name": "EXELYN Portal"},
+                "metadata": {"display_name": "Hermes Portal"},
                 "models": [
                     {"id": "anthropic/claude-opus-4.7"},
                     {"id": "moonshotai/kimi-k2.6"},
@@ -251,13 +251,13 @@ class TestFallbackChain:
     repair a GitHub raw path.
     """
 
-    PRIMARY = "https://exelyn-agent.exelyn404.com/docs/api/model-catalog.json"
+    PRIMARY = "https://hermes-agent.nousresearch.com/docs/api/model-catalog.json"
     NEW_RAW = (
-        "https://raw.githubusercontent.com/EXELYN404/exelyn-agent"
+        "https://raw.githubusercontent.com/NousResearch/hermes-agent"
         "/main/apps/docs/public/api/model-catalog.json"
     )
     LEGACY_RAW = (
-        "https://raw.githubusercontent.com/EXELYN404/exelyn-agent"
+        "https://raw.githubusercontent.com/NousResearch/hermes-agent"
         "/main/website/static/api/model-catalog.json"
     )
 

@@ -172,14 +172,14 @@ def test_offer_first_run_setup_routes_into_shared_picker(monkeypatch):
     # After the picker "runs", config has a provider and creds resolve.
     monkeypatch.setattr(
         "exelyn_cli.config.load_config",
-        lambda: {"model": {"provider": "exelyn", "default": "exelyn-4-405b"}},
+        lambda: {"model": {"provider": "exelyn", "default": "hermes-4-405b"}},
     )
     monkeypatch.setattr(
         "exelyn_cli.runtime_provider.resolve_runtime_provider",
         lambda **kw: {
             "provider": "exelyn",
             "api_key": "portal-token",
-            "base_url": "https://inference-api.exelyn404.com/v1",
+            "base_url": "https://inference-api.nousresearch.com/v1",
             "source": "oauth",
         },
     )
@@ -187,7 +187,7 @@ def test_offer_first_run_setup_routes_into_shared_picker(monkeypatch):
     assert shell._offer_first_run_setup() is True
     assert picker_calls["count"] == 1
     assert shell.requested_provider == "exelyn"
-    assert shell.model == "exelyn-4-405b"
+    assert shell.model == "hermes-4-405b"
     # Agent must be rebuilt with the new credentials on next use.
     assert shell.agent is None
 
@@ -198,17 +198,17 @@ def test_offer_first_run_setup_re_resolves_reasoning_for_picked_model(monkeypatc
     cli = _import_cli()
     monkeypatch.setitem(cli.CLI_CONFIG, "agent", {
         **cli.CLI_CONFIG.get("agent", {}), "reasoning_effort": "medium",
-        "reasoning_overrides": {"exelyn-4-405b": "high"}})
+        "reasoning_overrides": {"hermes-4-405b": "high"}})
     shell = _make_shell(cli, monkeypatch)
     assert shell.reasoning_config["effort"] == "medium"
     monkeypatch.setattr("exelyn_cli.main.select_provider_and_model", lambda: None)
     monkeypatch.setattr("builtins.input", lambda *a, **k: "y")
     monkeypatch.setattr("exelyn_cli.config.load_config",
-                        lambda: {"model": {"provider": "exelyn", "default": "exelyn-4-405b"}})
+                        lambda: {"model": {"provider": "exelyn", "default": "hermes-4-405b"}})
     monkeypatch.setattr(shell, "_runtime_credentials_ready", lambda: True)
 
     assert shell._offer_first_run_setup() is True
-    assert shell.model == "exelyn-4-405b"
+    assert shell.model == "hermes-4-405b"
     assert shell.reasoning_config["effort"] == "high"
 
 
@@ -311,7 +311,7 @@ def test_benched_credential_prints_cooldown_instead_of_wizard(monkeypatch, capsy
     shell.requested_provider = "exelyn"
 
     def _raise(**kwargs):
-        raise AuthError("EXELYN is not logged into EXELYN Portal.", provider="exelyn",
+        raise AuthError("EXELYN is not logged into Hermes Portal.", provider="exelyn",
                         code="exelyn_auth_missing", relogin_required=True)
 
     monkeypatch.setattr("exelyn_cli.runtime_provider.resolve_runtime_provider", _raise)
@@ -327,7 +327,7 @@ def test_benched_credential_prints_cooldown_instead_of_wizard(monkeypatch, capsy
     assert headline.endswith(t("cli.startup.credential_cooling_down", provider="exelyn",
                          cause=t("cli.startup.cooldown_cause_rate_limit"), minutes=1))
     assert t("cli.startup.cooldown_cause_token_refresh") not in out
-    assert "not logged into EXELYN Portal" in out
+    assert "not logged into Hermes Portal" in out
     assert "re-authenticate" not in out and "exelyn model" not in out
 
 
@@ -346,7 +346,7 @@ def test_auth_json_only_login_explains_instead_of_wizard(monkeypatch, capsys, tm
         monkeypatch.delenv(key, raising=False)
 
     def _exelyn_fail():
-        raise AuthError("EXELYN is not logged into EXELYN Portal.", provider="exelyn",
+        raise AuthError("EXELYN is not logged into Hermes Portal.", provider="exelyn",
                         code="exelyn_auth_missing", relogin_required=True)
 
     monkeypatch.setattr(rp, "resolve_provider", lambda *a, **kw: "exelyn")
@@ -363,7 +363,7 @@ def test_auth_json_only_login_explains_instead_of_wizard(monkeypatch, capsys, tm
 
     shell._maybe_offer_first_run_setup()
     out = capsys.readouterr().out
-    assert "not logged into EXELYN Portal" in out
+    assert "not logged into Hermes Portal" in out
     assert t("cli.startup.first_run_no_provider") not in out
 
     offered = []

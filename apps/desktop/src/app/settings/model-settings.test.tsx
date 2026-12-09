@@ -73,26 +73,26 @@ vi.mock('../hooks/use-on-profile-switch', () => ({
 }))
 
 beforeEach(() => {
-  getGlobalModelInfo.mockResolvedValue({ provider: 'exelyn', model: 'exelyn-4' })
+  getGlobalModelInfo.mockResolvedValue({ provider: 'exelyn', model: 'hermes-4' })
   getGlobalModelOptions.mockResolvedValue({
     providers: [
       {
         name: 'EXELYN',
         slug: 'exelyn',
-        models: ['exelyn-4', 'exelyn-4-mini'],
+        models: ['hermes-4', 'hermes-4-mini'],
         authenticated: true,
-        capabilities: { 'exelyn-4': { reasoning: true, fast: true } }
+        capabilities: { 'hermes-4': { reasoning: true, fast: true } }
       }
     ]
   })
   getUnconfiguredModelOptions.mockResolvedValue({ providers: [] })
   getAuxiliaryModels.mockResolvedValue({
-    main: { provider: 'exelyn', model: 'exelyn-4' },
+    main: { provider: 'exelyn', model: 'hermes-4' },
     tasks: [{ task: 'vision', provider: 'auto', model: '', base_url: '' }]
   })
   getMoaModels.mockResolvedValue(null)
-  setModelAssignment.mockResolvedValue({ ok: true, provider: 'exelyn', model: 'exelyn-4', gateway_tools: [] })
-  getRecommendedDefaultModel.mockResolvedValue({ provider: 'exelyn', model: 'exelyn-4', free_tier: null })
+  setModelAssignment.mockResolvedValue({ ok: true, provider: 'exelyn', model: 'hermes-4', gateway_tools: [] })
+  getRecommendedDefaultModel.mockResolvedValue({ provider: 'exelyn', model: 'hermes-4', free_tier: null })
   setEnvVar.mockResolvedValue({ ok: true })
   getEXELYNConfigRecord.mockResolvedValue({ agent: { reasoning_effort: 'medium', service_tier: 'normal' } })
   saveEXELYNConfig.mockResolvedValue({ ok: true })
@@ -175,7 +175,7 @@ describe('ModelSettings auxiliary deep links', () => {
 
       await act(async () => {
         auxiliary.resolve({
-          main: { provider: 'exelyn', model: 'exelyn-4' },
+          main: { provider: 'exelyn', model: 'hermes-4' },
           tasks: [{ task: 'vision', provider: 'auto', model: '', base_url: '' }]
         })
       })
@@ -267,7 +267,7 @@ describe('ModelSettings', () => {
   it('replaces the selected provider and model when the active profile changes', async () => {
     getGlobalModelInfo
       .mockResolvedValueOnce({ provider: 'custom', model: 'local-a' })
-      .mockResolvedValueOnce({ provider: 'exelyn', model: 'exelyn-4' })
+      .mockResolvedValueOnce({ provider: 'exelyn', model: 'hermes-4' })
     getGlobalModelOptions
       .mockResolvedValueOnce({
         providers: [
@@ -284,9 +284,9 @@ describe('ModelSettings', () => {
           {
             name: 'EXELYN',
             slug: 'exelyn',
-            models: ['exelyn-4'],
+            models: ['hermes-4'],
             authenticated: true,
-            capabilities: { 'exelyn-4': { reasoning: true, fast: true } }
+            capabilities: { 'hermes-4': { reasoning: true, fast: true } }
           }
         ]
       })
@@ -309,7 +309,7 @@ describe('ModelSettings', () => {
         {
           name: 'EXELYN',
           slug: 'exelyn',
-          models: ['exelyn-4'],
+          models: ['hermes-4'],
           authenticated: true
         },
         {
@@ -409,9 +409,9 @@ describe('ModelSettings', () => {
         {
           name: 'EXELYN',
           slug: 'exelyn',
-          models: ['exelyn-4'],
+          models: ['hermes-4'],
           authenticated: true,
-          capabilities: { 'exelyn-4': { reasoning: false, fast: false } }
+          capabilities: { 'hermes-4': { reasoning: false, fast: false } }
         }
       ]
     })
@@ -424,7 +424,7 @@ describe('ModelSettings', () => {
 
   it('renders plugin-registered auxiliary tasks after the built-ins with the server label (#40880)', async () => {
     getAuxiliaryModels.mockResolvedValueOnce({
-      main: { provider: 'exelyn', model: 'exelyn-4' },
+      main: { provider: 'exelyn', model: 'hermes-4' },
       tasks: [
         { task: 'vision', provider: 'auto', model: '', base_url: '' },
         {
@@ -453,7 +453,7 @@ describe('ModelSettings', () => {
 
   it('shows an unpinned inheriting plugin task as following its base, and offers Follow once pinned', async () => {
     getAuxiliaryModels.mockResolvedValueOnce({
-      main: { provider: 'exelyn', model: 'exelyn-4' },
+      main: { provider: 'exelyn', model: 'hermes-4' },
       tasks: [
         { task: 'compression', provider: 'openrouter', model: 'vendor/fast', base_url: '' },
         {
@@ -470,13 +470,13 @@ describe('ModelSettings', () => {
         {
           task: 'pinned_task',
           provider: 'exelyn',
-          model: 'exelyn-4',
+          model: 'hermes-4',
           base_url: '',
           label: 'Pinned side',
           hint: 'pinned',
           plugin: 'side',
           inherit_from: 'compression',
-          effective: { provider: 'exelyn', model: 'exelyn-4', base_url: '' }
+          effective: { provider: 'exelyn', model: 'hermes-4', base_url: '' }
         }
       ]
     })
@@ -502,8 +502,8 @@ describe('ModelSettings', () => {
 
   it('edits auxiliary reasoning effort and applies it with the assignment', async () => {
     getAuxiliaryModels.mockResolvedValueOnce({
-      main: { provider: 'exelyn', model: 'exelyn-4' },
-      tasks: [{ task: 'vision', provider: 'exelyn', model: 'exelyn-4', base_url: '', reasoning_effort: null }]
+      main: { provider: 'exelyn', model: 'hermes-4' },
+      tasks: [{ task: 'vision', provider: 'exelyn', model: 'hermes-4', base_url: '', reasoning_effort: null }]
     })
 
     renderModelSettings()
@@ -520,7 +520,7 @@ describe('ModelSettings', () => {
 
     await waitFor(() =>
       expect(setModelAssignment).toHaveBeenCalledWith({
-        model: 'exelyn-4',
+        model: 'hermes-4',
         provider: 'exelyn',
         scope: 'auxiliary',
         task: 'vision',
@@ -538,7 +538,7 @@ describe('ModelSettings', () => {
 
     await waitFor(() =>
       expect(setModelAssignment).toHaveBeenCalledWith({
-        model: 'exelyn-4',
+        model: 'hermes-4',
         provider: 'exelyn',
         scope: 'auxiliary',
         task: 'vision'
@@ -601,7 +601,7 @@ describe('ModelSettings', () => {
     setModelAssignment.mockResolvedValueOnce({
       ok: true,
       provider: 'exelyn',
-      model: 'exelyn-4',
+      model: 'hermes-4',
       gateway_tools: [],
       stale_aux: []
     })
@@ -616,7 +616,7 @@ describe('ModelSettings', () => {
         expect.objectContaining({
           kind: 'success',
           title: 'Main model updated',
-          message: 'New sessions will use exelyn-4.'
+          message: 'New sessions will use hermes-4.'
         })
       )
     )
@@ -652,7 +652,7 @@ describe('ModelSettings', () => {
       provider: 'openrouter',
       model: 'anthropic/claude-opus-4.7',
       gateway_tools: [],
-      stale_aux: [{ task: 'compression', provider: 'exelyn', model: 'exelyn-4' }]
+      stale_aux: [{ task: 'compression', provider: 'exelyn', model: 'hermes-4' }]
     })
 
     renderModelSettings()
@@ -670,7 +670,7 @@ describe('ModelSettings', () => {
     'localizes stale auxiliary warnings in %s without resetting assignments',
     async locale => {
       getAuxiliaryModels.mockResolvedValueOnce({
-        main: { provider: 'exelyn', model: 'exelyn-4' },
+        main: { provider: 'exelyn', model: 'hermes-4' },
         tasks: [{ task: 'curator', provider: 'openrouter', model: 'fixture-model', base_url: '' }]
       })
       const client = new QueryClient({ defaultOptions: { queries: { retry: false } } })
@@ -696,7 +696,7 @@ describe('ModelSettings', () => {
 
   it('shows a persistent banner when a loaded aux slot mismatches the main provider', async () => {
     getAuxiliaryModels.mockResolvedValueOnce({
-      main: { provider: 'exelyn', model: 'exelyn-4' },
+      main: { provider: 'exelyn', model: 'hermes-4' },
       tasks: [{ task: 'curator', provider: 'openrouter', model: 'anthropic/claude-opus-4.7', base_url: '' }]
     })
 
@@ -708,7 +708,7 @@ describe('ModelSettings', () => {
 
   it('does not warn when an aux slot uses the main alias', async () => {
     getAuxiliaryModels.mockResolvedValueOnce({
-      main: { provider: 'exelyn', model: 'exelyn-4' },
+      main: { provider: 'exelyn', model: 'hermes-4' },
       tasks: [{ task: 'vision', provider: 'main', model: 'kimi-k3', base_url: '' }]
     })
 
@@ -759,7 +759,7 @@ describe('ModelSettings provider switch', () => {
   it('clears the selected model when the user switches provider', async () => {
     getGlobalModelOptions.mockResolvedValue({
       providers: [
-        { name: 'EXELYN', slug: 'exelyn', models: ['exelyn-4'], authenticated: true },
+        { name: 'EXELYN', slug: 'exelyn', models: ['hermes-4'], authenticated: true },
         {
           name: 'Custom endpoint',
           slug: 'custom:lab',
@@ -776,7 +776,7 @@ describe('ModelSettings provider switch', () => {
     await screen.findAllByRole('combobox')
 
     // The model select paints the current provider's model.
-    expect(await screen.findByText('exelyn-4')).toBeTruthy()
+    expect(await screen.findByText('hermes-4')).toBeTruthy()
 
     // Switch provider through the main selector (first combobox opens the
     // provider dropdown).
@@ -784,13 +784,13 @@ describe('ModelSettings provider switch', () => {
     fireEvent.click(await screen.findByRole('option', { name: /Custom endpoint/ }))
 
     // The previous provider's model must not carry over.
-    await waitFor(() => expect(screen.queryByText('exelyn-4')).toBeNull())
+    await waitFor(() => expect(screen.queryByText('hermes-4')).toBeNull())
   })
 
   it('probes an empty custom provider with a refresh-scoped options fetch on switch', async () => {
     getGlobalModelOptions.mockResolvedValue({
       providers: [
-        { name: 'EXELYN', slug: 'exelyn', models: ['exelyn-4'], authenticated: true },
+        { name: 'EXELYN', slug: 'exelyn', models: ['hermes-4'], authenticated: true },
         {
           name: 'Lab',
           slug: 'custom:lab',
@@ -809,7 +809,7 @@ describe('ModelSettings provider switch', () => {
     // The refresh-scoped fetch repopulates the empty provider's models.
     getGlobalModelOptions.mockResolvedValueOnce({
       providers: [
-        { name: 'EXELYN', slug: 'exelyn', models: ['exelyn-4'], authenticated: true },
+        { name: 'EXELYN', slug: 'exelyn', models: ['hermes-4'], authenticated: true },
         {
           name: 'Lab',
           slug: 'custom:lab',
@@ -844,7 +844,7 @@ describe('ModelSettings MoA preset editor', () => {
     presets: {
       default: {
         reference_models: [
-          { provider: 'exelyn', model: 'exelyn-4' },
+          { provider: 'exelyn', model: 'hermes-4' },
           { provider: 'openrouter', model: 'deepseek/deepseek-v4-pro' }
         ],
         aggregator: { provider: 'openrouter', model: 'anthropic/claude-opus-4.8' },
@@ -855,7 +855,7 @@ describe('ModelSettings MoA preset editor', () => {
       }
     },
     reference_models: [
-      { provider: 'exelyn', model: 'exelyn-4' },
+      { provider: 'exelyn', model: 'hermes-4' },
       { provider: 'openrouter', model: 'deepseek/deepseek-v4-pro' }
     ],
     aggregator: { provider: 'openrouter', model: 'anthropic/claude-opus-4.8' },
@@ -871,9 +871,9 @@ describe('ModelSettings MoA preset editor', () => {
         {
           name: 'EXELYN',
           slug: 'exelyn',
-          models: ['exelyn-4', 'exelyn-4-mini'],
+          models: ['hermes-4', 'hermes-4-mini'],
           authenticated: true,
-          capabilities: { 'exelyn-4': { reasoning: true, fast: true } }
+          capabilities: { 'hermes-4': { reasoning: true, fast: true } }
         },
         {
           name: 'OpenRouter',
@@ -919,7 +919,7 @@ describe('ModelSettings MoA preset editor', () => {
       expect(saved.default_preset).toBe('default')
       expect(saved.presets.default.reference_models[0]).toMatchObject({
         provider: 'exelyn',
-        model: 'exelyn-4',
+        model: 'hermes-4',
         enabled: false
       })
     }
@@ -1026,7 +1026,7 @@ describe('ModelSettings MoA preset editor', () => {
           presets: expect.objectContaining({
             default: expect.objectContaining({
               reference_models: [
-                expect.objectContaining({ provider: 'exelyn', model: 'exelyn-4', enabled: false }),
+                expect.objectContaining({ provider: 'exelyn', model: 'hermes-4', enabled: false }),
                 expect.objectContaining({ provider: 'openrouter', model: 'deepseek/deepseek-v4-pro' })
               ]
             })
@@ -1046,14 +1046,14 @@ describe('ModelSettings MoA slots on providers that are not set up', () => {
   // other advisor and the aggregator on one that is not.
   const preset = {
     reference_models: [
-      { provider: 'exelyn', model: 'exelyn-4' },
+      { provider: 'exelyn', model: 'hermes-4' },
       { provider: 'openrouter', model: 'deepseek/deepseek-v4-pro' }
     ],
     aggregator: { provider: 'openrouter', model: 'anthropic/claude-opus-4.8' },
     enabled: true
   }
 
-  const exelyn = { name: 'EXELYN', slug: 'exelyn', models: ['exelyn-4'], authenticated: true }
+  const exelyn = { name: 'EXELYN', slug: 'exelyn', models: ['hermes-4'], authenticated: true }
   // The setup skeleton the backend lists for a provider that is not connected.
   const skeleton = (slug: string, name: string, auth_type = 'api_key') => ({
     name,
@@ -1345,7 +1345,7 @@ describe('ModelSettings stale-aux banner dismissal', () => {
   })
 
   const staleAux = {
-    main: { provider: 'exelyn', model: 'exelyn-4' },
+    main: { provider: 'exelyn', model: 'hermes-4' },
     tasks: [{ task: 'vision', provider: 'alibaba', model: 'qwen3.6-flash', base_url: '' }]
   }
 
@@ -1368,7 +1368,7 @@ describe('ModelSettings stale-aux banner dismissal', () => {
     // A main-provider switch re-arms the banner: the acknowledged
     // configuration no longer matches what is running.
     cleanup()
-    getGlobalModelInfo.mockResolvedValue({ provider: 'openrouter', model: 'exelyn-4' })
+    getGlobalModelInfo.mockResolvedValue({ provider: 'openrouter', model: 'hermes-4' })
     renderModelSettings()
     expect(await screen.findByText(/still run on/)).toBeTruthy()
     // The dismiss affordance is offered again for the new configuration.
@@ -1381,7 +1381,7 @@ describe('ModelSettings stale-aux banner dismissal', () => {
       provider: 'openrouter',
       model: 'anthropic/claude-opus-4.7',
       gateway_tools: [],
-      stale_aux: [{ task: 'compression', provider: 'exelyn', model: 'exelyn-4' }]
+      stale_aux: [{ task: 'compression', provider: 'exelyn', model: 'hermes-4' }]
     })
 
     renderModelSettings()

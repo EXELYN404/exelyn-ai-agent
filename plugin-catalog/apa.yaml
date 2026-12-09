@@ -8,8 +8,8 @@ maintainer: xiaohei-info
 tier: community
 category: automation
 requires_exelyn: ">=0.23.0"
-docs_url: https://github.com/xiaohei-info/awesome-personal-agent/blob/17f5e673d5d1a91658fea032e05373540c23fa08/plugins/exelyn/README.md
-image: https://raw.githubusercontent.com/xiaohei-info/awesome-personal-agent/17f5e673d5d1a91658fea032e05373540c23fa08/plugins/exelyn/assets/cover.png
+docs_url: https://github.com/xiaohei-info/awesome-personal-agent/blob/17f5e673d5d1a91658fea032e05373540c23fa08/plugins/hermes/README.md
+image: https://raw.githubusercontent.com/xiaohei-info/awesome-personal-agent/17f5e673d5d1a91658fea032e05373540c23fa08/plugins/hermes/assets/cover.png
 readme: true
 platforms: [linux, macos]
 capabilities:

@@ -1,5 +1,5 @@
 name: exelyn-tabs
-repo: https://github.com/ai-ag2026/exelyn-tabs
+repo: https://github.com/ai-ag2026/hermes-tabs
 sha: 05d4a3c5c224cc1dbe575928f8ca2d04aa3abf55
 subdir: exelyn-plugin
 title: "EXELYN in the Browser"
@@ -8,7 +8,7 @@ maintainer: ai-ag2026
 tier: community
 category: tools
 requires_exelyn: ">=0.22.5"
-docs_url: https://github.com/ai-ag2026/exelyn-tabs#readme
+docs_url: https://github.com/ai-ag2026/hermes-tabs#readme
 version: "0.4.1"
 platforms: []
 known_issues:

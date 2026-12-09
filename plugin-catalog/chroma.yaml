@@ -1,5 +1,5 @@
 name: chroma
-repo: https://github.com/TobiasDraven/chroma-for-exelyn
+repo: https://github.com/TobiasDraven/chroma-for-hermes
 subdir: chroma
 sha: c4c23825b3b85ec1466c9ebaa22f73ee1b43bc86
 title: Chroma
@@ -16,9 +16,9 @@ description: >-
   tweakcn.com and refuses every other host and scheme. Writes the chosen skin
   through config.set('skin', …), skin YAML under the active profile's
   EXELYN_HOME/skins/ with a .chroma sidecar, and ten chroma-* keys through
-  ctx.storage (chroma-* localStorage fallback). Never writes exelyn-desktop-*
+  ctx.storage (chroma-* localStorage fallback). Never writes hermes-desktop-*
   or exelyn-boot-* keys: those are read only as a one-shot seed, and the SDK-gap
-  request is filed as EXELYN404/exelyn-agent#156281. No agent
+  request is filed as NousResearch/hermes-agent#156281. No agent
   tools, hooks, middleware or environment variables, no credentials, no shells
   or child processes started by the plugin (the repository also ships optional
   install helper scripts that a user may run deliberately), no background
@@ -31,12 +31,12 @@ maintainer: TobiasDraven
 tier: community
 category: desktop
 requires_exelyn: ">=0.22.2"
-docs_url: https://github.com/TobiasDraven/chroma-for-exelyn#readme
+docs_url: https://github.com/TobiasDraven/chroma-for-hermes#readme
 version: "2.10.2"
-image: https://raw.githubusercontent.com/TobiasDraven/chroma-for-exelyn/c4c23825b3b85ec1466c9ebaa22f73ee1b43bc86/docs/catalog-banner.png
+image: https://raw.githubusercontent.com/TobiasDraven/chroma-for-hermes/c4c23825b3b85ec1466c9ebaa22f73ee1b43bc86/docs/catalog-banner.png
 screenshots:
-  - https://raw.githubusercontent.com/TobiasDraven/chroma-for-exelyn/c4c23825b3b85ec1466c9ebaa22f73ee1b43bc86/docs/screenshots/picker.png
-  - https://raw.githubusercontent.com/TobiasDraven/chroma-for-exelyn/c4c23825b3b85ec1466c9ebaa22f73ee1b43bc86/docs/exelyn-chroma.png
+  - https://raw.githubusercontent.com/TobiasDraven/chroma-for-hermes/c4c23825b3b85ec1466c9ebaa22f73ee1b43bc86/docs/screenshots/picker.png
+  - https://raw.githubusercontent.com/TobiasDraven/chroma-for-hermes/c4c23825b3b85ec1466c9ebaa22f73ee1b43bc86/docs/hermes-chroma.png
 readme: true
 platforms: []
 capabilities:

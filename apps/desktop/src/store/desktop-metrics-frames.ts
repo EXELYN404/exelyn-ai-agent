@@ -65,12 +65,12 @@ async function metricsPhase<T>(run: () => T): Promise<T> {
   const locks = typeof navigator === 'undefined' ? undefined : navigator.locks
 
   if (locks) {
-    return locks.request('exelyn-desktop-metrics-coordination', run)
+    return locks.request('hermes-desktop-metrics-coordination', run)
   }
 
   if (!lockDatabase) {
     const opened = Promise.withResolvers<IDBDatabase>()
-    const request = indexedDB.open('exelyn-desktop-metrics-coordination', 1)
+    const request = indexedDB.open('hermes-desktop-metrics-coordination', 1)
 
     lockDatabase = opened.promise
     request.onupgradeneeded = () => request.result.createObjectStore('phases')

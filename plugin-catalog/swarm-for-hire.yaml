@@ -1,5 +1,5 @@
 name: swarm-for-hire
-repo: https://github.com/yunganas/exelyn-swarm-for-hire
+repo: https://github.com/yunganas/hermes-swarm-for-hire
 sha: a6d31079e5154a06d2cf03aa4ecafa5281be3cae
 version: "1.0.0"
 title: Swarm for Hire
@@ -8,7 +8,7 @@ maintainer: yunganas
 tier: community
 category: tools
 requires_exelyn: ">=0.23.0"
-docs_url: https://github.com/yunganas/exelyn-swarm-for-hire/blob/a6d31079e5154a06d2cf03aa4ecafa5281be3cae/README.md
+docs_url: https://github.com/yunganas/hermes-swarm-for-hire/blob/a6d31079e5154a06d2cf03aa4ecafa5281be3cae/README.md
 known_issues:
   - Testnet by default. The escrow contract is unaudited.
 capabilities:

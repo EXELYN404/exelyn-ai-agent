@@ -1,5 +1,5 @@
 name: exelyn-whatsapp-voice
-repo: https://github.com/ashwanthbalakrishnan5/exelyn-whatsapp-voice
+repo: https://github.com/ashwanthbalakrishnan5/hermes-whatsapp-voice
 sha: 562572e4927f8c5216df414c786c30d0066a8054
 title: WhatsApp Voice Calls
 description: >-
@@ -43,7 +43,7 @@ maintainer: ashwanthbalakrishnan5
 tier: community
 version: "0.2.2"
 category: voice
-docs_url: https://github.com/ashwanthbalakrishnan5/exelyn-whatsapp-voice#readme
+docs_url: https://github.com/ashwanthbalakrishnan5/hermes-whatsapp-voice#readme
 requires_exelyn: ">=0.21.6"
 platforms: [linux, macos]
 known_issues:

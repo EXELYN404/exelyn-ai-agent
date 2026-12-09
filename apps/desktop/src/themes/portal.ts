@@ -5,7 +5,7 @@ import type { DesktopTheme } from './types'
 // Dark mode's primary is the lighter blue that reads as text on the navy canvas.
 export const portalTheme: DesktopTheme = {
   name: 'portal',
-  label: 'EXELYN Portal',
+  label: 'Hermes Portal',
   description: 'Portal typography and the new EXELYN desktop surfaces',
   colors: {
     background: '#f2f2f2',

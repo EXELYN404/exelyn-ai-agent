@@ -1,6 +1,6 @@
 name: profile-chip
 title: Profile Chip
-repo: https://github.com/digyear/exelyn-profile-chip
+repo: https://github.com/digyear/hermes-profile-chip
 sha: 1b67df9fecf5272b4f407d3d6f2404607833e647
 description: >-
   Draft-aware profile readout for the EXELYN Desktop status bar. On a
@@ -18,7 +18,7 @@ tier: community
 category: desktop
 requires_exelyn: ">=0.23.0"
 version: "1.0.0"
-docs_url: https://github.com/digyear/exelyn-profile-chip#readme
+docs_url: https://github.com/digyear/hermes-profile-chip#readme
 readme: true
 platforms: []
 known_issues:

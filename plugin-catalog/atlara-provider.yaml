@@ -1,5 +1,5 @@
 name: atlara-provider
-repo: https://github.com/Atlara/exelyn-atlara-provider
+repo: https://github.com/Atlara/hermes-atlara-provider
 sha: a15e76b40a47bd8a12bd9c66bdcada6e794c4708
 subdir: model-providers/atlara
 title: "Atlara"
@@ -8,7 +8,7 @@ maintainer: Atlara
 tier: community
 category: models
 requires_exelyn: ">=0.23.4"
-docs_url: https://github.com/Atlara/exelyn-atlara-provider#readme
+docs_url: https://github.com/Atlara/hermes-atlara-provider#readme
 version: "1.0.0"
 platforms: []
 capabilities:

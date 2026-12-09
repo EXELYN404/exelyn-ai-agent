@@ -13,7 +13,7 @@ import {
   requestModelOptions
 } from './model-options'
 
-const globalOptions = { model: 'exelyn-4', provider: 'exelyn', providers: [] }
+const globalOptions = { model: 'hermes-4', provider: 'exelyn', providers: [] }
 
 vi.mock('@/exelyn', () => ({
   getGlobalModelOptions: vi.fn(() => Promise.resolve(globalOptions))

@@ -46,11 +46,11 @@ uv2nix 环境、覆盖包、插件依赖和开发 shell 使用同一个解释器
 
 ```bash
 # 直接运行（首次使用时构建，之后使用缓存）
-nix run github:EXELYN404/exelyn-agent -- setup
-nix run github:EXELYN404/exelyn-agent -- chat
+nix run github:NousResearch/hermes-agent -- setup
+nix run github:NousResearch/hermes-agent -- chat
 
 # 或持久化安装
-nix profile install github:EXELYN404/exelyn-agent
+nix profile install github:NousResearch/hermes-agent
 exelyn setup
 exelyn chat
 ```
@@ -61,7 +61,7 @@ exelyn chat
 <summary><strong>从本地克隆构建</strong></summary>
 
 ```bash
-git clone https://github.com/EXELYN404/exelyn-agent.git
+git clone https://github.com/NousResearch/hermes-agent.git
 cd exelyn-agent
 nix build
 ./result/bin/exelyn setup
@@ -86,7 +86,7 @@ nix build
 {
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    exelyn-agent.url = "github:EXELYN404/exelyn-agent";
+    exelyn-agent.url = "github:NousResearch/hermes-agent";
   };
 
   outputs = { nixpkgs, exelyn-agent, ... }: {
@@ -618,7 +618,7 @@ NixOS 模块支持声明式插件安装——无需命令式的 `exelyn plugins 
 
 ### 目录插件（`extraPlugins`）
 
-对于只包含 `plugin.yaml` + `__init__.py` 的源码树插件（例如 [exelyn-lcm](https://github.com/stephenschoettler/exelyn-lcm)）：
+对于只包含 `plugin.yaml` + `__init__.py` 的源码树插件（例如 [exelyn-lcm](https://github.com/stephenschoettler/hermes-lcm)）：
 
 ```nix
 services.exelyn-agent.extraPlugins = [
@@ -635,7 +635,7 @@ services.exelyn-agent.extraPlugins = [
 
 ### 入口点插件（`extraPythonPackages`）
 
-对于通过 `[project.entry-points."exelyn_agent.plugins"]` 注册的 pip 打包插件（例如 [rtk-exelyn](https://github.com/ogallotti/rtk-exelyn)）：
+对于通过 `[project.entry-points."exelyn_agent.plugins"]` 注册的 pip 打包插件（例如 [rtk-exelyn](https://github.com/ogallotti/rtk-hermes)）：
 
 ```nix
 services.exelyn-agent.extraPythonPackages = [
@@ -665,7 +665,7 @@ services.exelyn-agent.extraPythonPackages = [
 services.exelyn-agent.extraDependencyGroups = [ "mistral" ];
 ```
 
-这由 uv 与核心依赖在单次解析中完成——不需要 PYTHONPATH 补丁，没有冲突风险。可用的组与 `pyproject.toml` 中 `[project.optional-dependencies]` 的键对应（例如 `"voice"`、`"matrix"`、`"mistral"`、`"bedrock"`）。`google-meet` extra 已不存在，请将其从 `extraDependencyGroups` 中移除；Meet 支持由目录插件 [`google-meet`](https://github.com/EXELYN404/exelyn-official-plugins/tree/main/google-meet) 提供，它会自行安装所需的 Python 依赖（Playwright、`websockets`）。在 Nix 上仅有插件源码并不会带来这些依赖：请通过 [`extraPlugins`](#directory-plugins-extraplugins) 添加插件，并通过 `extraPythonPackages` 添加 Playwright（`websockets` 已随 EXELYN 提供），例如 `extraPythonPackages = with config.services.exelyn-agent.package.python.pkgs; [ playwright ];`。
+这由 uv 与核心依赖在单次解析中完成——不需要 PYTHONPATH 补丁，没有冲突风险。可用的组与 `pyproject.toml` 中 `[project.optional-dependencies]` 的键对应（例如 `"voice"`、`"matrix"`、`"mistral"`、`"bedrock"`）。`google-meet` extra 已不存在，请将其从 `extraDependencyGroups` 中移除；Meet 支持由目录插件 [`google-meet`](https://github.com/NousResearch/hermes-official-plugins/tree/main/google-meet) 提供，它会自行安装所需的 Python 依赖（Playwright、`websockets`）。在 Nix 上仅有插件源码并不会带来这些依赖：请通过 [`extraPlugins`](#directory-plugins-extraplugins) 添加插件，并通过 `extraPythonPackages` 添加 Playwright（`websockets` 已随 EXELYN 提供），例如 `extraPythonPackages = with config.services.exelyn-agent.package.python.pkgs; [ playwright ];`。
 
 `extraDependencyGroups` 和 `extraPythonPackages` 是在所选包已附带的组之上**追加**，从不替换它们。`default` 包已附带 `messaging`、`voice`、`exa` 等组，因此再写这些组不会有任何变化；`pkgs.exelyn-agent.override { extraDependencyGroups = [ ... ]; }` 同理。如需更小的构建，请从更小的包开始：`package = inputs.exelyn-agent.packages.${system}.minimal;`（或 `#messaging`），或使用 `.override { defaultDependencyGroups = [ ]; }` 去掉附带的组，只列出你需要的组。
 
@@ -696,7 +696,7 @@ services.exelyn-agent = {
 
 ```nix
 {
-  inputs.exelyn-agent.url = "github:EXELYN404/exelyn-agent";
+  inputs.exelyn-agent.url = "github:NousResearch/hermes-agent";
   outputs = { exelyn-agent, nixpkgs, ... }: {
     nixpkgs.overlays = [ exelyn-agent.overlays.default ];
     # 然后：

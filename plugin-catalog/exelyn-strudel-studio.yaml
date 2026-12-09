@@ -25,7 +25,7 @@ readme: true
 platforms: []
 image: https://raw.githubusercontent.com/mojomast/poptart/42356ddb9eff2eea2419bbd223ee159f353e4632/docs/assets/banner.png
 screenshots:
-  - https://raw.githubusercontent.com/mojomast/poptart/42356ddb9eff2eea2419bbd223ee159f353e4632/docs/assets/exelyn-webapp.png
+  - https://raw.githubusercontent.com/mojomast/poptart/42356ddb9eff2eea2419bbd223ee159f353e4632/docs/assets/hermes-webapp.png
   - https://raw.githubusercontent.com/mojomast/poptart/42356ddb9eff2eea2419bbd223ee159f353e4632/docs/assets/studio-playing.png
   - https://raw.githubusercontent.com/mojomast/poptart/42356ddb9eff2eea2419bbd223ee159f353e4632/docs/assets/layout-right-library.png
   - https://raw.githubusercontent.com/mojomast/poptart/42356ddb9eff2eea2419bbd223ee159f353e4632/docs/assets/plugin-card.png

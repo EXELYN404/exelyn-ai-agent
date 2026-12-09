@@ -157,7 +157,7 @@ export const enErrorCodes: ThreadCopy['errorCodes'] = {
   },
   free_tier_rate_limited: {
     title: 'Free allowance used up',
-    body: 'Sign in or sign up for EXELYN Portal to keep going, or connect a different provider.'
+    body: 'Sign in or sign up for Hermes Portal to keep going, or connect a different provider.'
   },
   free_tier_at_capacity: {
     title: 'Free tier is busy',

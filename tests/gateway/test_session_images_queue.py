@@ -406,7 +406,7 @@ async def test_canonical_clients_never_auto_attach_deleted_staged_images(tmp_pat
 
         # Case 2: Desktop / Webapp client label via client.capabilities never auto-attaches.
         desktop = _attach_connection(authority, sub_id='desktop-viewer')
-        desktop.transport.client_identity = {'kind': 'desktop', 'name': 'exelyn-desktop'}
+        desktop.transport.client_identity = {'kind': 'desktop', 'name': 'hermes-desktop'}
         up_desktop = await _upload(desktop, PNG, 'desktop-deleted.png')
         assert 'result' in up_desktop, up_desktop
         sent_desktop = await _submit(desktop, 'desktop-text-only', 'Text only')

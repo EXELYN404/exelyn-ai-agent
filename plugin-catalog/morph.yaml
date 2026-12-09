@@ -5,7 +5,7 @@
 # SHAs) and the image/screenshot URLs re-pinned to that same SHA. Everything here
 # is checked against the code at that commit by `exelyn plugins validate`.
 name: morph
-repo: https://github.com/timioni001/morph-exelyn
+repo: https://github.com/timioni001/morph-hermes
 sha: "1a3a8bce10d5d5b14bd3ae3cddc908199fe2f90c"
 title: "MORPH"
 description: >-
@@ -41,15 +41,15 @@ tier: community
 category: tools
 requires_exelyn: ">=0.19.0"
 version: "1.0.0"
-docs_url: https://github.com/timioni001/morph-exelyn#readme
+docs_url: https://github.com/timioni001/morph-hermes#readme
 readme: true
 platforms: []
-image: https://raw.githubusercontent.com/timioni001/morph-exelyn/1a3a8bce10d5d5b14bd3ae3cddc908199fe2f90c/docs/assets/catalog-card.png
+image: https://raw.githubusercontent.com/timioni001/morph-hermes/1a3a8bce10d5d5b14bd3ae3cddc908199fe2f90c/docs/assets/catalog-card.png
 screenshots:
-  - https://raw.githubusercontent.com/timioni001/morph-exelyn/1a3a8bce10d5d5b14bd3ae3cddc908199fe2f90c/docs/assets/workspace.png
-  - https://raw.githubusercontent.com/timioni001/morph-exelyn/1a3a8bce10d5d5b14bd3ae3cddc908199fe2f90c/docs/assets/approvals.png
-  - https://raw.githubusercontent.com/timioni001/morph-exelyn/1a3a8bce10d5d5b14bd3ae3cddc908199fe2f90c/docs/assets/connections.png
-  - https://raw.githubusercontent.com/timioni001/morph-exelyn/1a3a8bce10d5d5b14bd3ae3cddc908199fe2f90c/docs/assets/context.png
+  - https://raw.githubusercontent.com/timioni001/morph-hermes/1a3a8bce10d5d5b14bd3ae3cddc908199fe2f90c/docs/assets/workspace.png
+  - https://raw.githubusercontent.com/timioni001/morph-hermes/1a3a8bce10d5d5b14bd3ae3cddc908199fe2f90c/docs/assets/approvals.png
+  - https://raw.githubusercontent.com/timioni001/morph-hermes/1a3a8bce10d5d5b14bd3ae3cddc908199fe2f90c/docs/assets/connections.png
+  - https://raw.githubusercontent.com/timioni001/morph-hermes/1a3a8bce10d5d5b14bd3ae3cddc908199fe2f90c/docs/assets/context.png
 capabilities:
   provides_tools:
     - morph_discover

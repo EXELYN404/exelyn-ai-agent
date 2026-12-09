@@ -8,7 +8,7 @@ description: "Run your website's Asyntai AI support agent from EXELYN through As
 maintainer: Asyntai
 tier: community
 category: tools
-docs_url: https://asyntai.com/documentation/integrations/exelyn/
+docs_url: https://asyntai.com/documentation/integrations/hermes/
 requires_exelyn: ">=0.23.1"
 readme: true
 platforms: []

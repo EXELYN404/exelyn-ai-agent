@@ -19,7 +19,7 @@ maintainer: Satria Technologies Private Limited
 tier: community
 category: tools
 requires_exelyn: ">=0.22.6"
-docs_url: https://taskaid.ai/integrations/exelyn
+docs_url: https://taskaid.ai/integrations/hermes
 version: "0.1.0"
 platforms: []
 known_issues:

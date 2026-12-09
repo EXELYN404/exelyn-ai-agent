@@ -61,7 +61,7 @@ Current provider families include (see `plugins/model-providers/` for the comple
 
 - AI Gateway (Vercel)
 - OpenRouter
-- EXELYN Portal
+- Hermes Portal
 - OpenAI Codex
 - Anthropic (native)
 - Google / Gemini (`gemini`)

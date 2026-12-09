@@ -115,7 +115,7 @@ afterEach(() => {
   delete host.__EXELYN_BASE_PATH__
   delete host.__EXELYN_DASHBOARD_PROFILE__
   clearWebappSession()
-  document.documentElement.removeAttribute('data-exelyn-desktop-host')
+  document.documentElement.removeAttribute('data-hermes-desktop-host')
   window.localStorage.clear()
   window.history.replaceState(null, '', '/')
   applyConfiguredDefaultProjectDir(null)

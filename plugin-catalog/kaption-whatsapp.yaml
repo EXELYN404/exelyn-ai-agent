@@ -24,7 +24,7 @@ maintainer: Kaption AI
 tier: community
 category: tools
 requires_exelyn: ">=0.22.0"
-docs_url: https://github.com/Kaption-AI/mcp-extension/blob/2db2bb6ad472bdebedc57f90bf59e41bea703697/exelyn/README.md
+docs_url: https://github.com/Kaption-AI/mcp-extension/blob/2db2bb6ad472bdebedc57f90bf59e41bea703697/hermes/README.md
 readme: true
 platforms: []
 capabilities:

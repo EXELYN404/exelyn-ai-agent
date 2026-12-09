@@ -1,5 +1,5 @@
 name: safe-swap
-repo: https://github.com/itsolaph/exelyn-safe-swap
+repo: https://github.com/itsolaph/hermes-safe-swap
 sha: "6e66f5fe6651e25951fcd3592a7ac2e75787e7f6"
 description: >-
   Rewrites destructive shell commands into safe twins before they run instead of snapshotting afterwards:
@@ -29,7 +29,7 @@ maintainer: itsolaph
 tier: community
 category: tools
 requires_exelyn: ">=0.23.0"
-docs_url: https://github.com/itsolaph/exelyn-safe-swap#readme
+docs_url: https://github.com/itsolaph/hermes-safe-swap#readme
 version: "1.0.0"
 platforms: []
 capabilities:

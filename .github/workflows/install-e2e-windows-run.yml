@@ -20,7 +20,7 @@
 #                               Electron driver (Settings -> About ->
 #                               "Update now"); the production hand-off chain
 #                               runs untouched.
-#   exelyn-desktop-app-update   the same button, app launched via `exelyn
+#   hermes-desktop-app-update   the same button, app launched via `exelyn
 #                               desktop`: the driver captures the product's
 #                               own spawn (argv/cwd/env) and re-executes it
 #                               under Playwright.
@@ -54,7 +54,7 @@ on:
         required: true
         type: string
       update-method:
-        description: 'How the install updates to HEAD. Supported: open-app-update (Update button under Playwright, from a desktop-bearing install), exelyn-desktop-app-update (same button, app launched via exelyn desktop), exelyn-update, installer-script, installer-script+desktop, desktop-installer@latest (re-download EXELYN-Setup.exe, AHK clicks Install over the existing install).'
+        description: 'How the install updates to HEAD. Supported: open-app-update (Update button under Playwright, from a desktop-bearing install), hermes-desktop-app-update (same button, app launched via exelyn desktop), exelyn-update, installer-script, installer-script+desktop, desktop-installer@latest (re-download EXELYN-Setup.exe, AHK clicks Install over the existing install).'
         required: true
         type: string
       install-ref:
@@ -80,7 +80,7 @@ on:
         description: 'Bootstrap installer to install OLD with. Default: the latest published one — what a user downloads today.'
         required: false
         type: string
-        default: https://exelyn-assets.exelyn404.com/EXELYN-Setup.exe
+        default: https://hermes-assets.nousresearch.com/Hermes-Setup.exe
       timeout-minutes:
         description: 'Job timeout. The install leg does real toolchain work and the update leg a full Electron rebuild.'
         required: false
@@ -181,7 +181,7 @@ jobs:
       (inputs.install-method == 'installer-script'
         || (contains(fromJSON('["installer-script+desktop", "desktop-installer@latest"]'), inputs.install-method) && inputs.tag-has-desktop))
       && (contains(fromJSON('["exelyn-update", "installer-script"]'), inputs.update-method)
-        || (contains(fromJSON('["installer-script+desktop", "exelyn-desktop-app-update", "desktop-installer@latest"]'), inputs.update-method) && inputs.tag-has-desktop)
+        || (contains(fromJSON('["installer-script+desktop", "hermes-desktop-app-update", "desktop-installer@latest"]'), inputs.update-method) && inputs.tag-has-desktop)
         || (inputs.update-method == 'open-app-update' && inputs.tag-has-desktop
             && contains(fromJSON('["desktop-installer@latest", "installer-script+desktop"]'), inputs.install-method)))
     # Extra cores save little time on installs and updates.
@@ -189,12 +189,12 @@ jobs:
     timeout-minutes: ${{ inputs.timeout-minutes }}
 
     env:
-      # Sibling of the checkout (D:\a\exelyn-agent\exelyn-desktop-gui-e2e):
+      # Sibling of the checkout (D:\a\exelyn-agent\hermes-desktop-gui-e2e):
       # outside the repo so the staged bare clone and the install never
       # collide with the checkout itself. NOTE: ${{ runner.temp }} is NOT
       # available in job-level env (only github/inputs/matrix/needs/
       # secrets/strategy/vars).
-      EXELYN_E2E_WORKROOT: ${{ github.workspace }}\..\exelyn-desktop-gui-e2e
+      EXELYN_E2E_WORKROOT: ${{ github.workspace }}\..\hermes-desktop-gui-e2e
 
     steps:
       # Full history: the driver bare-clones this checkout as the repo the

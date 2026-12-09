@@ -1,6 +1,6 @@
 name: model-fallback-heuristic
 title: "Model Fallback Heuristic"
-repo: https://github.com/tomkubik/exelyn-fallback
+repo: https://github.com/tomkubik/hermes-fallback
 sha: 0035146df626dcd9f4439a6da0c816f9b282387f
 version: "0.3.0"
 description: >-
@@ -11,15 +11,15 @@ description: >-
   fallback_providers and plugin settings in ~/.exelyn/config.yaml (primary model replacement is
   opt-in via auto_switch_primary_when_unavailable); queries public model catalog endpoints
   (models.dev/api.json, openrouter.ai/api/v1/models, and
-  inference-api.exelyn404.com/v1/portal/models) to rank candidate models and check free-tier
+  inference-api.nousresearch.com/v1/portal/models) to rank candidate models and check free-tier
   availability; optional interactive CLI setup saves user-entered provider API keys via
   exelyn_cli.config.save_env_value when explicitly requested.
 maintainer: tomkubik
 tier: community
 category: models
 requires_exelyn: ">=0.19"
-docs_url: https://github.com/tomkubik/exelyn-fallback#readme
-image: https://raw.githubusercontent.com/tomkubik/exelyn-fallback/0035146df626dcd9f4439a6da0c816f9b282387f/assets/cover.png
+docs_url: https://github.com/tomkubik/hermes-fallback#readme
+image: https://raw.githubusercontent.com/tomkubik/hermes-fallback/0035146df626dcd9f4439a6da0c816f9b282387f/assets/cover.png
 readme: true
 platforms: []
 capabilities:

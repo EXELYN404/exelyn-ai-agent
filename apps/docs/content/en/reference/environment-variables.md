@@ -17,7 +17,7 @@ EXELYN reads environment variables from the process environment and, for user-ma
 | `FIREWORKS_API_KEY` | Fireworks AI API key ([app.fireworks.ai](https://app.fireworks.ai/settings/users/api-keys)). Configure endpoint overrides with `model.base_url` in `config.yaml`. |
 | `EXELYN_OPENROUTER_CACHE` | Enable OpenRouter response caching (`1`/`true`/`yes`/`on`). Overrides `openrouter.response_cache` in config.yaml. See [Response Caching](https://openrouter.ai/docs/guides/features/response-caching). |
 | `EXELYN_OPENROUTER_CACHE_TTL` | Cache TTL in seconds (1-86400). Overrides `openrouter.response_cache_ttl` in config.yaml. |
-| `EXELYN_BASE_URL` | Override EXELYN Portal base URL (rarely needed; development/testing only) |
+| `EXELYN_BASE_URL` | Override Hermes Portal base URL (rarely needed; development/testing only) |
 | `EXELYN_INFERENCE_BASE_URL` | Override EXELYN inference endpoint directly |
 | `AI_GATEWAY_API_KEY` | Vercel AI Gateway API key ([ai-gateway.vercel.sh](https://ai-gateway.vercel.sh)) |
 | `AI_GATEWAY_BASE_URL` | Override AI Gateway base URL (default: `https://ai-gateway.vercel.sh/v1`) |
@@ -120,7 +120,7 @@ EXELYN reads environment variables from the process environment and, for user-ma
 | `EXELYN_LOCAL_STT_LANGUAGE` | Fallback STT language hint, used only when both the provider's own `language` and the global `stt.language` are empty. Command backends (`EXELYN_LOCAL_STT_COMMAND`, the local `whisper` CLI) may apply their own default (`en`) when no hint resolves. |
 | `EXELYN_HOME` | Select the configuration and user-data home. A literal `~` or `$VAR` in the value is expanded (fish does not expand `~` inside `VAR=~/…`), so it never resolves relative to the current directory. Defaults to `~/.exelyn` on POSIX and `%LOCALAPPDATA%\exelyn` on Windows; the official Docker image uses `/opt/data`. Agent/runtime context can select a more specific home. |
 | `EXELYN_CONFIG_BACKEND` | Select where the agent's `config.yaml` user layer is read and written. `file` (the default) is the local `config.yaml`; `remote` is [Remote Config](../user-guide/remote-config.md). Any other value, or a remote backend that cannot serve config, stops EXELYN at startup with an error instead of falling back to defaults. An explicitly empty value in a `.env` resets a stale shell value to `file`. Read from the launch environment, the launch home's `.env` and the managed `.env`, never from `config.yaml`. See [Config backend](../developer-guide/config-backend.md). |
-| `EXELYN_CONFIG_REMOTE_URL` | Base URL of the [Remote Config](../user-guide/remote-config.md) plane (default `https://config-config.exelyn404.com`; `https://` only, plain `http://` only to loopback, no user info). An env var because it is needed before any config can be read: it says where config comes from. |
+| `EXELYN_CONFIG_REMOTE_URL` | Base URL of the [Remote Config](../user-guide/remote-config.md) plane (default `https://config-config.nousresearch.com`; `https://` only, plain `http://` only to loopback, no user info). An env var because it is needed before any config can be read: it says where config comes from. |
 | `EXELYN_CONFIG_INSTANCE_ID` | This agent's id in the [Remote Config](../user-guide/remote-config.md) plane; required with `EXELYN_CONFIG_BACKEND=remote`. An env var because the plane needs it to serve the first config read. |
 | `EXELYN_DISABLE_WINDOWS_UTF8` | **Windows only.** Set to `1` to disable the UTF-8 stdio shim (`configure_windows_stdio()`) and fall back to the console's locale code page. Useful for bisecting encoding bugs; rarely the right setting in normal operation |
 | `EXELYN_KANBAN_HOME` | Override the shared EXELYN root that anchors the kanban board (db + workspaces + worker logs). Falls back to `get_default_exelyn_root()` (the parent of any active agent). Useful for tests and unusual deployments |
@@ -135,7 +135,7 @@ For native Anthropic auth, EXELYN prefers Claude Code's own credential files whe
 
 | Variable | Description |
 |----------|-------------|
-| `EXELYN_PORTAL_BASE_URL` | Override EXELYN Portal URL (for development/testing). Per-agent under multiplexing: set it in the served agent's `.env`. |
+| `EXELYN_PORTAL_BASE_URL` | Override Hermes Portal URL (for development/testing). Per-agent under multiplexing: set it in the served agent's `.env`. |
 | `EXELYN_INFERENCE_BASE_URL` | Override EXELYN inference API URL. Also the only non-production host a Portal response may name: when the Portal's returned inference URL matches this override it is accepted and persisted instead of being healed to production. Per-agent under multiplexing. |
 | `EXELYN_EXELYN_MIN_KEY_TTL_SECONDS` | Min agent key TTL before re-mint (default: 1800 = 30min) |
 | `EXELYN_EXELYN_TIMEOUT_SECONDS` | HTTP timeout for EXELYN credential / token flows |
@@ -185,14 +185,14 @@ For native Anthropic auth, EXELYN prefers Claude Code's own credential files whe
 | `MEM0_HOST` | Base URL of a self-hosted Mem0 server (switches the plugin off the Platform API) |
 | `MEM0_USER_ID` | Override the user id Mem0 memories are stored under |
 | `MEM0_AGENT_ID` | Override the agent id Mem0 memories are tagged with |
-| `RETAINDB_API_KEY` | RetainDB API key, read by the [`retaindb` EXELYN Labs plugin](https://github.com/EXELYN404/exelyn-labs-plugins/tree/main/retaindb) ([retaindb.com](https://retaindb.com)) |
+| `RETAINDB_API_KEY` | RetainDB API key, read by the [`retaindb` EXELYN Labs plugin](https://github.com/NousResearch/hermes-labs-plugins/tree/main/retaindb) ([retaindb.com](https://retaindb.com)) |
 | `RETAINDB_BASE_URL` | Base URL for self-hosted RetainDB instances (default: `https://api.retaindb.com`), read by the `retaindb` plugin |
 | `OPENVIKING_API_KEY` | OpenViking API key (leave blank for local dev mode) |
 | `OPENVIKING_ENDPOINT` | OpenViking server URL (default: `http://127.0.0.1:1933`) |
-| `BRV_API_KEY` | ByteRover cloud-sync key (optional, local-first by default), read by the [`byterover` EXELYN Labs plugin](https://github.com/EXELYN404/exelyn-labs-plugins/tree/main/byterover) |
+| `BRV_API_KEY` | ByteRover cloud-sync key (optional, local-first by default), read by the [`byterover` EXELYN Labs plugin](https://github.com/NousResearch/hermes-labs-plugins/tree/main/byterover) |
 | `SUPERMEMORY_API_KEY` | Semantic long-term memory with profile recall and session ingest ([supermemory.ai](https://supermemory.ai)) |
 | `DAYTONA_API_KEY` | Daytona cloud sandboxes ([daytona.io](https://daytona.io/)) |
-| `SPRITES_TOKEN` | Sprites cloud sandboxes, read by the [`sprites` plugin](https://github.com/EXELYN404/exelyn-plugin-sprites) ([fly.io/sprites](https://fly.io/sprites)) |
+| `SPRITES_TOKEN` | Sprites cloud sandboxes, read by the [`sprites` plugin](https://github.com/NousResearch/hermes-plugin-sprites) ([fly.io/sprites](https://fly.io/sprites)) |
 | `VERCEL_TOKEN` | Vercel Sandbox access token ([vercel.com](https://vercel.com/)) |
 | `VERCEL_PROJECT_ID` | Vercel project ID (required with `VERCEL_TOKEN`) |
 | `VERCEL_TEAM_ID` | Vercel team ID (required with `VERCEL_TOKEN`) |
@@ -210,7 +210,7 @@ Secrets consumed by specific bundled / optional skills. Each is only needed if y
 
 ### Langfuse Observability
 
-Environment variables for the official [`langfuse`](https://github.com/EXELYN404/exelyn-official-plugins/tree/main/langfuse) catalog plugin (formerly bundled as `observability/langfuse`). Set these in `~/.exelyn/.env`. The plugin must be installed (`exelyn plugins install langfuse`) before any of these take effect.
+Environment variables for the official [`langfuse`](https://github.com/NousResearch/hermes-official-plugins/tree/main/langfuse) catalog plugin (formerly bundled as `observability/langfuse`). Set these in `~/.exelyn/.env`. The plugin must be installed (`exelyn plugins install langfuse`) before any of these take effect.
 
 | Variable | Description |
 |----------|-------------|
@@ -232,7 +232,7 @@ These variables configure the [Tool Gateway](../user-guide/features/tool-gateway
 
 | Variable | Description |
 |----------|-------------|
-| `TOOL_GATEWAY_DOMAIN` | Base domain for Tool Gateway routing (default: `exelyn404.com`) |
+| `TOOL_GATEWAY_DOMAIN` | Base domain for Tool Gateway routing (default: `nousresearch.com`) |
 | `TOOL_GATEWAY_SCHEME` | HTTP or HTTPS scheme for gateway URLs (default: `https`) |
 | `TOOL_GATEWAY_USER_TOKEN` | Auth token for the Tool Gateway (normally auto-populated from EXELYN auth) |
 | `FIRECRAWL_GATEWAY_URL` | Override URL for the Firecrawl gateway endpoint specifically |
@@ -249,7 +249,7 @@ These variables configure the [Tool Gateway](../user-guide/features/tool-gateway
 | `TERMINAL_DOCKER_ENV` | JSON object of extra env vars to set inside Docker terminal sessions (e.g. `{"FOO":"bar"}`) |
 | `TERMINAL_DOCKER_EXTRA_ARGS` | JSON array of extra `docker run` arguments (e.g. `["--memory","4g"]`) |
 | `TERMINAL_DOCKER_MOUNT_CWD_TO_WORKSPACE` | Advanced opt-in: mount the launch cwd into Docker `/workspace` (`true`/`false`, default: `false`) |
-| `TERMINAL_SINGULARITY_IMAGE` | Singularity image or `.sif` path (read by the [`singularity` plugin](https://github.com/EXELYN404/exelyn-official-plugins/tree/main/singularity)) |
+| `TERMINAL_SINGULARITY_IMAGE` | Singularity image or `.sif` path (read by the [`singularity` plugin](https://github.com/NousResearch/hermes-official-plugins/tree/main/singularity)) |
 | `TERMINAL_MODAL_IMAGE` | Modal container image |
 | `TERMINAL_DAYTONA_IMAGE` | Daytona sandbox image |
 | `TERMINAL_VERCEL_RUNTIME` | Vercel Sandbox runtime (`node24`, `node22`, `python3.13`) |
@@ -458,7 +458,7 @@ These are set automatically by the Docker terminal backend when `proxy.enabled: 
 | `FEISHU_ENCRYPT_KEY` | Optional encryption key for webhook mode |
 | `FEISHU_VERIFICATION_TOKEN` | Optional verification token for webhook mode |
 | `FEISHU_ALLOWED_USERS` | Comma-separated Feishu user IDs allowed to message the bot |
-| `FEISHU_ALLOW_BOTS` | `none` (default) / `mentions` / `all` — accept inbound messages from other bots. See [bot-to-bot messaging](https://github.com/EXELYN404/exelyn-official-plugins/tree/main/feishu#bot-to-bot-messaging) in the `feishu` plugin guide |
+| `FEISHU_ALLOW_BOTS` | `none` (default) / `mentions` / `all` — accept inbound messages from other bots. See [bot-to-bot messaging](https://github.com/NousResearch/hermes-official-plugins/tree/main/feishu#bot-to-bot-messaging) in the `feishu` plugin guide |
 | `FEISHU_REQUIRE_MENTION` | `true` (default) / `false` — whether group messages must @mention the bot. Override per-chat via `group_rules.<chat_id>.require_mention`. |
 | `FEISHU_HOME_CHANNEL` | Feishu chat ID for cron delivery and notifications |
 | `FEISHU_HOME_CHANNEL_NAME` | Display name for the Feishu home channel. |
@@ -563,11 +563,11 @@ These are set automatically by the Docker terminal backend when `proxy.enabled: 
 | `GATEWAY_ALLOWED_USERS` | Comma-separated user IDs allowed across all platforms |
 | `GATEWAY_ALLOW_ALL_USERS` | Allow all users without allowlists (`true`/`false`, default: `false`). Also configurable via `gateway.allow_all_users` in `config.yaml`; the env var wins when both are set. |
 
-### Webapp & EXELYN Desktop [#web-dashboard--exelyn-desktop]
+### Webapp & EXELYN Desktop [#web-dashboard--hermes-desktop]
 
-Auth for the gateway [Webapp](../user-guide/features/webapp-auth.md) and for connecting [EXELYN Desktop to a remote backend](../user-guide/desktop.md#connecting-to-a-remote-backend). For interactive CLI setup, use `exelyn webapp register` (EXELYN Portal OAuth) or `exelyn webapp password` (username/password). The `EXELYN_DASHBOARD_*` environment variables below remain supported for container, hosted, and declarative provisioning (Portal, Fly, Docker, Nix); env vars win over `config.yaml` when set non-empty.
+Auth for the gateway [Webapp](../user-guide/features/webapp-auth.md) and for connecting [EXELYN Desktop to a remote backend](../user-guide/desktop.md#connecting-to-a-remote-backend). For interactive CLI setup, use `exelyn webapp register` (Hermes Portal OAuth) or `exelyn webapp password` (username/password). The `EXELYN_DASHBOARD_*` environment variables below remain supported for container, hosted, and declarative provisioning (Portal, Fly, Docker, Nix); env vars win over `config.yaml` when set non-empty.
 
-Four sign-in providers ship in the box. For a remote EXELYN Desktop connection or any internet-facing Webapp, the recommended provider is **OAuth (EXELYN Portal)** — run `exelyn webapp register` (which stores the client in `<gateway_home>/webapp/sign-in-registration.json`) or inject `EXELYN_DASHBOARD_OAUTH_CLIENT_ID` for hosted/container deploys. The bundled **username/password** provider (`exelyn webapp password` or `EXELYN_DASHBOARD_BASIC_AUTH_*`) is the quickest option on a trusted LAN or behind a VPN, but is not suitable for direct public-internet exposure. To authenticate against your own identity provider, use **self-hosted OIDC** (`EXELYN_DASHBOARD_OIDC_*`). For token-only secret-managed deploys, use `EXELYN_DASHBOARD_SESSION_TOKEN`. Either way, a non-loopback bind (`exelyn webapp --host 0.0.0.0`) or non-loopback `webapp.public_url` engages the sign-in gate. See [Webapp Authentication](../user-guide/features/webapp-auth.md) for the full picture.
+Four sign-in providers ship in the box. For a remote EXELYN Desktop connection or any internet-facing Webapp, the recommended provider is **OAuth (Hermes Portal)** — run `exelyn webapp register` (which stores the client in `<gateway_home>/webapp/sign-in-registration.json`) or inject `EXELYN_DASHBOARD_OAUTH_CLIENT_ID` for hosted/container deploys. The bundled **username/password** provider (`exelyn webapp password` or `EXELYN_DASHBOARD_BASIC_AUTH_*`) is the quickest option on a trusted LAN or behind a VPN, but is not suitable for direct public-internet exposure. To authenticate against your own identity provider, use **self-hosted OIDC** (`EXELYN_DASHBOARD_OIDC_*`). For token-only secret-managed deploys, use `EXELYN_DASHBOARD_SESSION_TOKEN`. Either way, a non-loopback bind (`exelyn webapp --host 0.0.0.0`) or non-loopback `webapp.public_url` engages the sign-in gate. See [Webapp Authentication](../user-guide/features/webapp-auth.md) for the full picture.
 
 | Variable | Description |
 |----------|-------------|
@@ -595,7 +595,7 @@ Four sign-in providers ship in the box. For a remote EXELYN Desktop connection o
 
 ### Microsoft Graph (Teams Meetings)
 
-App-only credentials for the Microsoft Graph REST client, read by the official [`teams-pipeline`](https://github.com/EXELYN404/exelyn-official-plugins/tree/main/teams-pipeline) catalog plugin (formerly bundled as `teams_pipeline`). The plugin must be installed (`exelyn plugins install teams-pipeline --enable`) before any of these take effect. See [Register a Microsoft Graph application](../guides/microsoft-graph-app-registration.md) for the Azure portal walkthrough and the exact API permissions required.
+App-only credentials for the Microsoft Graph REST client, read by the official [`teams-pipeline`](https://github.com/NousResearch/hermes-official-plugins/tree/main/teams-pipeline) catalog plugin (formerly bundled as `teams_pipeline`). The plugin must be installed (`exelyn plugins install teams-pipeline --enable`) before any of these take effect. See [Register a Microsoft Graph application](../guides/microsoft-graph-app-registration.md) for the Azure portal walkthrough and the exact API permissions required.
 
 | Variable | Description |
 |----------|-------------|
@@ -619,7 +619,7 @@ Inbound change-notification listener for Graph events (Teams meetings, calendar,
 
 ### Teams Meeting Summary Delivery
 
-Read by the official [`teams-pipeline`](https://github.com/EXELYN404/exelyn-official-plugins/tree/main/teams-pipeline) catalog plugin (install with `exelyn plugins install teams-pipeline --enable`); inert without it. Settings are also configurable under `platforms.teams.extra` in `config.yaml` — env vars take priority when both are set. See [Microsoft Teams → Meeting Summary Delivery](../user-guide/messaging/teams.md#meeting-summary-delivery-teams-meeting-pipeline).
+Read by the official [`teams-pipeline`](https://github.com/NousResearch/hermes-official-plugins/tree/main/teams-pipeline) catalog plugin (install with `exelyn plugins install teams-pipeline --enable`); inert without it. Settings are also configurable under `platforms.teams.extra` in `config.yaml` — env vars take priority when both are set. See [Microsoft Teams → Meeting Summary Delivery](../user-guide/messaging/teams.md#meeting-summary-delivery-teams-meeting-pipeline).
 
 | Variable | Description |
 |----------|-------------|

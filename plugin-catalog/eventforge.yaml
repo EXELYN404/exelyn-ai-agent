@@ -9,7 +9,7 @@ category: automation
 requires_exelyn: ">=0.22.0"
 version: "0.1.0"
 title: EventForge for EXELYN
-docs_url: https://github.com/sinequix/eventforge/blob/master/plugins/exelyn-eventforge/README.md
+docs_url: https://github.com/sinequix/eventforge/blob/master/plugins/hermes-eventforge/README.md
 readme: true
 platforms: []
 capabilities:

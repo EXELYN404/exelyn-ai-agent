@@ -1,5 +1,5 @@
 name: dome-relay
-repo: https://github.com/nerdcakes/exelyn-dome-relay
+repo: https://github.com/nerdcakes/hermes-dome-relay
 sha: 4d7672b869bd2b5cd7582132c7b70e5b3a537d6f
 subdir: ""
 title: Dome Relay
@@ -8,7 +8,7 @@ maintainer: nerdcakes
 tier: community
 category: automation
 requires_exelyn: ">=0.23.0"
-docs_url: https://github.com/nerdcakes/exelyn-dome-relay#readme
+docs_url: https://github.com/nerdcakes/hermes-dome-relay#readme
 version: "0.1.0"
 readme: true
 platforms: []

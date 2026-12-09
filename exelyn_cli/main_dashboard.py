@@ -846,7 +846,7 @@ def _maybe_setup_dashboard_auth_interactively(args) -> None:
     print()
     print("  How do you want to authenticate the dashboard?")
     print("    [1] Username & password (quickest; for a trusted LAN / VPN)")
-    print("    [2] OAuth via EXELYN Portal (run `exelyn dashboard register`)\n    [3] Cancel\n")
+    print("    [2] OAuth via Hermes Portal (run `exelyn dashboard register`)\n    [3] Cancel\n")
 
     try:
         choice = input("  Choice [1]: ").strip() or "1"
@@ -859,9 +859,9 @@ def _maybe_setup_dashboard_auth_interactively(args) -> None:
             "  Run this on the host where the dashboard lives, then start "
             "the dashboard again:\n"
             "    exelyn dashboard register\n"
-            "  It provisions a EXELYN Portal OAuth client and writes "
+            "  It provisions a Hermes Portal OAuth client and writes "
             "EXELYN_DASHBOARD_OAUTH_CLIENT_ID into ~/.exelyn/.env for you.\n"
-            "  Docs: https://exelyn-agent.exelyn404.com/docs/"
+            "  Docs: https://hermes-agent.nousresearch.com/docs/"
             "user-guide/features/web-dashboard#authentication-gated-mode"
         )
         sys.exit(0)

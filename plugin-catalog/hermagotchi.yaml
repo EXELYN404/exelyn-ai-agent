@@ -10,11 +10,11 @@ requires_exelyn: ">=0.23.0"
 docs_url: https://github.com/mojomast/hermagotchi#readme
 version: "0.1.3"
 screenshots:
-  - https://raw.githubusercontent.com/mojomast/hermagotchi/0ed7793fbf238e32fb86506ad2b587ae4eb90963/docs/images/hero-exelyn-habitat.png
+  - https://raw.githubusercontent.com/mojomast/hermagotchi/0ed7793fbf238e32fb86506ad2b587ae4eb90963/docs/images/hero-hermes-habitat.png
   - https://raw.githubusercontent.com/mojomast/hermagotchi/0ed7793fbf238e32fb86506ad2b587ae4eb90963/docs/images/shop-don-piedro.png
   - https://raw.githubusercontent.com/mojomast/hermagotchi/0ed7793fbf238e32fb86506ad2b587ae4eb90963/docs/images/battle-teknium.png
   - https://raw.githubusercontent.com/mojomast/hermagotchi/0ed7793fbf238e32fb86506ad2b587ae4eb90963/docs/images/leaderboard-southpaw.png
-  - https://raw.githubusercontent.com/mojomast/hermagotchi/0ed7793fbf238e32fb86506ad2b587ae4eb90963/docs/images/social-exelyn-girl.png
+  - https://raw.githubusercontent.com/mojomast/hermagotchi/0ed7793fbf238e32fb86506ad2b587ae4eb90963/docs/images/hero-hermes-habitat.png
 platforms: []
 known_issues:
   - "Agent tools default to an offline practice simulation; set network_enabled (plugin setting) to play the real shared game with the pane's paired account. pet rename/set_mode are sim-only. Online pair approve/revoke is pane-only (tool returns unsupported_online)."

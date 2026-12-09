@@ -172,7 +172,7 @@ class OpenRouterVideoGenProvider(VideoGenProvider):
 
     def _headers(self, api_key: str) -> dict[str, str]:
         return {"Authorization": f"Bearer {api_key}", "Content-Type": "application/json",
-                "HTTP-Referer": "https://github.com/EXELYN404/exelyn-agent", "X-Title": "EXELYN AGENT"}
+                "HTTP-Referer": "https://github.com/NousResearch/hermes-agent", "X-Title": "EXELYN AGENT"}
 
     def _session(self) -> Any:
         import requests

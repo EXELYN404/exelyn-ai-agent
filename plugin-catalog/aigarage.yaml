@@ -22,4 +22,4 @@ capabilities:
   provides_middleware: []
   requires_env: []
 known_issues:
-  - "The Agent Wikis Pro key is optional and needs one extra command, because a portable mcp.json cannot carry an optional header: exelyn mcp add agentwikis --url \"https://agentwikis.com/mcp\" --auth header, answer yes, paste the key, then /reload-mcp. Without it everything free keeps working."
+  - https://raw.githubusercontent.com/tonbistudio/aigarage-plugin/c2c0943be90a6ac9f51f91de8c5c661365510297/assets/gallery-1.png

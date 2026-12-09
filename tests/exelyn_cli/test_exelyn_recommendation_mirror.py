@@ -46,8 +46,8 @@ def server(monkeypatch):
 
 
 @pytest.mark.parametrize("portal, host", [
-    ("", "portal.exelyn404.com"),
-    ("https://portal.staging-exelyn404.com/", "portal.staging-exelyn404.com"),
+    ("", "portal.nousresearch.com"),
+    ("https://portal.staging-nousresearch.com/", "portal.staging-nousresearch.com"),
 ])
 def test_recommendations_come_from_the_portal_hosts_mirror(server, portal, host):
     from exelyn_cli.models import fetch_exelyn_recommended_models
@@ -74,10 +74,10 @@ def test_a_portal_the_mirror_cannot_serve_is_asked_directly(server, monkeypatch,
 @pytest.mark.parametrize("auth_store, env_key, host", [
     (None, None, None),
     ({"providers": {"exelyn": {"auth_method": "anonymous", "access_token": "guest"}}}, None, None),
-    ({"providers": {"exelyn": {"access_token": "a", "portal_base_url": "https://portal.staging-exelyn404.com"}}},
-     None, "portal.staging-exelyn404.com"),
-    ({"credential_pool": {"exelyn": [{"access_token": "a"}]}}, None, "portal.exelyn404.com"),
-    (None, "sk-exelyn-test", "portal.exelyn404.com"),
+    ({"providers": {"exelyn": {"access_token": "a", "portal_base_url": "https://portal.staging-nousresearch.com"}}},
+     None, "portal.staging-nousresearch.com"),
+    ({"credential_pool": {"exelyn": [{"access_token": "a"}]}}, None, "portal.nousresearch.com"),
+    (None, "sk-exelyn-test", "portal.nousresearch.com"),
 ], ids=["no-account", "guest", "signed-in", "pooled", "api-key-env"])
 def test_gateway_refresh_fetches_recommendations_only_for_a_exelyn_account(server, monkeypatch, auth_store, env_key, host):
     from exelyn_cli import model_catalog, models

@@ -1,5 +1,5 @@
 name: dial-a-exelyn
-repo: https://github.com/ebohdarlington123-cmyk/dial-a-exelyn
+repo: https://github.com/ebohdarlington123-cmyk/dial-a-hermes
 sha: ee1117f21afd63e473d9605e4a26a435ffb7a628
 subdir: plugins/dial-a-exelyn
 title: Dial-a-EXELYN (USSD)
@@ -8,7 +8,7 @@ maintainer: ebohdarlington123-cmyk
 tier: community
 category: platform
 requires_exelyn: ">=0.23.1"
-docs_url: https://github.com/ebohdarlington123-cmyk/dial-a-exelyn#readme
+docs_url: https://github.com/ebohdarlington123-cmyk/dial-a-hermes#readme
 version: "0.1.0"
 platforms: []
 known_issues:

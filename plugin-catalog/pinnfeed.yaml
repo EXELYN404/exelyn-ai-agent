@@ -8,7 +8,7 @@ maintainer: pinnfeed
 tier: community
 category: tools
 requires_exelyn: ">=0.22.2"
-docs_url: https://github.com/pinnfeed/pinnfeed-mcp/blob/215e0105c8739d199289dbdee2574db4870500c9/exelyn-plugin/README.md
+docs_url: https://github.com/pinnfeed/pinnfeed-mcp/blob/215e0105c8739d199289dbdee2574db4870500c9/hermes-plugin/README.md
 version: "1.0.0"
 platforms: []
 capabilities:

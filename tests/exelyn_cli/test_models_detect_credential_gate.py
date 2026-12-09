@@ -47,8 +47,8 @@ class TestNoCredentialsNoSwitch:
     def test_explicitly_named_provider_is_not_gated(self, no_live_catalog, authed, monkeypatch):
         """``/model exelyn`` names the provider: hand it back so the credential step can prompt/fail
         loudly instead of silently ignoring the request."""
-        monkeypatch.setattr(models, "detect_static_provider_for_model", lambda n, c: ("exelyn", "exelyn-4-405b"))
-        assert models.detect_provider_for_model("exelyn", "deepseek") == ("exelyn", "exelyn-4-405b")
+        monkeypatch.setattr(models, "detect_static_provider_for_model", lambda n, c: ("exelyn", "hermes-4-405b"))
+        assert models.detect_provider_for_model("exelyn", "deepseek") == ("exelyn", "hermes-4-405b")
 
 
 class TestSharedSlugTiebreak:

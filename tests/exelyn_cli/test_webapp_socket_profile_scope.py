@@ -3,7 +3,7 @@
 A browser tab's ``/api/ws`` reaches the gateway through the dashboard mount (``chat_ws.gateway_ws``),
 not the native ticket path (``gateway/run_api.py``) that wraps the socket in ``owner_scope``. The
 authority answers ``-32601`` for ``billing.state``, so the frame falls back to the legacy handler,
-which reads the EXELYN Portal override through the socket's scope: unbound, a multiplexed gateway
+which reads the Hermes Portal override through the socket's scope: unbound, a multiplexed gateway
 refused the read (``UnscopedSecretError`` -> "no profile secret scope on a multiplexed call") and the
 token went to the default Portal. ``dispatch_legacy`` binds a non-launch ticket's profile; a
 launch-profile socket relies on ``gateway_ws``'s own scope.
@@ -43,8 +43,8 @@ def _home(home, label):
     (home / "auth.json").write_text(json.dumps({"version": 1, "providers": {"exelyn": {
         "access_token": _jwt(label), "refresh_token": f"{label}-refresh",
         "expires_at": "2999-01-01T00:00:00+00:00", "scope": "inference:invoke", "client_id": "fixture-client",
-        "portal_base_url": "https://portal.exelyn404.com",
-        "inference_base_url": "https://inference-api.exelyn404.com/v1",
+        "portal_base_url": "https://portal.nousresearch.com",
+        "inference_base_url": "https://inference-api.nousresearch.com/v1",
     }}}))
 
 

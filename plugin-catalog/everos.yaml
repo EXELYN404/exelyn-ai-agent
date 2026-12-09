@@ -7,7 +7,7 @@ description: "EverOS memory provider with automatic per-turn recall and capture,
 maintainer: EverMind-AI
 tier: community
 category: memory
-docs_url: https://github.com/EverMind-AI/Plugins/tree/111600598e4fd74b94d24ce3c4855997db8784d2/exelyn#readme
+docs_url: https://github.com/EverMind-AI/Plugins/tree/111600598e4fd74b94d24ce3c4855997db8784d2/hermes#readme
 capabilities:
   provides_tools: []
   provides_hooks: []

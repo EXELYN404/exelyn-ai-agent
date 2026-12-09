@@ -1,5 +1,5 @@
 name: yandex-alice
-repo: https://github.com/IvanovPetrE/exelyn-yandex-alice
+repo: https://github.com/IvanovPetrE/hermes-yandex-alice
 sha: 5188f01ff8db8620248668a0d912f07b8d12e949
 subdir: yandex-alice
 title: "Yandex Alice"
@@ -8,9 +8,9 @@ maintainer: IvanovPetrE
 tier: community
 category: platform
 requires_exelyn: ">=0.23.3"
-docs_url: https://github.com/IvanovPetrE/exelyn-yandex-alice/blob/5188f01ff8db8620248668a0d912f07b8d12e949/yandex-alice/README.md
+docs_url: https://github.com/IvanovPetrE/hermes-yandex-alice/blob/5188f01ff8db8620248668a0d912f07b8d12e949/yandex-alice/README.md
 version: "0.1.0"
-image: https://raw.githubusercontent.com/IvanovPetrE/exelyn-yandex-alice/5188f01ff8db8620248668a0d912f07b8d12e949/assets/hero.png
+image: https://raw.githubusercontent.com/IvanovPetrE/hermes-yandex-alice/5188f01ff8db8620248668a0d912f07b8d12e949/assets/hero.png
 readme: true
 platforms: [linux]
 known_issues:

@@ -477,7 +477,7 @@ def test_model_flow_exelyn_does_not_restore_stale_custom_api_key(tmp_path, monke
     monkeypatch.setattr(
         "exelyn_cli.auth.resolve_exelyn_runtime_credentials",
         lambda *args, **kwargs: {
-            "base_url": "https://inference-api.exelyn404.com/v1",
+            "base_url": "https://inference-api.nousresearch.com/v1",
             "api_key": "exelyn-key",
         },
     )
@@ -506,7 +506,7 @@ def test_model_flow_exelyn_does_not_restore_stale_custom_api_key(tmp_path, monke
     model = config.get("model")
     assert model["provider"] == "exelyn"
     assert model["default"] == selected_model
-    assert model["base_url"] == "https://inference-api.exelyn404.com/v1"
+    assert model["base_url"] == "https://inference-api.nousresearch.com/v1"
     assert "api_key" not in model
     assert "api_mode" not in model
 
@@ -779,8 +779,8 @@ def test_cmd_model_forwards_exelyn_login_tls_options(monkeypatch):
 
     exelyn_main.cmd_model(
         SimpleNamespace(
-            portal_url="https://portal.exelyn404.com",
-            inference_url="https://inference.exelyn404.com/v1",
+            portal_url="https://portal.nousresearch.com",
+            inference_url="https://inference.nousresearch.com/v1",
             client_id="exelyn-local",
             scope="openid profile",
             no_browser=True,
@@ -791,8 +791,8 @@ def test_cmd_model_forwards_exelyn_login_tls_options(monkeypatch):
     )
 
     assert captured == {
-        "portal_url": "https://portal.exelyn404.com",
-        "inference_url": "https://inference.exelyn404.com/v1",
+        "portal_url": "https://portal.nousresearch.com",
+        "inference_url": "https://inference.nousresearch.com/v1",
         "client_id": "exelyn-local",
         "scope": "openid profile",
         "no_browser": True,

@@ -68,7 +68,7 @@ afterEach(() => {
   $connection.set(null)
   Reflect.deleteProperty(window, 'exelynDesktop')
   clearWebappSession()
-  document.documentElement.removeAttribute('data-exelyn-desktop-host')
+  document.documentElement.removeAttribute('data-hermes-desktop-host')
   vi.unstubAllGlobals()
   vi.restoreAllMocks()
 })

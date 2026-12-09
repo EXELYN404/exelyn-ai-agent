@@ -7,7 +7,7 @@ description: "Review and update strategic plans (perspectives, objectives, initi
 maintainer: hendrykcosta75
 tier: community
 category: tools
-docs_url: https://github.com/hendrykcosta75/planejamais-codex-plugin/tree/a73e5227db235057c6c7d79c98afa966c802185a#exelyn-agent
+docs_url: https://github.com/hendrykcosta75/planejamais-codex-plugin/tree/a73e5227db235057c6c7d79c98afa966c802185a#hermes-agent
 version: "1.0.9"
 image: https://raw.githubusercontent.com/hendrykcosta75/planejamais-codex-plugin/a73e5227db235057c6c7d79c98afa966c802185a/docs/media/banner.png
 requires_exelyn: ">=0.21.6"

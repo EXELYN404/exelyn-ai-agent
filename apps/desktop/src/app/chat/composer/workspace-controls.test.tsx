@@ -43,14 +43,14 @@ describe('ComposerWorkspaceControls', () => {
     setActiveProject.mockClear()
     refreshProjectTree.mockClear()
     scanAndRecordRepos.mockClear()
-    $currentCwd.set('/home/user/exelyn-desktop')
+    $currentCwd.set('/home/user/hermes-desktop')
     $gatewayState.set('open')
     $approvalModes.set({ default: 'smart' })
     $projectTree.set([
       {
         id: 'proj-1',
         label: 'EXELYN Desktop',
-        path: '/home/user/exelyn-desktop',
+        path: '/home/user/hermes-desktop',
         repos: [],
         sessionCount: 3
       },
@@ -78,7 +78,7 @@ describe('ComposerWorkspaceControls', () => {
     render(
       <ComposerWorkspaceControls
         busy={false}
-        cwd="/home/user/exelyn-desktop"
+        cwd="/home/user/hermes-desktop"
         disabled={false}
         onChangeCwd={onChangeCwd}
         profile="default"
@@ -97,7 +97,7 @@ describe('ComposerWorkspaceControls', () => {
 
   it('shows current approval mode and changes it for the active profile', async () => {
     $approvalModes.set({ ops: 'manual' })
-    render(<ComposerWorkspaceControls busy={false} cwd="/home/user/exelyn-desktop" disabled={false} profile="ops" />)
+    render(<ComposerWorkspaceControls busy={false} cwd="/home/user/hermes-desktop" disabled={false} profile="ops" />)
 
     const trigger = screen.getByTestId('composer-approval-pill')
     expect(trigger.textContent).toContain('Manual')
@@ -110,7 +110,7 @@ describe('ComposerWorkspaceControls', () => {
   })
 
   it('offers Rename and Add folder for the active explicit project', async () => {
-    render(<ComposerWorkspaceControls busy={false} cwd="/home/user/exelyn-desktop" disabled={false} />)
+    render(<ComposerWorkspaceControls busy={false} cwd="/home/user/hermes-desktop" disabled={false} />)
 
     fireEvent.pointerDown(screen.getByTestId('composer-project-pill'), { button: 0, ctrlKey: false })
     fireEvent.click(await screen.findByRole('menuitem', { name: 'Rename…' }))
@@ -123,7 +123,7 @@ describe('ComposerWorkspaceControls', () => {
 
   it('lazily refreshes the project tree and triggers repo discovery on open when empty', async () => {
     $projectTree.set([])
-    render(<ComposerWorkspaceControls busy={false} cwd="/home/user/exelyn-desktop" disabled={false} />)
+    render(<ComposerWorkspaceControls busy={false} cwd="/home/user/hermes-desktop" disabled={false} />)
 
     fireEvent.pointerDown(screen.getByTestId('composer-project-pill'), { button: 0, ctrlKey: false })
     expect(refreshProjectTree).toHaveBeenCalledTimes(1)
@@ -154,7 +154,7 @@ describe('ComposerWorkspaceControls', () => {
   })
 
   it('offers Home from a folder chat and requests a detached Home session', async () => {
-    render(<ComposerWorkspaceControls busy={false} cwd="/home/user/exelyn-desktop" disabled={false} />)
+    render(<ComposerWorkspaceControls busy={false} cwd="/home/user/hermes-desktop" disabled={false} />)
 
     fireEvent.pointerDown(screen.getByTestId('composer-project-pill'), { button: 0, ctrlKey: false })
     fireEvent.click(await screen.findByRole('menuitem', { name: 'Home' }))
@@ -167,16 +167,16 @@ describe('ComposerWorkspaceControls', () => {
       {
         id: 'proj-1',
         label: 'EXELYN Desktop',
-        path: '/home/user/exelyn-desktop',
+        path: '/home/user/hermes-desktop',
         repos: [
           {
             groups: [
-              { id: 'main', isMain: true, label: 'main', path: '/home/user/exelyn-desktop', sessions: [] },
-              { id: 'retry', label: 'retry', path: '/home/user/exelyn-desktop-retry', sessions: [] }
+              { id: 'main', isMain: true, label: 'main', path: '/home/user/hermes-desktop', sessions: [] },
+              { id: 'retry', label: 'retry', path: '/home/user/hermes-desktop-retry', sessions: [] }
             ],
-            id: '/home/user/exelyn-desktop',
-            label: 'exelyn-desktop',
-            path: '/home/user/exelyn-desktop',
+            id: '/home/user/hermes-desktop',
+            label: 'hermes-desktop',
+            path: '/home/user/hermes-desktop',
             sessionCount: 0
           }
         ],
@@ -188,7 +188,7 @@ describe('ComposerWorkspaceControls', () => {
     const { rerender } = render(
       <ComposerWorkspaceControls
         busy={false}
-        cwd="/home/user/exelyn-desktop-retry"
+        cwd="/home/user/hermes-desktop-retry"
         disabled={false}
         onChangeCwd={onChangeCwd}
         sessionId="sess-1"
@@ -197,12 +197,12 @@ describe('ComposerWorkspaceControls', () => {
 
     fireEvent.pointerDown(screen.getByTestId('composer-project-pill'), { button: 0, ctrlKey: false })
     fireEvent.click(await screen.findByRole('menuitem', { name: 'EXELYN Desktop' }))
-    await waitFor(() => expect(onChangeCwd).toHaveBeenCalledWith('/home/user/exelyn-desktop', 'sess-1'))
+    await waitFor(() => expect(onChangeCwd).toHaveBeenCalledWith('/home/user/hermes-desktop', 'sess-1'))
 
     rerender(
       <ComposerWorkspaceControls
         busy={false}
-        cwd="/home/user/exelyn-desktop/"
+        cwd="/home/user/hermes-desktop/"
         disabled={false}
         onChangeCwd={onChangeCwd}
         sessionId="sess-1"

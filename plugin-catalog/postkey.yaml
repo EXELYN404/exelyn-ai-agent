@@ -8,7 +8,7 @@ description: "Instagram DM automation and post scheduling through Postkey's host
 maintainer: Rabbithole-llc
 tier: community
 category: tools
-docs_url: https://github.com/Rabbithole-llc/postkey-mcp/blob/fed6c7335405cdf97e524ec77946dd9dadeed346/exelyn/README.md
+docs_url: https://github.com/Rabbithole-llc/postkey-mcp/blob/fed6c7335405cdf97e524ec77946dd9dadeed346/hermes/README.md
 requires_exelyn: ">=0.21.6"
 readme: true
 platforms: []

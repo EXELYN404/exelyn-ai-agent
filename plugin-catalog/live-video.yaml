@@ -1,5 +1,5 @@
 name: live-video
-repo: https://github.com/dacheah/exelyn-live-video
+repo: https://github.com/dacheah/hermes-live-video
 sha: 2474b58c56601b5338dd031270e9e185d4b71b5e
 subdir: ""                  # the plugin is the repository root
 title: Live Video
@@ -9,12 +9,12 @@ tier: community
 category: voice
 requires_exelyn: ">=0.22.5"
 version: "1.3.8"
-image: https://raw.githubusercontent.com/dacheah/exelyn-live-video/2474b58c56601b5338dd031270e9e185d4b71b5e/assets/live-video.jpg
+image: https://raw.githubusercontent.com/dacheah/hermes-live-video/2474b58c56601b5338dd031270e9e185d4b71b5e/assets/live-video.jpg
 screenshots:
-  - https://raw.githubusercontent.com/dacheah/exelyn-live-video/2474b58c56601b5338dd031270e9e185d4b71b5e/assets/live-page-answer.png
-  - https://raw.githubusercontent.com/dacheah/exelyn-live-video/2474b58c56601b5338dd031270e9e185d4b71b5e/assets/live-page-sighting.png
-  - https://raw.githubusercontent.com/dacheah/exelyn-live-video/2474b58c56601b5338dd031270e9e185d4b71b5e/assets/live-transcript.png
-docs_url: https://github.com/dacheah/exelyn-live-video#readme
+  - https://raw.githubusercontent.com/dacheah/hermes-live-video/2474b58c56601b5338dd031270e9e185d4b71b5e/assets/live-page-answer.png
+  - https://raw.githubusercontent.com/dacheah/hermes-live-video/2474b58c56601b5338dd031270e9e185d4b71b5e/assets/live-page-sighting.png
+  - https://raw.githubusercontent.com/dacheah/hermes-live-video/2474b58c56601b5338dd031270e9e185d4b71b5e/assets/live-transcript.png
+docs_url: https://github.com/dacheah/hermes-live-video#readme
 readme: true
 platforms:
   - linux
@@ -23,7 +23,7 @@ platforms:
 known_issues:
   - "The frame tracker is a change detector, not an object detector: with the heartbeat disabled it can miss a small object arriving in an otherwise still scene."
   - "The verifier takes 3–7 s per look, so a sighting is voiced a few seconds after it appears; one watch window at a time, 90 s by default."
-  - "Windows: the relay path is exercised there (spawn, health, tree kill), but not yet through the EXELYN plugin loader."
+  - https://raw.githubusercontent.com/dacheah/hermes-live-video/2474b58c56601b5338dd031270e9e185d4b71b5e/assets/live-page-answer.png
 capabilities:
   provides_tools:
     - live_video

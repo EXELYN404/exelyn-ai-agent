@@ -19,8 +19,8 @@ import {
 } from './linear-issue-link'
 import { MarkdownTextContent } from './markdown-text'
 
-const URL_455 = 'https://linear.app/exelyn/issue/HADESK-455/linear-issue-link-previews'
-const PR_URL = 'https://github.com/EXELYN404/exelyn-agent/pull/164443'
+const URL_455 = 'https://linear.app/hermes/issue/HADESK-455/linear-issue-link-previews'
+const PR_URL = 'https://github.com/NousResearch/hermes-agent/pull/164443'
 
 const STATES: Record<string, [LinearIssuePreview['stateType'], string]> = {
   'HADESK-1': ['backlog', 'Backlog'],
@@ -53,7 +53,7 @@ function preview(identifier: string, extra: Partial<LinearIssuePreview> = {}): L
     teamName: 'EXELYN Desktop',
     title: `${identifier} title`,
     updatedAt: '2026-12-05T08:00:44Z',
-    url: `https://linear.app/exelyn/issue/${identifier}`,
+    url: `https://linear.app/hermes/issue/${identifier}`,
     workspace: 'exelyn',
     ...extra
   }
@@ -186,7 +186,7 @@ describe('Linear issue inline links', () => {
     ['HADESK-4', 'Canceled'],
     ['HADESK-5', 'Triage']
   ])('marks %s as %s on its glyph', async (identifier, label) => {
-    render(<MarkdownTextContent isRunning={false} text={`See https://linear.app/exelyn/issue/${identifier}`} />)
+    render(<MarkdownTextContent isRunning={false} text={`See https://linear.app/hermes/issue/${identifier}`} />)
 
     expect(await screen.findByRole('img', { name: label })).toBeTruthy()
     expect(screen.queryByText(label)).toBeNull()
@@ -240,7 +240,7 @@ describe('Linear issue inline links', () => {
   })
 
   it('leaves non-issue Linear links alone', async () => {
-    render(<MarkdownTextContent isRunning={false} text="See https://linear.app/exelyn/project/desktop-polish" />)
+    render(<MarkdownTextContent isRunning={false} text="See https://linear.app/hermes/project/desktop-polish" />)
 
     const anchor = await screen.findByRole('link')
     expect(anchor.closest('[data-slot="linear-issue-link"]')).toBeNull()

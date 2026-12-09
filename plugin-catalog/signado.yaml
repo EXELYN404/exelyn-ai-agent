@@ -7,7 +7,7 @@ description: "Find warm leads on LinkedIn through Signado's hosted MCP server (S
 maintainer: Signado
 tier: community
 category: tools
-docs_url: https://github.com/signado-io/signado-skills#install-in-exelyn-agent
+docs_url: https://github.com/signado-io/signado-skills#install-in-hermes-agent
 requires_exelyn: ">=0.21.6"
 readme: true
 platforms: []

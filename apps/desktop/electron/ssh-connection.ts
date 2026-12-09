@@ -234,7 +234,7 @@ function shortControlDir(): string {
 
 function defaultControlDir(): string {
   if (process.platform === 'win32') {
-    return path.join(os.tmpdir(), 'exelyn-desktop-ssh')
+    return path.join(os.tmpdir(), 'hermes-desktop-ssh')
   }
 
   const homeDir = path.join(platformDefaultEXELYNHome(os.homedir()), 'desktop-ssh')

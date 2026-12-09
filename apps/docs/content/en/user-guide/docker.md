@@ -56,7 +56,7 @@ docker run -it --rm \
 This drops you into the setup wizard, which will prompt you for your API keys and write them to `~/.exelyn/.env`. You only need to do this once. It is highly recommended to set up a chat system for the gateway to work with at this point.
 
 :::tip
-Inside the container, run `exelyn setup --portal` once — the refresh token persists in the mounted `~/.exelyn` volume. See [EXELYN Portal](../integrations/exelyn-portal.md).
+Inside the container, run `exelyn setup --portal` once — the refresh token persists in the mounted `~/.exelyn` volume. See [Hermes Portal](../integrations/exelyn-portal.md).
 :::
 
 ## Running in gateway mode
@@ -144,7 +144,7 @@ docker run -d \
 
 You can also configure sign-in interactively inside the running container and then restart the gateway:
 
-- **EXELYN Portal OAuth (recommended for tunnels and public hosts):** `docker exec exelyn exelyn webapp register --public-url https://exelyn.example.com`
+- **Hermes Portal OAuth (recommended for tunnels and public hosts):** `docker exec exelyn exelyn webapp register --public-url https://hermes.example.com`
 - **Username and password (trusted LAN / VPN only):** `docker exec -i exelyn exelyn webapp password --username admin --password-stdin < /run/secrets/webapp_password`
 
 Without `public_url`, links printed by `exelyn webapp` inside the container point at the container's own address rather than the published host URL.
@@ -158,7 +158,7 @@ webapp:
   enabled: true
   host: 0.0.0.0                              # reachable from the proxy's container
   port: 9120
-  public_url: "https://exelyn.example.com"   # the address the browser opens
+  public_url: "https://hermes.example.com"   # the address the browser opens
 dashboard:
   trusted_proxies:
     - "172.30.0.0/24"                        # a network only the proxy and EXELYN share
@@ -193,13 +193,13 @@ networks:
         - subnet: 172.30.0.0/24
 ```
 
-Point the tunnel's public hostname at `http://exelyn:9120`.
+Point the tunnel's public hostname at `http://hermes:9120`.
 
 ### Next to the legacy dashboard [#webapp-next-to-the-dashboard]
 
 The deprecated dashboard (`EXELYN_DASHBOARD=1`, port `9119`) and the gateway Webapp (port `9120`) can run in the same container on separate hostnames: `dashboard.public_url` applies only to the dashboard and `webapp.public_url` applies only to the Webapp. Username/password and OIDC settings are shared between them.
 
-For EXELYN Portal sign-in on the Webapp, run `docker exec exelyn exelyn webapp register --public-url https://<webapp-host>`. It saves a dedicated OAuth client in `/opt/data/webapp/sign-in-registration.json` without changing `EXELYN_DASHBOARD_OAUTH_CLIENT_ID` in `.env`, so an existing legacy dashboard keeps its own client. See [Webapp Authentication → EXELYN404](features/webapp-auth.md#exelyn-research).
+For Hermes Portal sign-in on the Webapp, run `docker exec exelyn exelyn webapp register --public-url https://<webapp-host>`. It saves a dedicated OAuth client in `/opt/data/webapp/sign-in-registration.json` without changing `EXELYN_DASHBOARD_OAUTH_CLIENT_ID` in `.env`, so an existing legacy dashboard keeps its own client. See [Webapp Authentication → EXELYN404](features/webapp-auth.md#exelyn-research).
 
 ## Running the dashboard (deprecated) [#running-the-dashboard]
 
@@ -918,7 +918,7 @@ From inside the EXELYN container, the sidecar is reachable at `http://my-tool:<p
 
 ### Broadly useful tools — open an issue or pull request
 
-If a tool is likely to be useful to most EXELYN AGENT users, consider contributing it upstream rather than carrying it in a private derived image. Open an issue or pull request on the [exelyn-agent repository](https://github.com/EXELYN404/exelyn-agent) describing the tool and its use case. Tools that get bundled into the official image benefit every user and avoid the maintenance overhead of a downstream fork.
+If a tool is likely to be useful to most EXELYN AGENT users, consider contributing it upstream rather than carrying it in a private derived image. Open an issue or pull request on the [exelyn-agent repository](https://github.com/NousResearch/hermes-agent) describing the tool and its use case. Tools that get bundled into the official image benefit every user and avoid the maintenance overhead of a downstream fork.
 
 ## Connecting to local inference servers (vLLM, Ollama, etc.)
 

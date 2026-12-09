@@ -57,7 +57,7 @@ import { isAuxiliaryWindow } from './store/windows'
 import { ThemeProvider } from './themes/context'
 
 installClipboardShim()
-// Desktop and the Webapp: a Cloud machine's refused EXELYN login, met by a request the user made,
+// Desktop and the Webapp: a Cloud machine's refused Hermes login, met by a request the user made,
 // shows the one sign-in prompt.
 listenForCloudSignIn(refused => void redialAfterEXELYNSignIn(refused))
 // Before any component mounts its own keydown listener: an IME's Escape cancels

@@ -9,7 +9,7 @@ maintainer: Marker-Inc-Korea
 tier: community
 category: tools
 requires_exelyn: ">=0.22.3"
-docs_url: https://github.com/Marker-Inc-Korea/AutoRAG/tree/main/plugins/exelyn
+docs_url: https://github.com/Marker-Inc-Korea/AutoRAG/tree/main/plugins/hermes
 platforms: [macos]
 known_issues:
   - "Verified on macOS only; Linux and Windows have not been verified for this plugin."

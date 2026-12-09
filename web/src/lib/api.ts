@@ -83,7 +83,7 @@ import { PROFILE_SCOPED_PREFIXES, sameOriginRequestUrl as resolveSameOrigin } fr
 
 // The dashboard can be served either at the root of its host (e.g.
 // https://kanban.tilos.com/) or under a URL prefix when reverse-proxied
-// (e.g. https://mission-control.tilos.com/exelyn/). The Python backend
+// (e.g. https://mission-control.tilos.com/hermes/). The Python backend
 // injects ``window.__EXELYN_BASE_PATH__`` into index.html based on the
 // incoming ``X-Forwarded-Prefix`` header so the SPA can address its own
 // ``/api/...`` and ``/dashboard-plugins/...`` URLs correctly without a
@@ -1445,7 +1445,7 @@ export const api = {
  * Returned by the dashboard's gated middleware when a valid session cookie
  * is attached, or as a synthetic ``provider=loopback`` identity after token
  * validation in local mode. ``email`` and ``display_name`` are empty strings under the
- * EXELYN Portal contract V1 (the access token has no email/name claims —
+ * Hermes Portal contract V1 (the access token has no email/name claims —
  * see Contract Anchor C4 in the plan). The AuthWidget surfaces a
  * truncated ``user_id`` instead.
  */

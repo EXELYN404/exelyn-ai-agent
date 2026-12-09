@@ -1,6 +1,6 @@
 ---
 title: "Webapp Authentication"
-description: "Configure remote sign-in for the EXELYN gateway Webapp and remote Desktop connections — EXELYN Portal OAuth, username/password, deployment session tokens, and self-hosted OIDC"
+description: "Configure remote sign-in for the EXELYN gateway Webapp and remote Desktop connections — Hermes Portal OAuth, username/password, deployment session tokens, and self-hosted OIDC"
 ---
 
 # Webapp Authentication
@@ -18,10 +18,10 @@ Four bundled sign-in providers ship out of the box:
 
 ## Quickstarts
 
-### LAN / Tailscale (`0.0.0.0`) with EXELYN Portal
+### LAN / Tailscale (`0.0.0.0`) with Hermes Portal
 
 ```bash
-exelyn auth add exelyn            # if not already logged into EXELYN Portal
+exelyn auth add exelyn            # if not already logged into Hermes Portal
 exelyn webapp register --lan
 exelyn webapp --host 0.0.0.0
 ```
@@ -32,12 +32,12 @@ Running `exelyn webapp register` without a target flag also auto-detects the cal
 Browsers disable secure-context APIs on plain `http://` origins other than `localhost` / `127.0.0.1`: the Agent Screen viewer, microphone (dictation, live voice, remote wake word), clipboard reads (terminal paste, pasting images), and system notifications will not work over `http://<lan-ip>:9120`. To keep all features, serve the Webapp over HTTPS using a reverse proxy or tunnel (`webapp.public_url`) or reach `127.0.0.1` over an SSH tunnel.
 :::
 
-### Behind an HTTPS reverse proxy or tunnel with EXELYN Portal
+### Behind an HTTPS reverse proxy or tunnel with Hermes Portal
 
 Works with Cloudflare Tunnel, Caddy, nginx, Traefik, or Tailscale Serve:
 
 ```bash
-exelyn webapp register --public-url https://exelyn.example.com
+exelyn webapp register --public-url https://hermes.example.com
 exelyn webapp --host 0.0.0.0    # or omit --host (keeps 127.0.0.1) if the proxy runs on the same machine
 ```
 
@@ -62,7 +62,7 @@ Use username/password only on a trusted LAN or behind a VPN such as Tailscale �
 
 ### Self-Hosted OIDC (Keycloak, Authentik, Okta, etc.)
 
-1. Register a **public PKCE (S256)** OIDC client in your identity provider with redirect URI `https://exelyn.example.com/auth/callback` (or `http://localhost:9120/auth/callback` for local testing).
+1. Register a **public PKCE (S256)** OIDC client in your identity provider with redirect URI `https://hermes.example.com/auth/callback` (or `http://localhost:9120/auth/callback` for local testing).
 2. Configure the issuer, client ID, and Webapp public URL in `~/.exelyn/config.yaml`:
 
 ```yaml
@@ -70,13 +70,13 @@ webapp:
   enabled: true
   host: 0.0.0.0
   port: 9120
-  public_url: "https://exelyn.example.com"
+  public_url: "https://hermes.example.com"
 
 dashboard:
   oauth:
     provider: self-hosted
     self_hosted:
-      issuer: "https://auth.example.com/application/o/exelyn/"
+      issuer: "https://auth.example.com/application/o/hermes/"
       client_id: "exelyn-webapp"
 ```
 
@@ -95,14 +95,14 @@ EXELYN is a personal agent with one owner. Sign-in only decides whether a browse
 To give several people EXELYN, give each person their own:
 
 - **[Agent](../profiles.md)**, for people who trust each other on one host: `exelyn profile create <name>` gives that person their own config, chats, memory, and skills. Agents multiplexed on the default gateway share its Webapp and sign-in, and anyone signed in can switch between them. To give an agent its own Webapp port and sign-in, mark it `gateway.standalone: true` so it runs its own gateway and configure its own `webapp:` and sign-in settings. Even then, an agent is separate, not a sandbox: agents under one OS user can read each other's files through the terminal and file tools.
-- **Instance**, when people must not reach each other's data: a separate OS user, container, VM, or machine running its own EXELYN with its own sign-in. This is the boundary [SECURITY.md](https://github.com/EXELYN404/exelyn-agent/blob/main/SECURITY.md) §2.2 names for keeping people's data apart.
+- **Instance**, when people must not reach each other's data: a separate OS user, container, VM, or machine running its own EXELYN with its own sign-in. This is the boundary [SECURITY.md](https://github.com/NousResearch/hermes-agent/blob/main/SECURITY.md) §2.2 names for keeping people's data apart.
 
 Which sign-in providers can admit more than one account:
 
 | Provider | Accounts it admits |
 |----------|--------------------|
 | Username/password (`basic`) | One: the configured username |
-| EXELYN Portal (`exelyn`) | One: the EXELYN account that registered this Webapp |
+| Hermes Portal (`exelyn`) | One: the EXELYN account that registered this Webapp |
 | Deployment session token (`session-token`) | One provisioned token |
 | Self-hosted OIDC (`self-hosted`) | **Every account your IdP lets into the app**; EXELYN cannot tell how many |
 | Third-party provider plugin | Unknown, unless the plugin sets `single_account = True` |
@@ -131,19 +131,19 @@ If the sign-in gate would engage but **no** `DashboardAuthProvider` is configure
 
 ## EXELYN404 [#exelyn-research]
 
-The bundled `plugins/dashboard_auth/exelyn` plugin is **always installed** and auto-loaded. Because every sign-in is verified against EXELYN Portal and tied to your EXELYN account, **the EXELYN provider is the recommended option for exposing the Webapp over the public internet or a tunnel.**
+The bundled `plugins/dashboard_auth/exelyn` plugin is **always installed** and auto-loaded. Because every sign-in is verified against Hermes Portal and tied to your EXELYN account, **the EXELYN provider is the recommended option for exposing the Webapp over the public internet or a tunnel.**
 
 ### Registering the Webapp (`exelyn webapp register`)
 
-Run `exelyn webapp register` on the host where the gateway runs (make sure you are logged into EXELYN Portal first with `exelyn auth add exelyn` or `exelyn setup --portal`). It creates or updates the Webapp's own OAuth client with EXELYN Portal and stores the registration in `<gateway_home>/webapp/sign-in-registration.json` — it never touches `EXELYN_DASHBOARD_OAUTH_CLIENT_ID` in `.env`.
+Run `exelyn webapp register` on the host where the gateway runs (make sure you are logged into Hermes Portal first with `exelyn auth add exelyn` or `exelyn setup --portal`). It creates or updates the Webapp's own OAuth client with Hermes Portal and stores the registration in `<gateway_home>/webapp/sign-in-registration.json` — it never touches `EXELYN_DASHBOARD_OAUTH_CLIENT_ID` in `.env`.
 
 | Flag | Description |
 |------|-------------|
 | `--lan` | Register for LAN / Tailscale access (`http://<ip>:<port>/auth/callback`). Sets `webapp.enabled: true` and `webapp.host: 0.0.0.0` (preserving an existing specific IP), and clears `webapp.public_url`. |
 | `--public-url URL` | Register `<public_url>/auth/callback` for a reverse proxy or tunnel. Sets `webapp.enabled: true` and `webapp.public_url`. |
 | `--redirect-uri URI` | Register an explicit `http(s)://.../auth/callback` callback URL. Also sets `webapp.public_url` for non-loopback `https://` callbacks. |
-| `--name NAME` | Optional human-readable label in EXELYN Portal. |
-| `--portal-url URL` | Optional EXELYN Portal base URL override. |
+| `--name NAME` | Optional human-readable label in Hermes Portal. |
+| `--portal-url URL` | Optional Hermes Portal base URL override. |
 | *(no target flag)* | Auto-detects the callback from `webapp.public_url`, else a specific `webapp.host`, else this machine's LAN IPv4 address + `webapp.port`. |
 
 Examples:
@@ -154,7 +154,7 @@ exelyn webapp register --lan
 exelyn webapp --host 0.0.0.0
 
 # Register behind an HTTPS reverse proxy or Cloudflare Tunnel
-exelyn webapp register --public-url https://exelyn.example.com
+exelyn webapp register --public-url https://hermes.example.com
 exelyn webapp --host 0.0.0.0
 
 # Auto-detect from existing webapp.public_url / webapp.host / LAN IP
@@ -163,9 +163,9 @@ exelyn webapp register
 
 Native EXELYN Desktop's **Settings → Web Access** writes the same `<gateway_home>/webapp/sign-in-registration.json` file, so registrations created from the CLI and from Desktop stay in sync.
 
-### Managing registrations in EXELYN Portal
+### Managing registrations in Hermes Portal
 
-Open [`/local-dashboards`](https://portal.exelyn404.com/local-dashboards) in EXELYN Portal to view, rename, or revoke registered Webapp OAuth clients from your browser. You can also create a client ID (`agent:{instance_id}`) there manually for hosted or container deployments.
+Open [`/local-dashboards`](https://portal.nousresearch.com/local-dashboards) in Hermes Portal to view, rename, or revoke registered Webapp OAuth clients from your browser. You can also create a client ID (`agent:{instance_id}`) there manually for hosted or container deployments.
 
 ### Config and environment surface (hosted / container deploys)
 
@@ -281,7 +281,7 @@ curl -s -o /dev/null -w '%{http_code}\n' \
 
 ## Self-hosted OIDC [#self-hosted-oidc]
 
-The bundled `plugins/dashboard_auth/self_hosted` plugin authenticates the Webapp against any conformant OpenID Connect identity provider — no per-IdP code and no EXELYN Portal involved:
+The bundled `plugins/dashboard_auth/self_hosted` plugin authenticates the Webapp against any conformant OpenID Connect identity provider — no per-IdP code and no Hermes Portal involved:
 
 > **Authentik · Keycloak · Zitadel · Authelia · Auth0 · Okta · Google · …**
 
@@ -298,7 +298,7 @@ dashboard:
   oauth:
     provider: self-hosted
     self_hosted:
-      issuer: "https://auth.example.com/application/o/exelyn/"   # required
+      issuer: "https://auth.example.com/application/o/hermes/"   # required
       client_id: "exelyn-webapp"                                 # required
       scopes: "openid profile email"                             # optional (default)
       # client_secret: ""                                        # optional; prefer EXELYN_DASHBOARD_OIDC_CLIENT_SECRET in .env
@@ -381,14 +381,14 @@ docker run --rm -p 8080:8080 \
   start-dev --import-realm
 ```
 
-Discovery is now live at `http://localhost:8080/realms/exelyn/.well-known/openid-configuration`.
+Discovery is now live at `http://localhost:8080/realms/hermes/.well-known/openid-configuration`.
 
 **2. Configure the Webapp and start the gateway.** Loopback `http://` issuers are allowed for local testing (HTTPS is required for non-loopback issuers):
 
 ```bash
 exelyn config set webapp.public_url http://localhost:9120
 exelyn config set dashboard.oauth.provider self-hosted
-exelyn config set dashboard.oauth.self_hosted.issuer http://localhost:8080/realms/exelyn
+exelyn config set dashboard.oauth.self_hosted.issuer http://localhost:8080/realms/hermes
 exelyn config set dashboard.oauth.self_hosted.client_id exelyn-webapp
 exelyn webapp --host 0.0.0.0 --port 9120 --no-open
 ```
@@ -397,7 +397,7 @@ exelyn webapp --host 0.0.0.0 --port 9120 --no-open
 
 **3. Sign in.** Open `http://localhost:9120/`, click **Sign in with Self-Hosted OIDC**, authenticate at Keycloak as `testuser` / `testpassword`, and return to the authenticated Webapp. `GET /api/auth/me` returns the verified session (`provider: self-hosted`, `email: testuser@example.com`).
 
-> If you expose the Webapp on a different origin (e.g. `https://exelyn.example.com`), update `webapp.public_url` and add `https://exelyn.example.com/auth/callback` to **Valid redirect URIs** in Keycloak.
+> If you expose the Webapp on a different origin (e.g. `https://hermes.example.com`), update `webapp.public_url` and add `https://hermes.example.com/auth/callback` to **Valid redirect URIs** in Keycloak.
 
 ## Public URL and trusted proxies [#public-url-and-trusted-proxies]
 
@@ -422,7 +422,7 @@ webapp:
   enabled: true
   host: 0.0.0.0
   port: 9120
-  public_url: "https://exelyn.example.com"
+  public_url: "https://hermes.example.com"
 
 dashboard:
   trusted_proxies:
@@ -449,12 +449,12 @@ Because `webapp.public_url` is a non-loopback HTTPS origin, the sign-in gate eng
 
 ## OAuth flow
 
-The EXELYN provider implements the [EXELYN Portal OAuth contract v1](https://github.com/EXELYN404/exelyn-account-service/blob/main/docs/agent-dashboard-oauth-contract.md) — authorization-code grant with PKCE (`S256`):
+The EXELYN provider implements the [Hermes Portal OAuth contract v1](https://github.com/NousResearch/hermes-account-service/blob/main/docs/agent-dashboard-oauth-contract.md) — authorization-code grant with PKCE (`S256`):
 
 1. Browser requests `/` without a session cookie → gate redirects to `/login`.
 2. Login page renders **Continue with EXELYN404** → `/auth/login?provider=exelyn`.
-3. Server stashes PKCE state in a short-lived cookie and redirects to `https://portal.exelyn404.com/oauth/authorize?...`.
-4. User authenticates at EXELYN Portal and returns to `/auth/callback?code=...&state=...`.
+3. Server stashes PKCE state in a short-lived cookie and redirects to `https://portal.nousresearch.com/oauth/authorize?...`.
+4. User authenticates at Hermes Portal and returns to `/auth/callback?code=...&state=...`.
 5. Server exchanges the code at `POST /api/oauth/token`, verifies the JWT signature against the Portal's JWKS (`/.well-known/jwks.json`), and sets the `exelyn_session_at` cookie.
 6. Browser is redirected to `/` (or the original deep-link path via `next=`).
 

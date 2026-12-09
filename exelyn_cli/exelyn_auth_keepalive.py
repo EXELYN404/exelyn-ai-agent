@@ -1,4 +1,4 @@
-"""Background keepalive for long-lived EXELYN Portal sessions."""
+"""Background keepalive for long-lived Hermes Portal sessions."""
 
 from __future__ import annotations
 

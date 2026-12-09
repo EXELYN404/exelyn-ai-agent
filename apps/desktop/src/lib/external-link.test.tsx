@@ -45,7 +45,7 @@ function installTitleBridge(title: string) {
 afterEach(() => {
   __resetLinkTitleCache()
   closeRightRail()
-  globalThis.document.documentElement.removeAttribute('data-exelyn-desktop-host')
+  globalThis.document.documentElement.removeAttribute('data-hermes-desktop-host')
   setAlwaysExternalLinks(false)
   vi.restoreAllMocks()
   cleanup()

@@ -8,7 +8,7 @@ maintainer: rocosen
 tier: community
 category: web
 requires_exelyn: ">=0.22.5"
-docs_url: https://github.com/rocosen/flashdata-mcp/blob/061b74528b08635a2cbd2e213033c25ee265ef92/plugins/exelyn/README.md
+docs_url: https://github.com/rocosen/flashdata-mcp/blob/061b74528b08635a2cbd2e213033c25ee265ef92/plugins/hermes/README.md
 version: "0.1.1"
 readme: true
 platforms: []

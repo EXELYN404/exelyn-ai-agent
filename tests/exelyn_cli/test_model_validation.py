@@ -637,7 +637,7 @@ class TestValidateOpenRouterVariantSuffixes:
 class TestValidateRequestedModelEXELYNPortalRecommendations:
     """Regression tests for issue #71312: the EXELYN Telegram picker (and any
     other messaging-platform /model validation, since they all share
-    validate_requested_model()) rejected models that are live EXELYN Portal
+    validate_requested_model()) rejected models that are live Hermes Portal
     recommendations (/api/exelyn/recommended-models) but not yet in the
     hardcoded curated catalog -- even though `exelyn chat` already accepts
     these via union_with_portal_free/paid_recommendations() at model-list
@@ -658,8 +658,8 @@ class TestValidateRequestedModelEXELYNPortalRecommendations:
         api_models = api_models if api_models is not None else ["inclusionai/ling-2.6-flash"]
         probe_payload = {
             "models": api_models,
-            "probed_url": "https://portal.exelyn404.com/v1/models",
-            "resolved_base_url": "https://portal.exelyn404.com/v1",
+            "probed_url": "https://portal.nousresearch.com/v1/models",
+            "resolved_base_url": "https://portal.nousresearch.com/v1",
             "suggested_base_url": None,
             "used_fallback": False,
         }
@@ -672,7 +672,7 @@ class TestValidateRequestedModelEXELYNPortalRecommendations:
         with patch("exelyn_cli.models.fetch_api_models", return_value=api_models), \
              patch("exelyn_cli.models.probe_api_models", return_value=probe_payload), \
              patch("exelyn_cli.models.fetch_exelyn_recommended_models", side_effect=_fetch_portal), \
-             patch("exelyn_cli.models._resolve_exelyn_portal_url", return_value="https://portal.exelyn404.com"), \
+             patch("exelyn_cli.models._resolve_exelyn_portal_url", return_value="https://portal.nousresearch.com"), \
              patch("exelyn_cli.models._model_in_provider_catalog", return_value=False):
             return validate_requested_model(model, "exelyn")
 

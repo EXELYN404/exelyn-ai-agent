@@ -9,7 +9,7 @@ tier: community
 category: automation
 requires_exelyn: ">=0.21.4"
 version: "0.10.0"
-docs_url: https://github.com/NMTZ-z/system-one-benchmark-lab/tree/da9f0d474aa4d5d7baa19b13d338cc1d8a0cbd8e/integrations/exelyn/local-system-one-exelyn
+docs_url: https://github.com/NMTZ-z/system-one-benchmark-lab/tree/da9f0d474aa4d5d7baa19b13d338cc1d8a0cbd8e/integrations/hermes/local-system-one-hermes
 readme: true
 platforms: [macos]
 capabilities:

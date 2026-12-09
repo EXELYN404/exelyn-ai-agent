@@ -1,5 +1,5 @@
 name: exelyn-windows-ports
-repo: https://github.com/Yicheng-Mark/exelyn-windows-plugins
+repo: https://github.com/Yicheng-Mark/hermes-windows-plugins
 sha: 5bad3fb2baf04ce6befecfefce6d14f4c9c98934
 subdir: windows-ports
 description: >-
@@ -28,7 +28,7 @@ maintainer: Yicheng-Mark
 tier: community
 category: tools
 requires_exelyn: ">=0.21.4"
-docs_url: https://github.com/Yicheng-Mark/exelyn-windows-plugins/tree/main/windows-ports
+docs_url: https://github.com/Yicheng-Mark/hermes-windows-plugins/tree/main/windows-ports
 version: "0.1.0"
 platforms:
 - windows

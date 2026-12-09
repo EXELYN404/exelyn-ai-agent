@@ -25,7 +25,7 @@ export function createPrimaryReauthState(options: {
   let error: string | null = null
   let cause: unknown = null
   let notified = false
-  // A Cloud machine's refused EXELYN login: parks every automatic redial (backoff, focus, wake) like a
+  // A Cloud machine's refused Hermes login: parks every automatic redial (backoff, focus, wake) like a
   // sign-in verdict, shows only its own prompt, and lifts on the user's explicit open (clear()).
   let refused: CloudSignInRequiredError | null = null
 
@@ -70,7 +70,7 @@ export function createPrimaryReauthState(options: {
         return null
       }
 
-      // A Cloud machine's refused EXELYN login: its own sign-in prompt, and no more automatic redials
+      // A Cloud machine's refused Hermes login: its own sign-in prompt, and no more automatic redials
       // (the user's next open or a new sign-in tries again), never the gateway's re-auth notice.
       const refusal = offerCloudSignInRefusal(err)
 

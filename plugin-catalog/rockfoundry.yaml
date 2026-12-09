@@ -15,8 +15,8 @@ screenshots:
   - https://raw.githubusercontent.com/ranggaoscar/rockfoundry/cbd52b5bde1267ba389dbd2d5611fee2bd490656/docs/images/gallery.png
   - https://raw.githubusercontent.com/ranggaoscar/rockfoundry/cbd52b5bde1267ba389dbd2d5611fee2bd490656/docs/images/project.png
 known_issues:
-  - After installing or updating, restart the EXELYN gateway (exelyn gateway restart); a Desktop Rescan only reloads the Projects page.
-  - Sessions are linked to a project through the file paths EXELYN tools touch; terminal-only work is not linked.
+  - https://raw.githubusercontent.com/ranggaoscar/rockfoundry/cbd52b5bde1267ba389dbd2d5611fee2bd490656/docs/images/gallery.png
+  - https://raw.githubusercontent.com/ranggaoscar/rockfoundry/cbd52b5bde1267ba389dbd2d5611fee2bd490656/docs/images/project.png
 capabilities:
   provides_tools:
     - rockfoundry_refresh_projects

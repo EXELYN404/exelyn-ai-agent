@@ -314,8 +314,8 @@ The CLI uses argparse, so `--help` is a good first probe for "did my new flag re
 
 ## See also
 
-- User-facing setup + troubleshooting: [Egress proxy](https://exelynagent.com/docs/user-guide/egress/iron-proxy)
-- Docker backend internals: [Docker](https://exelynagent.com/docs/user-guide/docker)
-- Bitwarden Secrets Manager integration: [`exelyn secrets bitwarden`](https://exelynagent.com/docs/user-guide/secrets/bitwarden)
-- CLI command reference: [`exelyn egress`](https://exelynagent.com/docs/reference/cli-commands#exelyn-egress)
-- Sandbox-injected environment variables: [Egress proxy (sandbox-injected)](https://exelynagent.com/docs/reference/environment-variables#egress-proxy-sandbox-injected)
+- User-facing setup + troubleshooting: [Egress proxy](https://hermesagent.com/docs/user-guide/egress/iron-proxy)
+- Docker backend internals: [Docker](https://hermesagent.com/docs/user-guide/docker)
+- Bitwarden Secrets Manager integration: [`exelyn secrets bitwarden`](https://hermesagent.com/docs/user-guide/secrets/bitwarden)
+- CLI command reference: [`exelyn egress`](https://hermesagent.com/docs/reference/cli-commands#hermes-egress)
+- Sandbox-injected environment variables: [Egress proxy (sandbox-injected)](https://hermesagent.com/docs/reference/environment-variables#egress-proxy-sandbox-injected)

@@ -1,6 +1,6 @@
 name: sheets
 title: EXELYN Sheets
-repo: https://github.com/Adolanium/exelyn-sheets
+repo: https://github.com/Adolanium/hermes-sheets
 sha: 4067d8da7319980b958cac118f07aa1e5653cc22
 description: >-
   An agentic spreadsheet. Ask for a sheet and a EXELYN AGENT finds the rows on
@@ -28,12 +28,12 @@ maintainer: Adolanium
 tier: community
 category: desktop
 requires_exelyn: ">=0.22.6"
-docs_url: https://github.com/Adolanium/exelyn-sheets#readme
+docs_url: https://github.com/Adolanium/hermes-sheets#readme
 version: "0.1.10"
-image: https://raw.githubusercontent.com/Adolanium/exelyn-sheets/4067d8da7319980b958cac118f07aa1e5653cc22/docs/assets/catalog.png
+image: https://raw.githubusercontent.com/Adolanium/hermes-sheets/4067d8da7319980b958cac118f07aa1e5653cc22/docs/assets/catalog.png
 screenshots:
-  - https://raw.githubusercontent.com/Adolanium/exelyn-sheets/4067d8da7319980b958cac118f07aa1e5653cc22/docs/assets/hero.jpg
-  - https://raw.githubusercontent.com/Adolanium/exelyn-sheets/4067d8da7319980b958cac118f07aa1e5653cc22/docs/assets/built.png
+  - https://raw.githubusercontent.com/Adolanium/hermes-sheets/4067d8da7319980b958cac118f07aa1e5653cc22/docs/assets/hero.jpg
+  - https://raw.githubusercontent.com/Adolanium/hermes-sheets/4067d8da7319980b958cac118f07aa1e5653cc22/docs/assets/built.png
 capabilities:
   provides_tools:
     - sheets_list

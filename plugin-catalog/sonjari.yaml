@@ -6,7 +6,7 @@ description: "Hand work that needs your real, logged-in Chrome or the files on t
 maintainer: sonjari
 tier: community
 category: tools
-docs_url: https://github.com/sonjari/sonjari/tree/main/exelyn
+docs_url: https://github.com/sonjari/sonjari/tree/main/hermes
 version: "0.4.62"
 readme: true
 platforms: [windows]

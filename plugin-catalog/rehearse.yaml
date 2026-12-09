@@ -19,7 +19,7 @@ screenshots:
   - https://raw.githubusercontent.com/flamiinngo/rehearse/0de3a679eb80f2c3a8f4a2dd5e215ba29bbc1570/docs/screenshots/start.jpg
 platforms: [linux, macos, windows]
 known_issues:
-  - "Windows on ARM gets content feedback only: faster-whisper has no build there, as for EXELYN's own local speech-to-text."
+  - https://raw.githubusercontent.com/flamiinngo/rehearse/0de3a679eb80f2c3a8f4a2dd5e215ba29bbc1570/docs/screenshots/live-interview.jpg
 capabilities:
   provides_tools:
     - rehearse_start

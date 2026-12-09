@@ -132,7 +132,7 @@ export interface OnboardingContext {
   requestGateway: <T = unknown>(method: string, params?: Record<string, unknown>) => Promise<T>
 }
 
-const CONFIGURED_CACHE_KEY = 'exelyn-desktop-onboarded-v1'
+const CONFIGURED_CACHE_KEY = 'hermes-desktop-onboarded-v1'
 const SKIP_CACHE_KEY = 'exelyn-onboarding-skipped-v1'
 const COPY_FLASH_MS = 1500
 export const DEFAULT_ONBOARDING_REASON = 'No inference provider is configured.'
@@ -807,7 +807,7 @@ export function startManualProviderOAuth(providerId: string, profile?: ProfileSc
   startManualOnboarding(null, profile)
 }
 
-/** Where a EXELYN Cloud sign-in lands: the EXELYN login is the install's (one grant every profile
+/** Where a EXELYN Cloud sign-in lands: the Hermes login is the install's (one grant every profile
  *  shares), held by the gateway that owns Cloud machines -- this computer's on Desktop, the serving
  *  one in the Webapp -- under its default profile, whichever connection the window shows. `authHost`:
  *  that default is this machine's own even under a remote override for it, the one the pass mint reads. */

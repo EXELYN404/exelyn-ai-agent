@@ -22,7 +22,7 @@ capabilities:
   provides_middleware: []
   requires_env: []
 known_issues:
-  - "macOS only. EXELYN (or the terminal running it) needs Full Disk Access to read the Photos library; album creation asks for Automation permission for Photos."
+  - https://raw.githubusercontent.com/samirsawarkar/lumina/aaced5beb7bdb93cf7267060bb81fb49d4762c67/docs/img/checkup.png
   - "Text search, expiry and the privacy check-up rely on the text Apple Photos has already recognised; photos added in the last few days are read directly, a few seconds at a time, and a partial result says so."
   - "Leak Guard catches the common routes (image paths in terminal, code, browser and message tool calls) and is not a guarantee against a determined attacker. LUMINA_LEAK_GUARD=off disables it."
   - "The check-up reports four kinds (passports, payment cards, passwords, ID documents) and prefers missing a document over a false alarm. Tested on a small library; very large libraries are not yet measured."

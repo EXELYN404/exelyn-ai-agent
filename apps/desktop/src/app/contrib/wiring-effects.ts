@@ -65,7 +65,7 @@ export function useFreshSessionRequest(
   const freshSessionRequest = useStore($freshSessionRequest)
   const lastFreshRef = useRef(freshSessionRequest)
 
-  // eslint-disable-next-line exelyn-desktop/no-atom-mirrored-ref -- legitimate non-atom ref write (see eslint rule comment)
+  // eslint-disable-next-line hermes-desktop/no-atom-mirrored-ref -- legitimate non-atom ref write (see eslint rule comment)
   useEffect(() => {
     if (freshSessionRequest !== lastFreshRef.current) {
       lastFreshRef.current = freshSessionRequest
@@ -90,7 +90,7 @@ export function useGatewayScopeRefresh(
   const gatewayScope = `${activeConnectionId ?? ''}\0${activeGatewayProfile}`
   const lastGatewayScopeRef = useRef(gatewayScope)
 
-  // eslint-disable-next-line exelyn-desktop/no-atom-mirrored-ref -- legitimate non-atom ref write (see eslint rule comment)
+  // eslint-disable-next-line hermes-desktop/no-atom-mirrored-ref -- legitimate non-atom ref write (see eslint rule comment)
   useEffect(() => {
     if (gatewayScope === lastGatewayScopeRef.current) {
       return

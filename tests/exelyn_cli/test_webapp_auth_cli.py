@@ -33,7 +33,7 @@ def _reg_args(**overrides) -> argparse.Namespace:
 
 @pytest.fixture()
 def reg_env(tmp_path, monkeypatch):
-    """Isolated EXELYN_HOME + fake EXELYN Portal (no network) for ``exelyn webapp register`` tests."""
+    """Isolated EXELYN_HOME + fake Hermes Portal (no network) for ``exelyn webapp register`` tests."""
     from exelyn_cli import auth, dashboard_register
 
     root = tmp_path / "exelyn-home"
@@ -205,16 +205,16 @@ class TestWebappRegisterModes:
     def test_public_url_validates_saves_config_and_registers_callback(self, reg_env, capsys):
         (reg_env.root / "config.yaml").write_text("# keep me\nmodel: foo\n", encoding="utf-8")
         assert webapp_access.cmd_webapp_register(
-            _reg_args(public_url="https://exelyn.example.test/sub/")
+            _reg_args(public_url="https://hermes.example.test/sub/")
         ) == 0
-        assert reg_env.requests[-1]["callback"] == "https://exelyn.example.test/sub/auth/callback"
+        assert reg_env.requests[-1]["callback"] == "https://hermes.example.test/sub/auth/callback"
         raw_cfg = (reg_env.root / "config.yaml").read_text(encoding="utf-8")
         assert "# keep me" in raw_cfg
         cfg = _read_config(reg_env.root)
         assert cfg["webapp"]["enabled"] is True
-        assert cfg["webapp"]["public_url"] == "https://exelyn.example.test/sub"
+        assert cfg["webapp"]["public_url"] == "https://hermes.example.test/sub"
         out = capsys.readouterr().out
-        assert "https://exelyn.example.test/sub/auth/callback" in out
+        assert "https://hermes.example.test/sub/auth/callback" in out
         assert "plain HTTP" not in out
 
     def test_public_url_allows_non_loopback_http_with_warning(self, reg_env, capsys):
@@ -231,9 +231,9 @@ class TestWebappRegisterModes:
             "https://localhost:9120",
             "http://[::1]:9120",
             "https://foo.localhost:9120",
-            "https://user:secret@exelyn.example.test",
-            "https://exelyn.example.test?a=1",
-            "https://exelyn.example.test#frag",
+            "https://user:secret@hermes.example.test",
+            "https://hermes.example.test?a=1",
+            "https://hermes.example.test#frag",
             "ftp://exelyn.example.test",
             "exelyn.example.test",
             "",
@@ -316,11 +316,11 @@ class TestWebappRegisterModes:
     @pytest.mark.parametrize(
         "bad_uri",
         [
-            "https://exelyn.example.test/wrong",
+            "https://hermes.example.test/wrong",
             "ftp://exelyn.example.test/auth/callback",
-            "https://u:p@exelyn.example.test/auth/callback",
-            "https://exelyn.example.test/auth/callback?x=1",
-            "https://exelyn.example.test/auth/callback#frag",
+            "https://u:p@hermes.example.test/auth/callback",
+            "https://hermes.example.test/auth/callback?x=1",
+            "https://hermes.example.test/auth/callback#frag",
             "not-a-uri",
         ],
     )
@@ -403,7 +403,7 @@ class TestWebappRegisterLifecycleAndSecurity:
         monkeypatch.setattr("exelyn_cli.auth.resolve_exelyn_access_token", lambda: (_ for _ in ()).throw(err))
         assert webapp_access.cmd_webapp_register(_reg_args()) == 1
         out = capsys.readouterr().out
-        assert "not logged into EXELYN Portal" in out
+        assert "not logged into Hermes Portal" in out
         assert "exelyn setup" in out
 
     def test_named_profile_targets_multiplexed_gateway_home(self, reg_env, monkeypatch):

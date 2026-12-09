@@ -61,7 +61,7 @@ afterEach(() => {
   delete win.__EXELYN_DASHBOARD_PROFILE__
   clearWebappSession()
   Reflect.deleteProperty(win, 'exelynDesktop')
-  document.documentElement.removeAttribute('data-exelyn-desktop-host')
+  document.documentElement.removeAttribute('data-hermes-desktop-host')
   $connection.set(null)
   vi.unstubAllGlobals()
   vi.restoreAllMocks()

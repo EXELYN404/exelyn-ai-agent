@@ -48,11 +48,11 @@ export default defineConfig(
           'src/app/settings/settings-card.tsx',
           'src/app/settings/appearance-overview.tsx'
         ],
-        rules: { 'exelyn-desktop/no-portal-arbitrary': 'error' }
+        rules: { 'hermes-desktop/no-portal-arbitrary': 'error' }
       },
       {
         files: ['src/**/*.test.tsx', 'src/app/agent-settings/classic-settings.tsx'],
-        rules: { 'exelyn-desktop/no-portal-arbitrary': 'off' }
+        rules: { 'hermes-desktop/no-portal-arbitrary': 'off' }
       },
       {
         files: ['**/*.test.tsx'],
@@ -71,8 +71,8 @@ export default defineConfig(
               message: 'Use randomUuid from @exelyn/shared (plugins: @exelyn/plugin-sdk); it works on insecure origins.'
             }
           ],
-          'exelyn-desktop/no-atom-mirrored-ref': 'error',
-          'exelyn-desktop/no-inline-render': 'error'
+          'hermes-desktop/no-atom-mirrored-ref': 'error',
+          'hermes-desktop/no-inline-render': 'error'
         }
       },
       {

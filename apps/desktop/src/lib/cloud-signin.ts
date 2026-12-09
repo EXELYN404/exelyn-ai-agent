@@ -15,7 +15,7 @@ import { isAuxiliaryWindow } from '@/store/windows'
 /**
  * The one EXELYN Cloud sign-in prompt, for Desktop and the Webapp alike: a Cloud machine whose pass
  * the EXELYN that owns Cloud machines (this computer's gateway on Desktop, the serving one in the
- * Webapp) cannot mint for its EXELYN login. Both shells deliver that refusal as the one typed error
+ * Webapp) cannot mint for its Hermes login. Both shells deliver that refusal as the one typed error
  * (`CloudSignInRequiredError`, read by `cloudSignInRefusalOf`); a request the user made announces
  * it (`announceCloudSignIn`) and this prompt answers, worded for the portal's reason, with one
  * action: the EXELYN sign-in on that same gateway (`startCloudEXELYNSignIn`).
@@ -23,7 +23,7 @@ import { isAuxiliaryWindow } from '@/store/windows'
 
 const copy = () => cloudMachinesCopy(getRuntimeI18nLocale())
 
-/** The sign-in prompt for a refused EXELYN login (one per machine; a repeat replaces it). Its button
+/** The sign-in prompt for a refused Hermes login (one per machine; a repeat replaces it). Its button
  *  starts the sign-in and retires the prompt; the machine's next good answer retires it too. */
 export function offerEXELYNSignIn(refusal: CloudSignInRequiredError) {
   const id = cloudSignInNoticeId(refusal.connectionId)

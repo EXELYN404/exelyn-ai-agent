@@ -54,7 +54,7 @@ On OpenAI Responses, both turn-2 requests are also sent with `reasoning.context:
 which the API rejects with a 400 on models that do not support it. Gemini native adds a third
 turn-2 request carrying the documented `skip_thought_signature_validator` dummy signature.
 
-**Lanes (EXELYN Portal).** The response id identifies the lane. `gen-…` means the OpenRouter lane,
+**Lanes (Hermes Portal).** The response id identifies the lane. `gen-…` means the OpenRouter lane,
 and anything else (`chatcmpl-`, a uuid, `msg_`) means a direct upstream. The same public id can
 switch lanes between calls. Pass `--want-direct id1,id2` to resample a cell up to
 `--lane-attempts` times until it lands on a direct lane. Results are keyed by
@@ -102,7 +102,7 @@ python evals/reasoning_replay/harness.py report --out $OUT   # writes matrix.md 
 ```
 
 **Credentials** are read at call time and never written to disk or printed.
-- The EXELYN Portal key comes from `~/.exelyn/auth.json` (`providers.exelyn.agent_key`, falling
+- The Hermes Portal key comes from `~/.exelyn/auth.json` (`providers.exelyn.agent_key`, falling
   back to `access_token`). On a 401 the file is re-read once, waiting 15 s if the key has not
   changed yet.
 - Every other route reads its key from the process environment first, then from

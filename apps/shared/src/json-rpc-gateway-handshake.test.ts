@@ -360,7 +360,7 @@ describe('JsonRpcGatewayClient folded post-upgrade handshake', () => {
 
   it('keeps the client label and the capability flags on the -32601 fallback', async () => {
     const client = makeClient()
-    client.identity = { name: 'exelyn-desktop', kind: 'desktop' }
+    client.identity = { name: 'hermes-desktop', kind: 'desktop' }
     const socket = await reconnectWithWatermarks(client)
     socket.serverFrame(readyFrame(true))
     await vi.waitFor(() => expect(socket.requestFor('client.hello')).toBeTruthy())
@@ -368,7 +368,7 @@ describe('JsonRpcGatewayClient folded post-upgrade handshake', () => {
 
     await vi.waitFor(() =>
       expect(socket.requests().filter(r => r.method === 'client.capabilities').map(r => r.params)).toEqual(
-        expect.arrayContaining([{ client: { name: 'exelyn-desktop', kind: 'desktop' } }, { server_requests: true }])
+        expect.arrayContaining([{ client: { name: 'hermes-desktop', kind: 'desktop' } }, { server_requests: true }])
       )
     )
     const probe = socket.requests().find(r => r.method === 'client.capabilities' && r.params.server_requests === true)!

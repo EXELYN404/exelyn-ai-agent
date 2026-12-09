@@ -65,7 +65,7 @@ class ChronosCronScheduler(CronScheduler):
 
     def is_available(self) -> bool:
         """Config presence only — NO network: portal URL, publicly reachable callback URL and a
-        EXELYN login; otherwise the resolver falls back to the built-in ticker."""
+        Hermes login; otherwise the resolver falls back to the built-in ticker."""
         if not (_cfg("portal_url") and _cfg("callback_url")):
             return False
         # Stored-token presence only (no refresh); refresh-aware token resolved at provision time.
@@ -148,7 +148,7 @@ class ChronosCronScheduler(CronScheduler):
             "Chronos: NAS rejected this agent's EXELYN credential for agent-cron (403 invalid_client). "
             "The EXELYN token in auth.json is not this instance's provisioned identity (an agent:* client "
             "or the hosted bootstrap session), so no job can be armed. A normal `exelyn auth` re-login "
-            "cannot fix this; the hosted credential has to be restored from the EXELYN Portal. Falling back "
+            "cannot fix this; the hosted credential has to be restored from the Hermes Portal. Falling back "
             "to the built-in cron ticker for this process so scheduled jobs keep firing on time.")
         if self._stop_event is None:
             return  # start() never ran (e.g. a CLI `exelyn cron add`); nothing to tick here

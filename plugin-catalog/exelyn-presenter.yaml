@@ -1,5 +1,5 @@
 name: exelyn-presenter
-repo: https://github.com/violetSoftware/exelyn-presenter-plugin
+repo: https://github.com/violetSoftware/hermes-presenter-plugin
 sha: 5cd40f7bc02dac990a38df0f0bbee4db7d403c92
 subdir: plugin
 version: "0.1.2"

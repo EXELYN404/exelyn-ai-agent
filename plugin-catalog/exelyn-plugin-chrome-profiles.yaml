@@ -1,5 +1,5 @@
 name: exelyn-plugin-chrome-profiles
-repo: https://github.com/anpicasso/exelyn-plugin-chrome-profiles
+repo: https://github.com/anpicasso/hermes-plugin-chrome-profiles
 sha: 2ab69cabab6352e2ecda689adfa4a4d6fdfc3c78
 description: >-
   Switch every EXELYN browser surface — browser_exec, the built-in browser_*
@@ -13,10 +13,10 @@ description: >-
 maintainer: anpicasso
 tier: community
 category: web
-docs_url: https://github.com/anpicasso/exelyn-plugin-chrome-profiles
+docs_url: https://github.com/anpicasso/hermes-plugin-chrome-profiles
 version: "2.0.2"
 requires_exelyn: ">=0.23.1,<0.27.0"
-image: https://raw.githubusercontent.com/anpicasso/exelyn-plugin-chrome-profiles/2ab69cabab6352e2ecda689adfa4a4d6fdfc3c78/docs/banner.png
+image: https://raw.githubusercontent.com/anpicasso/hermes-plugin-chrome-profiles/2ab69cabab6352e2ecda689adfa4a4d6fdfc3c78/docs/banner.png
 platforms: []
 capabilities:
   provides_tools:

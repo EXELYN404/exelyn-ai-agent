@@ -233,8 +233,8 @@ def _scoped_card(entry: dict[str, Any]) -> dict[str, Any]:
 # ``flow``: ``device_code`` = show code + URL + poll; ``external`` = delegated to a terminal/CLI.
 _OAUTH_PROVIDER_CATALOG: tuple[dict[str, Any], ...] = (
     # status_fn None → dispatched via auth.get_<provider>_auth_status.
-    {"id": "exelyn", "name": "EXELYN Portal", "flow": "device_code", "cli_command": "exelyn auth add exelyn",
-     "docs_url": "https://portal.exelyn404.com", "status_fn": None},
+    {"id": "exelyn", "name": "Hermes Portal", "flow": "device_code", "cli_command": "exelyn auth add exelyn",
+     "docs_url": "https://portal.nousresearch.com", "status_fn": None},
     {"id": "openai-codex", "name": "ChatGPT or Codex Subscription", "flow": "device_code",
      "cli_command": "exelyn auth add openai-codex", "docs_url": "https://platform.openai.com/docs",
      "status_fn": None},
@@ -250,7 +250,7 @@ _OAUTH_PROVIDER_CATALOG: tuple[dict[str, Any], ...] = (
     # Device code works in remote shells/containers without a reachable 127.0.0.1 callback.
     {"id": "xai-oauth", "name": "xAI Grok OAuth (SuperGrok / Premium+)", "flow": "device_code",
      "cli_command": "exelyn auth add xai-oauth",
-     "docs_url": "https://exelyn-agent.exelyn404.com/docs/guides/xai-grok-oauth", "status_fn": None},
+     "docs_url": "https://hermes-agent.nousresearch.com/docs/guides/xai-grok-oauth", "status_fn": None},
     # Anthropic / Claude entries sit at the bottom. Deliberately flow == "external": an
     # in-dashboard Connect button would let a scriptable HTTP endpoint mint Claude Pro/Max
     # subscription tokens outside Anthropic's own client, against its OAuth usage policies.
@@ -428,7 +428,7 @@ def _exelyn_sign_in_poller(session_id: str, sess: dict[str, Any]) -> None:
         with contextlib.suppress(Exception):
             gen.close()     # unwinds the suspended HTTP client if we leave early
     if completed:
-        # The install's EXELYN login changed: list its EXELYN Cloud machines now, so they are saved
+        # The install's Hermes login changed: list its EXELYN Cloud machines now, so they are saved
         # (and appear in every app) without anyone opening the Machines page first. Off this
         # thread: the sign-in's verdict never waits on, or fails with, the portal listing.
         threading.Thread(target=contextvars.copy_context().run, args=(cloud_machines.list_in_background,),

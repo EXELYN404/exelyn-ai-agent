@@ -13,7 +13,7 @@ If you haven't installed EXELYN AGENT yet, begin with the [Installation guide](.
 :::
 
 :::tip[First-time provider setup]
-First-time users almost always want `exelyn setup --portal` — one OAuth covers a model plus the four Tool Gateway tools (search/image/TTS/browser). See [EXELYN Portal](../integrations/exelyn-portal.md).
+First-time users almost always want `exelyn setup --portal` — one OAuth covers a model plus the four Tool Gateway tools (search/image/TTS/browser). See [Hermes Portal](../integrations/exelyn-portal.md).
 :::
 
 ## How to Use This Page
@@ -110,11 +110,11 @@ page is for built-in EXELYN core development, not the usual user/custom-tool pat
 
 ### "I want to train models"
 
-Use reinforcement learning to fine-tune model behavior with EXELYN AGENT's RL training pipeline (powered by [Atropos](https://github.com/EXELYN404/atropos)).
+Use reinforcement learning to fine-tune model behavior with EXELYN AGENT's RL training pipeline (powered by [Atropos](https://github.com/NousResearch/atropos)).
 
 1. [Quickstart](./quickstart.mdx)
 2. [Configuration](../user-guide/configuration.mdx)
-3. [Atropos RL Environments](https://github.com/EXELYN404/atropos) (external)
+3. [Atropos RL Environments](https://github.com/NousResearch/atropos) (external)
 4. [Provider Routing](../user-guide/features/provider-routing.md)
 5. [Architecture](../developer-guide/architecture.md)
 

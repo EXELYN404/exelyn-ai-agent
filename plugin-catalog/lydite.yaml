@@ -8,12 +8,12 @@ maintainer: aoricloud
 tier: community
 category: automation
 requires_exelyn: ">=0.23.0"
-docs_url: https://github.com/aoricloud/lydite/tree/cd118cd28ec1b1fc98268ba2b1d31ee4c73216e2/exelyn
+docs_url: https://github.com/aoricloud/lydite/tree/cd118cd28ec1b1fc98268ba2b1d31ee4c73216e2/hermes
 version: "0.5.1"
-image: https://raw.githubusercontent.com/aoricloud/lydite/cd118cd28ec1b1fc98268ba2b1d31ee4c73216e2/exelyn/docs/banner.png
+image: https://raw.githubusercontent.com/aoricloud/lydite/cd118cd28ec1b1fc98268ba2b1d31ee4c73216e2/hermes/docs/banner.png
 screenshots:
-  - https://raw.githubusercontent.com/aoricloud/lydite/cd118cd28ec1b1fc98268ba2b1d31ee4c73216e2/exelyn/docs/screenshot-approval.png
-  - https://raw.githubusercontent.com/aoricloud/lydite/cd118cd28ec1b1fc98268ba2b1d31ee4c73216e2/exelyn/docs/screenshot-receipt.png
+  - https://raw.githubusercontent.com/aoricloud/lydite/cd118cd28ec1b1fc98268ba2b1d31ee4c73216e2/hermes/docs/screenshot-approval.png
+  - https://raw.githubusercontent.com/aoricloud/lydite/cd118cd28ec1b1fc98268ba2b1d31ee4c73216e2/hermes/docs/screenshot-receipt.png
 platforms: [linux]
 known_issues:
   - "Linux only: the plugin's tools appear on Linux only, and Lydite's wall has been run on Linux only."

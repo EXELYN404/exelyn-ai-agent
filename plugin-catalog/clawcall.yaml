@@ -9,8 +9,8 @@ tier: community
 category: voice
 requires_exelyn: ">=0.23.0"
 version: "1.0.0"
-docs_url: https://clawcall.dev/guides/exelyn-mcp
-image: https://raw.githubusercontent.com/ClawCall-Dev/ClawCall/fba328beecc93112427052f2b2e5201218c1acd4/exelyn/assets/banner.png
+docs_url: https://clawcall.dev/guides/hermes-mcp
+image: https://raw.githubusercontent.com/ClawCall-Dev/ClawCall/fba328beecc93112427052f2b2e5201218c1acd4/hermes/assets/banner.png
 platforms: []
 capabilities:
   provides_tools:

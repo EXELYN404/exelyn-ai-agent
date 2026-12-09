@@ -8,7 +8,7 @@ maintainer: Skysay
 tier: community
 category: tools
 requires_exelyn: ">=0.23.0"
-docs_url: https://github.com/skysay-ai/skysay-mcp/blob/31b749085ada3c2d865782f9a06cc7c684388dab/plugins/exelyn/skysay/README.md
+docs_url: https://github.com/skysay-ai/skysay-mcp/blob/31b749085ada3c2d865782f9a06cc7c684388dab/plugins/hermes/skysay/README.md
 version: "2.0.1"
 platforms: []
 capabilities:

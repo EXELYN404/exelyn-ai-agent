@@ -1908,7 +1908,7 @@ export const deOverrides = {
       sshErrHostKey:
         'Der Host-Key hat sich seit Ihrer letzten Verbindung GEÄNDERT. Prüfen Sie, ob das erwartet ist, führen Sie dann ssh-keygen -R <host> aus und verbinden Sie sich erneut.',
       sshErrNotInstalled:
-        'EXELYN ist auf dem Remote-Host nicht installiert. Installieren Sie es dort (curl -fsSL https://exelyn-agent.exelyn404.com/install.sh | sh) oder legen Sie den EXELYN-Pfad fest.',
+        'EXELYN ist auf dem Remote-Host nicht installiert. Installieren Sie es dort (curl -fsSL https://hermes-agent.nousresearch.com/install.sh | sh) oder legen Sie den EXELYN-Pfad fest.',
       sshErrPlatform:
         'Nicht unterstützte Remote-Plattform. Der Desktop-SSH-Modus von EXELYN unterstützt Linux-, macOS- und Windows-Remote-Hosts.',
       sshErrTimeout: 'SSH-Verbindung ist ausgelaufen. Der Host ist möglicherweise nicht erreichbar oder schläft.',
@@ -2401,12 +2401,12 @@ export const deOverrides = {
       activeBackend: 'Aktiv',
       activeBackendHint: 'Das ist Ihr aktives Backend',
       useBackend: 'Dieses Backend verwenden',
-      exelynIncluded: 'In einem EXELYN-Abo enthalten – melden Sie sich im EXELYN Portal an, um es zu aktivieren.',
-      exelynAuthNeededTitle: 'Im EXELYN Portal anmelden',
+      exelynIncluded: 'In einem EXELYN-Abo enthalten – melden Sie sich im Hermes Portal an, um es zu aktivieren.',
+      exelynAuthNeededTitle: 'Im Hermes Portal anmelden',
       exelynAuthNeededMessage: provider =>
-        `${provider} ist gespeichert, wird aber erst aktiviert, wenn Sie sich im EXELYN Portal anmelden.`,
+        `${provider} ist gespeichert, wird aber erst aktiviert, wenn Sie sich im Hermes Portal anmelden.`,
       exelynAuthSignIn: 'Anmelden',
-      exelynAuthDoneTitle: 'EXELYN Portal verbunden',
+      exelynAuthDoneTitle: 'Hermes Portal verbunden',
       exelynAuthDoneMessage: 'Ihre Abo-Backends sind jetzt aktiv.',
       exelynAuthFailed: 'Die EXELYN-Portal-Anmeldung wurde nicht abgeschlossen',
       exelynAuthFailedMessage: 'Versuchen Sie es erneut.',
@@ -3166,8 +3166,8 @@ export const deOverrides = {
       qrAlt: (platform: string) => `QR-Code für den gemeinsamen ${platform}-Bot`,
       managed: 'Von Team Gateway verwaltet',
       managedNote: (platform: string) => `Team Gateway übernimmt auf dieser Instanz das Messaging, daher schaltet das Gateway die direkte ${platform}-Verbindung bei jedem Start ab. Um sie parallel zum Relay zu betreiben, setze GATEWAY_RELAY_ALLOW_DIRECT_PLATFORMS=true in der Umgebung des Gateways (eine direkte Verbindung verhindert das Herunterskalieren auf null und kann Nachrichten doppelt zustellen).`,
-      managedIntro: 'Die Konten dieses Agenten werden im EXELYN Portal verknüpft.',
-      openPortal: 'Konten im EXELYN Portal verknüpfen',
+      managedIntro: 'Die Konten dieses Agenten werden im Hermes Portal verknüpft.',
+      openPortal: 'Konten im Hermes Portal verknüpfen',
       noNewAccount: (platform: string) =>
         `Der Code ist nicht mehr aktiv und es ist kein neues Konto erschienen. Falls dein ${platform}-Konto nicht aufgeführt ist, hol dir einen neuen Code und versuche es erneut.`
     },
@@ -3457,7 +3457,7 @@ export const deOverrides = {
       description:
         'Sessions in diesem Profil laufen auf dem von Ihnen festgelegten Remote-EXELYN statt auf diesem Computer.',
       urlLabel: 'Remote-Adresse',
-      urlPlaceholder: 'https://exelyn.example.com',
+      urlPlaceholder: 'https://hermes.example.com',
       urlInvalid: 'Geben Sie eine vollständige Adresse ein, die mit http:// oder https:// beginnt',
       tokenLabel: 'Access-Token',
       tokenPlaceholder: 'Remote-Session-Token einfügen',
@@ -4539,7 +4539,7 @@ export const deOverrides = {
     remoteUrlTitle: 'Gateway-URL',
     remoteUrlDesc:
       'Verwenden Sie die Basis-URL des EXELYN Gateways, bei Remote-Gateways einschließlich https://.',
-    remoteUrlPlaceholder: 'https://gateway.example.com/exelyn',
+    remoteUrlPlaceholder: 'https://gateway.example.com/hermes',
     probing: 'Gateway-Authentifizierung wird erkannt...',
     probeError: 'Dieses EXELYN Gateway konnte nicht erreicht werden.',
     probeErrorDetails: 'Details',
@@ -5286,7 +5286,7 @@ export const deOverrides = {
         },
         free_tier_rate_limited: {
           title: 'Kostenloses Kontingent aufgebraucht',
-          body: 'Melden Sie sich bei EXELYN Portal an oder registrieren Sie sich, um weiterzumachen, oder verbinden Sie einen anderen Anbieter.'
+          body: 'Melden Sie sich bei Hermes Portal an oder registrieren Sie sich, um weiterzumachen, oder verbinden Sie einen anderen Anbieter.'
         },
         free_tier_at_capacity: {
           title: 'Kostenloser Zugang ist ausgelastet',
@@ -5358,7 +5358,7 @@ export const deOverrides = {
       errorOpenEXELYNFolderFailed: 'Der EXELYN-Ordner konnte nicht geöffnet werden',
       errorUpdateApiKey: 'API-Key aktualisieren',
       errorSignInAgain: provider => `Erneut bei ${provider} anmelden`,
-      errorSignInFreeTier: 'Bei EXELYN Portal anmelden oder registrieren',
+      errorSignInFreeTier: 'Bei Hermes Portal anmelden oder registrieren',
       errorOauthExpired: provider =>
         `Ihre Anmeldung bei ${provider} ist abgelaufen oder wurde widerrufen. Melden Sie sich erneut an, um weiterzuchatten.`,
       errorOpenLogs: 'Logs öffnen',

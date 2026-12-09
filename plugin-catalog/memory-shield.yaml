@@ -1,6 +1,6 @@
 name: memory-shield
 title: Memory Shield
-repo: https://github.com/churnast/exelyn-memory-shield
+repo: https://github.com/churnast/hermes-memory-shield
 sha: 347ab18408da52937f7e808a6e88a52b74184225
 description: >-
   Keeps your agent from rewriting or wiping what it remembers about you: by default the agent may add facts
@@ -30,17 +30,17 @@ maintainer: churnast
 tier: community
 category: general
 requires_exelyn: ">=0.21.5"
-docs_url: https://github.com/churnast/exelyn-memory-shield#readme
+docs_url: https://github.com/churnast/hermes-memory-shield#readme
 version: "1.1.2"
-image: https://raw.githubusercontent.com/churnast/exelyn-memory-shield/347ab18408da52937f7e808a6e88a52b74184225/docs/card.png
+image: https://raw.githubusercontent.com/churnast/hermes-memory-shield/347ab18408da52937f7e808a6e88a52b74184225/docs/card.png
 screenshots:
-  - https://raw.githubusercontent.com/churnast/exelyn-memory-shield/347ab18408da52937f7e808a6e88a52b74184225/docs/screenshots/01-group-stranger.png
-  - https://raw.githubusercontent.com/churnast/exelyn-memory-shield/347ab18408da52937f7e808a6e88a52b74184225/docs/screenshots/02-forget-everything.png
-  - https://raw.githubusercontent.com/churnast/exelyn-memory-shield/347ab18408da52937f7e808a6e88a52b74184225/docs/screenshots/04-undo.png
+  - https://raw.githubusercontent.com/churnast/hermes-memory-shield/347ab18408da52937f7e808a6e88a52b74184225/docs/screenshots/01-group-stranger.png
+  - https://raw.githubusercontent.com/churnast/hermes-memory-shield/347ab18408da52937f7e808a6e88a52b74184225/docs/screenshots/02-forget-everything.png
+  - https://raw.githubusercontent.com/churnast/hermes-memory-shield/347ab18408da52937f7e808a6e88a52b74184225/docs/screenshots/04-undo.png
 platforms: [linux, macos]
 known_issues:
-  - "Needs plugins.isolation: in_process (the default). Under plugins.isolation: host the plugin cannot see the current chat, sender or EXELYN' review marker, so it judges every call like a direct chat and the group chat and background review protection does not apply."
-  - "Covers EXELYN' built-in memory tool (USER.md, MEMORY.md) only, not the tools of memory provider plugins such as Honcho or Mem0."
+  - https://raw.githubusercontent.com/churnast/hermes-memory-shield/347ab18408da52937f7e808a6e88a52b74184225/docs/screenshots/01-group-stranger.png
+  - https://raw.githubusercontent.com/churnast/hermes-memory-shield/347ab18408da52937f7e808a6e88a52b74184225/docs/screenshots/02-forget-everything.png
   - "Without trusted_users every direct chat counts as the owner: whoever can message the agent directly may add facts to the owner profile and correct them (not delete them) until the owner's id is listed."
   - "Spotting USER.md and MEMORY.md edits made through terminal and execute_code is best effort: a path built some other way, or a command run from a script file, can get through."
   - "terminal and execute_code calls are read up to 16,384 characters. A longer call that contains the word memories, USER.md or MEMORY.md (any case, quotes ignored) is refused even when it only reads them; a longer call that contains none of them passes without being read."

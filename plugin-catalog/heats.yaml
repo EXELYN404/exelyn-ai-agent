@@ -1,5 +1,5 @@
 name: heats
-repo: https://github.com/EconLearn/exelyn-heats
+repo: https://github.com/EconLearn/hermes-heats
 sha: 2bcee10e9ca6489b7fd23bb0362a36eacdae269f
 description: >-
   Your tests, not the model, decide when a fix is done. A pre_verify referee runs the repo's check when
@@ -20,7 +20,7 @@ description: >-
 maintainer: EconLearn
 tier: community
 category: tools
-docs_url: https://github.com/EconLearn/exelyn-heats#readme
+docs_url: https://github.com/EconLearn/hermes-heats#readme
 requires_exelyn: ">=0.23.0"
 version: "0.4.1"
 platforms: [linux, macos]

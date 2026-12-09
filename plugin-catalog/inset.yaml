@@ -13,11 +13,11 @@ image: https://raw.githubusercontent.com/winsznx/inset/790cb11c7b8871e5c773f1eca
 screenshots:
   - https://raw.githubusercontent.com/winsznx/inset/790cb11c7b8871e5c773f1ecab257f0205205eee/docs/screenshots/atlas.png
   - https://raw.githubusercontent.com/winsznx/inset/790cb11c7b8871e5c773f1ecab257f0205205eee/docs/screenshots/issue.png
-  - https://raw.githubusercontent.com/winsznx/inset/790cb11c7b8871e5c773f1ecab257f0205205eee/docs/screenshots/exelyn-fix.png
+  - https://raw.githubusercontent.com/winsznx/inset/790cb11c7b8871e5c773f1ecab257f0205205eee/docs/screenshots/hermes-fix.png
   - https://raw.githubusercontent.com/winsznx/inset/790cb11c7b8871e5c773f1ecab257f0205205eee/docs/screenshots/before-after.png
 platforms: []
 known_issues:
-  - Needs Chromium for Playwright (python -m playwright install chromium in EXELYN' environment) and a gateway restart after install.
+  - https://raw.githubusercontent.com/winsznx/inset/790cb11c7b8871e5c773f1ecab257f0205205eee/docs/screenshots/atlas.png
 capabilities:
   provides_tools: [inset_scan, inset_inspect, inset_compare, inset_export, inset_status]
   provides_hooks: [post_tool_call]

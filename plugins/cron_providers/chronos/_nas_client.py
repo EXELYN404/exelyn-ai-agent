@@ -1,5 +1,5 @@
 """Thin HTTP client for the agent -> NAS ``agent-cron`` endpoints (Chronos): arm one-shot / cancel /
-list, authenticated with the existing EXELYN Portal token.
+list, authenticated with the existing Hermes Portal token.
 Wire contract: ``apps/docs/content/en/developer-guide/chronos-managed-cron-contract.md``."""
 
 from __future__ import annotations
@@ -42,7 +42,7 @@ class NasCronClient:
         self.timeout_seconds = timeout_seconds
 
     def _headers(self) -> dict[str, str]:
-        """Bearer auth with the agent's existing EXELYN Portal access token (refresh-aware)."""
+        """Bearer auth with the agent's existing Hermes Portal access token (refresh-aware)."""
         from exelyn_cli.auth import resolve_exelyn_access_token
         return {"Authorization": f"Bearer {resolve_exelyn_access_token()}",
                 "Content-Type": "application/json"}

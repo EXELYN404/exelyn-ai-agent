@@ -40,7 +40,7 @@ from typing import Callable, Iterator, Mapping, Optional
 from utils import atomic_json_write
 
 STORE_NAME = "ui-preferences.json"
-KEY_PREFIXES = ("exelyn.desktop.", "exelyn-desktop-", "exelyn-onboarding-")
+KEY_PREFIXES = ("exelyn.desktop.", "hermes-desktop-", "exelyn-onboarding-")
 MAX_KEY_CHARS = 256
 MAX_VALUE_CHARS = 256 * 1024
 MAX_KEYS = 512

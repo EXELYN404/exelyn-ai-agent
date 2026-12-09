@@ -20,9 +20,9 @@ screenshots:
 readme: true
 platforms: []
 known_issues:
-  - "The live card needs EXELYN Desktop 0.22.5 or later with the plugin's Desktop switch on in Capabilities → Plugins (it is off by default); other surfaces get the standalone HTML player."
+  - https://raw.githubusercontent.com/elomkdn/vitrail/b8b4dc851a14fe2b566648beb30d7a484b6cf6f7/assets/desktop-chat.jpg
   - "On a Desktop without tool media renderers the card is drawn from a ::vitrail directive; a messaging platform that shares the chat while that Desktop is open shows the directive as a line of text."
-  - "GPU verification needs a Desktop window connected to the EXELYN that runs the agent; without one the shader is saved unverified and compiles when it is shown."
+  - https://raw.githubusercontent.com/elomkdn/vitrail/b8b4dc851a14fe2b566648beb30d7a484b6cf6f7/assets/desktop-gallery.jpg
   - "Shaders are single-pass and procedural: no textures, buffers or audio inputs."
 capabilities:
   provides_tools:

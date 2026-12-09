@@ -337,7 +337,7 @@ class TestDelegateTask(unittest.TestCase):
 
     def _exelyn_child_rederives_api_mode_from_model(self):
         parent = _make_mock_parent(depth=0)
-        parent.base_url = "https://inference-api.exelyn404.com/v1"
+        parent.base_url = "https://inference-api.nousresearch.com/v1"
         parent.api_key = "portal-jwt"
         parent.provider = "exelyn"
         parent.api_mode = "anthropic_messages"
@@ -352,7 +352,7 @@ class TestDelegateTask(unittest.TestCase):
                 goal="Stay on chat completions",
                 context=None,
                 toolsets=None,
-                model="exelyn-4-405b",
+                model="hermes-4-405b",
                 max_iterations=10,
                 parent_agent=parent,
                 task_count=1,
@@ -360,14 +360,14 @@ class TestDelegateTask(unittest.TestCase):
 
             _, kwargs = MockAgent.call_args
             self.assertEqual(kwargs["provider"], "exelyn")
-            self.assertEqual(kwargs["model"], "exelyn-4-405b")
+            self.assertEqual(kwargs["model"], "hermes-4-405b")
             self.assertEqual(kwargs["api_mode"], "chat_completions")
 
         with patch("run_agent.AIAgent") as MockAgent:
             mock_child = MagicMock()
             MockAgent.return_value = mock_child
             parent.api_mode = "chat_completions"
-            parent.model = "exelyn-4-405b"
+            parent.model = "hermes-4-405b"
 
             _build_child_agent(
                 task_index=0,
@@ -1000,7 +1000,7 @@ class TestDelegationProviderIntegration(unittest.TestCase):
         }
         parent = _make_mock_parent(depth=0)
         parent.provider = "exelyn"
-        parent.base_url = "https://inference-api.exelyn404.com/v1"
+        parent.base_url = "https://inference-api.nousresearch.com/v1"
         parent.api_key = "exelyn-key-abc"
 
         with patch("run_agent.AIAgent") as MockAgent:

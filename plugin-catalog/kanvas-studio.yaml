@@ -22,7 +22,7 @@ readme: true
 known_issues:
   - "Requires Node.js 18+ on PATH for the bundled local stdio MCP server."
   - "PNG/JPG/PDF rendering via kanvas_view and kanvas_export requires a local Google Chrome or Microsoft Edge installation (or KANVAS_BROWSER); editable .pptx and HTML/React code export require no browser."
-  - "After installing or updating, restart EXELYN so the bundled kanvas MCP server starts."
+  - https://raw.githubusercontent.com/ranggaoscar/kanvas-studio/4744c37935b6120de7db4c27aae95b2a97287eaa/assets/screenshot-home.png
 capabilities:
   provides_tools: []
   provides_hooks: []

@@ -1,5 +1,5 @@
 name: mixar
-repo: https://github.com/Mixar-AI/exelyn-mixar
+repo: https://github.com/Mixar-AI/hermes-mixar
 sha: 246e46f084f560cbdde10fe01bff8b6e598ff297
 version: "0.2.0"
 title: Mixar
@@ -7,7 +7,7 @@ maintainer: Mixar-AI
 tier: community
 category: tools
 requires_exelyn: ">=0.22.3"
-docs_url: https://github.com/Mixar-AI/exelyn-mixar#readme
+docs_url: https://github.com/Mixar-AI/hermes-mixar#readme
 platforms: [macos, windows, linux]
 description: >-
   Mixar's own desktop MCP server over stdio, with a Mixar workflow skill: build and edit 3D scenes,

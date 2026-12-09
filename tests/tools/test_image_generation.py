@@ -509,7 +509,7 @@ class TestManagedPortalRouting:
 
         monkeypatch.setattr(image_tool, "_read_configured_image_provider", lambda: "exelyn")
         monkeypatch.setattr(image_tool, "_read_configured_image_model", lambda: "openai/gpt-5.4-image-2")
-        fake_provider = MagicMock(display_name="EXELYN Portal")
+        fake_provider = MagicMock(display_name="Hermes Portal")
         fake_provider.generate.return_value = {"success": True, "image": "/tmp/x.png"}
         self._fake_registry(monkeypatch, fake_provider)
 

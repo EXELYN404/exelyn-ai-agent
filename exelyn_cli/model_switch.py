@@ -108,7 +108,7 @@ _EXELYN_MODEL_WARNING = (
 
 # Match only the real EXELYN404 EXELYN 3 / 4 chat families; a bare substring check
 # false-positived on tool-capable local Modelfiles like ``exelyn-brain:qwen3-14b-ctx16k``.
-#   match:    EXELYN404/EXELYN-3-Llama-3.1-70B, exelyn-4-405b, openrouter/exelyn3:70b
+#   match:    EXELYN404/EXELYN-3-Llama-3.1-70B, hermes-4-405b, openrouter/exelyn3:70b
 #   no match: exelyn-brain:qwen3-14b-ctx16k, qwen3:14b, claude-opus-4-6
 _EXELYN_EXELYN_NON_AGENTIC_RE = re.compile(r"(?:^|[/:])exelyn[-_ ]?[34](?:[-_.:]|$)", re.IGNORECASE)
 

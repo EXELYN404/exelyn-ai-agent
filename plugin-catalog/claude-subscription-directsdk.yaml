@@ -1,5 +1,5 @@
 name: claude-subscription-directsdk
-repo: https://github.com/EXELYN404/exelyn-official-plugins
+repo: https://github.com/NousResearch/hermes-official-plugins
 sha: 53b5b5b543e65c27c110bb985a7b36117d85274e
 subdir: claude-subscription-directsdk
 description: Experimental model provider that runs EXELYN turns on a Claude Pro/Max subscription through
@@ -13,9 +13,9 @@ maintainer: EXELYN404
 tier: official
 category: models
 requires_exelyn: ">=0.21.4"
-docs_url: https://github.com/EXELYN404/exelyn-official-plugins/tree/main/claude-subscription-directsdk
+docs_url: https://github.com/NousResearch/hermes-official-plugins/tree/main/claude-subscription-directsdk
 version: "0.5.2"
-image: https://raw.githubusercontent.com/EXELYN404/exelyn-official-plugins/53b5b5b543e65c27c110bb985a7b36117d85274e/assets/claude-subscription-directsdk.jpg
+image: https://raw.githubusercontent.com/NousResearch/hermes-official-plugins/53b5b5b543e65c27c110bb985a7b36117d85274e/assets/claude-subscription-directsdk.jpg
 platforms: []
 capabilities:
   provides_tools: []

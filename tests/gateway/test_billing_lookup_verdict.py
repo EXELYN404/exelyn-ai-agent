@@ -76,7 +76,7 @@ class _Event:
 
 def _write_auth(home, origin, *, expired: bool) -> None:
     ttl = -600 if expired else 3600
-    state = {"portal_base_url": origin, "inference_base_url": "https://inference-api.exelyn404.com/v1",
+    state = {"portal_base_url": origin, "inference_base_url": "https://inference-api.nousresearch.com/v1",
              "client_id": "exelyn-cli", "token_type": "Bearer", "scope": "inference:invoke",
              "access_token": make_jwt("verdict", ttl_s=ttl), "refresh_token": "rt-verdict",
              "obtained_at": "2026-11-28T00:00:00+00:00", "expires_in": ttl,

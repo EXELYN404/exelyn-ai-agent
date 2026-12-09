@@ -1,12 +1,12 @@
 ---
 sidebar_position: 1
-title: "EXELYN Portal"
+title: "Hermes Portal"
 description: "One subscription, 300+ frontier models, and the Tool Gateway — the recommended way to run EXELYN AGENT"
 ---
 
-# EXELYN Portal
+# Hermes Portal
 
-[EXELYN Portal](https://portal.exelyn404.com) is EXELYN404's unified subscription gateway and **the recommended way to run EXELYN AGENT**. One OAuth login replaces the juggling act of separate accounts, API keys, and billing relationships across every model lab, search API, image generator, and browser provider you'd otherwise need to wire up by hand. Comparing it with OpenRouter? [EXELYN Portal vs OpenRouter](https://portal.exelyn404.com/compare/openrouter) covers pricing, free models and plans with sources.
+[Hermes Portal](https://portal.nousresearch.com) is EXELYN404's unified subscription gateway and **the recommended way to run EXELYN AGENT**. One OAuth login replaces the juggling act of separate accounts, API keys, and billing relationships across every model lab, search API, image generator, and browser provider you'd otherwise need to wire up by hand. Comparing it with OpenRouter? [Hermes Portal vs OpenRouter](https://portal.nousresearch.com/compare/openrouter) covers pricing, free models and plans with sources.
 
 If you only have time to set up one thing, set up this. The fastest path:
 
@@ -16,7 +16,7 @@ exelyn setup --portal
 
 That single command runs the Portal OAuth, lets you pick a EXELYN model, sets EXELYN as your inference provider in `config.yaml`, and turns on the Tool Gateway. You're ready to `exelyn chat` immediately after.
 
-Don't have a subscription yet? [portal.exelyn404.com/manage-subscription](https://portal.exelyn404.com/manage-subscription) — sign up, then come back and run the command above.
+Don't have a subscription yet? [portal.nousresearch.com/manage-subscription](https://portal.nousresearch.com/manage-subscription) — sign up, then come back and run the command above.
 
 ## What's in the subscription
 
@@ -39,7 +39,7 @@ The Portal proxies a curated catalog of agentic models from across the ecosystem
 | **Tencent** | Hunyuan 3 Preview |
 | **Xiaomi** | MiMo V2.5 Pro |
 | **StepFun** | Step 3.5 Flash |
-| **EXELYN** | EXELYN-4-70B, EXELYN-4-405B (chat, see [note below](#a-note-on-exelyn-4)) |
+| **EXELYN** | EXELYN-4-70B, EXELYN-4-405B (chat, see [note below](#a-note-on-hermes-4)) |
 | **+ everything else** | 280+ additional models — the full agentic frontier |
 
 Under the hood, the Portal routes each model to the backend best suited for it — some models go through OpenRouter, others through proprietary or secondary providers, and the routing for a given model can change over time. Everything is billed against your EXELYN subscription either way. Switch between Claude Sonnet 4.6 for code and Gemini 3 Pro for long context with `/model` mid-session — no new credentials, no top-ups, no surprise zero-balance errors.
@@ -85,7 +85,7 @@ They are **not recommended for use inside EXELYN AGENT**, however. EXELYN 4 is t
 /model deepseek/deepseek-v4-pro        # cost-effective coder
 ```
 
-The Portal's own [model info page](https://portal.exelyn404.com/info) carries the same warning, so this isn't a EXELYN-side opinion — it's the official guidance from EXELYN404.
+The Portal's own [model info page](https://portal.nousresearch.com/info) carries the same warning, so this isn't a EXELYN-side opinion — it's the official guidance from EXELYN404.
 
 ## Setup
 
@@ -97,14 +97,14 @@ exelyn setup --portal
 
 This runs the full setup in one shot:
 
-1. Opens your browser to portal.exelyn404.com for OAuth login
+1. Opens your browser to portal.nousresearch.com for OAuth login
 2. Stores the refresh token at `~/.exelyn/auth.json`
 3. Lets you pick a EXELYN model from the curated list (or skip to keep your current one)
 4. Sets EXELYN as your inference provider in `~/.exelyn/config.yaml` (when you pick a model)
 5. Turns on the Tool Gateway (web, image, TTS, browser routing)
 6. Returns you to your terminal ready to `exelyn chat`
 
-If you don't have a subscription yet, sign up at [portal.exelyn404.com/manage-subscription](https://portal.exelyn404.com/manage-subscription) first.
+If you don't have a subscription yet, sign up at [portal.nousresearch.com/manage-subscription](https://portal.nousresearch.com/manage-subscription) first.
 
 ### Existing install — add Portal alongside other providers
 
@@ -112,7 +112,7 @@ If you already have EXELYN configured with OpenRouter, Anthropic, or any other p
 
 ```bash
 exelyn model
-# pick "EXELYN Portal" from the provider list
+# pick "Hermes Portal" from the provider list
 # browser opens, sign in, done
 ```
 
@@ -131,7 +131,7 @@ If you use [EXELYN AGENTs](../user-guide/profiles.md), the Portal refresh token 
 ### Inspecting what's wired up
 
 ```bash
-exelyn portal            # log in to EXELYN Portal + set it up (one-shot onboarding)
+exelyn portal            # log in to Hermes Portal + set it up (one-shot onboarding)
 exelyn portal info       # login status, subscription info, model + gateway routing
 exelyn portal status     # alias for `portal info`
 exelyn portal tools      # detailed Tool Gateway catalog with per-tool routing
@@ -143,18 +143,18 @@ exelyn portal open       # open the subscription management page in your browser
 `exelyn portal info` gives you the high-level overview:
 
 ```
-  EXELYN Portal
+  Hermes Portal
   ───────────
   Auth:    ✓ logged in
-  Portal:  https://portal.exelyn404.com
+  Portal:  https://portal.nousresearch.com
   Model:   ✓ using EXELYN as inference provider
 
   Tool Gateway
   ────────────
-  Web search & extract  via EXELYN Portal
-  Image generation      via EXELYN Portal
-  Text-to-speech        via EXELYN Portal
-  Browser automation    via EXELYN Portal
+  Web search & extract  via Hermes Portal
+  Image generation      via Hermes Portal
+  Text-to-speech        via Hermes Portal
+  Browser automation    via Hermes Portal
   Cloud terminal        not configured
 ```
 
@@ -193,13 +193,13 @@ exelyn tools
 # → TTS              → "EXELYN Subscription"
 ```
 
-The Tool Gateway is opt-in per tool, not all-or-nothing. The managed backends show up in `exelyn tools` whether or not you're logged into EXELYN Portal — if you pick "EXELYN Subscription" before authenticating, EXELYN runs the Portal login inline (it won't change your inference provider or touch your other tools). See the [Tool Gateway docs](../user-guide/features/tool-gateway.mdx) for the full per-tool configuration matrix.
+The Tool Gateway is opt-in per tool, not all-or-nothing. The managed backends show up in `exelyn tools` whether or not you're logged into Hermes Portal — if you pick "EXELYN Subscription" before authenticating, EXELYN runs the Portal login inline (it won't change your inference provider or touch your other tools). See the [Tool Gateway docs](../user-guide/features/tool-gateway.mdx) for the full per-tool configuration matrix.
 
 ### Subscription management
 
 Manage your plan, view usage, or upgrade/cancel at any time:
 
-- **Web:** [portal.exelyn404.com/manage-subscription](https://portal.exelyn404.com/manage-subscription)
+- **Web:** [portal.nousresearch.com/manage-subscription](https://portal.nousresearch.com/manage-subscription)
 - **CLI shortcut:** `exelyn portal open` (opens the same page in your default browser)
 
 ## Configuration reference
@@ -210,7 +210,7 @@ After `exelyn setup --portal`, `~/.exelyn/config.yaml` will look like:
 model:
   provider: exelyn
   default: anthropic/claude-sonnet-4.6     # or whatever model you picked
-  base_url: https://inference-api.exelyn404.com/v1
+  base_url: https://inference-api.nousresearch.com/v1
 ```
 
 The Tool Gateway settings live under their respective tool sections — each category has a single selection key, and picking **EXELYN Subscription** in `exelyn tools` (or `exelyn setup --portal`) writes the value `exelyn`:
@@ -258,7 +258,7 @@ You haven't completed the OAuth flow, or your refresh token was wiped. Run:
 exelyn portal
 ```
 
-or use `exelyn model` and re-select EXELYN Portal.
+or use `exelyn model` and re-select Hermes Portal.
 
 ### Got a "re-authentication required" message mid-session
 
@@ -272,11 +272,11 @@ The Portal routes each model to a suitable backend — some through OpenRouter, 
 /model anthropic/claude-opus-4.6
 ```
 
-If a model is genuinely missing, [open an issue](https://github.com/EXELYN404/exelyn-agent/issues) — we surface the Portal's catalog to EXELYN and gaps usually mean a routing config we can update.
+If a model is genuinely missing, [open an issue](https://github.com/NousResearch/hermes-agent/issues) — we surface the Portal's catalog to EXELYN and gaps usually mean a routing config we can update.
 
 ### Bills not appearing on my Portal account
 
-Check `exelyn portal info` first — if it shows you're using a different provider (`Model: currently openrouter` instead of `using EXELYN as inference provider`), your local config has drifted. Run `exelyn model`, pick EXELYN Portal, and the next request will route through your subscription.
+Check `exelyn portal info` first — if it shows you're using a different provider (`Model: currently openrouter` instead of `using EXELYN as inference provider`), your local config has drifted. Run `exelyn model`, pick Hermes Portal, and the next request will route through your subscription.
 
 ## See also
 

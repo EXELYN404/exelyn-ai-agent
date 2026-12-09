@@ -1,7 +1,7 @@
 # Catalog entry template.
 # Replace sha with the full 40-character commit SHA before opening the PR.
 name: exelyn-eye-memory
-repo: https://github.com/isthatananya/exelyn-eye-memory
+repo: https://github.com/isthatananya/hermes-eye-memory
 sha: "c26df0567195da0a6c8fe497d35e58bae1902b8e"
 subdir: ""
 description: "Local visual memory for EXELYN: index a photo library, search by meaning, build albums, cull duplicates, extract receipts, and recall what the camera saw."

@@ -1227,7 +1227,7 @@ export function useBackgroundSync({
     [activeSessionId, activeStoredSessionId, refreshActiveTranscript]
   )
 
-  // eslint-disable-next-line exelyn-desktop/no-atom-mirrored-ref -- request obligations updated by synchroexelyn subscriptions, not mirrored atom values
+  // eslint-disable-next-line hermes-desktop/no-atom-mirrored-ref -- request obligations updated by synchroexelyn subscriptions, not mirrored atom values
   useEffect(() => {
     if (gatewayState !== 'open' || !activeSessionId || !activeStoredSessionId) {
       return

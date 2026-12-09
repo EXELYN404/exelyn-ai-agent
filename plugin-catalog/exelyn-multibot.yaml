@@ -1,5 +1,5 @@
 name: exelyn-multibot
-repo: https://github.com/ivanvanes18/exelyn-multibot
+repo: https://github.com/ivanvanes18/hermes-multibot
 sha: e08ae1e09449a0ba7da2a2987b0ea0563bfb8bc3
 subdir: plugin
 title: "EXELYN Multibot"
@@ -8,7 +8,7 @@ maintainer: ivanvanes18
 tier: community
 category: platform
 version: "0.2.0"
-docs_url: https://github.com/ivanvanes18/exelyn-multibot#readme
+docs_url: https://github.com/ivanvanes18/hermes-multibot#readme
 requires_exelyn: ">=0.23.0"
 readme: true
 known_issues:

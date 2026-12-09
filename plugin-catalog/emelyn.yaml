@@ -7,7 +7,7 @@ description: "Plan, draft, check, approve, schedule and publish social media pos
 maintainer: Emelyn
 tier: community
 category: tools
-docs_url: https://github.com/taherchhabra/emelyn-cursor-plugin#install-in-exelyn-agent
+docs_url: https://github.com/taherchhabra/emelyn-cursor-plugin#install-in-hermes-agent
 requires_exelyn: ">=0.21.6"
 readme: true
 platforms: []

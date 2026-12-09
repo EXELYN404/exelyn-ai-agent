@@ -9,7 +9,7 @@ tier: community
 category: tools
 requires_exelyn: ">=0.21.6"
 version: "0.3.0"
-docs_url: https://github.com/KyaniteLabs/Innerscape/blob/709dc6a5ad77f8dd99a4e58e43bf2e450143ce8d/plugins/innerscape-exelyn/README.md
+docs_url: https://github.com/KyaniteLabs/Innerscape/blob/709dc6a5ad77f8dd99a4e58e43bf2e450143ce8d/plugins/innerscape-hermes/README.md
 readme: true
 platforms: [linux]
 known_issues:

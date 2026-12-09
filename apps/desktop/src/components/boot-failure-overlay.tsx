@@ -115,14 +115,14 @@ function resolveRecoveryActions(input: RecoveryActionsInput): { actions: Recover
     const portalAction: RecoveryAction = {
       key: 'portal',
       label: copy.cloudDownCheckPortal,
-      onClick: () => openExternalLink('https://portal.exelyn404.com'),
+      onClick: () => openExternalLink('https://portal.nousresearch.com'),
       icon: <ExternalLink />
     }
 
     const discordAction: RecoveryAction = {
       key: 'discord',
       label: copy.cloudDownDiscord,
-      onClick: () => openExternalLink('https://discord.gg/EXELYN404'),
+      onClick: () => openExternalLink('https://discord.gg/NousResearch'),
       variant: 'ghost'
     }
 

@@ -1,12 +1,12 @@
 name: commandcode-oauth
-repo: https://github.com/NanamiMio/exelyn-commandcode-oauth
+repo: https://github.com/NanamiMio/hermes-commandcode-oauth
 sha: e51eb61613604aefbcf3203c8fcce531706232ee
 description: Command Code CLI-key model provider with a live OAuth catalog property bridge, plan limits and failover classification. Disclosure — uses the CLI-internal api.commandcode.ai/alpha/generate endpoint and CLI client headers, sends the full conversation, tool schemas, cwd path and OS/Python version, and imports a static key from the read-only CLI credential file or a browser hand-off; no OAuth exchange takes place. EXELYN also bundles commandcode for the documented Provider API.
 maintainer: NanamiMio
 tier: community
 category: models
 requires_exelyn: ">=0.21.6"
-docs_url: https://github.com/NanamiMio/exelyn-commandcode-oauth#readme
+docs_url: https://github.com/NanamiMio/hermes-commandcode-oauth#readme
 version: "0.1.4"
 readme: true
 platforms: []

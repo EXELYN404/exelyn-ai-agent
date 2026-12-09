@@ -16,7 +16,7 @@ platforms: [linux]
 known_issues:
   - Native Telegram integration runs in process and requires an explicitly allowlisted two-account bot setup.
   - Aggregate outcomes may permit inference; the trusted host operator can access stored responses.
-  - No action-bound executor or agent-facing tools yet; exactly-once delivery and EXELYN-wide enforcement are not claimed.
+  - https://raw.githubusercontent.com/sopskistar/blindcouncil/2a7ceb4b75bfc24d9fa45349b08764eaeb082e48/docs/media/native-decision-light.png
 capabilities:
   provides_tools: []
   provides_hooks: []

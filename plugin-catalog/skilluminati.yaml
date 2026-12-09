@@ -24,8 +24,8 @@ known_issues:
   - "Every test spends your own provider allowance: up to 64 model calls for one skill. The frontend-design built-in set takes about an hour because every answer is a whole web page."
   - "The Owl is noisy: on the author's runs (Opus 5.5 judging its own answers) it picked a side 37 of 59 times between two answers from the same setup, so a single run is a lean. Asking again pools the evidence."
   - "A verdict run needs at least 6 usable past uses of the skill; with fewer, it falls back to a built-in question set where one exists."
-  - "The Desktop page appears only after Capabilities -> Plugins -> Skilluminati is switched on in EXELYN Desktop."
-  - "Lists skill folders through agent.skill_utils.get_all_skills_dirs, a private core helper (validator rule 9 warning); a future EXELYN release may move it."
+  - https://raw.githubusercontent.com/yxssxn/skilluminati/9c8babd39abe3b20a9b8f9aa4b2b8e41b7dcdfaa/docs/img/page.png
+  - https://raw.githubusercontent.com/yxssxn/skilluminati/9c8babd39abe3b20a9b8f9aa4b2b8e41b7dcdfaa/docs/img/chat-result.png
 capabilities:
   provides_tools:
     - skilluminati_estimate

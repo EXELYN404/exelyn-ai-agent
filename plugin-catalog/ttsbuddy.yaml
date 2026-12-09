@@ -9,7 +9,7 @@ maintainer: ngelik
 tier: community
 category: voice
 requires_exelyn: ">=0.21.7"
-docs_url: https://www.ttsbuddy.com/docs/developers/exelyn-plugin
+docs_url: https://www.ttsbuddy.com/docs/developers/hermes-plugin
 version: "0.2.0"
 readme: true
 platforms: [linux, macos]

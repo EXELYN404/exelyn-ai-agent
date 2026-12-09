@@ -9,7 +9,7 @@ maintainer: VincentPorquet777
 tier: community
 category: memory
 requires_exelyn: ">=0.22.2"
-docs_url: https://github.com/VincentPorquet777/neocore/blob/fb8140eabe2db7bab7d858a6a963d1ca52c3431b/integrations/exelyn/README.md
+docs_url: https://github.com/VincentPorquet777/neocore/blob/fb8140eabe2db7bab7d858a6a963d1ca52c3431b/integrations/hermes/README.md
 capabilities:
   provides_tools: []
   provides_hooks: []

@@ -9,7 +9,7 @@ maintainer: InsForge
 tier: community
 category: tools
 requires_exelyn: ">=0.22.3"
-docs_url: https://github.com/InsForge/instabox-integrations/tree/main/exelyn#readme
+docs_url: https://github.com/InsForge/instabox-integrations/tree/main/hermes#readme
 platforms: []
 capabilities:
   provides_tools: []

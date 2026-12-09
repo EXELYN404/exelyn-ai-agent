@@ -9,8 +9,8 @@ maintainer: Ben O’Hanlon
 tier: community
 category: tools
 requires_exelyn: ">=0.22.0"
-docs_url: https://github.com/benohanlon/profile-md-template/tree/eb3741e66fa2139d95fff80c5942e7b60ef16a55/exelyn
-image: https://raw.githubusercontent.com/benohanlon/profile-md-template/eb3741e66fa2139d95fff80c5942e7b60ef16a55/exelyn/marketplace-cover.jpg
+docs_url: https://github.com/benohanlon/profile-md-template/tree/eb3741e66fa2139d95fff80c5942e7b60ef16a55/hermes
+image: https://raw.githubusercontent.com/benohanlon/profile-md-template/eb3741e66fa2139d95fff80c5942e7b60ef16a55/hermes/marketplace-cover.jpg
 capabilities:
   provides_tools: []
   provides_hooks: []

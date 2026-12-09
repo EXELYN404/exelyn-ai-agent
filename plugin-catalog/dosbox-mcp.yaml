@@ -8,7 +8,7 @@ description: "Drive a DOS machine from the agent through dosbox-automation's own
 maintainer: dosbox-automation
 tier: community
 category: tools
-docs_url: https://github.com/dosbox-automation/dosbox-mcp/tree/2a3af7c9f4d7c859aad48937fac0a4ede180c08a/exelyn
+docs_url: https://github.com/dosbox-automation/dosbox-mcp/tree/2a3af7c9f4d7c859aad48937fac0a4ede180c08a/hermes
 requires_exelyn: ">=0.21.6"
 readme: true
 platforms: [linux, windows, macos]

@@ -1,5 +1,5 @@
 name: doctorpack
-repo: https://github.com/godhiraj-code/exelyn-doctorpack
+repo: https://github.com/godhiraj-code/hermes-doctorpack
 sha: ac00ace14ea9210e2e02a7b978cf4bc51eec2d8f
 description: Local-first diagnostics, safety audit, and incident postmortems for EXELYN AGENT.
 maintainer: godhiraj-code

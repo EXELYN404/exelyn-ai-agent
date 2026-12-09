@@ -1,5 +1,5 @@
 name: signet-drive
-repo: https://github.com/prsnex/signet-drive-exelyn
+repo: https://github.com/prsnex/signet-drive-hermes
 sha: e064feed8ce0e8be995c92c6dc7c5410cf002014
 version: "0.2.1"
 title: Signet Drive
@@ -8,12 +8,12 @@ maintainer: prsnex
 tier: community
 category: tools
 requires_exelyn: ">=0.23.0"
-docs_url: https://github.com/prsnex/signet-drive-exelyn/blob/e064feed8ce0e8be995c92c6dc7c5410cf002014/README.md
+docs_url: https://github.com/prsnex/signet-drive-hermes/blob/e064feed8ce0e8be995c92c6dc7c5410cf002014/README.md
 platforms: [macos]
 screenshots:
-  - https://raw.githubusercontent.com/prsnex/signet-drive-exelyn/e064feed8ce0e8be995c92c6dc7c5410cf002014/docs/screenshots/files.png
-  - https://raw.githubusercontent.com/prsnex/signet-drive-exelyn/e064feed8ce0e8be995c92c6dc7c5410cf002014/docs/screenshots/desktop-view.png
-  - https://raw.githubusercontent.com/prsnex/signet-drive-exelyn/e064feed8ce0e8be995c92c6dc7c5410cf002014/docs/screenshots/memory-restore.png
+  - https://raw.githubusercontent.com/prsnex/signet-drive-hermes/e064feed8ce0e8be995c92c6dc7c5410cf002014/docs/screenshots/files.png
+  - https://raw.githubusercontent.com/prsnex/signet-drive-hermes/e064feed8ce0e8be995c92c6dc7c5410cf002014/docs/screenshots/desktop-view.png
+  - https://raw.githubusercontent.com/prsnex/signet-drive-hermes/e064feed8ce0e8be995c92c6dc7c5410cf002014/docs/screenshots/memory-restore.png
 known_issues:
   - "Needs a Signet Drive account and the signed Signet app on an Apple-silicon Mac. The README's Install section has the three steps."
   - "A new agent's key reads as waiting until the public transparency log's next publish, which runs twice a day."

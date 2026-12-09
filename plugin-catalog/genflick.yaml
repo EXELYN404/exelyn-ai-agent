@@ -1,5 +1,5 @@
 name: genflick
-repo: https://github.com/buildngrowsv/genflick-exelyn
+repo: https://github.com/buildngrowsv/genflick-hermes
 sha: 96ff116f0fcad08caa75940c46dd741bf16ee6ea
 version: "0.1.1"
 title: Genflick
@@ -8,7 +8,7 @@ tier: community
 category: tools
 description: "Connect EXELYN to Genflick creative and business workspaces for films, series, music videos, ads and marketing, with email-link sign-in and host-owned OAuth. Disclosure — tool calls send your prompts, project inputs and media requests to Genflick's hosted MCP server at genflick.com (which may pass work to its own downstream providers), its tools can spend from your Genflick account and publish ads, social posts and outreach; the package sets `trust: full`, so EXELYN does not prompt per tool and Genflick enforces its own approvals (credit confirmation above the account's threshold, exact-post approval before publishing, Stop), sign-in needs a hand-added `mcp_servers.genflick` OAuth entry in config.yaml, and the bundled skill may read the Genflick sign-in email through your connected mailbox tools and open its link."
 requires_exelyn: ">=0.23.1"
-docs_url: https://github.com/buildngrowsv/genflick-exelyn/blob/96ff116f0fcad08caa75940c46dd741bf16ee6ea/README.md
+docs_url: https://github.com/buildngrowsv/genflick-hermes/blob/96ff116f0fcad08caa75940c46dd741bf16ee6ea/README.md
 readme: true
 capabilities:
   provides_tools: []

@@ -25,8 +25,8 @@ known_issues:
   - "Kist and Flaskr retain model-repair records; Shiori is a supplied-diagnosis guided model patch with operator verifier runs, not autonomous discovery or adoption."
   - "Flaskr repair covers fresh databases; existing databases need migration and legacy tokenless POSTs are unprotected."
   - "Project freshness covers tracked and nonignored untracked files, not ignored files, dependencies or runtime configuration."
-  - "Completion reminders are opt-in, project-scoped and bounded by EXELYN continuation limits; they are not an execution barrier."
-  - "The native Desktop pane is view-only; approved execution uses EXELYN tools or the web dashboard. The pane is SDK-validated, not visually verified in an installed Desktop app."
+  - https://raw.githubusercontent.com/dolepee/crashlab/40932f8b828f584e64c985ddc8920dfd06d43693/docs/dashboard-desktop.png
+  - https://raw.githubusercontent.com/dolepee/crashlab/40932f8b828f584e64c985ddc8920dfd06d43693/docs/dashboard-mobile.png
   - "External application templates require their own checkout, dependencies and case configuration."
   - "HTTP state observers trust application responses; SQLite observers read directly but are not an operating-system isolation boundary."
   - "Legacy mixed browser/inventory campaigns remain validation-only; inventory uses a deliberate fixture scheduling gate. Recovery campaigns execute supported local apps."

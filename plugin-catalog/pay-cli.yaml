@@ -15,7 +15,7 @@ description: 'Discover priced APIs and pay per request (HTTP 402, x402, MPP) in 
 maintainer: solana-foundation
 tier: verified
 category: tools
-docs_url: https://github.com/solana-foundation/pay/tree/main/agent-plugins/pay-cli#readme
+docs_url: https://github.com/solana-foundation/pay/tree/main/agent-plugins/pay#readme
 version: "0.1.0"
 requires_exelyn: ">=0.21.6"
 platforms: []

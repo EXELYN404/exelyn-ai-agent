@@ -8,7 +8,7 @@ description: "Connect EXELYN AGENT to Tally Workout, the iPhone and Android stre
 maintainer: westvegh
 tier: community
 category: tools
-docs_url: https://github.com/westvegh/tally-workout-mcp/tree/main/exelyn#readme
+docs_url: https://github.com/westvegh/tally-workout-mcp/tree/main/hermes#readme
 requires_exelyn: ">=0.21.6"
 readme: true
 platforms: []

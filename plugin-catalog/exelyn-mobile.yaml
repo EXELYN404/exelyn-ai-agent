@@ -1,5 +1,5 @@
 name: exelyn-mobile
-repo: https://github.com/geniok1980/exelyn-mobile-adapter
+repo: https://github.com/geniok1980/hermes-mobile-adapter
 sha: 91bdca089770c3ad83f157e2932d8c3d9ed55a6a
 subdir: adapter/exelyn_mobile
 title: EXELYN Mobile Adapter
@@ -8,7 +8,7 @@ maintainer: geniok1980
 tier: community
 category: platform
 requires_exelyn: ">=0.21.6"
-docs_url: https://geniok1980.github.io/exelyn-mobile-adapter/
+docs_url: https://geniok1980.github.io/hermes-mobile-adapter/
 version: "1.1.1"
 capabilities:
   provides_tools: []

@@ -86,7 +86,7 @@ export function wakingPrimary<T>(source: ReconnectAttemptSource, work: Promise<T
 
 /**
  * The app start's failed dial of a Cloud primary, parked instead of failing the start: a refused
- * EXELYN login (*recordRefusal* offers its one prompt) or its cold start (asleep, still starting:
+ * Hermes login (*recordRefusal* offers its one prompt) or its cold start (asleep, still starting:
  * `isCloudColdStart`). The window records the primary as that remote machine and renders the normal
  * shell; the user's first open of it is the wake. Returns false for anything else (a gateway
  * re-auth, a non-Cloud primary), which keeps the app start's own retry and recovery.

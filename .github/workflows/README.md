@@ -120,7 +120,7 @@ did not select it. In release mode a skipped required job **fails** the gate
   GitHub App credentials. Do not add them.
 - Jobs that need secrets either run only on `main` pushes or dispatches
   (`docker.yml` publish, `archive-inputs.yml`, `deploy-site.yml`) or check the
-  repo (`github.repository == 'EXELYN404/exelyn-agent'`). On a fork they
+  repo (`github.repository == 'NousResearch/hermes-agent'`). On a fork they
   skip.
 - Jobs that need R2 read the secret into job `env` and skip their steps when
   it is empty (a job-level `if:` cannot read `secrets`). This applies to
@@ -536,7 +536,7 @@ Re-smoke an already staged artifact without rebuilding:
 ```sh
 gh workflow run desktop-bundle-smoke.yml --ref <test-branch> \
   -f platform=win32 -f arch=x64 -f format=msix -f sha=<built commit> \
-  -f commit-build=true -f public-base=https://exelyn-assets.exelyn404.com/
+  -f commit-build=true -f public-base=https://hermes-assets.nousresearch.com/
 ```
 
 ### Install & update E2E family

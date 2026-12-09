@@ -137,7 +137,7 @@ const state = (overrides: Partial<SubscriptionStateResponse> = {}): Subscription
   role: 'OWNER',
   current: null,
   tiers: [],
-  portal_url: 'https://portal.exelyn404.com/billing',
+  portal_url: 'https://portal.nousresearch.com/billing',
   ...overrides
 })
 

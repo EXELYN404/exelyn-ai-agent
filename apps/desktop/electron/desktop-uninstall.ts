@@ -298,7 +298,7 @@ function resolveRemovableAppPath(execPath, platform, env: any = {}) {
     // NSIS per-user installs EXELYN.exe directly in the install dir.
     const dir = p.dirname(exe)
 
-    if (/[\\/]EXELYN$/i.test(dir) || /[\\/]exelyn-desktop$/i.test(dir)) {
+    if (/[\\/]EXELYN$/i.test(dir) || /[\\/]hermes-desktop$/i.test(dir)) {
       return dir
     }
 

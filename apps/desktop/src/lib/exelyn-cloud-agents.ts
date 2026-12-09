@@ -10,7 +10,7 @@ import type { DesktopCloudAgent, DesktopCloudDiscoverResult, DesktopCloudStatus 
 import { runBackup, type TransferEndpoint, type TransferRequestFn } from '@/lib/agent-transfer'
 import { servedByEXELYNCloud } from '@/lib/exelyn-cloud-host'
 
-export const PORTAL_AGENTS_URL = 'https://portal.exelyn404.com/agents'
+export const PORTAL_AGENTS_URL = 'https://portal.nousresearch.com/agents'
 
 export const transferRequest: TransferRequestFn = (owner, req) => exelynApiAs(owner, req)
 

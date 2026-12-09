@@ -1,5 +1,5 @@
 name: nomads-planner
-repo: https://github.com/lawmight/exelyn-nomads-planner
+repo: https://github.com/lawmight/hermes-nomads-planner
 sha: 33a86ddd01db069c028c367dcbf3ed777ad093fd
 description: >-
   Nomads.com for EXELYN: read your own trips and favorite cities, look up curated city and
@@ -18,7 +18,7 @@ maintainer: lawmight
 tier: community
 category: tools
 requires_exelyn: ">=0.23.0"
-docs_url: https://github.com/lawmight/exelyn-nomads-planner#readme
+docs_url: https://github.com/lawmight/hermes-nomads-planner#readme
 version: "0.1.0"
 title: "Nomads Planner"
 platforms: []

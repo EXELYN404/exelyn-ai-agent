@@ -10,7 +10,7 @@ description: "Anchor Browser's hosted MCP tools in EXELYN: run a web task in a c
 maintainer: anchorbrowser
 tier: community
 category: web
-docs_url: https://github.com/anchorbrowser/anchorbrowser-plugin/tree/d65c198f9ad44207919b22cd6cd8334fc24e28f4/exelyn-mcp
+docs_url: https://github.com/anchorbrowser/anchorbrowser-plugin/tree/d65c198f9ad44207919b22cd6cd8334fc24e28f4/hermes-mcp
 requires_exelyn: ">=0.21.6"
 version: "0.1.0"
 readme: true

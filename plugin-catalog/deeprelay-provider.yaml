@@ -1,6 +1,6 @@
 name: deeprelay-provider
 title: deeprelay
-repo: https://github.com/deeprelay-dev/exelyn-plugin-deeprelay
+repo: https://github.com/deeprelay-dev/hermes-plugin-deeprelay
 sha: e7f1774740c9be0b214912d93ed8162fbfa37991
 description: >-
   deeprelay as a EXELYN model provider: one OpenAI-compatible key for open-weight chat models
@@ -18,7 +18,7 @@ maintainer: deeprelay-dev
 tier: community
 category: models
 requires_exelyn: ">=0.22.0"
-docs_url: https://github.com/deeprelay-dev/exelyn-plugin-deeprelay#readme
+docs_url: https://github.com/deeprelay-dev/hermes-plugin-deeprelay#readme
 version: "1.0.1"
 readme: true
 platforms: []

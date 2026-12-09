@@ -207,7 +207,7 @@ def test_download_page_keys_and_public_urls():
     assert commit_page_key_for(commit) == f"releases/commit/{commit}/index.html"
     assert commit_prefix_for(commit) == f"releases/commit/{commit}/"
     assert public_url_for("https://cdn.example.com/", "releases/tag/v1/EXELYN-1-x64.msix") == (
-        "https://cdn.example.com/releases/tag/v1/EXELYN-1-x64.msix"
+        "https://cdn.example.com/releases/tag/v1/Hermes-1-x64.msix"
     )
     # Segment-wise encoding: spaces and non-ASCII survive a link.
     assert public_url_for("https://cdn.example.com", "a b/\u00fc.msix") == (
@@ -219,7 +219,7 @@ def test_public_base_url_precedence(monkeypatch):
     # Explicit value, then $CLOUDFLARE_R2_PUBLIC_URL, then the documented
     # production origin — so a local command always names a real page.
     monkeypatch.delenv("CLOUDFLARE_R2_PUBLIC_URL", raising=False)
-    assert public_base_url() == "https://exelyn-assets.exelyn404.com"
+    assert public_base_url() == "https://hermes-assets.nousresearch.com"
     monkeypatch.setenv("CLOUDFLARE_R2_PUBLIC_URL", "https://cdn.example.com")
     assert public_base_url() == "https://cdn.example.com"
     assert public_base_url("https://explicit.example.com/") == "https://explicit.example.com"
@@ -231,7 +231,7 @@ def test_channel_public_base_defaults_to_production(monkeypatch):
     # secret, so a local command should not have to hand-set it.
     monkeypatch.delenv("CLOUDFLARE_R2_PUBLIC_URL", raising=False)
     monkeypatch.delenv("R2_DISPOSABLE_RUN", raising=False)
-    assert channel_public_base() == "https://exelyn-assets.exelyn404.com"
+    assert channel_public_base() == "https://hermes-assets.nousresearch.com"
     monkeypatch.setenv("CLOUDFLARE_R2_PUBLIC_URL", "https://cdn.example.com")
     assert channel_public_base() == "https://cdn.example.com"
     assert channel_public_base("https://explicit.example.com/") == "https://explicit.example.com"
@@ -291,7 +291,7 @@ CANARY_FEED_XML = (
     '<AppInstaller Uri="https://r2.example/releases/win32/canary/canary.appinstaller" '
     'Version="0.27.2.9" xmlns="http://schemas.microsoft.com/appx/appinstaller/2017/2">\n'
     '  <MainPackage Name="EXELYN404.EXELYNBundled" Publisher="CN=..." Version="0.27.2.9" '
-    'Uri="https://r2.example/releases/win32/canary/EXELYNBundled-0.27.2.9-win.msixbundle" />\n'
+    'Uri="https://r2.example/releases/win32/canary/HermesBundled-0.27.2.9-win.msixbundle" />\n'
     "</AppInstaller>\n"
 )
 
@@ -304,13 +304,13 @@ def test_referenced_feed_bundle_filenames_reads_main_package_only():
     assert referenced_feed_bundle_filenames("") == []
     assert referenced_feed_bundle_filenames("<html>ServiceUnavailable</html>") == []
     # A bundle Uri OUTSIDE MainPackage/MainBundle is not a reference.
-    assert referenced_feed_bundle_filenames('<Foo Uri="https://x/EXELYNBundled-1.0.0-win.msixbundle" />') == []
+    assert referenced_feed_bundle_filenames('<Foo Uri="https://x/HermesBundled-1.0.0-win.msixbundle" />') == []
 
 
 def test_feed_referenced_keys_protects_bundle_and_absolute_tag_uris():
     tag_feed = CANARY_FEED_XML.replace(
-        'Uri="https://r2.example/releases/win32/canary/EXELYNBundled-0.27.2.9-win.msixbundle"',
-        'Uri="https://r2.example/releases/tag/canary.20260829T000000Z-v0.27.2/EXELYNBundled-0.27.2-win-x64.msix"',
+        'Uri="https://r2.example/releases/win32/canary/HermesBundled-0.27.2.9-win.msixbundle"',
+        'Uri="https://r2.example/releases/tag/canary.20260829T000000Z-v0.27.2/HermesBundled-0.27.2-win-x64.msix"',
     )
     keys = feed_referenced_keys("releases/win32/canary", tag_feed)
     assert "releases/win32/canary/EXELYNBundled-0.27.2-win-x64.msix" in keys
@@ -1800,7 +1800,7 @@ def test_failed_part_cancels_siblings_queued_behind_another_transfers_slots(monk
     def download():
         try:
             r2_multipart._download_remaining_parts(
-                "http://127.0.0.1:9/exelyn-releases/part.msix", "/exelyn-releases/part.msix",
+                "http://127.0.0.1:9/hermes-releases/part.msix", "/exelyn-releases/part.msix",
                 io.BytesIO(), lambda *_args, **_kwargs: {},
                 expected_size=3072, part_size=1024, max_workers=2, parent_budget=None,
                 part_timeout=5.0, part_idle_timeout=5.0,

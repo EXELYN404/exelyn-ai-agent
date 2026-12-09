@@ -109,7 +109,7 @@ describe("entryFromIndexHtml", () => {
     const html =
       '<script>window.__EXELYN_SESSION_TOKEN__="t";</script>' +
       '<script type="module" crossorigin src="/exelyn/assets/index-Bx1.js"></script>';
-    expect(entryFromIndexHtml(html, "https://host/exelyn/sessions")).toBe("https://host/exelyn/assets/index-Bx1.js");
+    expect(entryFromIndexHtml(html, "https://host/hermes/sessions")).toBe("https://host/hermes/assets/index-Bx1.js");
     expect(entryFromIndexHtml("<p>gateway error</p>", "https://host/")).toBeNull();
   });
 });

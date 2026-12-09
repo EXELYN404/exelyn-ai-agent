@@ -1,6 +1,6 @@
 name: exelyn-finance
 title: EXELYN Finance
-repo: https://github.com/apelabs-dev/exelyn-finance
+repo: https://github.com/apelabs-dev/hermes-finance
 sha: "d9cd55a7305006c0f19171cb851d35ae3bb7aa39"
 subdir: exelyn_plugin
 version: "0.8.1"
@@ -8,14 +8,14 @@ description: "Personal-finance tools over your own local exelyn-finance database
 maintainer: "arspesk"
 tier: community
 category: tools
-docs_url: https://github.com/apelabs-dev/exelyn-finance/blob/d9cd55a7305006c0f19171cb851d35ae3bb7aa39/README.md#install-as-a-exelyn-plugin
-image: https://raw.githubusercontent.com/apelabs-dev/exelyn-finance/d9cd55a7305006c0f19171cb851d35ae3bb7aa39/docs/assets/catalog-banner.jpg
+docs_url: https://github.com/apelabs-dev/hermes-finance/blob/d9cd55a7305006c0f19171cb851d35ae3bb7aa39/README.md#install-as-a-hermes-plugin
+image: https://raw.githubusercontent.com/apelabs-dev/hermes-finance/d9cd55a7305006c0f19171cb851d35ae3bb7aa39/docs/assets/catalog-banner.jpg
 screenshots:
-  - https://raw.githubusercontent.com/apelabs-dev/exelyn-finance/d9cd55a7305006c0f19171cb851d35ae3bb7aa39/docs/assets/screenshots/showcase.jpg
+  - https://raw.githubusercontent.com/apelabs-dev/hermes-finance/d9cd55a7305006c0f19171cb851d35ae3bb7aa39/docs/assets/screenshots/showcase.jpg
 readme: false
 platforms: []
 known_issues:
-  - "Needs a trusted exelyn-finance app checkout prepared with Python 3.12 and `uv sync`; set EXELYN_FINANCE_APP_DIR to it."
+  - https://raw.githubusercontent.com/apelabs-dev/hermes-finance/d9cd55a7305006c0f19171cb851d35ae3bb7aa39/docs/assets/screenshots/showcase.jpg
   - "`exelyn plugins validate` warns (rule 9) about imports of gateway.session_context, tools.approval, cron.jobs and cron.scheduler: they keep approvals blocked in unattended runs and drive the opt-in report jobs; no core function is patched."
 capabilities:
   provides_tools:

@@ -183,7 +183,7 @@ unaffected.
 ## Cloud browsers
 
 :::tip[EXELYN Subscribers]
-If you have a paid [EXELYN Portal](https://portal.exelyn404.com) subscription, you can use a cloud browser through the **[Tool Gateway](tool-gateway.mdx)** without any separate API keys. New installs can run `exelyn setup --portal` to log in and turn on every gateway tool at once; existing installs can pick **EXELYN Subscription** as the browser provider via `exelyn model` or `exelyn tools`.
+If you have a paid [Hermes Portal](https://portal.nousresearch.com) subscription, you can use a cloud browser through the **[Tool Gateway](tool-gateway.mdx)** without any separate API keys. New installs can run `exelyn setup --portal` to log in and turn on every gateway tool at once; existing installs can pick **EXELYN Subscription** as the browser provider via `exelyn model` or `exelyn tools`.
 :::
 
 Pick a provider in `exelyn tools` → Browser Automation. `browser_exec` then

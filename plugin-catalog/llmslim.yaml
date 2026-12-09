@@ -8,7 +8,7 @@ maintainer: Thanatos9404
 tier: community
 category: general
 requires_exelyn: ">=0.21.7"
-docs_url: https://github.com/Thanatos9404/llmslim/blob/main/docs/integrations/EXELYN.md
+docs_url: https://github.com/Thanatos9404/llmslim/blob/main/docs/integrations/HERMES.md
 version: "0.12.0"
 capabilities:
   provides_tools: []

@@ -16,14 +16,14 @@ import pytest
 
 pytestmark = pytest.mark.real_release_channels
 
-_OFFICIAL_URL = "https://github.com/EXELYN404/exelyn-agent.git"
+_OFFICIAL_URL = "https://github.com/NousResearch/hermes-agent.git"
 _STABLE_CHANNEL = "/releases/channels/stable.json"
 _MAIN_CHANNEL = "/releases/channels/main.json"
 
 
 def _source_main_record() -> dict:
     return {
-        "schema": 1, "name": "main", "repository": "EXELYN404/exelyn-agent",
+        "schema": 1, "name": "main", "repository": "NousResearch/hermes-agent",
         "policy": "source-branch", "state": "active", "revision": 1, "nextSequence": 1,
         "identity": None, "head": None, "delivery": {"kind": "source-branch", "branch": "main"},
     }
@@ -31,7 +31,7 @@ def _source_main_record() -> dict:
 
 def _stable_release_record(commit: str, version: str = "0.23.6") -> dict:
     return {
-        "schema": 1, "name": "stable", "repository": "EXELYN404/exelyn-agent",
+        "schema": 1, "name": "stable", "repository": "NousResearch/hermes-agent",
         "policy": "release", "state": "active", "revision": 1, "nextSequence": 1,
         "identity": {"version": version, "tag": f"v{version}", "commit": commit, "buildId": "a" * 32},
         "head": {"version": version, "tag": f"v{version}", "commit": commit, "buildId": "a" * 32},
@@ -109,14 +109,14 @@ def official_checkout(tmp_path, isolated_profile_env, monkeypatch):
     responses = {
         _STABLE_CHANNEL: (200, _stable_release_record(release_sha, "0.23.6")),
         _MAIN_CHANNEL: (200, _source_main_record()),
-        "/repos/EXELYN404/exelyn-agent/releases/latest": (
+        "/repos/NousResearch/hermes-agent/releases/latest": (
             200, {"tag_name": "v0.23.6", "draft": False, "prerelease": False},
         ),
-        "/repos/EXELYN404/exelyn-agent/commits/v0.23.6": (
+        "/repos/NousResearch/hermes-agent/commits/v0.23.6": (
             200, {"sha": release_sha},
         ),
-        "/repos/EXELYN404/exelyn-agent/commits/main": (200, upstream_sha),
-        f"/repos/EXELYN404/exelyn-agent/compare/{installed_sha}...{upstream_sha}": (
+        "/repos/NousResearch/hermes-agent/commits/main": (200, upstream_sha),
+        f"/repos/NousResearch/hermes-agent/compare/{installed_sha}...{upstream_sha}": (
             200,
             {
                 "ahead_by": 1,
@@ -152,7 +152,7 @@ def official_checkout(tmp_path, isolated_profile_env, monkeypatch):
 
     def local(request, *args, **kwargs):
         url = urlsplit(request.full_url)
-        assert url.hostname in {"api.github.com", "exelyn-assets.exelyn404.com", "raw.githubusercontent.com"}
+        assert url.hostname in {"api.github.com", "hermes-assets.nousresearch.com", "raw.githubusercontent.com"}
         rewritten = urllib.request.Request(
             f"http://127.0.0.1:{server.server_port}{url.path}" + (f"?{url.query}" if url.query else ""),
             headers=dict(request.header_items()),

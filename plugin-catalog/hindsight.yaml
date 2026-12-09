@@ -8,8 +8,8 @@ maintainer: vectorize-io
 tier: community
 category: memory
 requires_exelyn: ">=0.21.4"
-docs_url: https://hindsight.vectorize.io/sdks/integrations/exelyn
-image: https://raw.githubusercontent.com/vectorize-io/hindsight/0aca9f80ec87237756c445ac27bf9e5affdc67fe/hindsight-integrations/exelyn/docs/banner.png
+docs_url: https://hindsight.vectorize.io/sdks/integrations/hermes
+image: https://raw.githubusercontent.com/vectorize-io/hindsight/0aca9f80ec87237756c445ac27bf9e5affdc67fe/hindsight-integrations/hermes/docs/banner.png
 capabilities:
   provides_tools: []
   provides_hooks: []

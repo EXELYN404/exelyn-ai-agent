@@ -25,7 +25,7 @@ afterEach(() => {
   delete bootstrap.__EXELYN_AUTH_REQUIRED__
   delete bootstrap.__EXELYN_BASE_PATH__
   clearWebappSession()
-  document.documentElement.removeAttribute('data-exelyn-desktop-host')
+  document.documentElement.removeAttribute('data-hermes-desktop-host')
   window.localStorage.clear()
   window.history.replaceState(null, '', '/#/')
   $connection.set(null)
@@ -357,7 +357,7 @@ it('opens a relayed peer agent window on Webapp when warm or cold, refuses unkno
 
     // Cold bridge fetches /api/gateway-connections before validating and rejects unknown/untrusted ids.
     Reflect.deleteProperty(window, 'exelynDesktop')
-    document.documentElement.removeAttribute('data-exelyn-desktop-host')
+    document.documentElement.removeAttribute('data-hermes-desktop-host')
     open.mockClear()
     expect(installBrowserDesktopBridge()).toBe(true)
     await expect(window.exelynDesktop.openWindow({ connectionId: 'mini', profile: 'research' })).resolves.toEqual({

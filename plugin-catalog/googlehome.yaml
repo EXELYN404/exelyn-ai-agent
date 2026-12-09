@@ -16,7 +16,7 @@ screenshots:
   - https://raw.githubusercontent.com/karmsheel/google-home/36917f2220f29142bf6e829df47d403b0d621ab4/docs/screenshots/02-controls.png
 platforms: []
 known_issues:
-  - The speaker's own microphone cannot be used; voice input comes from the host machine's microphone through EXELYN STT.
+  - https://raw.githubusercontent.com/karmsheel/google-home/36917f2220f29142bf6e829df47d403b0d621ab4/docs/screenshots/01-bridge.png
   - Casting takes the speaker over and interrupts whatever it is already playing.
 capabilities:
   provides_tools:

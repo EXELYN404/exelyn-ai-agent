@@ -1,5 +1,5 @@
 name: exelyn-teamops
-repo: "https://github.com/agentworker33-droid/exelyn-teamops"
+repo: "https://github.com/agentworker33-droid/hermes-teamops"
 sha: "c7ab7104306e63149a3b13015e0d5dc80035e592"
 subdir: teamops
 title: "TeamOps — build and run your agent team"
@@ -8,7 +8,7 @@ maintainer: "Dalton Wyant / AutomatedAgents"
 tier: community
 category: automation
 requires_exelyn: ">=0.21.4"
-docs_url: "https://github.com/agentworker33-droid/exelyn-teamops#readme"
+docs_url: "https://github.com/agentworker33-droid/hermes-teamops#readme"
 readme: true
 platforms: []
 capabilities:

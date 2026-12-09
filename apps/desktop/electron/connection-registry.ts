@@ -822,7 +822,7 @@ export function rememberSshEnumeration(
   }
 
   // A EXELYN Cloud machine is the account's, listed by the portal: it never leaves the roster. One
-  // that could not be enumerated yet (its pass refused to this EXELYN login, a failed read) keeps its
+  // that could not be enumerated yet (its pass refused to this Hermes login, a failed read) keeps its
   // default agent with the reason, so the user's click is what retries and meets the sign-in prompt.
   if (kind === 'cloud') {
     return { profiles: ['default'], error: enumeration.error }

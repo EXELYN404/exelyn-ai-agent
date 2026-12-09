@@ -94,7 +94,7 @@ describe('mediaExternalUrl', () => {
         expect(mediaExternalUrl(path)).not.toContain('SECRET')
       }
     } finally {
-      document.documentElement.removeAttribute('data-exelyn-desktop-host')
+      document.documentElement.removeAttribute('data-hermes-desktop-host')
     }
   })
 

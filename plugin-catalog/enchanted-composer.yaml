@@ -17,7 +17,7 @@ screenshots:
 readme: true
 platforms: []
 known_issues:
-  - Codex subscription authentication is managed with `codex login` outside EXELYN; the plugin does not read or write Codex OAuth files.
+  - https://raw.githubusercontent.com/noxius-studium/enchanted-composer/b91e684c78d8a43a5346339a5091a1109424a28c/docs/media/enhancement-desktop.png
   - Full two-sided persistent voice history and a phone voice client are not included in version 0.2.7.
 capabilities:
   provides_tools: []

@@ -90,7 +90,7 @@ export interface ApiKeyOption {
 }
 
 // Curated order mirrors CANONICAL_PROVIDERS: Fireworks sits #2 overall (after
-// EXELYN Portal OAuth), ahead of OpenRouter and the rest of the key catalog.
+// Hermes Portal OAuth), ahead of OpenRouter and the rest of the key catalog.
 const API_KEY_OPTIONS: ApiKeyOption[] = [
   {
     id: 'fireworks',
@@ -126,7 +126,7 @@ const API_KEY_OPTIONS: ApiKeyOption[] = [
     id: 'local',
     name: 'Local / custom endpoint',
     envKey: 'OPENAI_BASE_URL',
-    docsUrl: 'https://github.com/EXELYN404/exelyn-agent#bring-your-own-endpoint',
+    docsUrl: 'https://github.com/NousResearch/hermes-agent#bring-your-own-endpoint',
     placeholder: 'http://127.0.0.1:8000/v1'
   }
 ]
@@ -598,10 +598,10 @@ export const FEATURED_ID = 'exelyn'
 // Starting sign-in only needs the id; the backend's start reply decides the flow.
 const EXELYN_FALLBACK: OAuthProvider = {
   cli_command: 'exelyn auth add exelyn',
-  docs_url: 'https://portal.exelyn404.com',
+  docs_url: 'https://portal.nousresearch.com',
   flow: 'device_code',
   id: FEATURED_ID,
-  name: 'EXELYN Portal',
+  name: 'Hermes Portal',
   status: { logged_in: false }
 }
 
@@ -669,7 +669,7 @@ export function Picker({ ctx }: { ctx: OnboardingContext }) {
 
   const featured = ordered.find(p => p.id === FEATURED_ID) ?? null
   const rest = featured ? ordered.filter(p => p.id !== FEATURED_ID) : ordered
-  // Collapse the secondary providers behind a disclosure whenever EXELYN Portal
+  // Collapse the secondary providers behind a disclosure whenever Hermes Portal
   // is present to anchor the choice — otherwise show the full list. The
   // Fireworks/OpenRouter key rows always live behind the disclosure, so the
   // toggle is warranted even when there are no other OAuth providers.

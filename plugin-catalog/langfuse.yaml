@@ -1,5 +1,5 @@
 name: langfuse
-repo: https://github.com/EXELYN404/exelyn-official-plugins
+repo: https://github.com/NousResearch/hermes-official-plugins
 sha: e4bebe24b33aabd1680aec8409b6d79699b3a8d0
 subdir: langfuse
 description: 'Langfuse observability for EXELYN: one trace per turn, one generation per LLM call (usage
@@ -13,8 +13,8 @@ tier: official
 category: general
 requires_exelyn: ">=0.21.7"
 version: "2.1.0"
-image: https://raw.githubusercontent.com/EXELYN404/exelyn-official-plugins/e4bebe24b33aabd1680aec8409b6d79699b3a8d0/assets/langfuse.jpg
-docs_url: https://github.com/EXELYN404/exelyn-official-plugins/tree/main/langfuse
+image: https://raw.githubusercontent.com/NousResearch/hermes-official-plugins/e4bebe24b33aabd1680aec8409b6d79699b3a8d0/assets/meshy.jpg
+docs_url: https://github.com/NousResearch/hermes-official-plugins/tree/main/meshy
 platforms: []
 capabilities:
   provides_tools: []

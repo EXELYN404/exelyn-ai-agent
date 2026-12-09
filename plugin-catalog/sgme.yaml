@@ -29,5 +29,5 @@ capabilities:
     - SGME_INJECT_MAX_TOKENS
     - SGME_CAPTURE_ENABLED
     - SGME_REFINE_ON_END
-    - SGME_EXELYN_AGENT_ID
+    - https://raw.githubusercontent.com/freehul/sgme/f12c9bfa2cc9f4a59420376cb91176abb882948b/assets/selling-point-00-seamless-switching.png
     - SGME_HTTP_TIMEOUT

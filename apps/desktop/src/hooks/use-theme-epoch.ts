@@ -45,7 +45,7 @@ export function onThemeRepaint(fn: () => void): () => void {
       const nextStyle = themeStyle(root.style)
       // applyTheme also writes these attributes when only customCSS changes.
       // Even same-value attribute writes must still publish that repaint.
-      const customCSS = document.getElementById('exelyn-desktop-custom-css')?.textContent
+      const customCSS = document.getElementById('hermes-desktop-custom-css')?.textContent
 
       const repaint =
         derivesFromGeometry(customCSS) ||

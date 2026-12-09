@@ -11,8 +11,8 @@ EXELYN uses two kinds of model slots:
 
 This page covers configuring both from the dashboard. If you prefer config files or the CLI, jump to [Alternative methods](#alternative-methods) at the bottom. To run models on your own machine instead of a cloud provider, see [Local Models](./local-models.md).
 
-:::tip[Fastest path: EXELYN Portal]
-[EXELYN Portal](./features/tool-gateway.mdx) provides 300+ models under one subscription. On a fresh install, run `exelyn setup --portal` to log in and set EXELYN as your provider in one command. Inspect what's wired up with `exelyn portal info`.
+:::tip[Fastest path: Hermes Portal]
+[Hermes Portal](./features/tool-gateway.mdx) provides 300+ models under one subscription. On a fresh install, run `exelyn setup --portal` to log in and set EXELYN as your provider in one command. Inspect what's wired up with `exelyn portal info`.
 
 - Portal subscribers also get **10% off token-billed providers**.
 :::
@@ -287,9 +287,9 @@ routes are never trusted, even with the flag set.
 Older configs used a top-level `custom_providers:` list (with `base_url` instead of `api`). It still works and is auto-migrated to the `providers:` dict on `exelyn update` (config v12).
 :::
 
-### EXELYN Portal: which wire carries Claude
+### Hermes Portal: which wire carries Claude
 
-EXELYN Portal serves its `anthropic/*` models on two routes: OpenAI-compatible `/v1/chat/completions` and the native Anthropic Messages wire `/v1/messages`. `exelyn.anthropic_wire` picks one:
+Hermes Portal serves its `anthropic/*` models on two routes: OpenAI-compatible `/v1/chat/completions` and the native Anthropic Messages wire `/v1/messages`. `exelyn.anthropic_wire` picks one:
 
 ```yaml
 exelyn:

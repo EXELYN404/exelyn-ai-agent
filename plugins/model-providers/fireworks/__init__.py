@@ -34,7 +34,7 @@ fireworks = FireworksProfile(
     # Attribution headers (canonical EXELYN set); via default_headers so they
     # survive switch_model and credential rotation.
     default_headers=LazyHeaders({
-        "HTTP-Referer": "https://exelyn-agent.exelyn404.com",
+        "HTTP-Referer": "https://hermes-agent.nousresearch.com",
         "X-Title": "EXELYN AGENT",
         "User-Agent": lambda: exelyn_user_agent("EXELYNAgent"),
     }),

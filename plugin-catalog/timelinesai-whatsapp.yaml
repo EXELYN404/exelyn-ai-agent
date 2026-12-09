@@ -8,11 +8,11 @@ description: "WhatsApp CRM inbox automation for teams: ask what needs a reply, t
 maintainer: TimelinesAI
 tier: community
 category: tools
-docs_url: https://github.com/InitechSoftware/whatsapp-mcp-by-timelinesai/tree/main/plugins/timelinesai-exelyn
-image: https://raw.githubusercontent.com/InitechSoftware/whatsapp-mcp-by-timelinesai/16cd7e2a5b66ce5bf0622775afe42bb5c213c1ec/plugins/timelinesai-exelyn/assets/banner.png
+docs_url: https://github.com/InitechSoftware/whatsapp-mcp-by-timelinesai/tree/main/plugins/timelinesai-hermes
+image: https://raw.githubusercontent.com/InitechSoftware/whatsapp-mcp-by-timelinesai/16cd7e2a5b66ce5bf0622775afe42bb5c213c1ec/plugins/timelinesai-hermes/assets/banner.png
 screenshots:
-  - https://raw.githubusercontent.com/InitechSoftware/whatsapp-mcp-by-timelinesai/16cd7e2a5b66ce5bf0622775afe42bb5c213c1ec/plugins/timelinesai-exelyn/assets/how-it-works.png
-  - https://raw.githubusercontent.com/InitechSoftware/whatsapp-mcp-by-timelinesai/16cd7e2a5b66ce5bf0622775afe42bb5c213c1ec/plugins/timelinesai-exelyn/assets/tools-map.png
+  - https://raw.githubusercontent.com/InitechSoftware/whatsapp-mcp-by-timelinesai/16cd7e2a5b66ce5bf0622775afe42bb5c213c1ec/plugins/timelinesai-hermes/assets/how-it-works.png
+  - https://raw.githubusercontent.com/InitechSoftware/whatsapp-mcp-by-timelinesai/16cd7e2a5b66ce5bf0622775afe42bb5c213c1ec/plugins/timelinesai-hermes/assets/tools-map.png
 requires_exelyn: ">=0.21.6"
 readme: true
 platforms: []

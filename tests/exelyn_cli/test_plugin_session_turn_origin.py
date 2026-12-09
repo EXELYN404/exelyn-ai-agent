@@ -205,7 +205,7 @@ def test_a_typed_turn_from_a_connection_that_announced_nothing_names_no_origin(t
     by_session = {sid: name for name, sid in sessions.items()}
     seen = {(line['hook'], by_session[line['session_id']], line['origin'], line['ctx'],
              (line['client'] or {}).get('name')) for line in map(json.loads, out.read_text().splitlines())}
-    assert seen == {(hook, name, None, None, 'exelyn-desktop' if name == 'announced' else None)
+    assert seen == {(hook, name, None, None, 'hermes-desktop' if name == 'announced' else None)
                     for hook in ('post_llm_call', 'on_session_end') for name in sessions}, seen
 
 

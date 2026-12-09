@@ -1,5 +1,5 @@
 name: exelyn-studio
-repo: https://github.com/PabloTheThinker/exelyn-studio
+repo: https://github.com/PabloTheThinker/hermes-studio
 sha: e95be949a416d0f5b1a80eae964d547a7aec7770
 subdir: exelyn_plugin/exelyn-studio
 title: EXELYN Studio
@@ -8,20 +8,20 @@ maintainer: PabloTheThinker
 tier: community
 category: tools
 requires_exelyn: ">=0.19.0"
-docs_url: https://github.com/PabloTheThinker/exelyn-studio#readme
+docs_url: https://github.com/PabloTheThinker/hermes-studio#readme
 version: "0.6.2"
-image: https://raw.githubusercontent.com/PabloTheThinker/exelyn-studio/e95be949a416d0f5b1a80eae964d547a7aec7770/docs/catalog/banner.png
+image: https://raw.githubusercontent.com/PabloTheThinker/hermes-studio/e95be949a416d0f5b1a80eae964d547a7aec7770/docs/catalog/banner.png
 screenshots:
-  - https://raw.githubusercontent.com/PabloTheThinker/exelyn-studio/e95be949a416d0f5b1a80eae964d547a7aec7770/docs/catalog/01-timeline.jpg
-  - https://raw.githubusercontent.com/PabloTheThinker/exelyn-studio/e95be949a416d0f5b1a80eae964d547a7aec7770/docs/catalog/02-clips-library.jpg
-  - https://raw.githubusercontent.com/PabloTheThinker/exelyn-studio/e95be949a416d0f5b1a80eae964d547a7aec7770/docs/catalog/05-edit-timeline.jpg
+  - https://raw.githubusercontent.com/PabloTheThinker/hermes-studio/e95be949a416d0f5b1a80eae964d547a7aec7770/docs/catalog/01-timeline.jpg
+  - https://raw.githubusercontent.com/PabloTheThinker/hermes-studio/e95be949a416d0f5b1a80eae964d547a7aec7770/docs/catalog/02-clips-library.jpg
+  - https://raw.githubusercontent.com/PabloTheThinker/hermes-studio/e95be949a416d0f5b1a80eae964d547a7aec7770/docs/catalog/05-edit-timeline.jpg
 platforms: []
 known_issues:
-  - Needs the EXELYN Studio engine v0.6.2 or newer installed separately (uv tool install --python 3.12 git+https://github.com/PabloTheThinker/exelyn-studio@v0.6.2). If the CLI is missing or older, each tool returns a missing_dependency error with that command.
+  - https://raw.githubusercontent.com/PabloTheThinker/hermes-studio/e95be949a416d0f5b1a80eae964d547a7aec7770/docs/catalog/01-timeline.jpg
 capabilities:
   provides_tools:
-    - exelyn_studio_run
-    - exelyn_studio_transcribe
+    - https://raw.githubusercontent.com/PabloTheThinker/hermes-studio/e95be949a416d0f5b1a80eae964d547a7aec7770/docs/catalog/02-clips-library.jpg
+    - https://raw.githubusercontent.com/PabloTheThinker/hermes-studio/e95be949a416d0f5b1a80eae964d547a7aec7770/docs/catalog/05-edit-timeline.jpg
     - exelyn_studio_plan
     - exelyn_studio_list
     - exelyn_studio_probe

@@ -22,7 +22,7 @@ export interface NativeAccessTokenCoordinatorDeps {
   clearTokens: (baseUrl: string) => void
   isRefreshAuthRejection: (error: unknown) => boolean
   /** An auth rejection the caller must see as itself rather than as "not signed in" (a Cloud
-   *  machine's refused EXELYN login names its reason): cleared like any other, then thrown. */
+   *  machine's refused Hermes login names its reason): cleared like any other, then thrown. */
   isSurfacedRejection?: (error: unknown) => boolean
   loadTokens: (baseUrl: string) => NativeTokenSet | null
   normalizeBaseUrl: (baseUrl: string) => string

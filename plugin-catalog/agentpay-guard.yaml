@@ -1,6 +1,6 @@
 name: agentpay-guard
 title: AgentPay Guard
-repo: https://github.com/tmdry4530/exelyn-guard-plugin
+repo: https://github.com/tmdry4530/hermes-guard-plugin
 sha: 84c44e53ec43d3bac2c1a43d6a21aea0d58d4051
 subdir: ""
 version: "0.3.0"
@@ -9,7 +9,7 @@ maintainer: tmdry4530
 tier: community
 category: tools
 requires_exelyn: ">=0.23.0"
-docs_url: https://github.com/tmdry4530/exelyn-guard-plugin/blob/84c44e53ec43d3bac2c1a43d6a21aea0d58d4051/README.md
+docs_url: https://github.com/tmdry4530/hermes-guard-plugin/blob/84c44e53ec43d3bac2c1a43d6a21aea0d58d4051/README.md
 readme: true
 platforms: []
 known_issues:

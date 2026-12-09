@@ -1,6 +1,6 @@
 name: exelyn-snitchboard
 title: EXELYN Snitchboard
-repo: https://github.com/NeumannTechTips/exelyn-snitchboard
+repo: https://github.com/NeumannTechTips/hermes-snitchboard
 sha: 6104d95d461f420bd1b897a9a685f184c332bbea
 version: "0.1.0"
 description: >-
@@ -51,18 +51,18 @@ maintainer: NeumannTechTips
 tier: community
 category: tools
 requires_exelyn: ">=0.23.0"
-docs_url: https://github.com/NeumannTechTips/exelyn-snitchboard/blob/6104d95d461f420bd1b897a9a685f184c332bbea/README.md
+docs_url: https://github.com/NeumannTechTips/hermes-snitchboard/blob/6104d95d461f420bd1b897a9a685f184c332bbea/README.md
 platforms: [linux]
-image: https://raw.githubusercontent.com/NeumannTechTips/exelyn-snitchboard/6104d95d461f420bd1b897a9a685f184c332bbea/docs/assets/banner.png
+image: https://raw.githubusercontent.com/NeumannTechTips/hermes-snitchboard/6104d95d461f420bd1b897a9a685f184c332bbea/docs/assets/banner.png
 screenshots:
-  - https://raw.githubusercontent.com/NeumannTechTips/exelyn-snitchboard/6104d95d461f420bd1b897a9a685f184c332bbea/docs/screenshots/01-summary-and-coverage.png
-  - https://raw.githubusercontent.com/NeumannTechTips/exelyn-snitchboard/6104d95d461f420bd1b897a9a685f184c332bbea/docs/screenshots/02-findings.png
-  - https://raw.githubusercontent.com/NeumannTechTips/exelyn-snitchboard/6104d95d461f420bd1b897a9a685f184c332bbea/docs/screenshots/03-beacons-and-novel.png
-  - https://raw.githubusercontent.com/NeumannTechTips/exelyn-snitchboard/6104d95d461f420bd1b897a9a685f184c332bbea/docs/screenshots/04-chart-and-events.png
-  - https://raw.githubusercontent.com/NeumannTechTips/exelyn-snitchboard/6104d95d461f420bd1b897a9a685f184c332bbea/docs/screenshots/05-integrity.png
+  - https://raw.githubusercontent.com/NeumannTechTips/hermes-snitchboard/6104d95d461f420bd1b897a9a685f184c332bbea/docs/screenshots/01-summary-and-coverage.png
+  - https://raw.githubusercontent.com/NeumannTechTips/hermes-snitchboard/6104d95d461f420bd1b897a9a685f184c332bbea/docs/screenshots/02-findings.png
+  - https://raw.githubusercontent.com/NeumannTechTips/hermes-snitchboard/6104d95d461f420bd1b897a9a685f184c332bbea/docs/screenshots/03-beacons-and-novel.png
+  - https://raw.githubusercontent.com/NeumannTechTips/hermes-snitchboard/6104d95d461f420bd1b897a9a685f184c332bbea/docs/screenshots/04-chart-and-events.png
+  - https://raw.githubusercontent.com/NeumannTechTips/hermes-snitchboard/6104d95d461f420bd1b897a9a685f184c332bbea/docs/screenshots/05-integrity.png
 known_issues:
-  - "The analysis thresholds in snitchboard/config.py (beacon window and jitter bands, novelty depth, coverage tolerance, transfer thresholds, detection and aggregate caps) carry their defaults in this release. Only the twelve settings declared in plugin.yaml reach the plugin from EXELYN configuration, so a threshold placed in the configuration file is dropped without warning rather than applied."
-  - "Developed and verified on EXELYN AGENT v0.23.0 on Fedora Linux with plugins.isolation: host. The same code runs elsewhere but no other platform or isolation mode was exercised."
+  - https://raw.githubusercontent.com/NeumannTechTips/hermes-snitchboard/6104d95d461f420bd1b897a9a685f184c332bbea/docs/screenshots/01-summary-and-coverage.png
+  - https://raw.githubusercontent.com/NeumannTechTips/hermes-snitchboard/6104d95d461f420bd1b897a9a685f184c332bbea/docs/screenshots/02-findings.png
   - "Chain verification carries a 40-second budget so it stays inside the plugin host's 60-second response ceiling. On a very large history it reports that verification did not complete and gives no verdict, rather than returning a partial one."
   - "A trimmed record keeps a shortened summary that the chain does not cover. The chain still attests to that record's position and to the digest its full form held when sealed, so the integrity panel reports how many links rest on sealed digests."
   - "The reference collector supplies no byte counts, because the OpenSnitch database holds none, so any record it produces reports volume as unavailable. The demonstration records carry byte counts, so that panel is populated in demonstration mode only."

@@ -639,11 +639,11 @@ def test_commit_policy_runs_bundles_and_smoke_only_and_never_touches_release_or_
     assert evaluate(stable_wf["concurrency"]["group"], {"tag": "v0.33.0"}, {}) == "stable-release"
 
     pub_wf = _workflow("stable-release-publication.yml")
-    commit_wf_run = {"event_name": "workflow_run", "repository": "EXELYN404/exelyn-agent",
+    commit_wf_run = {"event_name": "workflow_run", "repository": "NousResearch/hermes-agent",
                      "event": {"workflow_run": {
                          "conclusion": "success",
                          "display_title": f"Commit release {COMMIT_TAG}",
-                         "head_repository": {"full_name": "EXELYN404/exelyn-agent"},
+                         "head_repository": {"full_name": "NousResearch/hermes-agent"},
                      }}}
     assert not gate(pub_wf["jobs"]["reconcile"]["if"], {}, {}, github=commit_wf_run)
     sandbox_wf = _workflow("sandbox-image.yml")

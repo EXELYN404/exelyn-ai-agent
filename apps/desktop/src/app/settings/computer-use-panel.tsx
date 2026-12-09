@@ -79,7 +79,7 @@ export function ComputerUsePanel({ onConfiguredChange, profile }: ComputerUsePan
     }
   }, [profile])
 
-  // eslint-disable-next-line exelyn-desktop/no-atom-mirrored-ref -- legitimate non-atom ref write (see eslint rule comment)
+  // eslint-disable-next-line hermes-desktop/no-atom-mirrored-ref -- legitimate non-atom ref write (see eslint rule comment)
   useEffect(() => {
     activeRef.current = true
     void refresh()

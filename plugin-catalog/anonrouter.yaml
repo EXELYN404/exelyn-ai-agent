@@ -1,6 +1,6 @@
 name: anonrouter
 title: AnonRouter
-repo: https://github.com/anonrouter/exelyn-anonrouter-plugin
+repo: https://github.com/anonrouter/hermes-anonrouter-plugin
 sha: a97d78ab4d0224b79204664a73c5060797048ab4
 subdir: src/exelyn_provider_anonrouter
 description: >-
@@ -17,7 +17,7 @@ tier: community
 category: models
 requires_exelyn: ">=0.23.5"
 version: "0.1.0"
-docs_url: https://github.com/anonrouter/exelyn-anonrouter-plugin#readme
+docs_url: https://github.com/anonrouter/hermes-anonrouter-plugin#readme
 capabilities:
   provides_tools: []
   provides_hooks: []

@@ -6,7 +6,7 @@ description: "Mob merge gate for EXELYN swarms: sub-agents push straight to main
 maintainer: mobcomputing
 category: tools
 version: "0.1.0"
-docs_url: https://github.com/mobcomputing/Mob/tree/main/exelyn
+docs_url: https://github.com/mobcomputing/Mob/tree/main/hermes
 platforms: [linux, macos]
 capabilities:
   provides_tools: [mob_status]

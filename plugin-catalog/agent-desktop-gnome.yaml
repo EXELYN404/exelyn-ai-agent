@@ -1,6 +1,6 @@
 name: agent-desktop-gnome
 title: "agent-desktop for GNOME"
-repo: https://github.com/BruceBest/exelyn-agent-desktop
+repo: https://github.com/BruceBest/hermes-agent-desktop
 sha: a4c50fe2ac92ac363bb9c6113d1d1bc0a4ef1f3f
 version: "0.1.0"
 description: >-

@@ -1186,7 +1186,7 @@ def _stage_termux_handoff(built):
     metadata = built / "metadata-termux-aarch64.json"
     metadata.write_text(json.dumps({
         "platform": "termux", "arch": "aarch64", "tag": "v1.2.3", "commit": RECEIPT_COMMIT,
-        "baseVersion": "1.2.3", "identity": "exelyn-desktop", "version": "1.2.3-1",
+        "baseVersion": "1.2.3", "identity": "hermes-desktop", "version": "1.2.3-1",
         "filename": "deb/product.deb",
     }), encoding="utf-8")
     handoff.stage(ATTEMPT, RECEIPT_COMMIT, "termux", built, ["deb/*", metadata.name])

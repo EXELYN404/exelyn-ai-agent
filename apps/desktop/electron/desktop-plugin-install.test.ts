@@ -27,7 +27,7 @@ function mkdtemp(prefix: string) {
 describe('resolvePluginGitUrl', () => {
   it('maps owner/repo shorthand to github git url', () => {
     expect(resolvePluginGitUrl('EXELYN404/exelyn-example-plugins')).toEqual({
-      gitUrl: 'https://github.com/EXELYN404/exelyn-example-plugins.git',
+      gitUrl: 'https://github.com/NousResearch/hermes-example-plugins.git',
       subdir: null
     })
   })

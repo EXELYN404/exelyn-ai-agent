@@ -1,6 +1,6 @@
 name: mapdesk
 title: MapDesk
-repo: https://github.com/mackydubzz/exelyn-mapdesk
+repo: https://github.com/mackydubzz/hermes-mapdesk
 sha: eaaea7102e5d6396840850ee968fe46aea025f41
 description: >-
   A GIS workspace inside EXELYN Desktop. Import GeoJSON, CSV, KML/KMZ, GPX,
@@ -21,15 +21,15 @@ tier: community
 category: desktop
 requires_exelyn: ">=0.23.0"
 version: "0.3.0"
-docs_url: https://github.com/mackydubzz/exelyn-mapdesk#readme
+docs_url: https://github.com/mackydubzz/hermes-mapdesk#readme
 readme: true
 platforms: []
 screenshots:
-  - https://raw.githubusercontent.com/mackydubzz/exelyn-mapdesk/eaaea7102e5d6396840850ee968fe46aea025f41/docs/screenshots/01-overview.jpg
-  - https://raw.githubusercontent.com/mackydubzz/exelyn-mapdesk/eaaea7102e5d6396840850ee968fe46aea025f41/docs/screenshots/02-corridor-analysis.jpg
-  - https://raw.githubusercontent.com/mackydubzz/exelyn-mapdesk/eaaea7102e5d6396840850ee968fe46aea025f41/docs/screenshots/03-radius-selection.jpg
+  - https://raw.githubusercontent.com/mackydubzz/hermes-mapdesk/eaaea7102e5d6396840850ee968fe46aea025f41/docs/screenshots/01-overview.jpg
+  - https://raw.githubusercontent.com/mackydubzz/hermes-mapdesk/eaaea7102e5d6396840850ee968fe46aea025f41/docs/screenshots/02-corridor-analysis.jpg
+  - https://raw.githubusercontent.com/mackydubzz/hermes-mapdesk/eaaea7102e5d6396840850ee968fe46aea025f41/docs/screenshots/03-radius-selection.jpg
 known_issues:
-  - Requires EXELYN Desktop for the map pane; enable the Desktop component after installation.
+  - https://raw.githubusercontent.com/mackydubzz/hermes-mapdesk/eaaea7102e5d6396840850ee968fe46aea025f41/docs/screenshots/01-overview.jpg
 capabilities:
   provides_tools:
     - mapdesk_status

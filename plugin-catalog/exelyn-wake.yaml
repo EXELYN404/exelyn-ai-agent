@@ -1,5 +1,5 @@
 name: exelyn-wake
-repo: https://github.com/getaskclaw/exelyn-wake
+repo: https://github.com/getaskclaw/hermes-wake
 sha: d94bb89f3094bd072be1026de16d09cbfe7a3355
 description: >-
   Wakes the exact chat session (Matrix room, Telegram forum topic, ...) that
@@ -14,7 +14,7 @@ description: >-
 maintainer: getaskclaw
 tier: community
 category: general
-docs_url: https://github.com/getaskclaw/exelyn-wake#readme
+docs_url: https://github.com/getaskclaw/hermes-wake#readme
 version: "0.1.0"
 requires_exelyn: ">=0.23.1"
 platforms: []
@@ -27,4 +27,4 @@ capabilities:
   provides_middleware: []
   requires_env: []
 screenshots:
-  - https://raw.githubusercontent.com/getaskclaw/exelyn-wake/d94bb89f3094bd072be1026de16d09cbfe7a3355/demo/wake.png
+  - https://raw.githubusercontent.com/getaskclaw/hermes-wake/d94bb89f3094bd072be1026de16d09cbfe7a3355/demo/wake.png

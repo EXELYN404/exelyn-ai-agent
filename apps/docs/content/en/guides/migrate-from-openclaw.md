@@ -6,7 +6,7 @@ description: "Complete guide to migrating your OpenClaw / Clawdbot setup to EXEL
 
 # Migrate from OpenClaw
 
-`exelyn import-agent openclaw` imports your OpenClaw (or legacy Clawdbot/Moldbot) setup into EXELYN. This guide covers exactly what gets migrated, the config key mappings, and what to verify after migration. Deciding between the two first? [EXELYN AGENT vs OpenClaw](https://exelynagent.com/compare/openclaw) compares licensing, models and hosting with sources.
+`exelyn import-agent openclaw` imports your OpenClaw (or legacy Clawdbot/Moldbot) setup into EXELYN. This guide covers exactly what gets migrated, the config key mappings, and what to verify after migration. Deciding between the two first? [EXELYN AGENT vs OpenClaw](https://hermesagent.com/compare/openclaw) compares licensing, models and hosting with sources.
 
 The command comes from the official **`agent-importers` plugin** in the [plugin catalog](../user-guide/features/plugins.md), which also imports Claude Code, Codex CLI and Cursor setups ([Import from Other Agents](../user-guide/import-from-other-agents.md)). The older spelling `exelyn claw migrate` still works once the plugin is installed and runs the same import.
 
@@ -15,7 +15,7 @@ On a fresh install, run `exelyn setup`. When it finds `~/.openclaw` it asks **"I
 :::
 
 :::tip
-If your OpenClaw setup was multi-provider, `exelyn setup --portal` collapses it to one OAuth — 300+ models plus the Tool Gateway in a single login. See [EXELYN Portal](../integrations/exelyn-portal.md).
+If your OpenClaw setup was multi-provider, `exelyn setup --portal` collapses it to one OAuth — 300+ models plus the Tool Gateway in a single login. See [Hermes Portal](../integrations/exelyn-portal.md).
 :::
 
 ## Quick start

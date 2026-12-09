@@ -8,7 +8,7 @@ maintainer: joshuaKnauber
 tier: community
 category: platform
 requires_exelyn: ">=0.22.2"
-docs_url: https://rply.sh/docs/integrations/exelyn/
+docs_url: https://rply.sh/docs/integrations/hermes/
 version: "0.7.0"
 capabilities:
   provides_tools:

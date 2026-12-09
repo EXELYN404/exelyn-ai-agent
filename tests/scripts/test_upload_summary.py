@@ -7,7 +7,7 @@ from scripts.releases import r2, upload_summary
 from scripts.releases.r2_scope import R2Scope
 
 
-BASE = "https://exelyn-assets.exelyn404.com"
+BASE = "https://hermes-assets.nousresearch.com"
 KEY = "releases/commit/" + "a" * 40 + "/EXELYNBundled-1.2.3-win-x64.msix"
 
 

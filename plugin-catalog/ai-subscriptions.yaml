@@ -5,7 +5,7 @@
 # files under `desktop/plugin.js` and never fetches, downloads, or replaces itself.
 # This is the `catalog/` edition: it reads no credentials and makes no network calls.
 name: ai-subscriptions
-repo: https://github.com/rahuloruganti/exelyn-ai-subscriptions
+repo: https://github.com/rahuloruganti/hermes-ai-subscriptions
 sha: "9d87af6477a4bfe17a3c1a17016225cf704b7630"
 subdir: catalog
 version: "0.3.6"
@@ -14,12 +14,12 @@ description: "Your AI subscriptions and token usage in EXELYN Desktop. A page wi
 maintainer: rahuloruganti
 tier: community
 category: desktop
-docs_url: https://github.com/rahuloruganti/exelyn-ai-subscriptions#readme
+docs_url: https://github.com/rahuloruganti/hermes-ai-subscriptions#readme
 requires_exelyn: ">=0.22.2"
 screenshots:
-  - https://raw.githubusercontent.com/rahuloruganti/exelyn-ai-subscriptions/9d87af6477a4bfe17a3c1a17016225cf704b7630/assets/plans-and-picker.png
-  - https://raw.githubusercontent.com/rahuloruganti/exelyn-ai-subscriptions/9d87af6477a4bfe17a3c1a17016225cf704b7630/assets/usage.png
-  - https://raw.githubusercontent.com/rahuloruganti/exelyn-ai-subscriptions/9d87af6477a4bfe17a3c1a17016225cf704b7630/assets/day-breakdown.png
+  - https://raw.githubusercontent.com/rahuloruganti/hermes-ai-subscriptions/9d87af6477a4bfe17a3c1a17016225cf704b7630/assets/plans-and-picker.png
+  - https://raw.githubusercontent.com/rahuloruganti/hermes-ai-subscriptions/9d87af6477a4bfe17a3c1a17016225cf704b7630/assets/usage.png
+  - https://raw.githubusercontent.com/rahuloruganti/hermes-ai-subscriptions/9d87af6477a4bfe17a3c1a17016225cf704b7630/assets/day-breakdown.png
 capabilities:
   provides_tools: []
   provides_hooks: []

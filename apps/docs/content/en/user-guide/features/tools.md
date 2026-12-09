@@ -37,7 +37,7 @@ High-level categories:
 For the authoritative code-derived registry, see [Built-in Tools Reference](../../reference/tools-reference.md) and [Toolsets Reference](../../reference/toolsets-reference.md).
 
 :::tip[EXELYN Tool Gateway]
-Paid [EXELYN Portal](https://portal.exelyn404.com) subscribers can use web search, image generation, TTS, and browser automation through the **[Tool Gateway](tool-gateway.mdx)** — no separate API keys needed. Run `exelyn model` to enable it, or configure individual tools with `exelyn tools`.
+Paid [Hermes Portal](https://portal.nousresearch.com) subscribers can use web search, image generation, TTS, and browser automation through the **[Tool Gateway](tool-gateway.mdx)** — no separate API keys needed. Run `exelyn model` to enable it, or configure individual tools with `exelyn tools`.
 :::
 
 ## Using Toolsets
@@ -144,7 +144,7 @@ TERMINAL_SSH_KEY=~/.ssh/id_rsa
 
 ### Singularity/Apptainer
 
-An official plugin ([`singularity`](https://github.com/EXELYN404/exelyn-official-plugins/tree/main/singularity)), formerly built in; `exelyn update` installs it for agents that already use it.
+An official plugin ([`singularity`](https://github.com/NousResearch/hermes-official-plugins/tree/main/singularity)), formerly built in; `exelyn update` installs it for agents that already use it.
 
 ```bash
 exelyn plugins install singularity
@@ -159,7 +159,7 @@ exelyn config set terminal.singularity_image ~/python.sif
 
 ### Sprites
 
-A plugin ([`sprites`](https://github.com/EXELYN404/exelyn-plugin-sprites)) that runs commands in a stateful [Sprite](https://fly.io/sprites) on Fly.io. See [Sprites Backend](../configuration.mdx#sprites-backend).
+A plugin ([`sprites`](https://github.com/NousResearch/hermes-plugin-sprites)) that runs commands in a stateful [Sprite](https://fly.io/sprites) on Fly.io. See [Sprites Backend](../configuration.mdx#sprites-backend).
 
 ```bash
 exelyn plugins install EXELYN404/exelyn-plugin-sprites --enable

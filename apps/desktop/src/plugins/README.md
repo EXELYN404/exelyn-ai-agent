@@ -8,9 +8,9 @@ Keep this tree for real shipped plugins (and the small authoring fixtures that
 dogfood the SDK). One-off demos that rebuild a core chrome piece 1:1 do not
 belong here — they double the UI and confuse Capabilities ▸ Plugins. Publish those
 in the companion
-[`exelyn-example-plugins`](https://github.com/EXELYN404/exelyn-example-plugins)
+[`exelyn-example-plugins`](https://github.com/NousResearch/hermes-example-plugins)
 repo instead.
 
 User- and agent-authored plugins load at runtime from
 `$EXELYN_HOME/desktop-plugins/<name>/plugin.js` (the disk door) — see the
-`exelyn-desktop-plugins` skill.
+`hermes-desktop-plugins` skill.

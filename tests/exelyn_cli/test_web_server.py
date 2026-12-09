@@ -1279,8 +1279,8 @@ CONFIG_SCHEMA = ProviderConfigSchema(
                     "pairing_id": "pair-restart-fails",
                     "poll_token": "poll-secret",
                     "suggested_username": "exelyn_pair_restart_fails_bot",
-                    "deep_link": "https://t.me/newbot/EXELYNSetupBot/exelyn_pair_restart_fails_bot",
-                    "qr_payload": "https://t.me/newbot/EXELYNSetupBot/exelyn_pair_restart_fails_bot",
+                    "deep_link": "https://t.me/newbot/HermesSetupBot/hermes_pair_restart_fails_bot",
+                    "qr_payload": "https://t.me/newbot/HermesSetupBot/hermes_pair_restart_fails_bot",
                     "expires_at": "2027-05-18T00:00:00.000Z",
                 }
             assert method == "GET"
@@ -2801,7 +2801,7 @@ class TestNewEndpoints:
         from exelyn_cli import tools_config
         from exelyn_cli.exelyn_account import EXELYNPortalAccountInfo
 
-        # Logged out of EXELYN Portal → managed subscription rows need sign-in.
+        # Logged out of Hermes Portal → managed subscription rows need sign-in.
         monkeypatch.setattr(
             "exelyn_cli.exelyn_subscription.get_exelyn_portal_account_info",
             lambda *a, **k: EXELYNPortalAccountInfo(
@@ -2841,7 +2841,7 @@ class TestNewEndpoints:
         but skipped the Portal entitlement handshake the CLI runs inline
         (ensure_exelyn_portal_access) — so the row never activated and nothing
         told the user to sign in. The endpoint now reports the entitlement
-        gap so the client can drive the existing EXELYN OAuth flow.
+        gap so the client can drive the existing Hermes OAuth flow.
         """
         from exelyn_cli.exelyn_account import EXELYNPortalAccountInfo
 

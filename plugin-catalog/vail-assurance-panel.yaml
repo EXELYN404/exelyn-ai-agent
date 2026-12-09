@@ -8,7 +8,7 @@ maintainer: projectvail
 tier: community
 category: desktop
 requires_exelyn: ">=0.23.0"
-docs_url: https://github.com/projectvail/vail-agent-assurance/tree/b987cb9c459568eca591a4cdcd130fb24ea7aa15/plugins/vail-assurance-panel#readme
+docs_url: https://github.com/projectvail/vail-agent-assurance#install-in-hermes
 version: "0.2.0"
 screenshots:
   - https://raw.githubusercontent.com/projectvail/vail-agent-assurance/b987cb9c459568eca591a4cdcd130fb24ea7aa15/plugins/vail-assurance-panel/docs/team-overview.png

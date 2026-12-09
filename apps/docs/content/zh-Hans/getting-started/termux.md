@@ -28,7 +28,7 @@ EXELYN 的 Termux 软件包适用于 aarch64（arm64-v8a）设备，目前处于
    ```bash
    mkdir -p "$PREFIX/etc/apt/keyrings"
    curl -fsSL \
-     https://exelyn-assets.exelyn404.com/releases/termux/canary/key.asc \
+     https://hermes-assets.nousresearch.com/releases/termux/canary/key.asc \
      -o "$PREFIX/etc/apt/keyrings/exelyn-agent.asc"
    ```
 
@@ -50,7 +50,7 @@ EXELYN 的 Termux 软件包适用于 aarch64（arm64-v8a）设备，目前处于
 
    ```bash
    printf '%s\n' \
-     "deb [signed-by=$PREFIX/etc/apt/keyrings/exelyn-agent.asc] https://exelyn-assets.exelyn404.com/releases/termux/canary exelyn-canary main" \
+     "deb [signed-by=$PREFIX/etc/apt/keyrings/exelyn-agent.asc] https://hermes-assets.nousresearch.com/releases/termux/canary exelyn-canary main" \
      > "$PREFIX/etc/apt/sources.list.d/exelyn-agent.list"
    ```
 

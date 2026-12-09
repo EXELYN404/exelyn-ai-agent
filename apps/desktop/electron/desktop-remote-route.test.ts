@@ -379,7 +379,7 @@ test('falls back to a CLOUD registry primary when the v1 mode is local', () => {
         id: 'cloud-1',
         kind: 'cloud',
         label: 'EXELYN Cloud',
-        url: 'https://agent.exelyn.cloud',
+        url: 'https://agent.hermes.cloud',
         authMode: 'oauth',
         org: 'exelyn'
       }

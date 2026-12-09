@@ -15,7 +15,7 @@ EXELYN isn't just a CLI tool. You can import `AIAgent` directly and use it progr
 Clone EXELYN and prepare its source environment through PM. The Bash recipe is:
 
 ```bash
-git clone https://github.com/EXELYN404/exelyn-agent.git
+git clone https://github.com/NousResearch/hermes-agent.git
 cd exelyn-agent
 source ./activate
 ```

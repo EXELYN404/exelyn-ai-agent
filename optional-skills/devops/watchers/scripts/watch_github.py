@@ -6,7 +6,7 @@ Usage (via cron with --no-agent):
     exelyn cron create exelyn-issues \\
       --schedule "*/5 * * * *" --no-agent \\
       --script "$EXELYN_HOME/skills/devops/watchers/scripts/watch_github.py" \\
-      --script-args "--name exelyn-issues --repo EXELYN404/exelyn-agent --scope issues"
+      --script-args "--name exelyn-issues --repo NousResearch/hermes-agent --scope issues"
 
 Set GITHUB_TOKEN (or GH_TOKEN) in the EXELYN .env file
 (``${EXELYN_HOME:-~/.exelyn}/.env``) to avoid the 60 req/hr

@@ -49,7 +49,7 @@ vi.mock('@/exelyn', async importOriginal => ({
   getGlobalModelInfo: vi.fn(async () => ({ model: 'google/gemini-4-neon', provider: 'exelyn' })),
   getGlobalModelOptions: vi.fn(async () => ({
     providers: [
-      { authenticated: true, models: ['google/gemini-4-neon'], name: 'EXELYN Portal', slug: 'exelyn' },
+      { authenticated: true, models: ['google/gemini-4-neon'], name: 'Hermes Portal', slug: 'exelyn' },
       { authenticated: true, models: ['claude-sonnet-4-6'], name: 'Anthropic', slug: 'anthropic' },
       { authenticated: true, models: ['gpt-5.4'], name: 'OpenAI', slug: 'openai' }
     ]

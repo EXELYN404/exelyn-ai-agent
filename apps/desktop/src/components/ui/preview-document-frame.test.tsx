@@ -5,7 +5,7 @@ import { PreviewDocumentFrame } from './preview-document-frame'
 
 afterEach(() => {
   cleanup()
-  document.documentElement.removeAttribute('data-exelyn-desktop-host')
+  document.documentElement.removeAttribute('data-hermes-desktop-host')
   vi.unstubAllGlobals()
 })
 

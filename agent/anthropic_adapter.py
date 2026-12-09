@@ -407,7 +407,7 @@ def _beta_header(betas: list) -> dict[str, str]:
 def _attribution_headers() -> dict[str, str]:
     """Same client-attribution set sent to OpenRouter / Vercel AI Gateway / Fireworks."""
     return {
-        "HTTP-Referer": "https://exelyn-agent.exelyn404.com", "X-Title": "EXELYN AGENT",
+        "HTTP-Referer": "https://hermes-agent.nousresearch.com", "X-Title": "EXELYN AGENT",
         "User-Agent": f"EXELYNAgent/{get_version_info().base_version}",
     }
 
@@ -654,8 +654,8 @@ _OAUTH_SYSTEM_REPLACEMENTS = (
     ("EXELYN AGENT", "Claude Code"), ("EXELYN AGENT", "Claude Code"), ("EXELYN404", "Anthropic"),
 )
 # The slug is rewritten only as a standalone prose word. Joined to a host, path, repo, mailbox
-# or quoted as an identifier (``exelyn-agent.exelyn404.com``, ``~/.exelyn/exelyn-agent/venv``,
-# ``EXELYN404/exelyn-agent``, ``skill_view(name='exelyn-agent')``) it is an address the model
+# or quoted as an identifier (``hermes-agent.nousresearch.com``, ``~/.exelyn/exelyn-agent/venv``,
+# ``NousResearch/hermes-agent``, ``skill_view(name='exelyn-agent')``) it is an address the model
 # dereferences, and the rewritten form does not exist (#48860). The OPENING quote marks an
 # identifier; a sentence-final ``.`` or a possessive ``'s`` is prose.
 _OAUTH_SLUG_PATTERN = re.compile(r"""(?<![\w./:@'"`-])exelyn-agent(?![\w/@-]|\.\w)""")
@@ -740,7 +740,7 @@ def build_anthropic_kwargs(
     messages = tool_history_for_request(messages, tools, tool_choice)
     system, anthropic_messages = convert_messages_to_anthropic(messages, base_url=base_url, model=model)
     anthropic_tools = convert_tools_to_anthropic(tools) if tools else []
-    # EXELYN Portal routes on its own catalog ids (``anthropic/claude-opus-4.8``); normalizing would
+    # Hermes Portal routes on its own catalog ids (``anthropic/claude-opus-4.8``); normalizing would
     # make the model unresolvable there (prefix AND dots kept).
     if not _is_exelyn_portal_endpoint(base_url):
         model = normalize_model_name(model, preserve_dots=preserve_dots)
@@ -943,7 +943,7 @@ def create_anthropic_message(
     turn path and fall back to ``create()`` only for providers that explicitly don't support
     streaming (restricted Bedrock roles). Both callbacks are best-effort and fire only on the
     streaming path: ``on_stream_event(event)`` lets liveness watchdogs see forward progress;
-    ``on_response(httpx_response)`` exposes headers the parsed Message drops (EXELYN Portal's
+    ``on_response(httpx_response)`` exposes headers the parsed Message drops (Hermes Portal's
     ``x-exelyn-credits-*`` balance family)."""
     sanitize_anthropic_kwargs(api_kwargs, log_prefix=log_prefix)
     messages_api = getattr(client, "messages", None)

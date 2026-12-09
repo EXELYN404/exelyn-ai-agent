@@ -13,7 +13,7 @@ platforms:
   - linux
   - macos
 known_issues:
-  - "iPhone Reminders sync needs the EXELYN mobile app (beta) with Reminders access; the current app beta does not offer it for EXELYN Cloud agents."
+  - https://raw.githubusercontent.com/Darengb/alchemy-task/a3f90e0d358c132447b6eda1f774475f0aa3ccfc/docs/screenshots/task-research.png
 screenshots:
   - https://raw.githubusercontent.com/Darengb/alchemy-task/a3f90e0d358c132447b6eda1f774475f0aa3ccfc/docs/screenshots/task-research.png
   - https://raw.githubusercontent.com/Darengb/alchemy-task/a3f90e0d358c132447b6eda1f774475f0aa3ccfc/docs/screenshots/discovery.png

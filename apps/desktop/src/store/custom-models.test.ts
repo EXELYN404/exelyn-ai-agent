@@ -34,17 +34,17 @@ describe('custom models', () => {
   })
 
   it('appends each remembered id under its own provider and keeps the input when nothing applies', () => {
-    const providers = [provider('openrouter', ['openai/gpt-5']), provider('exelyn', ['exelyn-4'])]
+    const providers = [provider('openrouter', ['openai/gpt-5']), provider('exelyn', ['hermes-4'])]
 
     const customs = [
       { model: 'acme/model-x', provider: 'openrouter' },
-      { model: 'exelyn-4', provider: 'exelyn' },
+      { model: 'hermes-4', provider: 'exelyn' },
       { model: 'ghost', provider: 'missing' }
     ]
 
     const merged = withCustomModels(providers, customs)
 
-    expect(merged.map(row => row.models)).toEqual([['openai/gpt-5', 'acme/model-x'], ['exelyn-4']])
+    expect(merged.map(row => row.models)).toEqual([['openai/gpt-5', 'acme/model-x'], ['hermes-4']])
     expect(merged[1]).toBe(providers[1])
     expect(withCustomModels(providers, [])).toBe(providers)
   })

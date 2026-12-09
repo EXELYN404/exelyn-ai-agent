@@ -137,7 +137,7 @@ chmod 600 ~/.exelyn/.env
 
 ## Step 6: Verify the Token Flow
 
-The Graph auth smoke-test ships with the official [`teams-pipeline`](https://github.com/EXELYN404/exelyn-official-plugins/tree/main/teams-pipeline) catalog plugin. Install it, then force a token acquisition:
+The Graph auth smoke-test ships with the official [`teams-pipeline`](https://github.com/NousResearch/hermes-official-plugins/tree/main/teams-pipeline) catalog plugin. Install it, then force a token acquisition:
 
 ```bash
 exelyn plugins install teams-pipeline --enable

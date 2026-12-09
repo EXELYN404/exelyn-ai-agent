@@ -1,5 +1,5 @@
 name: game-editor
-repo: https://github.com/TakeshiTGAL/exelyn-plugin-game-editor
+repo: https://github.com/TakeshiTGAL/hermes-plugin-game-editor
 sha: 1ae6c9467b5cf8a7817895a7af2fffbee47035b5
 version: "2.0.4"
 requires_exelyn: ">=0.21.6"
@@ -7,7 +7,7 @@ description: "In the Godot 4 project open in your editor, it places assets into 
 maintainer: TakeshiTGAL
 tier: community
 category: tools
-docs_url: https://github.com/TakeshiTGAL/exelyn-plugin-game-editor
+docs_url: https://github.com/TakeshiTGAL/hermes-plugin-game-editor
 platforms: [macos]
 capabilities:
   provides_tools:

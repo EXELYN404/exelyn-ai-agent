@@ -1,13 +1,13 @@
 name: exelyn-axiom-coach
 title: Axiom Coach
-repo: https://github.com/percyhendrux123-prog/exelyn-axiom-coach
+repo: https://github.com/percyhendrux123-prog/hermes-axiom-coach
 sha: "24c7e8244b8036ae3f40c3e24654a2a6c28d5099"
 version: "0.1.1"
 maintainer: percyhendrux123-prog
 tier: community
 category: tools
 requires_exelyn: ">=0.23.1"
-docs_url: https://github.com/percyhendrux123-prog/exelyn-axiom-coach/blob/24c7e8244b8036ae3f40c3e24654a2a6c28d5099/README.md
+docs_url: https://github.com/percyhendrux123-prog/hermes-axiom-coach/blob/24c7e8244b8036ae3f40c3e24654a2a6c28d5099/README.md
 readme: true
 platforms: []
 description: >-

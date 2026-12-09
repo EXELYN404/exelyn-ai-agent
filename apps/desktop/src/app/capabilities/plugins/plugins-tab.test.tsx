@@ -347,7 +347,7 @@ describe('PluginsTab', () => {
         kind: 'disk',
         status: 'loaded',
         packageName: 'exelyn-media-studio',
-        packageOrigin: { repo: 'https://github.com/EXELYN404/exelyn-media-studio.git', sha: 'abc' }
+        packageOrigin: { repo: 'https://github.com/NousResearch/hermes-media-studio.git', sha: 'abc' }
       }
     })
 
@@ -360,7 +360,7 @@ describe('PluginsTab', () => {
       expect($pluginInstallRequest.get()).toMatchObject({
         legacyHint: 'agent',
         profile: 'workbot',
-        repo: 'https://github.com/EXELYN404/exelyn-media-studio.git',
+        repo: 'https://github.com/NousResearch/hermes-media-studio.git',
         sha: 'abc'
       })
     })
@@ -377,7 +377,7 @@ describe('PluginsTab', () => {
         packageName: 'exelyn-media-studio',
         packageOrigin: {
           catalogName: 'exelyn-media-studio',
-          repo: 'https://github.com/EXELYN404/exelyn-media-studio.git',
+          repo: 'https://github.com/NousResearch/hermes-media-studio.git',
           sha: 'abc'
         }
       }

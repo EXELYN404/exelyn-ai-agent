@@ -1,5 +1,5 @@
 name: fresh-context
-repo: https://github.com/frendo22/exelyn-fresh-context
+repo: https://github.com/frendo22/hermes-fresh-context
 sha: 28ee04c78ec53361012c69988f0fd96f0aeccb12
 description: Start the model's working context fresh after an idle break, in the same conversation.
 maintainer: frendo22

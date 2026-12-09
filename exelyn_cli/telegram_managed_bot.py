@@ -14,7 +14,7 @@ from typing import Optional
 import httpx
 
 # EXELYN-hosted pairing API; override for PoC/staging with TELEGRAM_ONBOARDING_URL.
-DEFAULT_API_URL = "https://setup.exelyn-agent.exelyn404.com"
+DEFAULT_API_URL = "https://setup.hermes-agent.nousresearch.com"
 TELEGRAM_ONBOARDING_URL_ENV = "TELEGRAM_ONBOARDING_URL"
 DEFAULT_BOT_NAME = "EXELYN AGENT"
 DEFAULT_POLL_TIMEOUT = 180

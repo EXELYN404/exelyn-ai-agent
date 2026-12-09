@@ -47,7 +47,7 @@ generated from the same CSS, so neither needs a hand edit. `scripts/check` fails
 are stale or a redesign stylesheet restates a value a token owns, and the page's coverage tests fail
 when a file in `src/components/ui/` is neither shown nor listed as not shown with a reason.
 
-The EXELYN portal design system (https://portal.exelyn404.com/ds) is the brand's reference for the
+The EXELYN portal design system (https://portal.nousresearch.com/ds) is the brand's reference for the
 portal; this app's language shares its spirit (the navy family, one brand blue, a display face for
 names over a plain sans) but is the web app's own reference, with its own names and values. No
 token-for-token parity with the portal is claimed or checked.
@@ -329,7 +329,7 @@ page's sidebar panel), never closer to its edges than `--portal-frame-inset`, an
 agent's routines in the shared page sidebar panel like Agents (see Routines below).
 Workspace pages (Capabilities, Library, …) and the overlay pages lie in the same
 workspace frame as the chat. Without an explicit skin pick, the redesign paints the
-EXELYN Portal skin and classic paints EXELYN (`defaultSkinName`); flipping the
+Hermes Portal skin and classic paints EXELYN (`defaultSkinName`); flipping the
 shell never writes a pick.
 
 Redesigned surfaces use neutral foreground-derived fills and strokes, not
@@ -409,7 +409,7 @@ The global Agents icon uses the Figma robot silhouette tinted by `currentColor`,
 sharing its peers' inactive, hover, and selected tones in both light and dark themes;
 rail destinations rest at .4 ink on navy tiles and the open one takes the brighter tile with its glyph in
 full ink.
-The EXELYN Portal skin supplies only the seeds the roles read (`--ui-base`, `--ui-bg-chrome`, the
+The Hermes Portal skin supplies only the seeds the roles read (`--ui-base`, `--ui-bg-chrome`, the
 floating `--ui-bg-elevated`, the canvas `--portal-skin-window`: navy `#0a0a1a` / `#07071a` /
 `#0d0d1e` on dark); the shell's panels derive from them. Custom theme choices and classic styling
 stay available.
@@ -429,7 +429,7 @@ one bar, Send as its glyph). `$portalPreferred`, the
 window-independent preference, is only for behaviour every window must agree on
 (setup flow, metrics, session scope, the plugin SDK). Brand marks, floating
 surfaces (`app/redesign/portal-floating.css`) and the control scale (`portal-controls.css`, 36px
-inside pages and dialogs) belong to the redesign, not to the EXELYN Portal theme, which carries
+inside pages and dialogs) belong to the redesign, not to the Hermes Portal theme, which carries
 palette and typography only.
 Turning it off restores classic onboarding and all classic agent rows without
 migrating conversations or destroying the redesign's saved visibility.
@@ -1064,7 +1064,7 @@ blocks'; an override under a media query (a width class, a coarse pointer) is no
 | `--portal-page-title-block` | `4.25rem` | ″ |  |
 | `--portal-page-header-gap` | `1.5rem` | ″ |  |
 | `--portal-page-rhythm` | `1.5rem` | ″ |  |
-| `--portal-page-tab-height` | `2rem` | ″ | `(hover: none), (pointer: coarse)` on `html[data-exelyn-desktop-host='browser'][data-shell='portal']`: `var(--portal-touch-target)`. |
+| `--portal-page-tab-height` | `2rem` | ″ | `(hover: none), (pointer: coarse)` on `html[data-hermes-desktop-host='browser'][data-shell='portal']`: `var(--portal-touch-target)`. |
 | `--portal-breadcrumb-line` | `1rem` | ″ | The breadcrumb's line and the gap under it: together the band a detail page's trail takes out of the page top, so the H1 below it stays at --portal-page-top (0 on compact, where the page top is the same 24 the trail needs). |
 | `--portal-breadcrumb-gap` | `0.5rem` | ″ |  |
 | `--portal-page-top-breadcrumb` | `calc( var(--portal-page-top) - var(--portal-breadcrumb-line) - var(--portal-breadcrumb-gap) )` | ″ |  |
@@ -1087,8 +1087,8 @@ blocks'; an override under a media query (a width class, a coarse pointer) is no
 | `--portal-dialog-action-height` | `2.75rem` | ″ | The actions of a dialog or drawer footer (1038:7792): taller than the page's 36px buttons. |
 | `--portal-session-tab-inset` | `1.5625rem` | ″ | The band's title pill starts 25px past the stage's leading edge (tab 16292:15297 at x 425, the stage at 400), after the Back/Forward group. |
 | `--portal-band-trail-inset` | `0.8125rem` | ″ | The band's trailing Agent settings (settings-2 16292:15303) steps 13px in from the trailing cluster's end, which stands 12px off the window or beside the native caption buttons: 25px from the window's end, 10px inside a frame that ends 15px from it. |
-| `--portal-row-chrome` | `1.875rem` | ″ | Row heights: 30 chrome buttons (906:19469), 40 panel list rows (1038:7408). `(hover: none), (pointer: coarse)` on `html[data-exelyn-desktop-host='browser'][data-shell='portal']`: `var(--portal-touch-target)`. |
-| `--portal-row-panel` | `2.5rem` | ″ | `(hover: none), (pointer: coarse)` on `html[data-exelyn-desktop-host='browser'][data-shell='portal']`: `var(--portal-touch-target)`. |
+| `--portal-row-chrome` | `1.875rem` | ″ | Row heights: 30 chrome buttons (906:19469), 40 panel list rows (1038:7408). `(hover: none), (pointer: coarse)` on `html[data-hermes-desktop-host='browser'][data-shell='portal']`: `var(--portal-touch-target)`. |
+| `--portal-row-panel` | `2.5rem` | ″ | `(hover: none), (pointer: coarse)` on `html[data-hermes-desktop-host='browser'][data-shell='portal']`: `var(--portal-touch-target)`. |
 | `--portal-row-trim` | `0px` | ″ | What Compact spacing takes off each side of a list row whose height is its padding or its own fixed floor (menus, page panel rows, side panel rows, Agents rows): nothing at the default, so such a row subtracts it twice from its comfortable size and keeps that size exactly. |
 | `--portal-icon-size` | `1rem` | ″ | Shared icon glyph box and chat stage/composer/transcript spacing tokens. |
 | `--portal-composer-dock-floor` | `1.875rem` | ″ |  |
@@ -1615,7 +1615,7 @@ their data slots in `portal-controls.css`. What remains, one reviewable change p
 - Redesign-only TSX uses token-backed classes (the `ds-` utilities: `text-ds-caption`,
   `rounded-ds-card`, `bg-ds-card`, `text-ds-text-3`, from `tokens/tailwind.css`), not arbitrary
   visual values such as a literal rem size, a px radius or an inline colour mix: the
-  `exelyn-desktop/no-portal-arbitrary` lint warns on them.
+  `hermes-desktop/no-portal-arbitrary` lint warns on them.
 - Status ink in any TSX, mixed included, is a status role: `ds-success`, `ds-warning`, `ds-danger`
   (`text-ds-warning`, `bg-ds-success/15`, `border-ds-danger/40`), not Tailwind's emerald / amber /
   red / rose scale. Under the redesign they read `--portal-status-online`,
@@ -1666,7 +1666,7 @@ What is true today; extend this as the guards grow.
 5. **Not yet guarded, so on you:** spacing (padding, margin, gap), font weight, disabled opacity,
    and older `--ui-*` names in redesign-only CSS. Use the page and row tokens in `space.css` where
    one fits.
-6. **Lint.** `exelyn-desktop/no-portal-arbitrary` warns on arbitrary visual Tailwind values in
+6. **Lint.** `hermes-desktop/no-portal-arbitrary` warns on arbitrary visual Tailwind values in
    redesign-only TSX; a new redesign-only folder joins its `files` list in `eslint.config.mjs`.
 
 ## Surfaces & elevation

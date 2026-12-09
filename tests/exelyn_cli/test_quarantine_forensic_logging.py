@@ -1,4 +1,4 @@
-"""Redaction-safe forensic logging at the EXELYN OAuth quarantine path.
+"""Redaction-safe forensic logging at the Hermes OAuth quarantine path.
 
 A NAS-hosted Fly agent's EXELYN bootstrap session can take a terminal
 ``invalid_grant`` and get quarantined (dead tokens cleared from auth.json).

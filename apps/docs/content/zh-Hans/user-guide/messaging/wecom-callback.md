@@ -12,7 +12,7 @@ WeCom is now a EXELYN Labs plugin: built by EXELYN404, not supported, and likely
 企业微信（WeCom）现在是 EXELYN Labs 插件：由 EXELYN404 构建，不提供支持，今后很可能不再维护。欢迎社区提交修复。
 :::
 
-企业微信（WeCom）自建应用回调平台（`wecom_callback`）已不再是 EXELYN 核心的一部分，现与 [WeCom AI Bot](wecom.md) 模式一起由 [EXELYN404/exelyn-labs-plugins](https://github.com/EXELYN404/exelyn-labs-plugins/tree/main/wecom) 中的 `wecom` EXELYN Labs 插件提供，完整的配置指南也在该插件中。
+企业微信（WeCom）自建应用回调平台（`wecom_callback`）已不再是 EXELYN 核心的一部分，现与 [WeCom AI Bot](wecom.md) 模式一起由 [EXELYN404/exelyn-labs-plugins](https://github.com/NousResearch/hermes-labs-plugins/tree/main/wecom) 中的 `wecom` EXELYN Labs 插件提供，完整的配置指南也在该插件中。
 
 ## 安装
 

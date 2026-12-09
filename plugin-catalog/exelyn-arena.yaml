@@ -1,6 +1,6 @@
 name: exelyn-arena
 title: EXELYN Arena
-repo: https://github.com/JustinPerea/EXELYN-arena
+repo: https://github.com/JustinPerea/Hermes-arena
 sha: "8c7ba632f82fb9ea945eede6b548981ad552d147"
 subdir: exelyn-plugin
 version: "1.0.0"
@@ -9,15 +9,15 @@ maintainer: JustinPerea
 tier: community
 category: desktop
 requires_exelyn: ">=0.23.0"
-docs_url: https://github.com/JustinPerea/EXELYN-arena/tree/main/exelyn-plugin#readme
-image: https://raw.githubusercontent.com/JustinPerea/EXELYN-arena/8c7ba632f82fb9ea945eede6b548981ad552d147/docs/media/banner.png
+docs_url: https://github.com/JustinPerea/Hermes-arena/tree/main/hermes-plugin#readme
+image: https://raw.githubusercontent.com/JustinPerea/Hermes-arena/8c7ba632f82fb9ea945eede6b548981ad552d147/docs/media/banner.png
 screenshots:
-  - https://raw.githubusercontent.com/JustinPerea/EXELYN-arena/8c7ba632f82fb9ea945eede6b548981ad552d147/docs/media/desktop.png
-  - https://raw.githubusercontent.com/JustinPerea/EXELYN-arena/8c7ba632f82fb9ea945eede6b548981ad552d147/docs/media/select.png
-  - https://raw.githubusercontent.com/JustinPerea/EXELYN-arena/8c7ba632f82fb9ea945eede6b548981ad552d147/docs/media/kairos.png
-  - https://raw.githubusercontent.com/JustinPerea/EXELYN-arena/8c7ba632f82fb9ea945eede6b548981ad552d147/docs/media/iris.png
-  - https://raw.githubusercontent.com/JustinPerea/EXELYN-arena/8c7ba632f82fb9ea945eede6b548981ad552d147/docs/media/kyllene.png
-  - https://raw.githubusercontent.com/JustinPerea/EXELYN-arena/8c7ba632f82fb9ea945eede6b548981ad552d147/docs/media/online.png
+  - https://raw.githubusercontent.com/JustinPerea/Hermes-arena/8c7ba632f82fb9ea945eede6b548981ad552d147/docs/media/desktop.png
+  - https://raw.githubusercontent.com/JustinPerea/Hermes-arena/8c7ba632f82fb9ea945eede6b548981ad552d147/docs/media/select.png
+  - https://raw.githubusercontent.com/JustinPerea/Hermes-arena/8c7ba632f82fb9ea945eede6b548981ad552d147/docs/media/kairos.png
+  - https://raw.githubusercontent.com/JustinPerea/Hermes-arena/8c7ba632f82fb9ea945eede6b548981ad552d147/docs/media/iris.png
+  - https://raw.githubusercontent.com/JustinPerea/Hermes-arena/8c7ba632f82fb9ea945eede6b548981ad552d147/docs/media/kyllene.png
+  - https://raw.githubusercontent.com/JustinPerea/Hermes-arena/8c7ba632f82fb9ea945eede6b548981ad552d147/docs/media/online.png
 readme: true
 platforms: []
 known_issues:

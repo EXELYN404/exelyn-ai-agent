@@ -9,7 +9,7 @@ tier: community
 category: memory
 requires_exelyn: ">=0.23.0"
 version: "0.1.0"
-docs_url: https://github.com/GiulioDER/RE-call/tree/master/integrations/exelyn#readme
+docs_url: https://github.com/GiulioDER/RE-call/tree/master/integrations/hermes#readme
 readme: true
 platforms: []
 known_issues:

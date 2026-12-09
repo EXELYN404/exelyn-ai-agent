@@ -1,5 +1,5 @@
 name: searchapi
-repo: https://github.com/christofilojohn/exelyn-searchapi
+repo: https://github.com/christofilojohn/hermes-searchapi
 sha: c82b6f7e9967fab049b13f16c176b6f4f0d64ff7
 subdir: exelyn_searchapi
 title: "SearchApi"
@@ -9,7 +9,7 @@ tier: community
 category: web
 requires_exelyn: ">=0.18.1"
 version: "0.1.0"
-docs_url: https://github.com/christofilojohn/exelyn-searchapi#readme
+docs_url: https://github.com/christofilojohn/hermes-searchapi#readme
 readme: true
 platforms: []
 known_issues:

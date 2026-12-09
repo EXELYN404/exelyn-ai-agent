@@ -41,7 +41,7 @@ def test_usage_slash_shows_account_limits_before_first_turn_inside_session_scope
         return _snapshot()
 
     def _credits(**kw):
-        assert scoped == ["enter"], scoped  # the profile's own EXELYN login, not the launch profile's
+        assert scoped == ["enter"], scoped  # the profile's own Hermes login, not the launch profile's
         return ["EXELYN credits: 100 remaining"]
 
     with (
@@ -59,5 +59,5 @@ def test_usage_slash_shows_account_limits_before_first_turn_inside_session_scope
     assert fetched == ["openai-codex"]
     assert "Account limits" in out, out
     # The profile's EXELYN balance follows the Codex block as its own section, read in the same scope.
-    assert out.index("Account limits") < out.index("EXELYN Portal balance") < out.index("EXELYN credits: 100 remaining"), out
+    assert out.index("Account limits") < out.index("Hermes Portal balance") < out.index("EXELYN credits: 100 remaining"), out
     assert "send a message first" not in out

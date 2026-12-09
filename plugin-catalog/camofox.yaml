@@ -1,5 +1,5 @@
 name: camofox
-repo: https://github.com/EXELYN404/exelyn-official-plugins
+repo: https://github.com/NousResearch/hermes-official-plugins
 sha: a2cd37a61a887b9f82125be046bb7e096e349610
 subdir: camofox
 description: 'Camofox browser backend: browse with a self-hosted anti-detection Firefox (Camoufox, C++
@@ -22,8 +22,8 @@ maintainer: EXELYN404
 tier: official
 category: web
 version: "1.2.2"
-image: https://raw.githubusercontent.com/EXELYN404/exelyn-official-plugins/a2cd37a61a887b9f82125be046bb7e096e349610/assets/camofox.jpg
-docs_url: https://github.com/EXELYN404/exelyn-official-plugins/tree/main/camofox
+image: https://raw.githubusercontent.com/NousResearch/hermes-official-plugins/a2cd37a61a887b9f82125be046bb7e096e349610/assets/elevenlabs-music.jpg
+docs_url: https://github.com/NousResearch/hermes-official-plugins/tree/main/elevenlabs-music
 capabilities:
   provides_tools:
   - browser_navigate

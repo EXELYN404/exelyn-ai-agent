@@ -1,5 +1,5 @@
 name: exelyn-ride
-repo: https://github.com/martyllmaccs-hash/EXELYN-Ride-hackathon
+repo: https://github.com/martyllmaccs-hash/Hermes-Ride-hackathon
 sha: 0ed1cf769f29d0b1e97ba3e271cb854611cb5939
 version: "0.3.0"
 title: "EXELYN-Ride"
@@ -8,7 +8,7 @@ maintainer: martyllmaccs-hash
 tier: community
 category: voice
 requires_exelyn: ">=0.23.0"
-docs_url: https://github.com/martyllmaccs-hash/EXELYN-Ride-hackathon
+docs_url: https://github.com/martyllmaccs-hash/Hermes-Ride-hackathon
 platforms: []
 capabilities:
   provides_tools: []

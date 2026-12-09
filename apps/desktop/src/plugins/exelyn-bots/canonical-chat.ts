@@ -289,7 +289,7 @@ function cloudMachineNotRunningReason(error: unknown): null | string {
   return message.match(CLOUD_NOT_RUNNING)?.[0] ?? null
 }
 
-/** A EXELYN Cloud machine's refused EXELYN login (the host's `CloudSignInRequiredError`, read by name
+/** A EXELYN Cloud machine's refused Hermes login (the host's `CloudSignInRequiredError`, read by name
  *  across realms): the host already shows its one Sign in again prompt for it. */
 function isCloudSignInRefusal(error: unknown): boolean {
   return (error as { name?: unknown } | null)?.name === 'CloudSignInRequiredError'

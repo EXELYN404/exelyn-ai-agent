@@ -19,7 +19,7 @@ import threading
 from tests.gateway.fixtures.local_recovery_probe import Model, child_env, daemon, rpc, websocket
 from tests.waiting import wait_until
 
-DESKTOP = {'name': 'exelyn-desktop', 'version': '2.1.0', 'kind': 'desktop'}
+DESKTOP = {'name': 'hermes-desktop', 'version': '2.1.0', 'kind': 'desktop'}
 TURNS = ('FIRST_TURN', 'SECOND_TURN')
 
 

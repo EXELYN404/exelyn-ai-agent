@@ -8,9 +8,9 @@ description: "Test a price, landing page, cold email, ad, positioning, audience 
 maintainer: Wednesday Solutions
 tier: community
 category: tools
-docs_url: https://github.com/wednesday-solutions/right-suite-mcp/tree/main/exelyn
+docs_url: https://github.com/wednesday-solutions/right-suite-mcp/tree/main/hermes
 requires_exelyn: ">=0.21.6"
-image: https://raw.githubusercontent.com/wednesday-solutions/right-suite-mcp/31d5812495c847b8222dc72fd53c760a62e91fec/exelyn/assets/catalog.png
+image: https://raw.githubusercontent.com/wednesday-solutions/right-suite-mcp/31d5812495c847b8222dc72fd53c760a62e91fec/hermes/assets/catalog.png
 readme: true
 platforms: []
 known_issues:

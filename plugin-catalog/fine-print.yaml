@@ -1,5 +1,5 @@
 name: fine-print
-repo: https://github.com/Joko-F/exelyn-fine-print
+repo: https://github.com/Joko-F/hermes-fine-print
 sha: 7b574f1b5c8dc8eafe3ea9f87ae6b0111853f0ba
 title: Fine Print
 description: 'Shows where EXELYN silently shrinks, cuts, swaps or hides what the model sees. When a turn ends in which
@@ -34,9 +34,9 @@ tier: community
 category: tools
 requires_exelyn: ">=0.23.0"
 version: "0.1.0"
-docs_url: https://github.com/Joko-F/exelyn-fine-print#readme
+docs_url: https://github.com/Joko-F/hermes-fine-print#readme
 screenshots:
-  - https://raw.githubusercontent.com/Joko-F/exelyn-fine-print/7b574f1b5c8dc8eafe3ea9f87ae6b0111853f0ba/docs/card.png
+  - https://raw.githubusercontent.com/Joko-F/hermes-fine-print/7b574f1b5c8dc8eafe3ea9f87ae6b0111853f0ba/docs/card.png
 platforms: []
 capabilities:
   provides_tools: []

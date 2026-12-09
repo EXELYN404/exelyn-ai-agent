@@ -244,7 +244,7 @@ async function withTransientRetries(run, options: any = {}) {
 }
 
 /** Serialize a fresh-WS-URL attempt across Electron's IPC boundary, as main's envelope
- *  (apps/shared/src/cloud-signin-ipc.ts): a refused EXELYN login is its sentinel, never a value. */
+ *  (apps/shared/src/cloud-signin-ipc.ts): a refused Hermes login is its sentinel, never a value. */
 async function gatewayWsUrlIpcResult(
   resolveWsUrl: () => Promise<string>
 ): Promise<EXELYNIpcResult<{ error: string; needsOauthLogin?: true; ok: false } | { ok: true; wsUrl: string }>> {
@@ -1072,7 +1072,7 @@ function translateSelfProfileQuery(path, profile, backendProfile) {
   let parsed
 
   try {
-    parsed = new URL(rawPath, 'http://exelyn.local')
+    parsed = new URL(rawPath, 'http://hermes.local')
   } catch {
     return path
   }
@@ -1118,7 +1118,7 @@ function pathWithProfileScope(path, profile, method?: string) {
   let parsed
 
   try {
-    parsed = new URL(rawPath, 'http://exelyn.local')
+    parsed = new URL(rawPath, 'http://hermes.local')
   } catch {
     return path
   }

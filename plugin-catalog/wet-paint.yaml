@@ -9,7 +9,7 @@ maintainer: percyhendrux123-prog
 tier: community
 category: tools
 requires_exelyn: ">=0.22.5"
-docs_url: https://github.com/percyhendrux123-prog/caution-wet-paint/blob/5963ed30203461ebcfda4303fadd0cfd7134ea88/exelyn-plugin/README.md
+docs_url: https://github.com/percyhendrux123-prog/caution-wet-paint/blob/5963ed30203461ebcfda4303fadd0cfd7134ea88/hermes-plugin/README.md
 readme: true
 platforms: [macos, linux]
 capabilities:

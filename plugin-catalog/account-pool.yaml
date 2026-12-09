@@ -1,5 +1,5 @@
 name: account-pool
-repo: https://github.com/roqianjas/exelyn-account-pool
+repo: https://github.com/roqianjas/hermes-account-pool
 sha: 7a4fc9fd976ed68de9e6f70ba326ef2053741e69
 subdir: plugins/account-pool
 version: "4.0.2"
@@ -9,22 +9,22 @@ maintainer: roqianjas
 tier: community
 category: tools
 requires_exelyn: ">=0.21.6"
-docs_url: https://github.com/roqianjas/exelyn-account-pool/blob/7a4fc9fd976ed68de9e6f70ba326ef2053741e69/README.md
+docs_url: https://github.com/roqianjas/hermes-account-pool/blob/7a4fc9fd976ed68de9e6f70ba326ef2053741e69/README.md
 platforms: [linux, windows]
 screenshots:
-  - https://raw.githubusercontent.com/roqianjas/exelyn-account-pool/7a4fc9fd976ed68de9e6f70ba326ef2053741e69/docs/screenshots/accounts.png
-  - https://raw.githubusercontent.com/roqianjas/exelyn-account-pool/7a4fc9fd976ed68de9e6f70ba326ef2053741e69/docs/screenshots/report.png
-  - https://raw.githubusercontent.com/roqianjas/exelyn-account-pool/7a4fc9fd976ed68de9e6f70ba326ef2053741e69/docs/screenshots/sessions.png
-  - https://raw.githubusercontent.com/roqianjas/exelyn-account-pool/7a4fc9fd976ed68de9e6f70ba326ef2053741e69/docs/screenshots/alerts.png
-  - https://raw.githubusercontent.com/roqianjas/exelyn-account-pool/7a4fc9fd976ed68de9e6f70ba326ef2053741e69/docs/screenshots/add-account.png
-  - https://raw.githubusercontent.com/roqianjas/exelyn-account-pool/7a4fc9fd976ed68de9e6f70ba326ef2053741e69/docs/screenshots/add-account-codex.png
+  - https://raw.githubusercontent.com/roqianjas/hermes-account-pool/7a4fc9fd976ed68de9e6f70ba326ef2053741e69/docs/screenshots/accounts.png
+  - https://raw.githubusercontent.com/roqianjas/hermes-account-pool/7a4fc9fd976ed68de9e6f70ba326ef2053741e69/docs/screenshots/report.png
+  - https://raw.githubusercontent.com/roqianjas/hermes-account-pool/7a4fc9fd976ed68de9e6f70ba326ef2053741e69/docs/screenshots/sessions.png
+  - https://raw.githubusercontent.com/roqianjas/hermes-account-pool/7a4fc9fd976ed68de9e6f70ba326ef2053741e69/docs/screenshots/alerts.png
+  - https://raw.githubusercontent.com/roqianjas/hermes-account-pool/7a4fc9fd976ed68de9e6f70ba326ef2053741e69/docs/screenshots/add-account.png
+  - https://raw.githubusercontent.com/roqianjas/hermes-account-pool/7a4fc9fd976ed68de9e6f70ba326ef2053741e69/docs/screenshots/add-account-codex.png
 known_issues:
-  - "After installing, run `exelyn account <provider> setup` (add --timer for the 5-minute balance timer): it lists the plugin in every profile for the Desktop page and links it into every profile for the session tracker. Coming from 3.x it also removes account-pool-tracker."
-  - "EXELYN can let a parked account back into rotation early (`exelyn auth reset`, or a Codex quota it sees come back); the next balance run parks it again, and doctor names it until then. A park without --until is held for 30 days, and a balance run renews it once less than 15 days are left, so without the timer it ends after 30 days."
+  - https://raw.githubusercontent.com/roqianjas/hermes-account-pool/7a4fc9fd976ed68de9e6f70ba326ef2053741e69/docs/screenshots/accounts.png
+  - https://raw.githubusercontent.com/roqianjas/hermes-account-pool/7a4fc9fd976ed68de9e6f70ba326ef2053741e69/docs/screenshots/report.png
   - "Windows: tested with a stand-in Task Scheduler and, up to 3.13, with Windows' own Python, cmd.exe and wscript.exe under Wine; not yet on a Windows machine. On Windows the timer runs only while the user is signed in."
-  - "Built for plugins.isolation: in_process (the default). Under host, EXELYN skips plugin CLI commands, so `exelyn account` and the timer's balance are unavailable."
+  - https://raw.githubusercontent.com/roqianjas/hermes-account-pool/7a4fc9fd976ed68de9e6f70ba326ef2053741e69/docs/screenshots/sessions.png
   - "Usage comes from undocumented provider endpoints (api.anthropic.com/api/oauth/usage, chatgpt.com/backend-api/wham/usage) that can change or rate-limit without notice; bots are unaffected when they do."
-  - "The Desktop page's sign-in relays `exelyn auth add` and has run in sandbox tests (EXELYN' real sign-in code, provider calls replaced), not yet with a new account on a real install. The Codex browser sign-in needs the browser on the same computer; when port 1455 is taken, EXELYN signs in with a device code instead."
+  - https://raw.githubusercontent.com/roqianjas/hermes-account-pool/7a4fc9fd976ed68de9e6f70ba326ef2053741e69/docs/screenshots/alerts.png
 capabilities:
   provides_tools: []
   provides_hooks: [post_api_request]

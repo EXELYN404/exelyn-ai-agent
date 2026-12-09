@@ -9,7 +9,7 @@ tier: community
 category: tools
 requires_exelyn: ">=0.23.0"
 version: "0.5.1"
-docs_url: https://github.com/KyaniteLabs/llm-3d-viz/blob/b7127a7243875c3dbaaeccec30e9b8db11cfe4e7/plugins/iolite-exelyn/README.md
+docs_url: https://github.com/KyaniteLabs/llm-3d-viz/blob/b7127a7243875c3dbaaeccec30e9b8db11cfe4e7/plugins/iolite-hermes/README.md
 readme: true
 platforms: [linux]
 known_issues:

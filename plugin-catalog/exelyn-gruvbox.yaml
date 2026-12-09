@@ -1,5 +1,5 @@
 name: exelyn-gruvbox
-repo: https://github.com/AgileIndustrialComplex/exelyn-gruvbox
+repo: https://github.com/AgileIndustrialComplex/hermes-gruvbox
 sha: bb8d6e1a23460947374d46b7059815dec63dc8cb
 description: >-
   Six Gruvbox themes for the EXELYN Desktop app — dark and light, each in hard, medium
@@ -12,18 +12,18 @@ description: >-
 maintainer: AgileIndustrialComplex
 tier: community
 category: desktop
-docs_url: https://github.com/AgileIndustrialComplex/exelyn-gruvbox#readme
+docs_url: https://github.com/AgileIndustrialComplex/hermes-gruvbox#readme
 version: "1.0.0"
 platforms: [linux, macos, windows]
 requires_exelyn: ">=0.22.5"
-image: https://raw.githubusercontent.com/AgileIndustrialComplex/exelyn-gruvbox/bb8d6e1a23460947374d46b7059815dec63dc8cb/docs/social-preview.png
+image: https://raw.githubusercontent.com/AgileIndustrialComplex/hermes-gruvbox/bb8d6e1a23460947374d46b7059815dec63dc8cb/docs/social-preview.png
 screenshots:
-  - https://raw.githubusercontent.com/AgileIndustrialComplex/exelyn-gruvbox/bb8d6e1a23460947374d46b7059815dec63dc8cb/docs/screenshots/gruvbox-dark-hard.png
-  - https://raw.githubusercontent.com/AgileIndustrialComplex/exelyn-gruvbox/bb8d6e1a23460947374d46b7059815dec63dc8cb/docs/screenshots/gruvbox-dark-medium.png
-  - https://raw.githubusercontent.com/AgileIndustrialComplex/exelyn-gruvbox/bb8d6e1a23460947374d46b7059815dec63dc8cb/docs/screenshots/gruvbox-dark-soft.png
-  - https://raw.githubusercontent.com/AgileIndustrialComplex/exelyn-gruvbox/bb8d6e1a23460947374d46b7059815dec63dc8cb/docs/screenshots/gruvbox-light-hard.png
-  - https://raw.githubusercontent.com/AgileIndustrialComplex/exelyn-gruvbox/bb8d6e1a23460947374d46b7059815dec63dc8cb/docs/screenshots/gruvbox-light-medium.png
-  - https://raw.githubusercontent.com/AgileIndustrialComplex/exelyn-gruvbox/bb8d6e1a23460947374d46b7059815dec63dc8cb/docs/screenshots/gruvbox-light-soft.png
+  - https://raw.githubusercontent.com/AgileIndustrialComplex/hermes-gruvbox/bb8d6e1a23460947374d46b7059815dec63dc8cb/docs/screenshots/gruvbox-dark-hard.png
+  - https://raw.githubusercontent.com/AgileIndustrialComplex/hermes-gruvbox/bb8d6e1a23460947374d46b7059815dec63dc8cb/docs/screenshots/gruvbox-dark-medium.png
+  - https://raw.githubusercontent.com/AgileIndustrialComplex/hermes-gruvbox/bb8d6e1a23460947374d46b7059815dec63dc8cb/docs/screenshots/gruvbox-dark-soft.png
+  - https://raw.githubusercontent.com/AgileIndustrialComplex/hermes-gruvbox/bb8d6e1a23460947374d46b7059815dec63dc8cb/docs/screenshots/gruvbox-light-hard.png
+  - https://raw.githubusercontent.com/AgileIndustrialComplex/hermes-gruvbox/bb8d6e1a23460947374d46b7059815dec63dc8cb/docs/screenshots/gruvbox-light-medium.png
+  - https://raw.githubusercontent.com/AgileIndustrialComplex/hermes-gruvbox/bb8d6e1a23460947374d46b7059815dec63dc8cb/docs/screenshots/gruvbox-light-soft.png
 capabilities:
   provides_tools: []
   provides_hooks: []

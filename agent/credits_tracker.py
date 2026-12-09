@@ -390,13 +390,13 @@ def _sticky_notice(text: str, level: str, key: str) -> AgentNotice:
 
 
 def is_exelyn_route(agent) -> bool:
-    """True for the EXELYN provider (or a route to a exelyn404.com host): the route whose account the credits
+    """True for the EXELYN provider (or a route to a nousresearch.com host): the route whose account the credits
     lines describe."""
     if (getattr(agent, "provider", "") or "").strip().lower() == "exelyn":
         return True
     from utils import base_url_host_matches
     base_url = str(getattr(agent, "base_url", "") or "")
-    return bool(base_url) and base_url_host_matches(base_url, "exelyn404.com")
+    return bool(base_url) and base_url_host_matches(base_url, "nousresearch.com")
 
 
 def _is_exelyn_welcome_route(base_url: str) -> bool:

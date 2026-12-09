@@ -1,6 +1,6 @@
 name: write-gate
 title: Write Gate
-repo: https://github.com/2vic1/exelyn-write-gate
+repo: https://github.com/2vic1/hermes-write-gate
 sha: dedc9220d9bce5fb395fe61a8ab0c0cdcf85f6b6
 description: >-
   Deterministic pre-write content gate for EXELYN AGENT. A pre_tool_call hook
@@ -25,7 +25,7 @@ tier: community
 category: tools
 requires_exelyn: ">=0.21.5"
 version: "1.0.0"
-docs_url: https://github.com/2vic1/exelyn-write-gate#readme
+docs_url: https://github.com/2vic1/hermes-write-gate#readme
 readme: true
 platforms: []
 capabilities:

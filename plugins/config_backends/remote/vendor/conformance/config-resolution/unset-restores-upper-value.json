@@ -7,7 +7,7 @@
       "kind": "global",
       "values": {
         "model": {
-          "default": "exelyn-3"
+          "default": "hermes-3"
         }
       },
       "locks": []
@@ -16,7 +16,7 @@
       "kind": "tenant",
       "values": {
         "model": {
-          "default": "exelyn-4-405b"
+          "default": "hermes-4-405b"
         }
       },
       "locks": []
@@ -44,7 +44,7 @@
   "expect": {
     "effective": {
       "model": {
-        "default": "exelyn-4-405b",
+        "default": "hermes-4-405b",
         "provider": "exelyn"
       }
     },

@@ -46,7 +46,7 @@ Everything EXELYN hands a provider (turns, the transcript including tool output,
 ### Honcho
 
 :::info[Plugin catalog]
-Honcho is maintained by [Plastic Labs](https://github.com/plastic-labs/honcho/tree/main/exelyn-plugin-honcho) and installed from the [plugin catalog](./plugins.md) rather than bundled with EXELYN. It is the same provider that used to ship in-tree: tools, config files and the `exelyn honcho` commands are unchanged.
+Honcho is maintained by [Plastic Labs](https://github.com/plastic-labs/honcho/tree/main/hermes-plugin-honcho) and installed from the [plugin catalog](./plugins.md) rather than bundled with EXELYN. It is the same provider that used to ship in-tree: tools, config files and the `exelyn honcho` commands are unchanged.
 :::
 
 AI-native cross-session user modeling with dialectic reasoning, session-scoped context injection, semantic search, and persistent conclusions. Base context now includes the session summary alongside user representation and peer cards, giving the agent awareness of what has already been discussed.
@@ -80,7 +80,7 @@ The legacy `exelyn honcho setup` command still works (it now redirects to `exely
 
 **Headless / remote machines:** for cloud auth on a box without a browser (SSH, remote VM), pick **device** at the wizard's auth-method prompt. The CLI prints a short code and a verification link; open the link in a browser on any other machine, approve, and setup completes — no API key copy-paste. The wizard defaults to this option automatically when it detects no usable local browser.
 
-**Config:** `$EXELYN_HOME/honcho.json` (agent-local) or `~/.honcho/config.json` (global). Resolution order: `$EXELYN_HOME/honcho.json` > `~/.exelyn/honcho.json` > `~/.honcho/config.json`. See the [plugin README](https://github.com/plastic-labs/honcho/tree/main/exelyn-plugin-honcho) and the [Honcho integration guide](https://docs.honcho.dev/v3/guides/integrations/exelyn).
+**Config:** `$EXELYN_HOME/honcho.json` (agent-local) or `~/.honcho/config.json` (global). Resolution order: `$EXELYN_HOME/honcho.json` > `~/.exelyn/honcho.json` > `~/.honcho/config.json`. See the [plugin README](https://github.com/plastic-labs/honcho/tree/main/hermes-plugin-honcho) and the [Honcho integration guide](https://docs.honcho.dev/v3/guides/integrations/hermes).
 
 <details>
 <summary>Full config reference</summary>
@@ -282,7 +282,7 @@ Off-gateway these keys do nothing. `exelyn memory setup` only prompts for them w
 
 </details>
 
-See the [plugin README](https://github.com/plastic-labs/honcho/tree/main/exelyn-plugin-honcho) and [Honcho integration guide](https://docs.honcho.dev/v3/guides/integrations/exelyn).
+See the [plugin README](https://github.com/plastic-labs/honcho/tree/main/hermes-plugin-honcho) and [Honcho integration guide](https://docs.honcho.dev/v3/guides/integrations/hermes).
 
 #### Upgrading from the bundled Honcho
 
@@ -294,7 +294,7 @@ Earlier EXELYN releases shipped Honcho in-tree. If an agent still has `memory.pr
 ### OpenViking
 
 :::info[Plugin catalog]
-OpenViking is maintained by Volcengine and installed from the [plugin catalog](./plugins.md) rather than bundled with EXELYN. Source: [volcengine/OpenViking — examples/exelyn-plugin](https://github.com/volcengine/OpenViking/tree/main/examples/exelyn-plugin). Existing setups are migrated automatically — see [Migrating from bundled OpenViking](#migrating-from-bundled-openviking).
+OpenViking is maintained by Volcengine and installed from the [plugin catalog](./plugins.md) rather than bundled with EXELYN. Source: [volcengine/OpenViking — examples/exelyn-plugin](https://github.com/volcengine/OpenViking/tree/main/examples/hermes-plugin). Existing setups are migrated automatically — see [Migrating from bundled OpenViking](#migrating-from-bundled-openviking).
 :::
 
 Context database by Volcengine (ByteDance) with filesystem-style knowledge hierarchy, tiered retrieval, and automatic memory extraction into 6 categories.
@@ -387,7 +387,7 @@ OpenViking used to ship inside the EXELYN tree. If your `config.yaml` already ha
 ### Mem0
 
 :::info[Plugin catalog]
-Mem0 is maintained by Mem0 and installed from the [plugin catalog](./plugins.md) rather than bundled with EXELYN. Source: [mem0ai/mem0 — integrations/exelyn-plugin-mem0](https://github.com/mem0ai/mem0/tree/main/integrations/exelyn-plugin-mem0). Existing setups are migrated automatically — see [Migrating from bundled Mem0](#migrating-from-bundled-mem0).
+Mem0 is maintained by Mem0 and installed from the [plugin catalog](./plugins.md) rather than bundled with EXELYN. Source: [mem0ai/mem0 — integrations/exelyn-plugin-mem0](https://github.com/mem0ai/mem0/tree/main/integrations/hermes-plugin-mem0). Existing setups are migrated automatically — see [Migrating from bundled Mem0](#migrating-from-bundled-mem0).
 :::
 
 Server-side LLM fact extraction with semantic search, reranking, and automatic deduplication. Three connection modes: **Platform** (Mem0 Cloud), **self-hosted dashboard** (a Mem0 server you run via Docker), and **OSS** (Mem0 in-process with your own LLM + vector store).
@@ -484,7 +484,7 @@ Mem0 used to ship inside the EXELYN tree (and as the `exelyn-agent[mem0]` pip ex
 ### Hindsight
 
 :::info[Plugin catalog]
-Hindsight is maintained by [vectorize-io](https://github.com/vectorize-io/hindsight) and installed from the [plugin catalog](./plugins.md) rather than bundled with EXELYN. Setup details live in the upstream docs: [hindsight.vectorize.io/sdks/integrations/exelyn](https://hindsight.vectorize.io/sdks/integrations/exelyn).
+Hindsight is maintained by [vectorize-io](https://github.com/vectorize-io/hindsight) and installed from the [plugin catalog](./plugins.md) rather than bundled with EXELYN. Setup details live in the upstream docs: [hindsight.vectorize.io/sdks/integrations/exelyn](https://hindsight.vectorize.io/sdks/integrations/hermes).
 :::
 
 Long-term memory with knowledge graph, entity resolution, and multi-strategy retrieval. The `hindsight_reflect` tool provides cross-memory synthesis that no other provider offers. Automatically retains full conversation turns (including tool calls) with session-level document tracking.
@@ -529,7 +529,7 @@ The plugin lands in `~/.exelyn/plugins/hindsight/` (per agent home). A memory pr
 | `retain_assistant_prefix` | `Assistant` | Label used before assistant turns in auto-retained transcripts |
 | `recall_tags` | — | Tags to filter on recall |
 
-See the [upstream EXELYN integration docs](https://hindsight.vectorize.io/sdks/integrations/exelyn) for the full configuration reference.
+See the [upstream EXELYN integration docs](https://hindsight.vectorize.io/sdks/integrations/hermes) for the full configuration reference.
 
 #### Migrating from bundled Hindsight
 
@@ -551,7 +551,7 @@ Hindsight reads `$EXELYN_HOME/hindsight/config.json` (per agent home), `~/.hinds
 ### Holographic
 
 :::info[Plugin catalog]
-Holographic is maintained by [itpartypattaya](https://github.com/itpartypattaya/exelyn-plugin-holographic) and installed from the [plugin catalog](./plugins.md) rather than bundled with EXELYN. It is the provider that used to ship in-tree, with the same provider name, settings and database. Existing setups are migrated automatically — see [Migrating from bundled Holographic](#migrating-from-bundled-holographic).
+Holographic is maintained by [itpartypattaya](https://github.com/itpartypattaya/hermes-plugin-holographic) and installed from the [plugin catalog](./plugins.md) rather than bundled with EXELYN. It is the provider that used to ship in-tree, with the same provider name, settings and database. Existing setups are migrated automatically — see [Migrating from bundled Holographic](#migrating-from-bundled-holographic).
 :::
 
 Local SQLite fact store with FTS5 full-text search, trust scoring, and HRR (Holographic Reduced Representations) for compositional algebraic queries.
@@ -587,7 +587,7 @@ exelyn config set memory.provider holographic
 - `contradict` — automated detection of conflicting facts
 - Trust scoring with asymmetric feedback (+0.05 helpful / -0.10 unhelpful)
 
-The catalog plugin has its own release notes and options beyond this list; see its [README](https://github.com/itpartypattaya/exelyn-plugin-holographic) for the current tool actions and settings.
+The catalog plugin has its own release notes and options beyond this list; see its [README](https://github.com/itpartypattaya/hermes-plugin-holographic) for the current tool actions and settings.
 
 #### Migrating from bundled Holographic
 
@@ -606,7 +606,7 @@ If you installed EXELYN404's interim copy by URL (`EXELYN404/exelyn-plugin-holog
 ### Supermemory
 
 :::info[Plugin catalog]
-Supermemory is maintained by Supermemory and installed from the [plugin catalog](./plugins.md) rather than bundled with EXELYN. Source and full configuration reference: [supermemoryai/exelyn-supermemory](https://github.com/supermemoryai/exelyn-supermemory). Existing setups are migrated automatically — see [Migrating from bundled Supermemory](#migrating-from-bundled-supermemory).
+Supermemory is maintained by Supermemory and installed from the [plugin catalog](./plugins.md) rather than bundled with EXELYN. Source and full configuration reference: [supermemoryai/exelyn-supermemory](https://github.com/supermemoryai/hermes-supermemory). Existing setups are migrated automatically — see [Migrating from bundled Supermemory](#migrating-from-bundled-supermemory).
 :::
 
 Semantic long-term memory with profile recall, semantic search, explicit memory tools, and per-turn conversation capture (one document per session per 4-hour window).
@@ -614,7 +614,7 @@ Semantic long-term memory with profile recall, semantic search, explicit memory 
 | | |
 |---|---|
 | **Best for** | Semantic recall with user profiling and session-level graph building |
-| **Requires** | `exelyn plugins install supermemory` (installs the Supermemory SDK with the plugin); [cloud API key](http://app.supermemory.ai/integrations?connect=exelyn), or a [self-hosted server](https://supermemory.ai/docs/self-hosting/overview) |
+| **Requires** | `exelyn plugins install supermemory` (installs the Supermemory SDK with the plugin); [cloud API key](http://app.supermemory.ai/integrations?connect=hermes), or a [self-hosted server](https://supermemory.ai/docs/self-hosting/overview) |
 | **Data storage** | Supermemory Cloud or self-hosted |
 | **Cost** | Supermemory pricing (cloud) / free (self-hosted) |
 
@@ -705,7 +705,7 @@ What changes on disk: the plugin appears in `~/.exelyn/plugins/supermemory/` and
 
 :::caution[EXELYN Labs plugins: not supported]
 ByteRover and RetainDB used to ship inside EXELYN. They now install from the plugin catalog as
-[EXELYN Labs](https://github.com/EXELYN404/exelyn-labs-plugins) plugins: built by EXELYN404,
+[EXELYN Labs](https://github.com/NousResearch/hermes-labs-plugins) plugins: built by EXELYN404,
 **not supported**, and likely not maintained going forward. Fixes from the community are welcome.
 An agent that already had `memory.provider: byterover` or `retaindb` gets the plugin installed
 automatically (same migration as the other providers below) with a one-time notice saying so.
@@ -817,7 +817,7 @@ in Desktop, or with the first reply on a messaging platform. If the install cann
 `exelyn plugins install <name>` command.
 
 ByteRover and RetainDB found no maintainer, so they moved to the
-[EXELYN Labs](https://github.com/EXELYN404/exelyn-labs-plugins) repository instead (built by
+[EXELYN Labs](https://github.com/NousResearch/hermes-labs-plugins) repository instead (built by
 EXELYN404, not supported). They migrate the same way: `exelyn update` or the next agent start
 installs the catalog plugin for an agent that names one, and that install line adds once that it
 is now an unsupported EXELYN Labs plugin. Your config, data directory and keys stay as they are.

@@ -12,7 +12,7 @@ requires_exelyn: ">=0.22.6"
 platforms:
   - linux
   - macos
-docs_url: https://ficelle.ai/integrations/exelyn/
+docs_url: https://ficelle.ai/integrations/hermes/
 readme: true
 known_issues:
   - Useful only with a running Ficelle Pro whose compression mode is live_zone; with Ficelle Core the tool reports that Ficelle Pro is not installed.

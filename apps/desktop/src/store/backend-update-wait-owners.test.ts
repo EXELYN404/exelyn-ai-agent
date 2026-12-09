@@ -369,7 +369,7 @@ describe('backend update wait multi-owner & dialog scoping (HADESK-425)', () => 
         connections: [
           { id: 'local', label: 'Local', mode: 'local', url: '' },
           { id: 'conn-a', label: 'Machine A', mode: 'remote', url: 'http://machine-a:8443' },
-          { id: 'conn-cloud', kind: 'exelyn-cloud', label: 'Cloud', mode: 'remote', url: 'https://cloud.exelyn.test' }
+          { id: 'conn-cloud', kind: 'exelyn-cloud', label: 'Cloud', mode: 'remote', url: 'https://cloud.hermes.test' }
         ]
       } as unknown as ReturnType<typeof $connectionsRegistry.get>)
       $connection.set({
@@ -417,11 +417,11 @@ describe('backend update wait multi-owner & dialog scoping (HADESK-425)', () => 
         connections: [
           { id: 'local', label: 'Local', mode: 'local', url: '' },
           { id: 'conn-a', label: 'Machine A', mode: 'remote', url: 'http://machine-a:8443' },
-          { id: 'conn-cloud', kind: 'exelyn-cloud', label: 'Cloud', mode: 'remote', url: 'https://cloud.exelyn.test' }
+          { id: 'conn-cloud', kind: 'exelyn-cloud', label: 'Cloud', mode: 'remote', url: 'https://cloud.hermes.test' }
         ]
       } as unknown as ReturnType<typeof $connectionsRegistry.get>)
       $connection.set({
-        baseUrl: 'https://cloud.exelyn.test',
+        baseUrl: 'https://cloud.hermes.test',
         connectionId: 'conn-cloud',
         isFullscreen: false,
         logs: [],

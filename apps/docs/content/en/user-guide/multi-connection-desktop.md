@@ -133,7 +133,7 @@ authentication; manage sign-in from the registered connection controls.
          remote machine. When editing, *"Leave blank to keep the saved
          token."*
        - **Sign in** (the OAuth path) — the common browser sign-in path, not
-         limited to EXELYN Portal. The app probes the entered machine URL and
+         limited to Hermes Portal. The app probes the entered machine URL and
          normally labels the action **Sign in with `<provider>`**. If all
          advertised providers are password-based, it keeps the generic
          **Sign in** label, which opens the backend's `/login` page in an app

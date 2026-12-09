@@ -124,7 +124,7 @@ afterEach(() => {
   delete win.__EXELYN_BASE_PATH__
   delete win.__EXELYN_DASHBOARD_PROFILE__
   delete win.__EXELYN_UI_SURFACE__
-  globalThis.document.documentElement.removeAttribute('data-exelyn-desktop-host')
+  globalThis.document.documentElement.removeAttribute('data-hermes-desktop-host')
   clearWebappSession()
   window.localStorage.clear()
   window.history.replaceState(null, '', '/#/')
@@ -455,7 +455,7 @@ describe('useGatewayBoot Webapp ticket-mint retries', () => {
       resetBootState()
       const win = window as MutableWindow
       Reflect.deleteProperty(win, 'exelynDesktop')
-      globalThis.document.documentElement.removeAttribute('data-exelyn-desktop-host')
+      globalThis.document.documentElement.removeAttribute('data-hermes-desktop-host')
       enableGatedWebapp()
 
       const mintSpy = vi.spyOn(win.exelynDesktop!, 'getGatewayWsUrl').mockRejectedValue(error)

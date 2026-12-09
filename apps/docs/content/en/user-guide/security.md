@@ -516,7 +516,7 @@ file bridge, background jobs with no human channel) fail closed. Private keys,
 
 When set, `write_file` and `patch` may only target paths inside the listed directory prefix(es). Anything outside is **hard-blocked** — not routed through dangerous-command approval.
 
-- Set automatically in the [official Docker image](https://github.com/EXELYN404/exelyn-agent) (`EXELYN_WRITE_SAFE_ROOT=/opt/data`)
+- Set automatically in the [official Docker image](https://github.com/NousResearch/hermes-agent) (`EXELYN_WRITE_SAFE_ROOT=/opt/data`)
 - Supports multiple roots separated by `:` on Unix or `;` on Windows
 - **Do not add to `~/.exelyn/.env` casually.** If you set it to a project directory, the agent cannot write to `~/.exelyn/cron/jobs.json`, agent skills, or other EXELYN state outside that prefix
 
@@ -654,7 +654,7 @@ docker exec -u exelyn exelyn-agent exelyn pairing approve telegram ABC12DEF
 If you already ran the command as root and the user is still unauthorized,
 restart the container — the entrypoint will fix ownership on the next start.
 
-[i10270]: https://github.com/EXELYN404/exelyn-agent/issues/10270
+[i10270]: https://github.com/NousResearch/hermes-agent/issues/10270
 :::
 
 **Storage:** Pairing data is stored in `~/.exelyn/pairing/` with per-platform JSON files:
@@ -1082,7 +1082,7 @@ The former startup certificate guard is gone with it: EXELYN no longer
 validates `EXELYN_CA_BUNDLE` / `SSL_CERT_FILE` / `REQUESTS_CA_BUNDLE` /
 `CURL_CA_BUNDLE` at launch, so there is no `SSLConfigurationError` and the
 `EXELYN_SKIP_SSL_GUARD` escape hatch has no effect. `EXELYN_CA_BUNDLE` is
-still honoured by the EXELYN Portal login flow only (`exelyn login`, or its
+still honoured by the Hermes Portal login flow only (`exelyn login`, or its
 `--ca-bundle` flag); the standard `SSL_CERT_FILE` / `REQUESTS_CA_BUNDLE` / `CURL_CA_BUNDLE` variables
 are still read by the plain `requests`/`urllib` calls some tools make (and by
 `pip`, `uv`, `curl`, Node), so a stale path in one of them now fails at the

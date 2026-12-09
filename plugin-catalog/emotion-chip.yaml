@@ -17,7 +17,7 @@ screenshots:
 readme: true
 platforms: [linux, macos]
 known_issues:
-  - "Full cues reach the voice on the text_to_speech tool path, and in chats with voice replies on, where the agent says its reply itself. On Discord, not while the bot is in a voice channel, where EXELYN plays its own reply. Read-aloud and voice mode speak the reply text without cues, because EXELYN has no seam yet that keeps cues for speech and strips them from the chat."
+  - https://raw.githubusercontent.com/100yenadmin/ai-emotion-chip/d6f9e9f2563f49d38b8832b4c3d5469ead8a40a6/docs/media/screenshot-cli.png
   - "The voice-replies line needs the plugin to run inside the gateway process (EXELYN's default); an isolated plugin host gets no line, which is EXELYN's behaviour without the chip."
   - "The Fish backend needs the fish-audio plugin installed, enabled and signed in."
   - "ELEVENLABS_API_KEY is needed only with backend: eleven; the default Fish backend uses the fish-audio plugin's key."

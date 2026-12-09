@@ -18,7 +18,7 @@ test('a first-run bootstrap-needed remote apply connects without ensuring or boo
 
   const candidateRemote = {
     authMode: 'token',
-    baseUrl: 'https://gateway.example.com/exelyn',
+    baseUrl: 'https://gateway.example.com/hermes',
     source: 'settings',
     token: 'secret',
     wsUrl: 'wss://gateway.example.com/exelyn/api/ws?token=secret'

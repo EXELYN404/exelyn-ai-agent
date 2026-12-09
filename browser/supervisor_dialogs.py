@@ -69,7 +69,7 @@ _DIALOG_BRIDGE_SCRIPT = r"""
 (() => {
   if (window.__exelynDialogBridgeInstalled) return;
   window.__exelynDialogBridgeInstalled = true;
-  const ENDPOINT = "http://exelyn-dialog-bridge.invalid/";
+  const ENDPOINT = "http://hermes-dialog-bridge.invalid/";
   function ask(kind, message, defaultPrompt) {
     try {
       const xhr = new XMLHttpRequest();

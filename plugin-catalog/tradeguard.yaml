@@ -1,6 +1,6 @@
 name: tradeguard
 title: TradeGuard
-repo: https://github.com/vansh-attention/exelyn-tradeguard
+repo: https://github.com/vansh-attention/hermes-tradeguard
 sha: 46434c99ce192f0fa9e3c718d91d57be20d056e4
 description: >-
   Read-only stocks and ETF research for EXELYN: evidence-aware fundamentals,
@@ -21,7 +21,7 @@ maintainer: Vansh Khosla
 tier: community
 category: tools
 requires_exelyn: ">=0.22.7"
-docs_url: https://github.com/vansh-attention/exelyn-tradeguard#readme
+docs_url: https://github.com/vansh-attention/hermes-tradeguard#readme
 version: "0.1.0"
 readme: true
 platforms: []

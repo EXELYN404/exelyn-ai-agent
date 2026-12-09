@@ -59,7 +59,7 @@ def _home(tmp_path: Path, *, env: str = "", config: str = "", auth: dict | None 
     ("delegation:\n  provider: copilot-acp\n", "", None, None),
     ("delegation:\n  fallback_providers:\n    - provider: copilot\n      model: gpt-5.4\n", "", None, None),
     ("moa:\n  presets:\n    mine:\n      reference_models:\n        - provider: copilot\n          model: gpt-5.4\n"
-     "      aggregator:\n        provider: exelyn\n        model: exelyn-4\n", "", None, None),
+     "      aggregator:\n        provider: exelyn\n        model: hermes-4\n", "", None, None),
     ("", "EXELYN_INFERENCE_PROVIDER=copilot\n", None, None),
     ("", "", {"active_provider": "copilot"}, None),
     ("", "", None, [{"id": "j1", "provider": "copilot", "model": "gpt-5.4"}]),

@@ -63,7 +63,7 @@ def test_the_desktop_sign_in_moves_to_the_public_host_too(agent):
 
 
 @pytest.mark.parametrize("own, lands_on", [
-    ("https://exelyn.example.test", "https://exelyn.example.test/auth/login?"),
+    ("https://hermes.example.test", "https://hermes.example.test/auth/login?"),
     ("", "https://agent.example.test/auth/callback?code="),
 ], ids=["webapp-public-url", "webapp-without-one"])
 def test_a_webapp_listener_signs_in_on_its_own_public_url_never_the_dashboards(agent, monkeypatch, own, lands_on):

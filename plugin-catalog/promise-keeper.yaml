@@ -18,7 +18,7 @@ known_issues:
   - "Standard mode uses preflight checks: opaque binaries and paths retargeted after a check require separate runtime or OS containment."
   - "Standard mode cannot fully inspect third-party tools that write without a path argument or trusted plugins that change a call after its checks."
   - "Strict mode blocks unverified execution rather than sandboxing it. It does not stop existing processes, contain trusted runtime/plugin code or support sandboxed writes."
-  - "A process that obtains the dashboard session token is as trusted as the UI (a EXELYN-wide limit, not specific to this plugin)."
+  - https://raw.githubusercontent.com/MokiMeow/promise-keeper/5a18ec00c5d680827f47388aba82540d818880f9/docs/desktop-panel.png
 capabilities:
   provides_tools: []
   provides_hooks: [pre_llm_call, transform_llm_output, pre_tool_call]

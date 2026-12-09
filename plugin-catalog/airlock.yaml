@@ -54,7 +54,7 @@ screenshots:
   - https://raw.githubusercontent.com/otsoa-dubief/airlock/4d3919745b97cd21d1448c04fc776b40f4552aa3/docs/images/check.png
 platforms: []
 known_issues:
-  - "Built for in-process plugins (EXELYN's default): under plugins.isolation: host it cannot tell third-party plugin tools from EXELYN's own."
+  - https://raw.githubusercontent.com/otsoa-dubief/airlock/4d3919745b97cd21d1448c04fc776b40f4552aa3/docs/images/live-session.gif
 capabilities:
   provides_tools: []
   provides_hooks:

@@ -127,7 +127,7 @@
   }
 
   /* Browser host has no native window drag strip; hiding ::before keeps header controls clickable. */
-  html[data-exelyn-desktop-host='browser']:root[data-shell='portal'] [data-slot='global-nav']::before {
+  html[data-hermes-desktop-host='browser']:root[data-shell='portal'] [data-slot='global-nav']::before {
     display: none;
   }
   :root[data-shell='portal'] [data-slot='layout-cover']::before,
@@ -299,7 +299,7 @@
   padding: max(3.5rem, var(--window-native-top, 0px)) 0.75rem 1rem;
 }
 
-html[data-exelyn-desktop-host='browser']:root[data-shell='portal'] [data-slot='global-nav'].portal-rail {
+html[data-hermes-desktop-host='browser']:root[data-shell='portal'] [data-slot='global-nav'].portal-rail {
   min-inline-size: 0;
   padding-block-start: 1.25rem;
 }
@@ -307,7 +307,7 @@ html[data-exelyn-desktop-host='browser']:root[data-shell='portal'] [data-slot='g
 :root[data-shell='portal'] [data-slot='global-nav'][data-collapsed='true'].portal-rail {
   min-inline-size: var(--window-native-start, 0px);
 }
-html[data-exelyn-desktop-host='browser']:root[data-shell='portal'] [data-slot='global-nav'][data-collapsed='true'].portal-rail {
+html[data-hermes-desktop-host='browser']:root[data-shell='portal'] [data-slot='global-nav'][data-collapsed='true'].portal-rail {
   min-inline-size: 0;
   padding-block-start: 1.25rem;
 }
@@ -1772,11 +1772,11 @@ html[data-exelyn-desktop-host='browser']:root[data-shell='portal'] [data-slot='g
    the containing block of everything fixed inside it (band clusters, route pages, sheets), so no
    surface needs its own inset; the canvas paints the areas around it. Only where a device reports
    one: every other window lays out exactly as before. */
-html[data-exelyn-desktop-host='browser'][data-shell='portal'][data-portal-safe-area] body {
+html[data-hermes-desktop-host='browser'][data-shell='portal'][data-portal-safe-area] body {
   background-color: var(--portal-surface-canvas);
 }
 
-html[data-exelyn-desktop-host='browser'][data-shell='portal'][data-portal-safe-area]
+html[data-hermes-desktop-host='browser'][data-shell='portal'][data-portal-safe-area]
   #root:not([data-browser-viewport]) {
   position: fixed;
   inset: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px)
@@ -1788,7 +1788,7 @@ html[data-exelyn-desktop-host='browser'][data-shell='portal'][data-portal-safe-a
    [data-browser-viewport]; it ends at the keyboard, with no home-indicator gap above it. The root's
    100% height (styles.css) would otherwise win over its bottom inset and run it past the keyboard by
    the top inset, so only this state sizes it from its insets. */
-html[data-exelyn-desktop-host='browser'][data-shell='portal'][data-portal-safe-area][data-virtual-keyboard='open']
+html[data-hermes-desktop-host='browser'][data-shell='portal'][data-portal-safe-area][data-virtual-keyboard='open']
   #root:not([data-browser-viewport]) {
   height: auto;
   inset-block-end: 0;

@@ -7,7 +7,7 @@ description: "For people who work with health clinics of any specialty: estimate
 maintainer: HeyCAi
 tier: community
 category: tools
-docs_url: https://github.com/heycai-ai/skills#exelyn-agent
+docs_url: https://github.com/heycai-ai/skills#hermes-agent
 requires_exelyn: ">=0.22.0"
 readme: true
 platforms: []

@@ -9,7 +9,7 @@ maintainer: DanceNitra
 tier: community
 category: memory
 requires_exelyn: ">=0.21"
-docs_url: https://github.com/DanceNitra/inspeximus/blob/main/integrations/exelyn-plugin-inspeximus/README.md
+docs_url: https://github.com/DanceNitra/inspeximus/blob/main/integrations/hermes-plugin-inspeximus/README.md
 readme: true
 capabilities:
   provides_tools: []

@@ -16,7 +16,7 @@ readme: true
 platforms: [windows, linux]
 known_issues:
   - "Your computer must stay online. Raw tunnel addresses change after reconnects; stable addresses require an explicitly configured self-hosted relay or fixed public_origin."
-  - "Shared tools run with your EXELYN setup. Review each tool's output and costs before sharing; anyone holding a link can use its runs."
+  - https://raw.githubusercontent.com/TANGBUDU/sharelet/d9e62e06dc08e3b8e4351c2625b6daaf96fe2764/docs/creator.png
   - "Windows ARM64 selects the official Windows AMD64 cloudflared asset using Windows 11 x64 emulation; upstream provides no native ARM64 Windows binary for this pin. This path is not ARM64 hardware-tested."
 capabilities:
   provides_tools: [sharelet_status]

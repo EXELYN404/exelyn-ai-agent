@@ -1,5 +1,5 @@
 name: signal-notify
-repo: https://github.com/dbrosnan/exelyn-signal-notify
+repo: https://github.com/dbrosnan/hermes-signal-notify
 sha: 78151657d0c96c308c465d472a73d47ac209f629
 description: >-
   Signal texts when a EXELYN turn pauses, fails or is interrupted, and when EXELYN
@@ -18,12 +18,12 @@ maintainer: dbrosnan
 tier: community
 category: automation
 requires_exelyn: ">=0.21.5"
-docs_url: https://github.com/dbrosnan/exelyn-signal-notify#readme
+docs_url: https://github.com/dbrosnan/hermes-signal-notify#readme
 version: "1.1.0"
-image: https://raw.githubusercontent.com/dbrosnan/exelyn-signal-notify/78151657d0c96c308c465d472a73d47ac209f629/docs/assets/banner.jpg
+image: https://raw.githubusercontent.com/dbrosnan/hermes-signal-notify/78151657d0c96c308c465d472a73d47ac209f629/docs/assets/banner.jpg
 screenshots:
-  - https://raw.githubusercontent.com/dbrosnan/exelyn-signal-notify/78151657d0c96c308c465d472a73d47ac209f629/docs/assets/texts.jpg
-  - https://raw.githubusercontent.com/dbrosnan/exelyn-signal-notify/78151657d0c96c308c465d472a73d47ac209f629/docs/assets/toggles.jpg
+  - https://raw.githubusercontent.com/dbrosnan/hermes-signal-notify/78151657d0c96c308c465d472a73d47ac209f629/docs/assets/texts.jpg
+  - https://raw.githubusercontent.com/dbrosnan/hermes-signal-notify/78151657d0c96c308c465d472a73d47ac209f629/docs/assets/toggles.jpg
 platforms: []
 capabilities:
   provides_tools: []

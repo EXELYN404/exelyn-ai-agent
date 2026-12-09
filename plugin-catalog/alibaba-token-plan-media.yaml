@@ -1,6 +1,6 @@
 name: alibaba-token-plan-media
 title: "Token Plan Media"
-repo: https://github.com/oliver-mee/exelyn-alibaba-token-plan
+repo: https://github.com/oliver-mee/hermes-alibaba-token-plan
 sha: 7b85246880f3dbcc082cd0f34753ee605d770aa5
 subdir: alibaba-token-plan-media
 version: "2.0.1"
@@ -9,7 +9,7 @@ maintainer: oliver-mee
 tier: community
 category: tools
 platforms: [linux, macos]
-docs_url: https://github.com/oliver-mee/exelyn-alibaba-token-plan#readme
+docs_url: https://github.com/oliver-mee/hermes-alibaba-token-plan#readme
 readme: true
 requires_exelyn: ">=0.22.0"
 capabilities:

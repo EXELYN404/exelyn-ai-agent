@@ -1,5 +1,5 @@
 name: voicestudio-tts
-repo: https://github.com/EternalShade3D/voicestudio-exelyn-plugin
+repo: https://github.com/EternalShade3D/voicestudio-hermes-plugin
 sha: "40ee4663df7c81190bc02c79f09369466ddab1f6"
 description: >-
   VoiceStudio TTS provider for EXELYN: registers a TTS provider so replies can be read aloud, or
@@ -16,7 +16,7 @@ tier: community
 category: voice
 requires_exelyn: ">=0.21"
 version: "1.2.0"
-docs_url: https://github.com/EternalShade3D/voicestudio-exelyn-plugin#readme
+docs_url: https://github.com/EternalShade3D/voicestudio-hermes-plugin#readme
 readme: true
 platforms: []
 capabilities:

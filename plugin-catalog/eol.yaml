@@ -1,6 +1,6 @@
 name: eol
 title: End-of-Life Checks
-repo: https://github.com/adriens/exelyn-eol-plugin
+repo: https://github.com/adriens/hermes-eol-plugin
 sha: b55b3b662cfc50633ea2203e3832aaf13a9b4091
 version: "0.3.0"
 description: |
@@ -24,7 +24,7 @@ maintainer: adriens
 tier: community
 category: tools
 requires_exelyn: ">=0.23.0"
-docs_url: https://github.com/adriens/exelyn-eol-plugin#readme
+docs_url: https://github.com/adriens/hermes-eol-plugin#readme
 readme: true
 platforms: []
 capabilities:

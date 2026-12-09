@@ -1,5 +1,5 @@
 name: csharp-game-editor
-repo: https://github.com/TakeshiTGAL/exelyn-plugin-csharp-game-editor
+repo: https://github.com/TakeshiTGAL/hermes-plugin-csharp-game-editor
 sha: 87f7217f4baae369dbf1df405418c0f7ad711336
 version: "0.6.0"
 requires_exelyn: ">=0.21.6"
@@ -7,7 +7,7 @@ description: "Give it one feature for the Unity project open in your editor, and
 maintainer: TakeshiTGAL
 tier: community
 category: tools
-docs_url: https://github.com/TakeshiTGAL/exelyn-plugin-csharp-game-editor
+docs_url: https://github.com/TakeshiTGAL/hermes-plugin-csharp-game-editor
 platforms: [macos]
 capabilities:
   provides_tools:

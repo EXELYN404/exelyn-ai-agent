@@ -367,7 +367,7 @@ describe('the unified device dropdown', () => {
 describe('the dropdown’s mode-appropriate contents', () => {
   beforeEach(() => {
     $connectionsRegistry.set({
-      connections: [{ id: null, kind: 'local', label: 'EXELYN host', url: 'https://exelyn.local' }],
+      connections: [{ id: null, kind: 'local', label: 'EXELYN host', url: 'https://hermes.local' }],
       primary: 'local',
       version: 1
     } as never)

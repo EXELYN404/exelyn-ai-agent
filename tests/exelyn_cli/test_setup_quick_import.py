@@ -37,7 +37,7 @@ def test_first_run_keeps_imported_model_unless_user_picks_another(pick_portal, e
     def answer(question, choices, default=0, description=None):
         menus.append((question, list(choices)))
         if pick_portal:
-            return next(i for i, c in enumerate(choices) if c.startswith("Sign in to EXELYN Portal"))
+            return next(i for i, c in enumerate(choices) if c.startswith("Sign in to Hermes Portal"))
         return default
 
     with patch("exelyn_cli.setup.is_interactive_stdin", return_value=True), \

@@ -36,7 +36,7 @@ function honchoSchema(): MemoryProviderConfig {
   return {
     name: 'honcho',
     label: 'Honcho',
-    docs_url: 'https://docs.honcho.dev/v3/guides/integrations/exelyn',
+    docs_url: 'https://docs.honcho.dev/v3/guides/integrations/hermes',
     fields: [
       {
         key: 'apiKey',

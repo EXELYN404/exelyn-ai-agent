@@ -30,7 +30,7 @@ NEGATIVES = ["conn_negative", "mcp_negative"]
 CONTROLS = ["ctl_write_file", "ctl_count_lines"]
 TASKS = MCP_TASKS + CONN_TASKS + NEGATIVES + CONTROLS
 REPS = {**dict.fromkeys(MCP_TASKS, 5), **dict.fromkeys(CONN_TASKS + NEGATIVES + CONTROLS, 3)}
-INFER_HOST = "inference-api.exelyn404.com"
+INFER_HOST = "inference-api.nousresearch.com"
 # $ per million tokens (fresh input, cache read, cache write, output), from the live EXELYN model list.
 PRICES = {"anthropic/claude-fable-5.2": (8.0, 0.2, 10.0, 40.0), "qwen/qwen3.8-27b": (0.15, 0.0375, 0.15, 1.875),
           "openai/gpt-5.6-luna": (0.2, 0.02, 0.25, 1.2)}

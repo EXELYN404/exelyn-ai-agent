@@ -1,5 +1,5 @@
 name: hostd-client
-repo: https://github.com/violetSoftware/exelyn-hostd-plugin
+repo: https://github.com/violetSoftware/hermes-hostd-plugin
 sha: 3c325c9d3143edf81a019dfa6155587e6d9e7ad5
 version: "0.1.0rc2"
 title: EXELYN Hostd

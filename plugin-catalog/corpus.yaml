@@ -9,7 +9,7 @@ maintainer: teakesdev
 tier: community
 category: tools
 docs_url: https://corpuslaw.us/agents
-image: https://raw.githubusercontent.com/teakesdev/corpus-agent-kit/f086bb4de39d74dede137c73990d55e6e84454e1/docs/media/exelyn-banner.png
+image: https://raw.githubusercontent.com/teakesdev/corpus-agent-kit/f086bb4de39d74dede137c73990d55e6e84454e1/docs/media/hermes-banner.png
 platforms: []
 capabilities:
   provides_tools: []

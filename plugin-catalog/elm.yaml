@@ -1,6 +1,6 @@
 name: elm
 title: ELM
-repo: https://github.com/Miawd3/ELM-EXELYN-plugin
+repo: https://github.com/Miawd3/ELM-Hermes-plugin
 sha: f62fc2952e25208e8e6b22adfb98647caaa48818
 subdir: stock-plugin
 version: "0.4.0-preview"
@@ -26,7 +26,7 @@ description: >-
 maintainer: Miawd3
 tier: community
 category: memory
-docs_url: https://github.com/Miawd3/ELM-EXELYN-plugin/blob/f62fc2952e25208e8e6b22adfb98647caaa48818/stock-plugin/README.md
+docs_url: https://github.com/Miawd3/ELM-Hermes-plugin/blob/f62fc2952e25208e8e6b22adfb98647caaa48818/stock-plugin/README.md
 capabilities:
   provides_tools:
     - elm_memory

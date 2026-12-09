@@ -79,7 +79,7 @@ def test_exelyn_free_models_render_across_partitioned_selects():
         providers=[
             {
                 "slug": "exelyn",
-                "name": "EXELYN Portal",
+                "name": "Hermes Portal",
                 "models": list(models),
                 "total_models": len(models),
                 "is_current": True,
@@ -162,7 +162,7 @@ def test_a_multiplier_row_carries_its_chip_as_the_option_description():
     second line (``15×`` / ``Free``); every other row and every other account has no description."""
     view = ModelPickerView(
         providers=[{
-            "slug": "exelyn", "name": "EXELYN Portal", "models": ["example/model-b", "example/model-free:free"],
+            "slug": "exelyn", "name": "Hermes Portal", "models": ["example/model-b", "example/model-free:free"],
             "total_models": 2, "is_current": True,
             "model_labels": {"example/model-b": "15×"},
         }],

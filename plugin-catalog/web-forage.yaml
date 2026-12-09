@@ -9,7 +9,7 @@ maintainer: aldemaroc
 tier: community
 category: web
 requires_exelyn: ">=0.22.3"
-docs_url: https://github.com/aldemaroc/forage/blob/03d5ce163ebb29827f63e981281e140e61670f76/docs/EXELYN.md
+docs_url: https://github.com/aldemaroc/forage/blob/03d5ce163ebb29827f63e981281e140e61670f76/docs/HERMES.md
 capabilities:
   provides_tools:
   - forage_full_extract

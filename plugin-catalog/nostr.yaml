@@ -1,6 +1,6 @@
 name: nostr
 title: EXELYN Nostr Gateway
-repo: https://github.com/dadofsambonzuki/exelyn-nostr-gateway
+repo: https://github.com/dadofsambonzuki/hermes-nostr-gateway
 sha: 271b4afe544f1a07d2abc56684d0da2fe22698e7
 subdir: integrations/exelyn-plugin
 description: "Nostr platform adapter for EXELYN, backed by the local EXELYN Nostr Gateway daemon: NIP-17 and NIP-04 DMs, kind-1 mentions and feeds, Concord channels and Marmot groups arrive as one message stream, with reach and authority decided by the gateway's policy. Disclosure — Needs the separately installed exelyn-nostr-gateway daemon (not covered by this pin), which holds the Nostr keys, talks to relays and decides which senders are trusted; on load the adapter writes the EXELYN command list and that write's outcome to commands.json and commands.status.json in the catalogue directory (default ~/.local/state/exelyn-nostr-gateway/, or NOSTR_GATEWAY_COMMANDS), and with an npub home/control channel it runs the `nak` CLI to decode it."
@@ -8,7 +8,7 @@ maintainer: dadofsambonzuki
 tier: community
 category: platform
 version: "0.1.0"
-docs_url: https://gitworkshop.dev/npub1cn670f663n3ks02jnnlsvd5y88zjnefy8343ykaxs7y3nzzketrsrjwt8a/relay.ngit.dev/exelyn-nostr-gateway
+docs_url: https://gitworkshop.dev/npub1cn670f663n3ks02jnnlsvd5y88zjnefy8343ykaxs7y3nzzketrsrjwt8a/relay.ngit.dev/hermes-nostr-gateway
 platforms: [linux, macos]
 known_issues:
   - "This is the adapter only. It needs the gateway daemon on the same host: install exelyn-nostr-gateway, run `hng serve`, and point NOSTR_GATEWAY_SOCKET (or the plugin's socket_path setting) at its Unix socket."

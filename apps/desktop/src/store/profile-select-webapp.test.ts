@@ -50,7 +50,7 @@ afterEach(() => {
   Reflect.deleteProperty(window, 'exelynDesktop')
   delete bootstrap.__EXELYN_BASE_PATH__
   clearWebappSession()
-  document.documentElement.removeAttribute('data-exelyn-desktop-host')
+  document.documentElement.removeAttribute('data-hermes-desktop-host')
   window.localStorage.clear()
   window.history.replaceState(null, '', '/#/')
   vi.clearAllMocks()

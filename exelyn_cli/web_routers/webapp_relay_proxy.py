@@ -9,7 +9,7 @@ headers that describe the body come back, under a sandboxing content policy, and
 within the gateway: what it serves never acts on this gateway's origin. A 401 from the gateway means
 the saved credential no longer works there, so the browser gets a 409 ``relay_reconnect`` instead of
 being sent to this gateway's sign-in. A EXELYN Cloud row whose machine pass the portal refuses to
-this install's EXELYN login (a login without the Cloud scope) answers 409 ``cloud_signin_required``:
+this install's Hermes login (a login without the Cloud scope) answers 409 ``cloud_signin_required``:
 only a new EXELYN sign-in here helps, and the browser offers it.
 
 Sockets. A relayed socket opens only with this gateway's one-use ``relay`` ticket (``?relay_ticket=``,

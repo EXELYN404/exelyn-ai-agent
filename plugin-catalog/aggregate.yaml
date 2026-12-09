@@ -8,7 +8,7 @@ maintainer: Izzy-Gottz
 tier: community
 category: tools
 requires_exelyn: ">=0.22.0"
-docs_url: https://github.com/Izzy-Gottz/aggregate-finance/blob/a2d996ee8d39f3ce09e22c0a40a65989b42e7867/plugins/exelyn/README.md
+docs_url: https://github.com/Izzy-Gottz/aggregate-finance/blob/a2d996ee8d39f3ce09e22c0a40a65989b42e7867/plugins/hermes/README.md
 version: "0.1.0"
 platforms: []
 capabilities:

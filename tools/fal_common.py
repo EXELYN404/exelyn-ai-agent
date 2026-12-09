@@ -141,10 +141,10 @@ def _managed_fal_billing_error(exc: BaseException, what: str) -> Optional[str]:
     raw_upstream = details.get("upstreamPayload")
     upstream: dict[str, Any] = raw_upstream if isinstance(raw_upstream, dict) else {}
     code = upstream.get("code") or details.get("chargeIntentErrorCode") or "billing_error"
-    detail = upstream.get("error") or "EXELYN Portal rejected the charge authorization"
+    detail = upstream.get("error") or "Hermes Portal rejected the charge authorization"
     return (
         f"{error.get('message') or 'Charge authorization failed'} (BILLING_ERROR; {code}: {detail}). "
-        "This is a EXELYN Portal billing configuration issue, not a missing local API key. "
+        "This is a Hermes Portal billing configuration issue, not a missing local API key. "
         f"The managed route cannot run this {what} until EXELYN enables its billing meter; "
         "a direct FAL_KEY is an optional bypass."
     )

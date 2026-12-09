@@ -1,6 +1,6 @@
 name: multiverse
 title: Multiverse
-repo: https://github.com/vdimarco/exelyn-plugin-hackathon
+repo: https://github.com/vdimarco/hermes-plugin-hackathon
 subdir: plugins/multiverse
 sha: a3e6c9aa8d2033382400fb94db26892c45fdc643
 version: "1.1.0"
@@ -9,7 +9,7 @@ maintainer: vdimarco
 tier: community
 category: tools
 requires_exelyn: ">=0.22.0"
-image: "https://raw.githubusercontent.com/vdimarco/exelyn-plugin-hackathon/a3e6c9aa8d2033382400fb94db26892c45fdc643/assets/catalog/multiverse.png"
+image: "https://raw.githubusercontent.com/vdimarco/hermes-plugin-hackathon/a3e6c9aa8d2033382400fb94db26892c45fdc643/assets/catalog/multiverse.png"
 readme: true
 platforms: [linux, macos]
 capabilities:

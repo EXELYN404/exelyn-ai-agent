@@ -20,7 +20,7 @@
 #   update   advance served main to HEAD, apply ONE update method:
 #              open-app-update            launch the installed app binary
 #                                         under Playwright, click Update now
-#              exelyn-desktop-app-update  capture `exelyn desktop`'s spawn,
+#              hermes-desktop-app-update  capture `exelyn desktop`'s spawn,
 #                                         launch the spec under Playwright,
 #                                         click Update now
 #              exelyn-update              CLI update from the installed command
@@ -28,7 +28,7 @@
 #
 # Usage:
 #   tests/install/macos-desktop-e2e.sh --phase stage|install|update|all
-#     --update-method open-app-update|exelyn-desktop-app-update
+#     --update-method open-app-update|hermes-desktop-app-update
 #     [--install-ref REF] [--dmg-url URL]
 #     [--update-ref REF]   update target, default HEAD; pass the next
 #                          release tag for a stable-to-stable leg (label the
@@ -49,7 +49,7 @@ PHASE="all"
 UPDATE_METHOD=""
 INSTALL_REF=""
 UPDATE_REF=""
-DMG_URL="https://exelyn-assets.exelyn404.com/EXELYN-Setup.dmg"
+DMG_URL="https://hermes-assets.nousresearch.com/Hermes-Setup.dmg"
 while [ "$#" -gt 0 ]; do
   case "$1" in
     --phase)
@@ -72,7 +72,7 @@ while [ "$#" -gt 0 ]; do
   esac
 done
 case "$UPDATE_METHOD" in
-  open-app-update|exelyn-desktop-app-update|exelyn-update|installer-script|installer-script+desktop) ;;
+  open-app-update|hermes-desktop-app-update|exelyn-update|installer-script|installer-script+desktop) ;;
   *) echo "error: unsupported --update-method '$UPDATE_METHOD'" >&2; exit 1 ;;
 esac
 [ "$(uname -s)" = "Darwin" ] || { echo "error: this driver runs on macOS only" >&2; exit 1; }
@@ -191,7 +191,7 @@ find_installed_app() {
 quit_installed_app() {
   # Request normal Quit of any running instance of ONLY this installation's
   # EXELYN.app before Playwright owns it. Both the initial dmg bootstrap and
-  # in-app updates (open-app-update / exelyn-desktop-app-update) can leave a
+  # in-app updates (open-app-update / hermes-desktop-app-update) can leave a
   # self-relaunched instance running against the same EXELYN_HOME; leaving it
   # alive lets two EXELYN.app processes race the gateway lock and
   # ui-preferences.json during the smoke checkpoint.
@@ -378,7 +378,7 @@ with open(sys.argv[2], "w") as fh:
 PYEOF
       run_playwright_update "$WORK_ROOT/launch-spec.json"
       ;;
-    exelyn-desktop-app-update)
+    hermes-desktop-app-update)
       # The product's own launch, captured at its spawn site.
       local exelyn
       exelyn="$(source_exelyn "$INSTALL_DIR")" || fail "no installed desktop command"

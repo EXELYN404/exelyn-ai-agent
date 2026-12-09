@@ -16,7 +16,7 @@ export interface OauthRestRequestDeps<T> {
 
 async function cookieFallback<T>(request: () => Promise<T>, nativeError: unknown): Promise<T> {
   // An old request must not cross into a newly selected identity's cookie jar, and a Cloud
-  // machine's refused EXELYN login has no cookie session to fall back to.
+  // machine's refused Hermes login has no cookie session to fall back to.
   if (nativeError instanceof NativeAuthChangedError || isCloudSignInRequired(nativeError)) {
     throw nativeError
   }

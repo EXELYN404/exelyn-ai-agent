@@ -8,7 +8,7 @@ import { DirectiveContent } from './directive-content'
 
 const desktopWindow = window as unknown as { exelynDesktop?: Window['exelynDesktop'] }
 
-const PR_URL = 'https://github.com/EXELYN404/exelyn-agent/pull/107950'
+const PR_URL = 'https://github.com/NousResearch/hermes-agent/pull/107950'
 
 function installDesktopBridge() {
   const openExternal = vi.fn().mockResolvedValue(undefined)

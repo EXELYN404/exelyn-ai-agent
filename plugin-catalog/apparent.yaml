@@ -9,7 +9,7 @@ tier: community
 category: tools
 requires_exelyn: ">=0.23.0"
 version: "0.4.0"
-docs_url: https://github.com/tryapparent/apparent/blob/306a4f2b14fd6340bcaf8eb61b5e30fea5986738/exelyn/catalog/README.md
+docs_url: https://github.com/tryapparent/apparent/blob/306a4f2b14fd6340bcaf8eb61b5e30fea5986738/hermes/catalog/README.md
 platforms: [linux, macos]
 known_issues:
   - Requires a separately installed compatible Apparent app on the recording computer; catalogue installation does not install the recorder. SSH inspection requires a receiving CLI and existing Connect read access.

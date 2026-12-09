@@ -8,7 +8,7 @@ maintainer: MaxFreedomPollard
 tier: community
 category: memory
 requires_exelyn: ">=0.20.1"
-docs_url: https://github.com/MaxFreedomPollard/Compartment/blob/e7ccd85b8d5e53e49bcdbd1b7f93e7c3ddd22f43/integrations/exelyn/compartment/README.md
+docs_url: https://github.com/MaxFreedomPollard/Compartment/blob/e7ccd85b8d5e53e49bcdbd1b7f93e7c3ddd22f43/integrations/hermes/compartment/README.md
 version: "4.17.0"
 image: https://raw.githubusercontent.com/MaxFreedomPollard/Compartment/e7ccd85b8d5e53e49bcdbd1b7f93e7c3ddd22f43/docs/images/social-preview.png
 screenshots:

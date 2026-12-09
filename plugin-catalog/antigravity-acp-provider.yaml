@@ -1,6 +1,6 @@
 name: antigravity-acp-provider
 title: EXELYN Antigravity ACP
-repo: https://github.com/rhgo1749/exelyn-antigravity-acp
+repo: https://github.com/rhgo1749/hermes-antigravity-acp
 sha: 2cf90618bd0238eb99d4a5ae2bc8f312181942fb
 subdir: exelyn-plugin/antigravity-acp
 version: "0.12.0"
@@ -9,7 +9,7 @@ maintainer: rhgo1749
 tier: community
 category: models
 requires_exelyn: ">=0.21.6"
-docs_url: https://github.com/rhgo1749/exelyn-antigravity-acp/blob/2cf90618bd0238eb99d4a5ae2bc8f312181942fb/docs/exelyn-compatibility.md
+docs_url: https://github.com/rhgo1749/hermes-antigravity-acp/blob/2cf90618bd0238eb99d4a5ae2bc8f312181942fb/docs/hermes-compatibility.md
 capabilities:
   provides_tools: []
   provides_hooks: []

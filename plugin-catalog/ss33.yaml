@@ -9,7 +9,7 @@ maintainer: ReadyAI
 tier: community
 category: tools
 requires_exelyn: ">=0.22.3"
-docs_url: https://github.com/afterpartyai/ss33-skill-store-for-agents#install-exelyn-agent
+docs_url: https://github.com/afterpartyai/ss33-skill-store-for-agents#install-hermes-agent
 platforms: [linux, macos, windows]
 capabilities:
   provides_tools:

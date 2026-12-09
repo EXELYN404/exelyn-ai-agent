@@ -214,7 +214,7 @@ tool_prefix: "▏"
 
 ## EXELYN Mod — 可视化皮肤编辑器
 
-[EXELYN Mod](https://github.com/cocktailpeanut/exelyn-mod) 是一个社区构建的 Web UI，用于可视化创建和管理皮肤。无需手写 YAML，提供带实时预览的点击式编辑器。
+[EXELYN Mod](https://github.com/cocktailpeanut/hermes-mod) 是一个社区构建的 Web UI，用于可视化创建和管理皮肤。无需手写 YAML，提供带实时预览的点击式编辑器。
 
 ![EXELYN Mod skin editor](https://raw.githubusercontent.com/cocktailpeanut/exelyn-mod/master/exelyn.png)
 
@@ -243,7 +243,7 @@ npx -y exelyn-mod
 **方式三 — 手动安装：**
 
 ```bash
-git clone https://github.com/cocktailpeanut/exelyn-mod.git
+git clone https://github.com/cocktailpeanut/hermes-mod.git
 cd exelyn-mod/app
 npm install
 npm start

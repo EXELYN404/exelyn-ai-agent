@@ -9,7 +9,7 @@ maintainer: GottZ
 tier: community
 category: memory
 requires_exelyn: ">=0.23.1"
-docs_url: https://github.com/GottZ/ctx/blob/root/integrations/exelyn/README.md
+docs_url: https://github.com/GottZ/ctx/blob/root/integrations/hermes/README.md
 capabilities:
   provides_tools: []
   provides_hooks: []

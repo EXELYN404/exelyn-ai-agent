@@ -1,5 +1,5 @@
 name: exelyn-detox
-repo: https://github.com/kellycryptos/exelyn-detox
+repo: https://github.com/kellycryptos/hermes-detox
 sha: 3d29317aadf27e0eee6def4df1ac655549c04510
 version: "0.1.0"
 title: "EXELYN Detox"
@@ -8,7 +8,7 @@ maintainer: kellycryptos
 tier: community
 category: tools
 requires_exelyn: ">=0.22.3"
-docs_url: https://github.com/kellycryptos/exelyn-detox#readme
+docs_url: https://github.com/kellycryptos/hermes-detox#readme
 readme: true
 platforms:
   - macos

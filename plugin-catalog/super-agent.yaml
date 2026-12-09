@@ -6,7 +6,7 @@
 # own process, a read-only `exelyn super-agent status` CLI command, plus a local
 # SQLite ledger in the plugin's EXELYN data directory.
 name: super-agent
-repo: https://github.com/JerryLiu369/exelyn-super-agent
+repo: https://github.com/JerryLiu369/hermes-super-agent
 sha: 8745abce903a75a75a40ea6a15522eeeb80d378f
 subdir: super-agent
 title: EXELYN Super Agent
@@ -14,14 +14,14 @@ description: "Runs the EXELYN chat agent like a secretary with background worker
 maintainer: JerryLiu369
 tier: community
 category: automation
-docs_url: https://github.com/JerryLiu369/exelyn-super-agent
-image: https://raw.githubusercontent.com/JerryLiu369/exelyn-super-agent/8745abce903a75a75a40ea6a15522eeeb80d378f/assets/cover.png
+docs_url: https://github.com/JerryLiu369/hermes-super-agent
+image: https://raw.githubusercontent.com/JerryLiu369/hermes-super-agent/8745abce903a75a75a40ea6a15522eeeb80d378f/assets/cover.png
 screenshots:
-  - https://raw.githubusercontent.com/JerryLiu369/exelyn-super-agent/8745abce903a75a75a40ea6a15522eeeb80d378f/assets/demo.gif
-  - https://raw.githubusercontent.com/JerryLiu369/exelyn-super-agent/8745abce903a75a75a40ea6a15522eeeb80d378f/assets/promise-1.png
-  - https://raw.githubusercontent.com/JerryLiu369/exelyn-super-agent/8745abce903a75a75a40ea6a15522eeeb80d378f/assets/promise-2.png
-  - https://raw.githubusercontent.com/JerryLiu369/exelyn-super-agent/8745abce903a75a75a40ea6a15522eeeb80d378f/assets/promise-3.png
-  - https://raw.githubusercontent.com/JerryLiu369/exelyn-super-agent/8745abce903a75a75a40ea6a15522eeeb80d378f/assets/promise-4.png
+  - https://raw.githubusercontent.com/JerryLiu369/hermes-super-agent/8745abce903a75a75a40ea6a15522eeeb80d378f/assets/demo.gif
+  - https://raw.githubusercontent.com/JerryLiu369/hermes-super-agent/8745abce903a75a75a40ea6a15522eeeb80d378f/assets/promise-1.png
+  - https://raw.githubusercontent.com/JerryLiu369/hermes-super-agent/8745abce903a75a75a40ea6a15522eeeb80d378f/assets/promise-2.png
+  - https://raw.githubusercontent.com/JerryLiu369/hermes-super-agent/8745abce903a75a75a40ea6a15522eeeb80d378f/assets/promise-3.png
+  - https://raw.githubusercontent.com/JerryLiu369/hermes-super-agent/8745abce903a75a75a40ea6a15522eeeb80d378f/assets/promise-4.png
 version: "0.2.6"
 requires_exelyn: ">=0.22.0"
 capabilities:

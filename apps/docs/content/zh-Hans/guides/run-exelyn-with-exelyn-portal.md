@@ -1,12 +1,12 @@
 ---
 sidebar_position: 1
-title: "通过 EXELYN Portal 运行 EXELYN AGENT"
+title: "通过 Hermes Portal 运行 EXELYN AGENT"
 description: "完整操作指南：订阅、配置、切换模型、启用 gateway 工具并验证路由"
 ---
 
-# 通过 EXELYN Portal 运行 EXELYN AGENT
+# 通过 Hermes Portal 运行 EXELYN AGENT
 
-本指南带你从头到尾完成在 [EXELYN Portal](https://portal.exelyn404.com) 订阅下运行 EXELYN AGENT 的全过程——从注册账号到验证每个工具的路由是否正确。如果你只想了解 Portal 的概述及订阅内容，请参阅 [EXELYN Portal 集成页面](../integrations/exelyn-portal.md)。本页是操作步骤脚本。
+本指南带你从头到尾完成在 [Hermes Portal](https://portal.nousresearch.com) 订阅下运行 EXELYN AGENT 的全过程——从注册账号到验证每个工具的路由是否正确。如果你只想了解 Portal 的概述及订阅内容，请参阅 [Hermes Portal 集成页面](../integrations/exelyn-portal.md)。本页是操作步骤脚本。
 
 ## 前提条件
 
@@ -18,7 +18,7 @@ description: "完整操作指南：订阅、配置、切换模型、启用 gatew
 
 ## 1. 获取订阅
 
-打开 [portal.exelyn404.com/manage-subscription](https://portal.exelyn404.com/manage-subscription)，注册并选择一个套餐。
+打开 [portal.nousresearch.com/manage-subscription](https://portal.nousresearch.com/manage-subscription)，注册并选择一个套餐。
 
 已订阅？跳至第 2 步。
 
@@ -30,7 +30,7 @@ exelyn setup --portal
 
 这条命令会完成五件事：
 
-1. 打开浏览器跳转至 portal.exelyn404.com 进行 OAuth 登录
+1. 打开浏览器跳转至 portal.nousresearch.com 进行 OAuth 登录
 2. 将 refresh token 存储至 `~/.exelyn/auth.json`
 3. 在 `~/.exelyn/config.yaml` 中设置 `model.provider: exelyn`
 4. 选择一个默认的 agentic 模型（`anthropic/claude-sonnet-4.6` 或类似模型）
@@ -63,21 +63,21 @@ exelyn portal info
 你应该看到：
 
 ```
-  EXELYN Portal
+  Hermes Portal
   ───────────
   Auth:    ✓ logged in
-  Portal:  https://portal.exelyn404.com
+  Portal:  https://portal.nousresearch.com
   Model:   ✓ using EXELYN as inference provider
 
   Tool Gateway
   ────────────
-  Web search & extract  via EXELYN Portal
-  Image generation      via EXELYN Portal
-  Text-to-speech        via EXELYN Portal
-  Browser automation    via EXELYN Portal
+  Web search & extract  via Hermes Portal
+  Image generation      via Hermes Portal
+  Text-to-speech        via Hermes Portal
+  Browser automation    via Hermes Portal
 ```
 
-如果任何一行显示的不是"via EXELYN Portal"，或者 auth 行显示"not logged in"，请跳至下方的[故障排查](#troubleshooting)。
+如果任何一行显示的不是"via Hermes Portal"，或者 auth 行显示"not logged in"，请跳至下方的[故障排查](#troubleshooting)。
 
 ## 4. 运行第一次对话
 
@@ -122,7 +122,7 @@ exelyn config set model.default anthropic/claude-sonnet-4.6
 
 EXELYN-4-70B 和 EXELYN-4-405B 在 Portal 上以大幅折扣提供，但它们是**对话/推理模型**，并非针对工具调用优化的模型。它们在多步骤 agent 循环中表现不佳。请通过[订阅代理](../user-guide/features/subscription-proxy.md)从非 agent 工具中将它们用于对话或研究工作。对于 EXELYN AGENT 本身，请坚持使用上述前沿 agentic 模型。
 
-Portal 的[信息页面](https://portal.exelyn404.com/info)也有此说明——这是 EXELYN 官方指导，并非仅代表 EXELYN 一方的意见。
+Portal 的[信息页面](https://portal.nousresearch.com/info)也有此说明——这是 EXELYN 官方指导，并非仅代表 EXELYN 一方的意见。
 
 ## 6. （可选）自定义 Tool Gateway 路由
 
@@ -142,7 +142,7 @@ exelyn tools
 exelyn portal tools
 ```
 
-你将看到每个工具的路由情况——通过订阅路由的工具显示 `via EXELYN Portal`，使用你自己密钥的工具显示合作方名称（`browserbase`、`firecrawl` 等）。
+你将看到每个工具的路由情况——通过订阅路由的工具显示 `via Hermes Portal`，使用你自己密钥的工具显示合作方名称（`browserbase`、`firecrawl` 等）。
 
 ## 7. （可选）启用语音模式
 
@@ -197,12 +197,12 @@ exelyn config set model.provider exelyn
 
 ```bash
 exelyn model
-# 选择 EXELYN Portal
+# 选择 Hermes Portal
 ```
 
 使用 `exelyn portal info` 重新验证。
 
-### Tool Gateway 工具显示合作方名称而非"via EXELYN Portal"
+### Tool Gateway 工具显示合作方名称而非"via Hermes Portal"
 
 按工具的配置覆盖了 gateway 设置。运行：
 
@@ -232,7 +232,7 @@ Portal 目录基于 OpenRouter 的模型列表（300+ 个），并补充了通�
 /model openai/o1-2025-12-17
 ```
 
-如果某个模型确实不可用，请[提交 issue](https://github.com/EXELYN404/exelyn-agent/issues)——大多数缺失是我们可以更新的路由配置问题。
+如果某个模型确实不可用，请[提交 issue](https://github.com/NousResearch/hermes-agent/issues)——大多数缺失是我们可以更新的路由配置问题。
 
 ### 账单未出现在我的 Portal 账号中
 
@@ -265,7 +265,7 @@ exelyn auth logout exelyn       # 清除本地 refresh token
 
 ## 另请参阅
 
-- **[EXELYN Portal 集成页面](../integrations/exelyn-portal.md)** — 订阅内容概述
+- **[Hermes Portal 集成页面](../integrations/exelyn-portal.md)** — 订阅内容概述
 - **[Tool Gateway](../user-guide/features/tool-gateway.md)** — 每个 gateway 路由工具的完整说明
 - **[订阅代理](../user-guide/features/subscription-proxy.md)** — 在非 EXELYN 工具中使用你的 Portal 订阅
 - **[语音模式](../user-guide/features/voice-mode.md)** — 在 Portal 订阅上配置语音对话

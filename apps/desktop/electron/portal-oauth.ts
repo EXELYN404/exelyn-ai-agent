@@ -2,7 +2,7 @@
  * portal-oauth.ts
  *
  * Pure, electron-free wire helpers for EXELYN Desktop as the portal's public
- * OAuth client `exelyn-desktop` (RFC 8252 loopback + PKCE S256). Every literal
+ * OAuth client `hermes-desktop` (RFC 8252 loopback + PKCE S256). Every literal
  * here is fixed by the desktop ⇄ portal wire contract:
  *
  *   §1 GET  {portal}/oauth/authorize          (system browser)
@@ -18,13 +18,13 @@
 import { readJsonErrorBody, readStatusCode } from './api-transport'
 import type { NativeTokenSet } from './native-oauth'
 
-export const PORTAL_CLIENT_ID = 'exelyn-desktop'
+export const PORTAL_CLIENT_ID = 'hermes-desktop'
 export const PORTAL_SCOPE = 'agents:read agents:connect'
 export const TOKEN_EXCHANGE_GRANT_TYPE = 'urn:ietf:params:oauth:grant-type:token-exchange'
 export const ACCESS_TOKEN_TYPE = 'urn:ietf:params:oauth:token-type:access_token'
 
 /** NativeTokenSet.provider marker for the stored portal (desktop) session. */
-export const PORTAL_TOKEN_PROVIDER = 'exelyn-desktop'
+export const PORTAL_TOKEN_PROVIDER = 'hermes-desktop'
 /**
  * NativeTokenSet.provider marker for an agent bearer minted by §5. Such a set
  * has no refresh token; its `userId` slot carries the AgentInstance id so a

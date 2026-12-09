@@ -67,13 +67,13 @@ def test_selected_from_env_and_file_tooling_off(plane):
 
 def test_reads_come_from_plane_not_local_file(plane):
     from exelyn_cli.config import load_config
-    plane.upper = {"model": {"default": "exelyn-4", "provider": "exelyn"}, "terminal": {"timeout": 180}}
+    plane.upper = {"model": {"default": "hermes-4", "provider": "exelyn"}, "terminal": {"timeout": 180}}
     local = plane.home / "config.yaml"
     local.write_text(json.dumps({"model": {"default": "LOCAL"}, "terminal": {"timeout": 1}}))
 
     cfg = load_config()
 
-    assert cfg["model"]["default"] == "exelyn-4"
+    assert cfg["model"]["default"] == "hermes-4"
     assert cfg["terminal"]["timeout"] == 180
     assert "display" in cfg  # DEFAULT_CONFIG stays under the remote user layer
     assert fast_safe_load(local.read_text())["model"]["default"] == "LOCAL"  # untouched
@@ -183,7 +183,7 @@ def test_file_backend_has_no_protected_names(monkeypatch):
 
 def test_config_set_sends_only_the_changed_key(plane):
     from exelyn_cli.config import load_config, set_config_value
-    plane.upper = {"model": {"default": "exelyn-4", "provider": "exelyn"}, "terminal": {"timeout": 180}}
+    plane.upper = {"model": {"default": "hermes-4", "provider": "exelyn"}, "terminal": {"timeout": 180}}
 
     set_config_value("display.personality", "pirate")
 
@@ -245,7 +245,7 @@ def test_r7_scalar_over_locked_subtree_refused(plane):
 
 def test_bulk_save_strips_locked_keys_and_sends_the_rest(plane, capsys):
     from exelyn_cli.config import read_raw_config, save_config
-    plane.upper = {"terminal": {"timeout": 180}, "model": {"default": "exelyn-4"}}
+    plane.upper = {"terminal": {"timeout": 180}, "model": {"default": "hermes-4"}}
     plane.upper_locks = [{"path": "terminal", "level": "tenant"}]
     doc = read_raw_config()
     doc["terminal"]["timeout"] = 5
@@ -883,7 +883,7 @@ def test_plane_refusals_map_to_http(status, error, expected):
 # --- portal-groups (multi-group plane, contract fixtureVersion 2 / ETag v2) ------------------
 
 def _multi_group_plane(plane):
-    plane.upper = {"terminal": {"backend": "docker"}, "model": {"default": "exelyn-4"}}
+    plane.upper = {"terminal": {"backend": "docker"}, "model": {"default": "hermes-4"}}
     plane.upper_locks = [{"path": "terminal.backend", "level": "group", "groupId": "g-sec"}]
     plane.groups = [{"groupId": "g-sec", "priority": 10, "version": 3},
                     {"groupId": "g-eng", "priority": 5, "version": 1}]
@@ -898,15 +898,15 @@ def test_multi_group_response_fields_are_ignored_and_group_lock_refuses_client_s
 
     doc = read_raw_config()
 
-    assert doc["terminal"]["backend"] == "docker" and doc["model"]["default"] == "exelyn-4"
+    assert doc["terminal"]["backend"] == "docker" and doc["model"]["default"] == "hermes-4"
     assert get_config_backend().locked(plane.home, "terminal.backend") == "group"
     with pytest.raises(ConfigLockedError) as exc:
         write_config_key(plane.home / "config.yaml", "terminal.backend", "local")
     assert (exc.value.path, exc.value.locked_by) == ("terminal.backend", "group")
     assert plane.patches() == []
-    write_config_key(plane.home / "config.yaml", "model.default", "exelyn-5")  # unlocked: written
+    write_config_key(plane.home / "config.yaml", "model.default", "hermes-5")  # unlocked: written
     (p,) = plane.patches()
-    assert p["body"]["set"] == {"model.default": "exelyn-5"}
+    assert p["body"]["set"] == {"model.default": "hermes-5"}
 
 
 def test_plane_group_lock_refusal_maps_to_locked_error_and_403():

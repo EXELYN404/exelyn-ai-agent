@@ -11,9 +11,9 @@ description: "Long-term memory for EXELYN AGENTs, stored in a local SQLite datab
 maintainer: RohiRIK
 tier: community
 category: memory
-docs_url: https://github.com/RohiRIK/OpenLtm/blob/main/docs/10-exelyn-plugin.md
+docs_url: https://github.com/RohiRIK/OpenLtm/blob/main/docs/10-hermes-plugin.md
 version: "2.24.0"
-image: https://raw.githubusercontent.com/RohiRIK/OpenLtm/7cd6ed51e7610b232e50f81740eaef6a5d029a6a/exelyn/plugin-catalog/banner.png
+image: https://raw.githubusercontent.com/RohiRIK/OpenLtm/7cd6ed51e7610b232e50f81740eaef6a5d029a6a/hermes/plugin-catalog/banner.png
 readme: true
 platforms: []
 capabilities:

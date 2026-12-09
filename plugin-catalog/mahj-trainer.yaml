@@ -9,7 +9,7 @@ maintainer: Jack Wallner
 tier: community
 category: general
 requires_exelyn: ">=0.21.6"
-docs_url: https://github.com/jackwallner/mahj/tree/main/exelyn
+docs_url: https://github.com/jackwallner/mahj/tree/main/hermes
 readme: true
 platforms: []
 capabilities:

@@ -105,7 +105,7 @@ describe('send-diagnostics store', () => {
       expect(params.extra_files['browser-client.log']).toContain('[browser error] ws failed')
       expect(params.extra_files['desktop.log']).toBeUndefined()
     } finally {
-      document.documentElement.removeAttribute('data-exelyn-desktop-host')
+      document.documentElement.removeAttribute('data-hermes-desktop-host')
       restoreDesktop()
       restoreGateway()
     }

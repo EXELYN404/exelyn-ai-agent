@@ -31,7 +31,7 @@ const SERVER: Record<string, unknown> = {
 afterEach(() => {
   clearWebappSession()
   Reflect.deleteProperty(window, 'exelynDesktop')
-  document.documentElement.removeAttribute('data-exelyn-desktop-host')
+  document.documentElement.removeAttribute('data-hermes-desktop-host')
   delete (globalThis as { __notesRegister?: unknown }).__notesRegister
   vi.unstubAllGlobals()
   vi.restoreAllMocks()

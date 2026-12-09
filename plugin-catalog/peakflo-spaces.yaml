@@ -8,7 +8,7 @@ description: "Hand off repetitive finance and operations work to cloud agents or
 maintainer: Peakflo
 tier: community
 category: automation
-docs_url: https://github.com/peakflo/spaces-mcp/tree/main/exelyn
+docs_url: https://github.com/peakflo/spaces-mcp/tree/main/hermes
 requires_exelyn: ">=0.21.6"
 readme: true
 platforms: []

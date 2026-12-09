@@ -1,6 +1,6 @@
 name: uncensoredlabs
 title: UncensoredLabs
-repo: https://github.com/xenxenxen00/exelyn-uncensoredlabs
+repo: https://github.com/xenxenxen00/hermes-uncensoredlabs
 sha: 2fab59c79b3f425933e5c3f6a35e15bb72430021
 description: >-
   UncensoredLabs OpenAI-compatible API for standard and abliterated frontier open-weight models
@@ -17,7 +17,7 @@ description: >-
 maintainer: xenxenxen00
 tier: community
 category: models
-docs_url: https://github.com/xenxenxen00/exelyn-uncensoredlabs#readme
+docs_url: https://github.com/xenxenxen00/hermes-uncensoredlabs#readme
 version: "0.1.0"
 capabilities:
   provides_tools: []

@@ -34,4 +34,4 @@ known_issues:
   - "Redacted auth headers are not replayed; pass fresh ones with faultline_replay(override_headers=...) for authenticated endpoints."
   - "Compressed (gzip/br) response bodies are proxied untouched but stored as a placeholder, so schema drift is only learned from uncompressed JSON."
   - "Chaos rules persist in the database and apply to every running proxy until removed."
-  - "Both halves ship opt-in: enable the agent half (exelyn plugins enable faultline, then restart the gateway) and flip the Desktop switch in Capabilities -> Plugins."
+  - https://raw.githubusercontent.com/bigmantech001/Faultline/d0c2b43c2b6aa7c4fed4295a47bf9c8ad87f0616/docs/screenshots/dashboard-replay.png

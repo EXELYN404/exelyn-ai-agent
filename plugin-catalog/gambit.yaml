@@ -15,9 +15,9 @@ screenshots:
   - "https://raw.githubusercontent.com/itsflownium/gambit-hackathon/9c725ad0b04c2bc32f16efd00dfc1b4d421360cb/docs/terminal-preview.png"
   - "https://raw.githubusercontent.com/itsflownium/gambit-hackathon/9c725ad0b04c2bc32f16efd00dfc1b4d421360cb/docs/import-preview.png"
 known_issues:
-  - Requires a separately installed local Stockfish executable; it is not bundled or downloaded automatically. EXELYN Desktop is optional for the graphical pane.
+  - "https://raw.githubusercontent.com/itsflownium/gambit-hackathon/9c725ad0b04c2bc32f16efd00dfc1b4d421360cb/docs/terminal-preview.png"
   - The standalone terminal board requires an interactive terminal with Python curses support and uses a separate Gambit session in the active profile.
-  - EXELYN skips standalone CLI command registration with plugins.isolation set to host; /chess remains available in a EXELYN conversation.
+  - "https://raw.githubusercontent.com/itsflownium/gambit-hackathon/9c725ad0b04c2bc32f16efd00dfc1b4d421360cb/docs/import-preview.png"
   - Slash shortcuts return direct board or local engine evidence; use ordinary chat or the standalone coaching pane for model explanations.
   - Full-match recap completion is announced through Desktop only. CLI/TUI chat can retrieve the result on a later request; the standalone dashboard has no summary command.
   - Imports completed public standard-chess games only; source publication delays and rate limits may apply. Chess.com Bot and Coach games are unavailable through public username lookup.

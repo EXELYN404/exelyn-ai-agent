@@ -1,4 +1,4 @@
-"""The EXELYN account this gateway lists EXELYN Cloud machines for: this install's own EXELYN login.
+"""The EXELYN account this gateway lists EXELYN Cloud machines for: this install's own Hermes login.
 
 The install account is the DEFAULT profile's model-provider sign-in (``resolve_exelyn_access_token()``
 under :func:`default_scope`): the EXELYN sign-in is global by design (one shared grant every profile
@@ -169,7 +169,7 @@ def _grant(login: str, token: str) -> str:
 
 
 def install_signed_out() -> bool:
-    """Whether this profile holds no EXELYN login at all (not merely one that failed to refresh)."""
+    """Whether this profile holds no Hermes login at all (not merely one that failed to refresh)."""
     from exelyn_cli.auth import get_provider_auth_state
 
     return not get_provider_auth_state("exelyn")
@@ -208,7 +208,7 @@ def session_for(account_id: Optional[str]) -> tuple[Account, Session]:
     given, must name it: any other account is not this gateway's (404 ``unknown_account``)."""
     install = install_session()
     if install is None:
-        raise signin_required("Sign in to EXELYN Portal first.")
+        raise signin_required("Sign in to Hermes Portal first.")
     if account_id and install[0].id != account_id:
         raise CloudAgentsError("No such EXELYN account here.", 404, "unknown_account")
     return install

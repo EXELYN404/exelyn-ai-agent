@@ -189,7 +189,7 @@ _ai_gateway_catalog_cache: list[tuple[str, str]] | None = None
 
 
 # ---------------------------------------------------------------------------
-# EXELYN Portal free-model helpers — the Portal models endpoint is the source of truth for what is
+# Hermes Portal free-model helpers — the Portal models endpoint is the source of truth for what is
 # offered (free or paid); we surface it as-is, no local allowlist filtering.
 # ---------------------------------------------------------------------------
 
@@ -321,7 +321,7 @@ def get_cached_exelyn_free_tier() -> Optional[bool]:
 
 
 def check_exelyn_free_tier(*, force_fresh: bool = False, cached_only: bool = False) -> bool:
-    """True only when the EXELYN Portal user is KNOWN to be free-tier (unknown/error → False so this
+    """True only when the Hermes Portal user is KNOWN to be free-tier (unknown/error → False so this
     never blocks users). Cached ``_FREE_TIER_CACHE_TTL`` seconds so an upgrade shows within minutes.
     ``cached_only`` returns the live cached answer or the fail-open ``False`` without contacting Portal."""
     now = time.monotonic()
@@ -343,12 +343,12 @@ def check_exelyn_free_tier(*, force_fresh: bool = False, cached_only: bool = Fal
 
 
 # ---------------------------------------------------------------------------
-# EXELYN Portal recommended models — curated paid/free suggestions plus dedicated compaction (aux)
+# Hermes Portal recommended models — curated paid/free suggestions plus dedicated compaction (aux)
 # and vision picks, TTL-cached per process. Fields read: {paid,free}RecommendedModels:
 # [{modelName}], {paid,free}Recommended{Compaction,Vision}Model: {modelName} | null
 # ---------------------------------------------------------------------------
 
-EXELYN_RECOMMENDED_MODELS_MIRROR = "https://web-assets.exelyn404.com/dynamic"
+EXELYN_RECOMMENDED_MODELS_MIRROR = "https://web-assets.nousresearch.com/dynamic"
 _EXELYN_MIRROR_TIMEOUT: float = 2.0  # seconds: a hanging mirror delays the Portal fallback by at most this
 _EXELYN_RECOMMENDED_CACHE_TTL: int = 600  # seconds (10 minutes)
 # (result_dict, monotonic timestamp), scoped to the profile and portal.
@@ -394,7 +394,7 @@ def fetch_exelyn_recommended_models(
     """Fetch the Portal's public recommended models (no auth): its R2 mirror, else the Portal itself.
     Results are reused for ``_EXELYN_RECOMMENDED_CACHE_TTL`` s across restarts unless ``force_refresh``;
     stale disk data is the fallback on failure, and reading it never renews its freshness."""
-    base = (portal_base_url or "https://portal.exelyn404.com").rstrip("/")
+    base = (portal_base_url or "https://portal.nousresearch.com").rstrip("/")
     now = time.monotonic()
     cache_key = (_pricing_profile_key(), base)
     cached = _exelyn_recommended_cache.get(cache_key)
@@ -432,7 +432,7 @@ def _resolve_exelyn_portal_url() -> str:
         portal = str(state.get("portal_base_url") or "").strip()
         return (portal or str(DEFAULT_EXELYN_PORTAL_URL)).rstrip("/")
     except Exception:
-        return "https://portal.exelyn404.com"
+        return "https://portal.nousresearch.com"
 
 
 def _extract_model_name(entry: Any) -> Optional[str]:
@@ -595,7 +595,7 @@ def _openrouter_model_is_free(pricing: Any) -> bool:
 
 def _openrouter_model_supports_tools(item: Any) -> bool:
     """True when ``supported_parameters`` advertises ``tools`` (exelyn-agent is tool-calling-first).
-    Permissive when the field is absent/malformed: some OpenRouter-compatible gateways (EXELYN Portal,
+    Permissive when the field is absent/malformed: some OpenRouter-compatible gateways (Hermes Portal,
     private mirrors) don't populate it, and the picker must not silently empty for them.
 
     Ported from Kilo-Org/kilocode#9068.
@@ -721,7 +721,7 @@ def model_ids(*, force_refresh: bool = False) -> list[str]:
 
 
 def get_curated_exelyn_model_ids() -> list[str]:
-    """Curated EXELYN Portal model ids: the remote catalog manifest, else the in-repo
+    """Curated Hermes Portal model ids: the remote catalog manifest, else the in-repo
     ``_PROVIDER_MODELS["exelyn"]`` snapshot. Always a list."""
     try:
         from exelyn_cli.model_catalog import get_curated_exelyn_models

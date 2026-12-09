@@ -24,10 +24,10 @@ A quick search before you build saves your time and keeps the PR queue clean —
 
 - **Search both open *and* merged PRs and issues** for your topic or error symptom — the duplicate-check in the PR template fires at review time, after you've already done the work:
   ```bash
-  gh search issues --repo EXELYN404/exelyn-agent "<your terms>"
-  gh search prs --repo EXELYN404/exelyn-agent --state all "<your terms>"
+  gh search issues --repo NousResearch/hermes-agent "<your terms>"
+  gh search prs --repo NousResearch/hermes-agent --state all "<your terms>"
   ```
-  Or use the web UI: [issues](https://github.com/EXELYN404/exelyn-agent/issues?q=) · [PRs (all states)](https://github.com/EXELYN404/exelyn-agent/pulls?q=is%3Apr).
+  Or use the web UI: [issues](https://github.com/NousResearch/hermes-agent/issues?q=) · [PRs (all states)](https://github.com/NousResearch/hermes-agent/pulls?q=is%3Apr).
 - **The issue tracker can lag the code.** Many requested features are already implemented in-tree, so also search the source (`search_files`, or your editor's grep) for the capability before proposing it.
 - **If an open PR already addresses it**, consider reviewing or improving that one instead of opening a competing duplicate.
 - **For larger work**, comment on the issue to signal you're working on it, so others don't start the same thing.
@@ -63,7 +63,7 @@ Bundled skills (in `skills/`) ship with every EXELYN install. They should be **b
 
 If your skill is official and useful but not universally needed (e.g., a paid service integration, a heavyweight dependency), put it in **`optional-skills/`** — it ships with the repo but isn't activated by default. Users can discover it via `exelyn skills browse` (labeled "official") and install it with `exelyn skills install` (no third-party warning, built-in trust).
 
-If your skill is specialized, community-contributed, or niche, it's better suited for a **Skills Hub** — upload it to a skills registry and share it in the [EXELYN404 Discord](https://discord.gg/EXELYN404). Users can install it with `exelyn skills install`.
+If your skill is specialized, community-contributed, or niche, it's better suited for a **Skills Hub** — upload it to a skills registry and share it in the [EXELYN404 Discord](https://discord.gg/NousResearch). Users can install it with `exelyn skills install`.
 
 ---
 
@@ -93,10 +93,10 @@ The reason is maintenance load, not quality. Every external product absorbed int
 
 Publish these as a **standalone plugin repo** instead:
 
-- Implement the relevant ABC and use the existing plugin discovery path (`~/.exelyn/plugins/`, project `.exelyn/plugins/`, or a pip entry point) — see [Build a EXELYN Plugin](https://exelyn-agent.exelyn404.com/docs/guides/build-a-exelyn-plugin)
+- Implement the relevant ABC and use the existing plugin discovery path (`~/.exelyn/plugins/`, project `.exelyn/plugins/`, or a pip entry point) — see [Build a EXELYN Plugin](https://hermes-agent.nousresearch.com/docs/guides/build-a-hermes-plugin)
 - Register lifecycle hooks (`pre_tool_call`, `post_tool_call`, `pre_llm_call`, `post_llm_call`, `on_session_start`, `on_session_end`), tools (`ctx.register_tool`), and CLI subcommands (`ctx.register_cli_command`) through the surface we already expose — no core changes needed
 - If your plugin needs a capability the framework doesn't expose, that's a feature request to **widen the generic plugin surface** (a new hook or `ctx` method) — never special-case your plugin in core
-- Promote it in the [EXELYN404 Discord](https://discord.gg/EXELYN404) `#plugins-skills-and-skins` channel so users can find and install it
+- Promote it in the [EXELYN404 Discord](https://discord.gg/NousResearch) `#plugins-skills-and-skins` channel so users can find and install it
 
 A well-built third-party-product plugin can clear automated review and still be closed for this reason — it's a placement decision, not a verdict on the code. PRs that add such a directory under `plugins/` will be closed with a pointer to publish it as its own repo.
 
@@ -104,7 +104,7 @@ A well-built third-party-product plugin can clear automated review and still be 
 
 ## Submitting a Plugin to the Catalog
 
-A standalone plugin reaches users through the [plugin catalog](https://exelyn-agent.exelyn404.com/docs/user-guide/features/plugin-catalog), browsable on the [EXELYN Marketplace](https://exelyn-agent.exelyn404.com/marketplace): a PR to this repo adding one `plugin-catalog/<name>.yaml` file that pins your repo at an exact commit. Read **[Submitting to the plugin catalog](https://exelyn-agent.exelyn404.com/docs/developer-guide/plugins/catalog-submission)** before opening one. It covers what to check first (`exelyn plugins validate --install-deps`), how review works, and every admission rule. The canonical rules live in [`plugin-catalog/README.md`](plugin-catalog/README.md); if you change them, change the mirrored block in the docs page in the same PR (a test keeps the two identical).
+A standalone plugin reaches users through the [plugin catalog](https://hermes-agent.nousresearch.com/docs/user-guide/features/plugin-catalog), browsable on the [EXELYN Marketplace](https://hermes-agent.nousresearch.com/marketplace): a PR to this repo adding one `plugin-catalog/<name>.yaml` file that pins your repo at an exact commit. Read **[Submitting to the plugin catalog](https://hermes-agent.nousresearch.com/docs/developer-guide/plugins/catalog-submission)** before opening one. It covers what to check first (`exelyn plugins validate --install-deps`), how review works, and every admission rule. The canonical rules live in [`plugin-catalog/README.md`](plugin-catalog/README.md); if you change them, change the mirrored block in the docs page in the same PR (a test keeps the two identical).
 
 The rules that most often send a submission back: the plugin must extend EXELYN only through public hooks, `ctx.register_*` APIs and the Desktop SDK (no patching core code or Desktop markup at runtime), must not update itself, must declare the capabilities it registers, and must disclose risky behaviour.
 
@@ -330,7 +330,7 @@ exelyn-agent/
 │   ├── cli_*_mixin.py            # EXELYNCLI mixins (slash commands, display, session, ...)
 │   ├── config.py                 # Config management, migration, env var definitions
 │   ├── setup.py                  # Interactive setup wizard
-│   ├── auth.py                   # Provider resolution, OAuth, EXELYN Portal (facade + auth_*.py siblings)
+│   ├── auth.py                   # Provider resolution, OAuth, Hermes Portal (facade + auth_*.py siblings)
 │   ├── models.py                 # OpenRouter model selection lists
 │   ├── banner.py                 # Welcome banner, ASCII art
 │   ├── commands.py               # Central slash command registry (CommandDef), autocomplete, gateway helpers
@@ -375,7 +375,7 @@ exelyn-agent/
 ├── skills/                   # Bundled skills (copied to ~/.exelyn/skills/ on install)
 ├── optional-skills/          # Official optional skills (discoverable via hub, not activated by default)
 ├── tests/                    # Test suite
-├── apps/docs/                # Documentation site, own install/lockfile (exelyn-agent.exelyn404.com)
+├── apps/docs/                # Documentation site, own install/lockfile (hermes-agent.nousresearch.com)
 │
 ├── cli-config.yaml.example   # Example configuration (copied to ~/.exelyn/config.yaml)
 └── AGENTS.md                 # Development guide for AI coding assistants
@@ -387,7 +387,7 @@ exelyn-agent/
 |------|---------|
 | `~/.exelyn/config.yaml` | Settings (model, terminal, toolsets, compression, etc.) |
 | `~/.exelyn/.env` | API keys and secrets |
-| `~/.exelyn/auth.json` | OAuth credentials (EXELYN Portal) |
+| `~/.exelyn/auth.json` | OAuth credentials (Hermes Portal) |
 | `~/.exelyn/skills/` | All active skills (bundled + hub-installed + agent-created) |
 | `~/.exelyn/memories/` | Persistent memory (MEMORY.md, USER.md) |
 | `~/.exelyn/state.db` | SQLite session database |
@@ -422,7 +422,7 @@ User message → AIAgent._run_agent_loop()
 - **Toolset grouping**: Tools are grouped into toolsets (`web`, `terminal`, `file`, `browser`, etc.) that can be enabled/disabled per platform.
 - **Session persistence**: All conversations are stored in SQLite through the storage interface (`persistence/`, opened with `persistence_assembly.open_persistence`) with full-text search and unique session titles. Automatic per-session JSON snapshots have been removed. Existing files are left untouched; use `/save json` or `exelyn sessions export` for an explicit export.
 - **Ephemeral injection**: System prompts and prefill messages are injected at API call time, never persisted to the database or logs.
-- **Provider abstraction**: The agent works with any OpenAI-compatible API. Provider resolution happens at init time (EXELYN Portal OAuth, OpenRouter API key, or custom endpoint).
+- **Provider abstraction**: The agent works with any OpenAI-compatible API. Provider resolution happens at init time (Hermes Portal OAuth, OpenRouter API key, or custom endpoint).
 - **Provider routing**: When using OpenRouter, `provider_routing` in config.yaml controls provider selection (sort by throughput/latency/price, allow/ignore specific providers, data retention policies). These are injected as `extra_body.provider` in API requests.
 
 ---
@@ -1084,7 +1084,7 @@ test(tools): add unit tests for file_operations
 
 ## Reporting Issues
 
-- Use [GitHub Issues](https://github.com/EXELYN404/exelyn-agent/issues)
+- Use [GitHub Issues](https://github.com/NousResearch/hermes-agent/issues)
 - Include: OS, Python version, EXELYN version (`exelyn --version`), full error traceback
 - Include steps to reproduce
 - Check existing issues before creating duplicates
@@ -1094,7 +1094,7 @@ test(tools): add unit tests for file_operations
 
 ## Community
 
-- **Discord**: [discord.gg/EXELYN404](https://discord.gg/EXELYN404) — for questions, showcasing projects, and sharing skills
+- **Discord**: [discord.gg/EXELYN404](https://discord.gg/NousResearch) — for questions, showcasing projects, and sharing skills
 - **GitHub Discussions**: For design proposals and architecture discussions
 - **Skills Hub**: Upload specialized skills to a registry and share them with the community
 

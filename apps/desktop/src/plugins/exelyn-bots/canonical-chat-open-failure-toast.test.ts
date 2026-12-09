@@ -192,7 +192,7 @@ describe('notifyBotOpenFailure', () => {
     })
   })
 
-  it("a Cloud machine's refused EXELYN login adds no toast: the host's Sign in again prompt is the one notice", async () => {
+  it("a Cloud machine's refused Hermes login adds no toast: the host's Sign in again prompt is the one notice", async () => {
     const { notifyBotOpenFailure } = await load()
     const refusal = Object.assign(new Error('This sign-in predates EXELYN Cloud access.'), {
       name: 'CloudSignInRequiredError'

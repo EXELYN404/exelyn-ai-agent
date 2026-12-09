@@ -1,13 +1,13 @@
 name: exelyn-terminal
-repo: https://github.com/Adolanium/exelyn-terminal
+repo: https://github.com/Adolanium/hermes-terminal
 sha: 03ccc444797094e00b520bb96aa6b08ddbcd4a1a
 version: "0.0.5"
-image: https://raw.githubusercontent.com/Adolanium/exelyn-terminal/03ccc444797094e00b520bb96aa6b08ddbcd4a1a/assets/catalog-banner.png
+image: https://raw.githubusercontent.com/Adolanium/hermes-terminal/03ccc444797094e00b520bb96aa6b08ddbcd4a1a/assets/catalog-banner.png
 description: Run the EXELYN terminal interface in a EXELYN Desktop workspace tab.
 maintainer: Adolanium
 tier: community
 category: desktop
-docs_url: https://github.com/Adolanium/exelyn-terminal#readme
+docs_url: https://github.com/Adolanium/hermes-terminal#readme
 capabilities:
   provides_tools: []
   provides_hooks: []

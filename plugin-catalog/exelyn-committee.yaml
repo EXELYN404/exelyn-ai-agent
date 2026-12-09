@@ -1,5 +1,5 @@
 name: exelyn-committee
-repo: https://github.com/abualnassr/exelyn-committee
+repo: https://github.com/abualnassr/hermes-committee
 sha: "f747f59138fc58f0f82ac6b4a489316a18439301"
 version: "0.5.1"
 title: EXELYN Committee
@@ -8,14 +8,14 @@ maintainer: abualnassr
 tier: community
 category: tools
 requires_exelyn: ">=0.23.0"
-docs_url: https://github.com/abualnassr/exelyn-committee/blob/f747f59138fc58f0f82ac6b4a489316a18439301/README.md
+docs_url: https://github.com/abualnassr/hermes-committee/blob/f747f59138fc58f0f82ac6b4a489316a18439301/README.md
 readme: true
 platforms: [linux, macos, windows]
-image: https://raw.githubusercontent.com/abualnassr/exelyn-committee/f747f59138fc58f0f82ac6b4a489316a18439301/assets/banner.jpg
+image: https://raw.githubusercontent.com/abualnassr/hermes-committee/f747f59138fc58f0f82ac6b4a489316a18439301/assets/banner.jpg
 screenshots:
-  - https://raw.githubusercontent.com/abualnassr/exelyn-committee/f747f59138fc58f0f82ac6b4a489316a18439301/docs/images/brief.png
-  - https://raw.githubusercontent.com/abualnassr/exelyn-committee/f747f59138fc58f0f82ac6b4a489316a18439301/docs/images/convene.png
-  - https://raw.githubusercontent.com/abualnassr/exelyn-committee/f747f59138fc58f0f82ac6b4a489316a18439301/docs/images/decision.png
+  - https://raw.githubusercontent.com/abualnassr/hermes-committee/f747f59138fc58f0f82ac6b4a489316a18439301/docs/images/brief.png
+  - https://raw.githubusercontent.com/abualnassr/hermes-committee/f747f59138fc58f0f82ac6b4a489316a18439301/docs/images/convene.png
+  - https://raw.githubusercontent.com/abualnassr/hermes-committee/f747f59138fc58f0f82ac6b4a489316a18439301/docs/images/decision.png
 capabilities:
   provides_tools: [committee_open, committee_advance]
   provides_hooks: [post_tool_call, on_session_end]
@@ -23,5 +23,5 @@ capabilities:
   requires_env: []
 known_issues:
   - "Each run makes several model calls on the providers you assign (shown as an estimate before it starts, with a budget cap, default $2). Subscription routes count $0 toward the budget; unknown API prices are not treated as free and can be entered by hand."
-  - "Research first needs a web search provider set up in EXELYN. Without one, the run goes on from your own evidence and says why."
-  - "Pricing and billing detection read EXELYN internals (agent.usage_pricing, and the provider table in exelyn_cli.auth for how each provider is signed in to; provider setup only, never saved logins or credentials), all fail-soft; if those move in a future release, cost shows as unknown rather than wrong."
+  - https://raw.githubusercontent.com/abualnassr/hermes-committee/f747f59138fc58f0f82ac6b4a489316a18439301/docs/images/brief.png
+  - https://raw.githubusercontent.com/abualnassr/hermes-committee/f747f59138fc58f0f82ac6b4a489316a18439301/docs/images/convene.png

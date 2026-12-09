@@ -7,7 +7,7 @@ description: "Schedule, publish and measure social media posts from EXELYN throu
 maintainer: Quegly
 tier: community
 category: tools
-docs_url: https://github.com/quegly/agent#exelyn-agent
+docs_url: https://github.com/quegly/agent#hermes-agent
 requires_exelyn: ">=0.23.0"
 readme: true
 platforms: []

@@ -1260,7 +1260,7 @@ export const ruOverrides = {
       sshErrHostKey:
         'Ключ хоста ИЗМЕНИЛСЯ с последнего подключения. Убедитесь, что это ожидаемо, затем выполните ssh-keygen -R <host> и переподключитесь.',
       sshErrNotInstalled:
-        'EXELYN не установлен на удалённой машине. Установите его там (curl -fsSL https://exelyn-agent.exelyn404.com/install.sh | sh) или задайте путь к EXELYN.',
+        'EXELYN не установлен на удалённой машине. Установите его там (curl -fsSL https://hermes-agent.nousresearch.com/install.sh | sh) или задайте путь к EXELYN.',
       sshErrPlatform:
         'Неподдерживаемая удалённая платформа. SSH-режим EXELYN Desktop поддерживает удалённые хосты Linux, macOS и Windows.',
       sshErrTimeout: 'SSH-соединение истекло. Хост может быть недоступен или «спит».',
@@ -1467,13 +1467,13 @@ export const ruOverrides = {
       activeBackend: 'Активен',
       activeBackendHint: 'Это ваш активный бэкенд',
       useBackend: 'Использовать этот бэкенд',
-      exelynIncluded: 'Входит в подписку EXELYN — войдите в EXELYN Portal, чтобы активировать.',
-      exelynAuthNeededTitle: 'Войдите в EXELYN Portal',
-      exelynAuthNeededMessage: provider => `${provider} сохранён, но не активируется, пока вы не войдёте в EXELYN Portal.`,
+      exelynIncluded: 'Входит в подписку EXELYN — войдите в Hermes Portal, чтобы активировать.',
+      exelynAuthNeededTitle: 'Войдите в Hermes Portal',
+      exelynAuthNeededMessage: provider => `${provider} сохранён, но не активируется, пока вы не войдёте в Hermes Portal.`,
       exelynAuthSignIn: 'Войти',
-      exelynAuthDoneTitle: 'EXELYN Portal подключён',
+      exelynAuthDoneTitle: 'Hermes Portal подключён',
       exelynAuthDoneMessage: 'Ваши бэкенды по подписке теперь активны.',
-      exelynAuthFailed: 'Вход в EXELYN Portal не завершён',
+      exelynAuthFailed: 'Вход в Hermes Portal не завершён',
       noApiKeyRequired: 'API-ключ не требуется.',
       postSetupHint: step =>
         `Этому бэкенду нужна однократная установка (${step}). Выполняется на этой машине — может занять несколько минут.`,
@@ -2058,8 +2058,8 @@ export const ruOverrides = {
       qrAlt: (platform: string) => `QR-код общего бота ${platform}`,
       managed: 'Под управлением Team Gateway',
       managedNote: (platform: string) => `На этом экземпляре сообщения идут через Team Gateway, поэтому шлюз отключает прямое подключение ${platform} при каждом запуске. Чтобы использовать его вместе с ретранслятором, задайте GATEWAY_RELAY_ALLOW_DIRECT_PLATFORMS=true в окружении шлюза (прямое подключение не даёт экземпляру масштабироваться до нуля и может доставлять сообщения дважды).`,
-      managedIntro: 'Аккаунты этого агента привязываются в EXELYN Portal.',
-      openPortal: 'Привязать аккаунты в EXELYN Portal',
+      managedIntro: 'Аккаунты этого агента привязываются в Hermes Portal.',
+      openPortal: 'Привязать аккаунты в Hermes Portal',
       noNewAccount: (platform: string) =>
         `Код больше не активен, и новый аккаунт не появился. Если вашего аккаунта ${platform} нет в списке, получите новый код и попробуйте снова.`
     },
@@ -3283,7 +3283,7 @@ export const ruOverrides = {
     remoteSetupDesc: 'Введите URL вашего шлюза. EXELYN Desktop определит, нужен токен или вход через браузер.',
     remoteUrlTitle: 'URL шлюза',
     remoteUrlDesc: 'Используйте базовый URL шлюза EXELYN, включая https:// для удалённых.',
-    remoteUrlPlaceholder: 'https://gateway.example.com/exelyn',
+    remoteUrlPlaceholder: 'https://gateway.example.com/hermes',
     probing: 'Определяем аутентификацию шлюза...',
     probeError: 'Не удалось подключиться к этому шлюзу EXELYN.',
     identityProvider: 'ваш провайдер аутентификации',

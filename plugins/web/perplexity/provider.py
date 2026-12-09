@@ -55,7 +55,7 @@ _KEY_URL = "https://www.perplexity.ai/account/api"
 # request; the call already carries the user's own API key.
 def _headers() -> dict[str, str]:
     return {
-        "HTTP-Referer": "https://exelyn-agent.exelyn404.com",
+        "HTTP-Referer": "https://hermes-agent.nousresearch.com",
         "X-Title": "EXELYN AGENT",
         "User-Agent": exelyn_user_agent("EXELYNAgent"),
         "X-Pplx-Integration": "exelyn-agent",

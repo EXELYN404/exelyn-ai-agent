@@ -1,5 +1,5 @@
 name: lowrouter
-repo: https://github.com/carboniferio/exelyn-lowrouter-provider
+repo: https://github.com/carboniferio/hermes-lowrouter-provider
 sha: 93a8353d495443d8157c423979ac9df2a8589db6
 subdir: lowrouter
 description: >-
@@ -19,7 +19,7 @@ maintainer: carboniferio
 tier: community
 category: models
 requires_exelyn: ">=0.21.5"
-docs_url: https://github.com/carboniferio/exelyn-lowrouter-provider#readme
+docs_url: https://github.com/carboniferio/hermes-lowrouter-provider#readme
 version: "0.1.1"
 platforms: []
 capabilities:

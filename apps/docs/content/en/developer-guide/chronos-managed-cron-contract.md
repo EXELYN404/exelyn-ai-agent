@@ -45,7 +45,7 @@ agent verifies the NAS JWT → store CAS claim → run_one_job → re-arm next o
 
 | Hop | Who calls whom | Auth mechanism | Verified by |
 |---|---|---|---|
-| 1 | agent → NAS (`provision`/`cancel`/`list`) | the agent's existing **EXELYN Portal access token** (Bearer) — for a hosted agent this is the **bootstrap-session token** NAS planted in `auth.json` (client `exelyn-cli-vps`), NOT an `agent:*` client token | NAS (its normal agent-token path) |
+| 1 | agent → NAS (`provision`/`cancel`/`list`) | the agent's existing **Hermes Portal access token** (Bearer) — for a hosted agent this is the **bootstrap-session token** NAS planted in `auth.json` (client `hermes-cli-vps`), NOT an `agent:*` client token | NAS (its normal agent-token path) |
 | 2 | scheduler → NAS (`relay`) | the scheduler's request **signature** | NAS (the signature path it already has) |
 | 3 | NAS → agent (`/api/cron/fire`) | a **short-lived NAS-minted JWT** (`aud=agent:{instance_id}`, `purpose=cron_fire`) | agent (PyJWT against NAS JWKS) |
 
@@ -53,7 +53,7 @@ agent verifies the NAS JWT → store CAS claim → run_one_job → re-arm next o
 > OAuth client credential — that shape is minted only by the interactive dashboard
 > auth-code grant (a browser user). For all of its own outbound portal calls the
 > agent uses the **bootstrap-session access token** (`resolve_exelyn_access_token`),
-> minted under the bootstrap-only client `exelyn-cli-vps` and seeded into the
+> minted under the bootstrap-only client `hermes-cli-vps` and seeded into the
 > container on first boot. NAS therefore must resolve the calling agent's instance
 > id from EITHER an `agent:{id}` client (self-hosted/dashboard callers) OR — for the
 > bootstrap token — from `AgentInstance.bootstrapSessionId` matching the token's
@@ -242,7 +242,7 @@ copy, taken when it was cloned or imported (possibly from another agent, or
 before a host move), is ignored. `cron.provider` is still read from the active
 agent.
 
-If `callback_url` / `portal_url` is blank or the agent has no EXELYN login,
+If `callback_url` / `portal_url` is blank or the agent has no Hermes login,
 `is_available()` returns False and the resolver falls back to the built-in
 in-process ticker — cron never loses its trigger.
 
@@ -250,7 +250,7 @@ in-process ticker — cron never loses its trigger.
 config-only, so it cannot tell whether the stored EXELYN token is the identity NAS
 maps to a provisioned instance (hop 1 above). When `provision` answers 403
 `invalid_client` — the token in `auth.json` is a plain `exelyn-cli` user login
-rather than the `exelyn-cli-vps` bootstrap session or an `agent:*` client — the
+rather than the `hermes-cli-vps` bootstrap session or an `agent:*` client — the
 rejection is deterministic for the life of that credential: every arm, re-arm
 and `list` would fail the same way, and a `exelyn auth` re-login makes it
 permanent (it *replaces* the bootstrap session; only NAS can re-mint one). The

@@ -8,7 +8,7 @@ tier: community
 category: desktop
 requires_exelyn: ">=0.22.0"
 version: "0.3.1"
-docs_url: https://github.com/yucode-kk/dsh-pet/blob/b25125555f36126e8b3932c915919e8e52a09a29/docs/exelyn-plugin.md
+docs_url: https://github.com/yucode-kk/dsh-pet/blob/b25125555f36126e8b3932c915919e8e52a09a29/docs/hermes-plugin.md
 screenshots: []
 readme: true
 platforms: [windows]

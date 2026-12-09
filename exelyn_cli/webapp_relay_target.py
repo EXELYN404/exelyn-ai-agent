@@ -43,7 +43,7 @@ class Asleep(Unreachable):
 
 
 class SignInRequired(Unreachable):
-    """The portal refused this install's EXELYN login a machine pass: only a new EXELYN sign-in helps
+    """The portal refused this install's Hermes login a machine pass: only a new EXELYN sign-in helps
     (a login made before the Cloud consent lacks the scope; an expired or team-less one). *reason*
     is the portal's code, so the browser words the prompt for the cause."""
 

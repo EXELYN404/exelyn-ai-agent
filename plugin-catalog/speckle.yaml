@@ -1,5 +1,5 @@
 name: speckle
-repo: https://github.com/NikolaosArgy/exelyn-speckle
+repo: https://github.com/NikolaosArgy/hermes-speckle
 sha: c642a186274b6e89d3d4690eff9a3d45cf9a7ff6
 version: "0.1.0"
 title: Speckle
@@ -20,11 +20,11 @@ maintainer: NikolaosArgy
 tier: community
 category: tools
 requires_exelyn: ">=0.22"
-docs_url: https://github.com/NikolaosArgy/exelyn-speckle/blob/c642a186274b6e89d3d4690eff9a3d45cf9a7ff6/README.md
+docs_url: https://github.com/NikolaosArgy/hermes-speckle/blob/c642a186274b6e89d3d4690eff9a3d45cf9a7ff6/README.md
 screenshots:
-  - https://raw.githubusercontent.com/NikolaosArgy/exelyn-speckle/c642a186274b6e89d3d4690eff9a3d45cf9a7ff6/assets/screenshots/model-in-pane.jpg
-  - https://raw.githubusercontent.com/NikolaosArgy/exelyn-speckle/c642a186274b6e89d3d4690eff9a3d45cf9a7ff6/assets/screenshots/colour-by-category.jpg
-  - https://raw.githubusercontent.com/NikolaosArgy/exelyn-speckle/c642a186274b6e89d3d4690eff9a3d45cf9a7ff6/assets/screenshots/empty-pane.jpg
+  - https://raw.githubusercontent.com/NikolaosArgy/hermes-speckle/c642a186274b6e89d3d4690eff9a3d45cf9a7ff6/assets/screenshots/model-in-pane.jpg
+  - https://raw.githubusercontent.com/NikolaosArgy/hermes-speckle/c642a186274b6e89d3d4690eff9a3d45cf9a7ff6/assets/screenshots/colour-by-category.jpg
+  - https://raw.githubusercontent.com/NikolaosArgy/hermes-speckle/c642a186274b6e89d3d4690eff9a3d45cf9a7ff6/assets/screenshots/empty-pane.jpg
 capabilities:
   provides_tools:
     - speckle_list_projects

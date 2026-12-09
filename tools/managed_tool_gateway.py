@@ -13,7 +13,7 @@ from tools.tool_backend_helpers import managed_exelyn_tools_enabled
 
 logger = logging.getLogger(__name__)
 
-_DEFAULT_TOOL_GATEWAY_DOMAIN = "exelyn404.com"
+_DEFAULT_TOOL_GATEWAY_DOMAIN = "nousresearch.com"
 _DEFAULT_TOOL_GATEWAY_SCHEME = "https"
 _EXELYN_ACCESS_TOKEN_REFRESH_SKEW_SECONDS = 120
 

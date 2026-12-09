@@ -160,7 +160,7 @@ def test_a_client_stamp_crosses_the_bootstrap_and_reads_only_inside_its_turn(tmp
     from gateway.session_managed_worker import _bootstrap
     from gateway.session_surface import surface_turn_client
     frame, (authority, ref, row, policy, scope) = assignment(tmp_path, monkeypatch)
-    client = {'name': 'exelyn-desktop', 'version': '2.1.0', 'kind': 'desktop'}
+    client = {'name': 'hermes-desktop', 'version': '2.1.0', 'kind': 'desktop'}
     stamped = validate_bootstrap(json.loads(json.dumps(_bootstrap(
         authority, ref, {'payload': {**row['payload'], 'surface_v1': {'client': client}}}, policy, scope))))
     assert json.loads(stamped['policy']['request_json'])['turn_v1']['surface_v1'] == {'client': client}

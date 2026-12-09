@@ -1,6 +1,6 @@
 name: accessible-session-list
 title: Accessible Session List
-repo: https://github.com/denis-skripnik/exelyn-accessible-session-list
+repo: https://github.com/denis-skripnik/hermes-accessible-session-list
 sha: 7f2c7a17e377348a6a6a72785a9d3a4c0631e8e0
 description: >-
   Keyboard-first, screen-reader-friendly native session picker for EXELYN Desktop.
@@ -17,13 +17,13 @@ tier: community
 category: desktop
 requires_exelyn: ">=0.22.5"
 version: "1.0.0"
-docs_url: https://github.com/denis-skripnik/exelyn-accessible-session-list#readme
+docs_url: https://github.com/denis-skripnik/hermes-accessible-session-list#readme
 readme: true
 platforms: []
 screenshots:
-  - https://raw.githubusercontent.com/denis-skripnik/exelyn-accessible-session-list/7f2c7a17e377348a6a6a72785a9d3a4c0631e8e0/docs/synthetic-session-list.png
+  - https://raw.githubusercontent.com/denis-skripnik/hermes-accessible-session-list/7f2c7a17e377348a6a6a72785a9d3a4c0631e8e0/docs/synthetic-session-list.png
 known_issues:
-  - Requires EXELYN Desktop; enable the Desktop component after installation.
+  - https://raw.githubusercontent.com/denis-skripnik/hermes-accessible-session-list/7f2c7a17e377348a6a6a72785a9d3a4c0631e8e0/docs/synthetic-session-list.png
   - If core handles Ctrl+H first, use the Session list command in the command palette; the plugin does not override core shortcut handlers.
   - Search and activity sorting cover at most 500 creation-ordered fetched sessions, not the entire history.
   - Enter uses the SDK primary-area or existing-tab intent; it cannot replace an arbitrary focused secondary tab. Shift+Enter focuses an existing tab instead of duplicating it.

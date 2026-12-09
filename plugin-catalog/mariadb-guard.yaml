@@ -8,7 +8,7 @@ description: "Companion to mariadb-dev; install it together with mariadb-dev, wh
 maintainer: MariaDB
 tier: community
 category: tools
-docs_url: https://github.com/mariadb/ai-plugins#exelyn-agent
+docs_url: https://github.com/mariadb/ai-plugins#hermes-agent
 readme: true
 platforms: []
 capabilities:

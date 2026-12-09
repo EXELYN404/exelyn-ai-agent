@@ -18,7 +18,7 @@ screenshots:
   - https://raw.githubusercontent.com/fresfrida/myfolks/1890207063f11203816a92dff1b23d65a3d182b5/assets/terminal.png
 known_issues:
   - "Google sync needs your own Google Cloud OAuth client (Desktop app, People API on), set as MYFOLKS_GOOGLE_CLIENT_ID and MYFOLKS_GOOGLE_CLIENT_SECRET; file import needs nothing."
-  - "Tested in Telegram, the EXELYN terminal and EXELYN Desktop. Other chat apps and Windows are untested."
+  - https://raw.githubusercontent.com/fresfrida/myfolks/1890207063f11203816a92dff1b23d65a3d182b5/assets/phone.png
 platforms:
   - macos
   - linux

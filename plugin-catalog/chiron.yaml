@@ -1,5 +1,5 @@
 name: chiron
-repo: https://github.com/percyhendrux123-prog/exelyn-chiron
+repo: https://github.com/percyhendrux123-prog/hermes-chiron
 sha: "d6ccea67b10e7d4ee4cf69fa78896409e5f9645e"
 version: "0.2.0"
 title: Chiron
@@ -8,8 +8,8 @@ maintainer: percyhendrux123-prog
 tier: community
 category: general
 requires_exelyn: ">=0.22.5"
-docs_url: https://github.com/percyhendrux123-prog/exelyn-chiron/blob/d6ccea67b10e7d4ee4cf69fa78896409e5f9645e/README.md
-image: https://raw.githubusercontent.com/percyhendrux123-prog/exelyn-chiron/d18ea7187ffd63e7f5229a853bb092f23354f5c5/docs/media/banner.png
+docs_url: https://github.com/percyhendrux123-prog/hermes-chiron/blob/d6ccea67b10e7d4ee4cf69fa78896409e5f9645e/README.md
+image: https://raw.githubusercontent.com/percyhendrux123-prog/hermes-chiron/d18ea7187ffd63e7f5229a853bb092f23354f5c5/docs/media/banner.png
 readme: true
 platforms: [linux, macos]
 capabilities:

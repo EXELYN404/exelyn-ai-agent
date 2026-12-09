@@ -1,5 +1,5 @@
 name: permission-tiers
-repo: https://github.com/imperator-clawdius/exelyn-permission-tiers
+repo: https://github.com/imperator-clawdius/hermes-permission-tiers
 sha: f5f61832f60614f78e36501bfadf25c6bd02c12d
 description: >-
   Host-enforced tiered tool permissions: assign allow/ask/block tiers to tool-name patterns
@@ -17,7 +17,7 @@ maintainer: imperator-clawdius
 tier: community
 category: tools
 requires_exelyn: ">=0.23"
-docs_url: https://github.com/imperator-clawdius/exelyn-permission-tiers#readme
+docs_url: https://github.com/imperator-clawdius/hermes-permission-tiers#readme
 version: "0.1.0"
 platforms: []
 capabilities:

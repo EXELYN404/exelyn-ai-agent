@@ -1,5 +1,5 @@
 name: redactgate
-repo: https://github.com/ctmakc/exelyn-redactgate
+repo: https://github.com/ctmakc/hermes-redactgate
 sha: d4bb87d78381d0514cd8dd74525fea98a5b46d62
 description: >-
   Reversible PII pseudonymization at the model boundary. Names, e-mails, phones, payment cards,
@@ -24,18 +24,18 @@ description: >-
 maintainer: ctmakc
 tier: community
 category: tools
-docs_url: https://github.com/ctmakc/exelyn-redactgate#readme
+docs_url: https://github.com/ctmakc/hermes-redactgate#readme
 version: "1.0.0"
 requires_exelyn: ">=0.23.0"
-image: https://raw.githubusercontent.com/ctmakc/exelyn-redactgate/d4bb87d78381d0514cd8dd74525fea98a5b46d62/docs/banner.png
+image: https://raw.githubusercontent.com/ctmakc/hermes-redactgate/d4bb87d78381d0514cd8dd74525fea98a5b46d62/docs/banner.png
 screenshots:
-  - https://raw.githubusercontent.com/ctmakc/exelyn-redactgate/d4bb87d78381d0514cd8dd74525fea98a5b46d62/docs/screenshots/01-status-harden.png
-  - https://raw.githubusercontent.com/ctmakc/exelyn-redactgate/d4bb87d78381d0514cd8dd74525fea98a5b46d62/docs/screenshots/02-write-file-real-values.png
-  - https://raw.githubusercontent.com/ctmakc/exelyn-redactgate/d4bb87d78381d0514cd8dd74525fea98a5b46d62/docs/screenshots/03-redact-last.png
-  - https://raw.githubusercontent.com/ctmakc/exelyn-redactgate/d4bb87d78381d0514cd8dd74525fea98a5b46d62/docs/screenshots/04-audit-verify.png
+  - https://raw.githubusercontent.com/ctmakc/hermes-redactgate/d4bb87d78381d0514cd8dd74525fea98a5b46d62/docs/screenshots/01-status-harden.png
+  - https://raw.githubusercontent.com/ctmakc/hermes-redactgate/d4bb87d78381d0514cd8dd74525fea98a5b46d62/docs/screenshots/02-write-file-real-values.png
+  - https://raw.githubusercontent.com/ctmakc/hermes-redactgate/d4bb87d78381d0514cd8dd74525fea98a5b46d62/docs/screenshots/03-redact-last.png
+  - https://raw.githubusercontent.com/ctmakc/hermes-redactgate/d4bb87d78381d0514cd8dd74525fea98a5b46d62/docs/screenshots/04-audit-verify.png
 platforms: []
 known_issues:
-  - "EXELYN runs auxiliary model calls (titles, context compression, vision) without request middleware; RedactGate flags them and /redact harden turns off model-made titles, but cannot rewrite those calls."
+  - https://raw.githubusercontent.com/ctmakc/hermes-redactgate/d4bb87d78381d0514cd8dd74525fea98a5b46d62/docs/screenshots/01-status-harden.png
   - "Person names are found from cue words, honorifics and a first-name list; an unusual name with no cue is missed until it is caught once in the session or added with /redact terms add."
 capabilities:
   provides_tools: []

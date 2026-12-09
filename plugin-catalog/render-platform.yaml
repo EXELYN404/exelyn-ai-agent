@@ -1,13 +1,13 @@
 # This entry lets EXELYN discover one reviewed version of the separately maintained package.
 name: render-platform
 title: Render
-repo: https://github.com/ojusave/render-exelyn-plugin
+repo: https://github.com/ojusave/render-hermes-plugin
 sha: 1d343332142c27e1b97281ff03e2811f8a083750
 version: "0.1.0"
 maintainer: ojusave
 tier: community
 category: platform
-docs_url: https://github.com/ojusave/render-exelyn-plugin#readme
+docs_url: https://github.com/ojusave/render-hermes-plugin#readme
 readme: true
 # The package uses portable skills and HTTPS; live validation was on macOS arm64.
 platforms: []

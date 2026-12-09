@@ -70,7 +70,7 @@ function attributes(xml, tag) {
   return Object.fromEntries([...element[0].matchAll(/(\w+)="([^"]*)"/g)].map(([, key, value]) => [key, value]))
 }
 
-const assets = 'https://exelyn-assets.exelyn404.com'
+const assets = 'https://hermes-assets.nousresearch.com'
 
 // Stable promotion points its feed at the receipt-bound archive copy of the bundle; canary
 // publication keeps its copy beside the feed (scripts/bundles/release_artifacts.py).
@@ -135,7 +135,7 @@ test('Store, commit, dev, light, and channel-request builds strictly exclude uap
   expect(fs.existsSync(staleAi)).toBe(false)
 
   // Eligibility gate rejects every non-sideload-release mode.
-  const base = 'https://exelyn-assets.exelyn404.com'
+  const base = 'https://hermes-assets.nousresearch.com'
   expect(sideloadAutoUpdateFeed({ tag: 'v0.27.1', store: true, light: false, channelRequest: null, publicUrl: base, variant: 'store' })).toBeNull()
   expect(sideloadAutoUpdateFeed({ tag: 'v0.27.1', store: false, light: true, channelRequest: null, publicUrl: base, variant: 'light' })).toBeNull()
   expect(sideloadAutoUpdateFeed({ tag: 'commit.20260907T001800Z-v0.27.1', store: false, light: false, channelRequest: null, publicUrl: base, variant: 'bundled' })).toBeNull()
@@ -200,7 +200,7 @@ test('electron-builder win.extraResources includes Update.appinstaller only for 
     return req(configPath)
   }
 
-  const base = 'https://exelyn-assets.exelyn404.com'
+  const base = 'https://hermes-assets.nousresearch.com'
   const hasAi = cfg => cfg.win.extraResources.some(r => r.to === 'Update.appinstaller')
 
   expect(hasAi(loadConfig({ EXELYN_DESKTOP_VARIANT: 'bundled', EXELYN_PAYLOAD_TAG: 'v0.27.1', CLOUDFLARE_R2_PUBLIC_URL: base }))).toBe(true)

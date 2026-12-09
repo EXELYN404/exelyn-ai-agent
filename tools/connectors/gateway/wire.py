@@ -24,7 +24,7 @@ CONNECTOR_FILE_MAX_BYTES = 20 * 1024 * 1024
 # account; a value outside this set is a contract break and fails validation.
 ConnectionStatus = Literal["pending", "active", "failed", "expired", "revoked", "inactive"]
 # Where the vendor's done page sends the browser after consent; the dev desktop registers exelyn-dev://.
-ConnectorReturnTarget = Literal["exelyn-desktop", "exelyn-desktop-dev", "portal"]
+ConnectorReturnTarget = Literal["hermes-desktop", "hermes-desktop-dev", "portal"]
 # Who asked for a connect, so the gateway can attribute each minted link. The gateway sets
 # ``execute_link`` and ``portal`` itself; an older gateway ignores the field.
 ConnectorInitiator = Literal["agent_tool", "desktop_page", "card_retry"]

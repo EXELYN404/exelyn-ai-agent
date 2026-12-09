@@ -1,5 +1,5 @@
 name: exelyn-band
-repo: https://github.com/RegeneratusLabs/exelyn-band
+repo: https://github.com/RegeneratusLabs/hermes-band
 sha: c9dec797d9bf29fd5e09be538952c7db9bace8c8
 version: "0.2.0"
 title: EXELYN Band
@@ -7,7 +7,7 @@ description: "Compose and render original music on your own machine — an arran
 maintainer: RegeneratusLabs
 tier: community
 category: tools
-docs_url: https://github.com/RegeneratusLabs/exelyn-band#readme
+docs_url: https://github.com/RegeneratusLabs/hermes-band#readme
 readme: true
 platforms: [linux, macos]
 requires_exelyn: ">=0.21.5"

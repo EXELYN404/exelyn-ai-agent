@@ -1,6 +1,6 @@
 name: soloknuckle
 title: Soloknuckle
-repo: https://github.com/z99wE/soloknucklefXrexelyn
+repo: https://github.com/z99wE/soloknucklefXrhermes
 sha: "ef9f7565b63d2b3350095d0b953c1b6ea9c61a69"
 subdir: exelyn-plugin
 version: "5.2.0"
@@ -15,7 +15,7 @@ description: >-
 maintainer: Soloknuckle Contributors
 tier: community
 category: tools
-docs_url: https://github.com/z99wE/soloknucklefXrexelyn/blob/main/EXELYN-INTEGRATION.md
+docs_url: https://github.com/z99wE/soloknucklefXrhermes/blob/main/HERMES-INTEGRATION.md
 requires_exelyn: ">=0.22.0"
 readme: true
 platforms: []

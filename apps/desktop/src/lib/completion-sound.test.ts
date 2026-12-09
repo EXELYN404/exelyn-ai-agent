@@ -187,7 +187,7 @@ it('does not let a suspended browser-bridge tab steal the completion sound from 
     disposeActiveBrowserClientLogs()
     clearWebappSession()
     window.localStorage.clear()
-    document.documentElement.removeAttribute('data-exelyn-desktop-host')
+    document.documentElement.removeAttribute('data-hermes-desktop-host')
   }
 })
 
@@ -219,6 +219,6 @@ it('plays the turn-end sound once when two browser-bridge tabs observe the same 
     disposeActiveBrowserClientLogs()
     clearWebappSession()
     window.localStorage.clear()
-    document.documentElement.removeAttribute('data-exelyn-desktop-host')
+    document.documentElement.removeAttribute('data-hermes-desktop-host')
   }
 })

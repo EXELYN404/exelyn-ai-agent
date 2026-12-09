@@ -2,7 +2,7 @@
  * portal-session.ts
  *
  * EXELYN Desktop's own session with the EXELYN portal, as the public OAuth
- * client `exelyn-desktop` (see portal-oauth.ts for the wire shapes).
+ * client `hermes-desktop` (see portal-oauth.ts for the wire shapes).
  *
  *   - Sign-in opens the user's DEFAULT BROWSER (RFC 8252 loopback + PKCE);
  *     the portal handles login, team choice and consent there. No embedded
@@ -97,7 +97,7 @@ function isRefreshRejection(error: unknown): boolean {
 // Canonical EXELYN portal base URL, overridable for staging/dev. Mirrors the CLI
 // convention (exelyn_cli/auth.py DEFAULT_EXELYN_PORTAL_URL + the same env names)
 // so a single override flips every EXELYN surface to the same portal.
-const DEFAULT_EXELYN_PORTAL_URL = 'https://portal.exelyn404.com'
+const DEFAULT_EXELYN_PORTAL_URL = 'https://portal.nousresearch.com'
 
 export function resolvePortalBaseUrl() {
   const raw = process.env.EXELYN_PORTAL_BASE_URL || process.env.EXELYN_PORTAL_BASE_URL || DEFAULT_EXELYN_PORTAL_URL

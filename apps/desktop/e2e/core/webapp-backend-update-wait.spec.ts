@@ -189,8 +189,8 @@ test('Portal Webapp backend update wait flow: pre-flight, waiting, open chat, tr
       {
         ...DISCOVERY_SPLASHES_SEEN,
         'exelyn.desktop.guidance.v1': JSON.stringify(GUIDANCE_SEEN),
-        'exelyn-desktop-mode-v1': 'dark',
-        'exelyn-desktop-tips-enabled-v1': 'false'
+        'hermes-desktop-mode-v1': 'dark',
+        'hermes-desktop-tips-enabled-v1': 'false'
       },
       { overwrite: true }
     )
@@ -338,8 +338,8 @@ test('Portal Webapp backend update waiting pill stays visible when /api/status r
       {
         ...DISCOVERY_SPLASHES_SEEN,
         'exelyn.desktop.guidance.v1': JSON.stringify(GUIDANCE_SEEN),
-        'exelyn-desktop-mode-v1': 'dark',
-        'exelyn-desktop-tips-enabled-v1': 'false'
+        'hermes-desktop-mode-v1': 'dark',
+        'hermes-desktop-tips-enabled-v1': 'false'
       },
       { overwrite: true }
     )
@@ -592,8 +592,8 @@ test('long active chat titles truncate without pushing Open chat buttons past di
       {
         ...DISCOVERY_SPLASHES_SEEN,
         'exelyn.desktop.guidance.v1': JSON.stringify(GUIDANCE_SEEN),
-        'exelyn-desktop-mode-v1': 'dark',
-        'exelyn-desktop-tips-enabled-v1': 'false'
+        'hermes-desktop-mode-v1': 'dark',
+        'hermes-desktop-tips-enabled-v1': 'false'
       },
       { overwrite: true }
     )

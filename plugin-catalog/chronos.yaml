@@ -1,5 +1,5 @@
 name: chronos
-repo: https://github.com/Shikhyy/exelyn-agent
+repo: https://github.com/Shikhyy/hermes-agent
 sha: "5b2a4b4a2c43e8a9b1e7bf8d32484a651bffedf0"
 subdir: plugins/chronos
 title: Chronos
@@ -8,7 +8,7 @@ maintainer: Shikhyy
 tier: community
 category: tools
 requires_exelyn: ">=0.22.3"
-docs_url: https://github.com/Shikhyy/exelyn-agent/blob/5b2a4b4a2c43e8a9b1e7bf8d32484a651bffedf0/plugins/chronos/README.md
+docs_url: https://github.com/Shikhyy/hermes-agent/blob/5b2a4b4a2c43e8a9b1e7bf8d32484a651bffedf0/plugins/chronos/README.md
 version: "1.0.0"
 capabilities:
   provides_tools:

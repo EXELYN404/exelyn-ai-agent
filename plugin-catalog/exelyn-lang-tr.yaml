@@ -1,5 +1,5 @@
 name: exelyn-lang-tr
-repo: https://github.com/neekimyong/exelyn-lang-tr
+repo: https://github.com/neekimyong/hermes-lang-tr
 sha: 011de999a62555373876a1ca0fd30b3be0b290b4
 description: >-
   Turkish (Türkçe) language pack for EXELYN — core (CLI approval prompts,
@@ -14,7 +14,7 @@ maintainer: neekimyong
 tier: community
 category: general
 requires_exelyn: ">=0.21.6"
-docs_url: https://github.com/neekimyong/exelyn-lang-tr#readme
+docs_url: https://github.com/neekimyong/hermes-lang-tr#readme
 version: "1.0.0"
 platforms: []
 capabilities:

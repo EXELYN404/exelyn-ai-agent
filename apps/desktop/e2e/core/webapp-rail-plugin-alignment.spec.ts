@@ -442,8 +442,8 @@ test('rail plugin icons stay on the core axis across scrollbar modes, overflow, 
       sandbox.exelynHome,
       {
         ...DISCOVERY_SPLASHES_SEEN,
-        'exelyn-desktop-mode-v1': 'light',
-        'exelyn-desktop-tips-enabled-v1': 'false'
+        'hermes-desktop-mode-v1': 'light',
+        'hermes-desktop-tips-enabled-v1': 'false'
       },
       { overwrite: true }
     )

@@ -16,10 +16,10 @@ import pytest
 
 from exelyn_cli import auth_exelyn
 
-PROD_INFERENCE = "https://inference-api.exelyn404.com/v1"
-ENV_INFERENCE = "https://inference.example-env.exelyn404.com/v1"
-OTHER_EXELYN_HOST = "https://portal.exelyn404.com/v1"  # EXELYN-owned, but not an inference gateway
-NONPROD_PORTAL = "https://portal.example-env.exelyn404.com"
+PROD_INFERENCE = "https://inference-api.nousresearch.com/v1"
+ENV_INFERENCE = "https://inference.example-env.nousresearch.com/v1"
+OTHER_EXELYN_HOST = "https://portal.nousresearch.com/v1"  # EXELYN-owned, but not an inference gateway
+NONPROD_PORTAL = "https://portal.example-env.nousresearch.com"
 
 
 @pytest.mark.parametrize("helper, var", [
@@ -31,15 +31,15 @@ def test_routing_overrides_follow_the_profile_scope_and_fail_closed_without_one(
     miss, and a call with NO scope gets None — never the launch profile's ambient value."""
     from agent import secret_scope as ss
 
-    monkeypatch.setenv(var, "https://launch.example.exelyn404.com")
+    monkeypatch.setenv(var, "https://launch.example.nousresearch.com")
     monkeypatch.delenv("EXELYN_PORTAL_BASE_URL", raising=False)
-    assert helper() == "https://launch.example.exelyn404.com"
+    assert helper() == "https://launch.example.nousresearch.com"
 
     ss.set_multiplex_active(True)
     try:
-        token = ss.set_secret_scope({var: "https://profile.example.exelyn404.com"})
+        token = ss.set_secret_scope({var: "https://profile.example.nousresearch.com"})
         try:
-            assert helper() == "https://profile.example.exelyn404.com"
+            assert helper() == "https://profile.example.nousresearch.com"
         finally:
             ss.reset_secret_scope(token)
         token = ss.set_secret_scope({})

@@ -1,5 +1,5 @@
 name: serpapi
-repo: https://github.com/serpapi/serpapi-exelyn-plugin
+repo: https://github.com/serpapi/serpapi-hermes-plugin
 sha: f61418cb72a2771aec7526d03bf675fefd993b14
 description: "SerpApi web, Maps, News, Shopping, Hotels, Flights, Travel Explore, and page extraction for EXELYN AGENT. Scrape pages, map URLs, or crawl sites."
 maintainer: serpapi
@@ -8,8 +8,8 @@ category: web
 title: SerpApi
 version: "1.2.0"
 requires_exelyn: ">=0.21.6"
-docs_url: https://github.com/serpapi/serpapi-exelyn-plugin#readme
-image: https://raw.githubusercontent.com/serpapi/serpapi-exelyn-plugin/f61418cb72a2771aec7526d03bf675fefd993b14/assets/catalog-banner.png
+docs_url: https://github.com/serpapi/serpapi-hermes-plugin#readme
+image: https://raw.githubusercontent.com/serpapi/serpapi-hermes-plugin/f61418cb72a2771aec7526d03bf675fefd993b14/assets/catalog-banner.png
 capabilities:
   provides_tools:
     - serpapi_maps_search

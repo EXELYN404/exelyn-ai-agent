@@ -942,7 +942,7 @@ def _no_auth_provider_message(host: str) -> str:
         fix_hint = ""
 
     oauth_hint = (
-        "  • OAuth: run `exelyn webapp register` (EXELYN Portal) or "
+        "  • OAuth: run `exelyn webapp register` (Hermes Portal) or "
         "install a DashboardAuthProvider plugin.\n"
         if own_url is not None
         else "  • OAuth: set dashboard.oauth.client_id / EXELYN_DASHBOARD_OAUTH_CLIENT_ID "
@@ -1049,7 +1049,7 @@ def _configure_auth_gate(
     else:
         app.state.auth_required = should_require_dashboard_auth(host, app.state.trusted_public_hosts)
 
-    # ``--insecure`` no longer disables the gate (June 2026 exelyn-0day
+    # ``--insecure`` no longer disables the gate (June 2026 hermes-0day
     # hardening); warn that it is a no-op rather than silently ignore it.
     if allow_public and host not in _LOOPBACK_HOST_VALUES:
         _log.warning(

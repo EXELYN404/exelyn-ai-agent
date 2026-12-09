@@ -5,7 +5,7 @@
  * loopback HTTP listener that catches the authorization server's browser
  * redirect, opens the system browser, redeems the one-time code for tokens,
  * and hands them back. The same loopback core drives both a gateway's
- * `/auth/native/*` broker (runNativeLogin) and the portal's `exelyn-desktop`
+ * `/auth/native/*` broker (runNativeLogin) and the portal's `hermes-desktop`
  * client (portal-session.ts). The PURE logic (PKCE, URL building, callback parsing, token-response
  * normalization) lives in native-oauth.ts and is unit-tested separately; this
  * module is the thin I/O shell around it.

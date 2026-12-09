@@ -43,7 +43,7 @@ memory:
 ### Honcho
 
 :::info[插件目录]
-Honcho 由 [Plastic Labs](https://github.com/plastic-labs/honcho/tree/main/exelyn-plugin-honcho) 维护，从[插件目录](./plugins.md)安装，不再随 EXELYN 内置。它就是之前内置的同一个提供者：工具、配置文件和 `exelyn honcho` 命令都没有变化。
+Honcho 由 [Plastic Labs](https://github.com/plastic-labs/honcho/tree/main/hermes-plugin-honcho) 维护，从[插件目录](./plugins.md)安装，不再随 EXELYN 内置。它就是之前内置的同一个提供者：工具、配置文件和 `exelyn honcho` 命令都没有变化。
 :::
 
 AI 原生的跨会话用户建模，具备辩证推理、会话范围上下文注入、语义搜索和持久化结论。基础上下文现在包含会话摘要以及用户表示和 peer card，使 Agent 能感知已讨论的内容。
@@ -72,7 +72,7 @@ exelyn memory setup        # 选择 "honcho" — 运行 Honcho 专属的安装�
 
 旧版 `exelyn honcho setup` 命令仍然有效（现在会重定向到 `exelyn memory setup`），但只有在 Honcho 被选为激活记忆提供者后才会注册。
 
-**配置：** `$EXELYN_HOME/honcho.json`（智能体本地）或 `~/.honcho/config.json`（全局）。解析顺序：`$EXELYN_HOME/honcho.json` > `~/.exelyn/honcho.json` > `~/.honcho/config.json`。参见[插件 README](https://github.com/plastic-labs/honcho/tree/main/exelyn-plugin-honcho)和 [Honcho 集成指南](https://docs.honcho.dev/v3/guides/integrations/exelyn)。
+**配置：** `$EXELYN_HOME/honcho.json`（智能体本地）或 `~/.honcho/config.json`（全局）。解析顺序：`$EXELYN_HOME/honcho.json` > `~/.exelyn/honcho.json` > `~/.honcho/config.json`。参见[插件 README](https://github.com/plastic-labs/honcho/tree/main/hermes-plugin-honcho)和 [Honcho 集成指南](https://docs.honcho.dev/v3/guides/integrations/hermes)。
 
 <details>
 <summary>完整配置参考</summary>
@@ -259,7 +259,7 @@ exelyn honcho sync
 
 </details>
 
-参见[插件 README](https://github.com/plastic-labs/honcho/tree/main/exelyn-plugin-honcho)和 [Honcho 集成指南](https://docs.honcho.dev/v3/guides/integrations/exelyn)。
+参见[插件 README](https://github.com/plastic-labs/honcho/tree/main/hermes-plugin-honcho)和 [Honcho 集成指南](https://docs.honcho.dev/v3/guides/integrations/hermes)。
 
 #### 从内置 Honcho 升级
 
@@ -377,7 +377,7 @@ echo "HINDSIGHT_API_KEY=your-key" >> ~/.exelyn/.env
 | `retain_assistant_prefix` | `Assistant` | 自动保留的对话记录中助手轮次前的标签 |
 | `recall_tags` | — | 召回时用于过滤的标签 |
 
-完整配置参考参见[插件 README](https://github.com/EXELYN404/exelyn-agent/blob/main/plugins/memory/hindsight/README.md)。
+完整配置参考参见[插件 README](https://github.com/NousResearch/hermes-agent/blob/main/plugins/memory/hindsight/README.md)。
 
 ---
 
@@ -420,7 +420,7 @@ exelyn config set memory.provider holographic
 ### ByteRover 与 RetainDB（EXELYN Labs）
 
 :::caution[EXELYN Labs 插件：不提供支持]
-ByteRover 和 RetainDB 曾内置于 EXELYN，现在作为 [EXELYN Labs](https://github.com/EXELYN404/exelyn-labs-plugins) 插件从插件目录安装：由 EXELYN404 构建，**不提供支持**，今后很可能不再维护，欢迎社区修复。已配置 `memory.provider: byterover` 或 `retaindb` 的智能体会自动安装该插件，并收到一次性提示。
+ByteRover 和 RetainDB 曾内置于 EXELYN，现在作为 [EXELYN Labs](https://github.com/NousResearch/hermes-labs-plugins) 插件从插件目录安装：由 EXELYN404 构建，**不提供支持**，今后很可能不再维护，欢迎社区修复。已配置 `memory.provider: byterover` 或 `retaindb` 的智能体会自动安装该插件，并收到一次性提示。
 :::
 
 **ByteRover**：通过外部 `brv` CLI 实现持久化记忆（分层知识树 + 分层检索），本地优先，可选云端同步（`BRV_API_KEY`）。工具：`brv_query`、`brv_curate`、`brv_status`。
@@ -448,7 +448,7 @@ echo "RETAINDB_API_KEY=your-key" >> ~/.exelyn/.env
 | | |
 |---|---|
 | **适合场景** | 带用户 profile 和会话级图谱构建的语义召回 |
-| **依赖** | `exelyn memory setup` 通过 PM 准备 Supermemory SDK；[云端 API key](http://app.supermemory.ai/integrations?connect=exelyn)，或[自托管服务器](https://supermemory.ai/docs/self-hosting/overview) |
+| **依赖** | `exelyn memory setup` 通过 PM 准备 Supermemory SDK；[云端 API key](http://app.supermemory.ai/integrations?connect=hermes)，或[自托管服务器](https://supermemory.ai/docs/self-hosting/overview) |
 | **数据存储** | Supermemory 云端或自托管 |
 | **费用** | 云端按 Supermemory 定价 / 自托管免费 |
 
@@ -546,7 +546,7 @@ Base URL 优先级为 `supermemory.json` → `SUPERMEMORY_BASE_URL` → `https:/
 - **云端提供者**（RetainDB）自动派生智能体范围的项目名称
 - **环境变量提供者**（OpenViking）通过每个智能体的 `.env` 文件配置
 
-ByteRover 和 RetainDB 没有找到维护者，因此移入 [EXELYN Labs](https://github.com/EXELYN404/exelyn-labs-plugins) 仓库（由 EXELYN404 构建，不提供支持）。`exelyn update` 或下一次 Agent 启动会为配置了它们的智能体安装插件目录中的插件，并提示一次它现在是不受支持的 EXELYN Labs 插件。你的配置、数据目录和密钥保持不变。
+ByteRover 和 RetainDB 没有找到维护者，因此移入 [EXELYN Labs](https://github.com/NousResearch/hermes-labs-plugins) 仓库（由 EXELYN404 构建，不提供支持）。`exelyn update` 或下一次 Agent 启动会为配置了它们的智能体安装插件目录中的插件，并提示一次它现在是不受支持的 EXELYN Labs 插件。你的配置、数据目录和密钥保持不变。
 
 ## 构建记忆提供者
 

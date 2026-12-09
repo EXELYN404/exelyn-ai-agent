@@ -276,7 +276,7 @@ test('EXELYN Market skill detail toggles lock and opens SKILL.md editor visibly 
     const { skillMdPath, usagePath } = seedLockedLongSkill(sandbox.exelynHome)
     seedUiPreferences(
       sandbox.exelynHome,
-      { ...DISCOVERY_SPLASHES_SEEN, 'exelyn-desktop-mode-v1': 'dark' },
+      { ...DISCOVERY_SPLASHES_SEEN, 'hermes-desktop-mode-v1': 'dark' },
       { overwrite: true }
     )
 
@@ -289,7 +289,7 @@ test('EXELYN Market skill detail toggles lock and opens SKILL.md editor visibly 
     await context.addInitScript(() => {
       localStorage.setItem('exelyn:update-toast-snooze-until', String(Date.now() + 86_400_000))
     })
-    await context.route('https://exelyn404.github.io/exelyn-agent/docs/api/**', route =>
+    await context.route('https://nousresearch.github.io/hermes-agent/docs/api/**', route =>
       route.fulfill({ body: '[]', contentType: 'application/json', status: 200 })
     )
 

@@ -213,7 +213,7 @@ meaningful:
 
 The step-by-step submission guide, with the same rules and what reviewers check,
 lives at
-[Submitting to the plugin catalog](https://exelyn-agent.exelyn404.com/docs/developer-guide/plugins/catalog-submission).
+[Submitting to the plugin catalog](https://hermes-agent.nousresearch.com/docs/developer-guide/plugins/catalog-submission).
 
 ## Entry schema
 
@@ -324,7 +324,7 @@ pin the raw URL to the entry's commit and the picture is as immutable as the
 code.
 
 Every entry gets a page on the EXELYN Marketplace at
-`https://exelyn-agent.exelyn404.com/marketplace/<name>`, built from these files. Catalog clients can display `screenshots`
+`https://hermes-agent.nousresearch.com/marketplace/<name>`, built from these files. Catalog clients can display `screenshots`
 and the README (from `subdir` if set, else the repo root) **at the pinned sha**. README rendering supports GitHub and
 GitLab repositories, is on by default, and accepts `readme: false` to opt out.
 Raw HTML is dropped, and links and images resolve against the pinned tree, so

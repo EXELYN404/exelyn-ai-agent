@@ -9,7 +9,7 @@ maintainer: Daisuke134
 tier: community
 category: automation
 requires_exelyn: ">=0.23.0"
-docs_url: https://github.com/Daisuke134/life-manager/tree/main/exelyn-plugin
+docs_url: https://github.com/Daisuke134/life-manager/tree/main/hermes-plugin
 readme: true
 platforms: []
 capabilities:

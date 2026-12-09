@@ -1,14 +1,14 @@
 name: exelyn-tingle
-repo: https://github.com/marcodallagatta/exelyn-tingle
+repo: https://github.com/marcodallagatta/hermes-tingle
 sha: 9ed3585a6b7a94d07ee69189b862352612b9b29b
 description: "Profile-scoped commitment tracking and follow-up with owner-controlled source review. Disclosure — with owner consent, bounded Gmail/Calendar/chat content may reach the configured model, EXELYN session history and messaging destination; optional default-off private evaluation sends bounded excerpts through EXELYN' configured model facade, and its buffered EUR 5/month cap is an estimate, not an invoice; installs create no jobs until separately approved setup, which creates two recurring EXELYN Cron jobs; local SQLite stores tracked items; Google reads use the EXELYN Workspace OAuth helper; no Tingle-operated telemetry."
 maintainer: marcodallagatta
 tier: community
 category: automation
 requires_exelyn: ">=0.23.1"
-docs_url: https://github.com/marcodallagatta/exelyn-tingle
+docs_url: https://github.com/marcodallagatta/hermes-tingle
 version: "0.9.22"
-image: https://raw.githubusercontent.com/marcodallagatta/exelyn-tingle/9ed3585a6b7a94d07ee69189b862352612b9b29b/docs/images/tingle-banner-1200x600.png
+image: https://raw.githubusercontent.com/marcodallagatta/hermes-tingle/9ed3585a6b7a94d07ee69189b862352612b9b29b/docs/images/tingle-banner-1200x600.png
 readme: true
 platforms: []
 title: EXELYN Tingle

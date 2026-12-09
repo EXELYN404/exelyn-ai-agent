@@ -9,12 +9,12 @@ maintainer: KyaniteLabs
 tier: community
 category: tools
 requires_exelyn: ">=0.21.6"
-docs_url: https://github.com/KyaniteLabs/Epoch/tree/13e37fb94f78e68409aa11d2a445921278b33688/plugins/epoch-exelyn#readme
-image: https://raw.githubusercontent.com/KyaniteLabs/Epoch/13e37fb94f78e68409aa11d2a445921278b33688/plugins/epoch-exelyn/docs/banner.png
+docs_url: https://github.com/KyaniteLabs/Epoch/tree/13e37fb94f78e68409aa11d2a445921278b33688/plugins/epoch-hermes#readme
+image: https://raw.githubusercontent.com/KyaniteLabs/Epoch/13e37fb94f78e68409aa11d2a445921278b33688/plugins/epoch-hermes/docs/banner.png
 screenshots:
-  - https://raw.githubusercontent.com/KyaniteLabs/Epoch/13e37fb94f78e68409aa11d2a445921278b33688/plugins/epoch-exelyn/docs/kanban-claim-comment.png
-  - https://raw.githubusercontent.com/KyaniteLabs/Epoch/13e37fb94f78e68409aa11d2a445921278b33688/plugins/epoch-exelyn/docs/actual-recorded.png
-  - https://raw.githubusercontent.com/KyaniteLabs/Epoch/13e37fb94f78e68409aa11d2a445921278b33688/plugins/epoch-exelyn/docs/desktop-pane.png
+  - https://raw.githubusercontent.com/KyaniteLabs/Epoch/13e37fb94f78e68409aa11d2a445921278b33688/plugins/epoch-hermes/docs/kanban-claim-comment.png
+  - https://raw.githubusercontent.com/KyaniteLabs/Epoch/13e37fb94f78e68409aa11d2a445921278b33688/plugins/epoch-hermes/docs/actual-recorded.png
+  - https://raw.githubusercontent.com/KyaniteLabs/Epoch/13e37fb94f78e68409aa11d2a445921278b33688/plugins/epoch-hermes/docs/desktop-pane.png
 readme: true
 platforms: []
 known_issues:

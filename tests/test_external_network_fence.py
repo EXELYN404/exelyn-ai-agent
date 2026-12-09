@@ -22,8 +22,8 @@ def test_first_connector_action_in_a_test_home_mints_no_portal_guest():
 
 
 @pytest.mark.parametrize("host", [
-    "portal.exelyn404.com", "inference-api.exelyn404.com", b"WELCOME-API.EXELYNRESEARCH.COM.",
-    "telemetry.staging-exelyn404.com", "openrouter.ai", "models.dev", "raw.githubusercontent.com",
+    "portal.nousresearch.com", "inference-api.nousresearch.com", b"WELCOME-API.EXELYNRESEARCH.COM.",
+    "telemetry.staging-nousresearch.com", "openrouter.ai", "models.dev", "raw.githubusercontent.com",
     "example.com", b"pypi.org",
 ])
 def test_external_hosts_are_refused_at_the_name_lookup(host):

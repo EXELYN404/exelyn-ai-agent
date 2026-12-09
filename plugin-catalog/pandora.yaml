@@ -1,5 +1,5 @@
 name: pandora
-repo: https://github.com/36North/Pandora-for-EXELYN
+repo: https://github.com/36North/Pandora-for-Hermes
 subdir: pandora
 sha: 5f53d65390c0bc79992eb8d37448fdc0a20fa9bd
 description: >-
@@ -27,12 +27,12 @@ maintainer: 36North
 tier: community
 category: desktop
 requires_exelyn: ">=0.21.6"
-docs_url: https://github.com/36North/Pandora-for-EXELYN#readme
+docs_url: https://github.com/36North/Pandora-for-Hermes#readme
 version: "0.5.3"
 title: Pandora for EXELYN
-image: https://raw.githubusercontent.com/36North/Pandora-for-EXELYN/5f53d65390c0bc79992eb8d37448fdc0a20fa9bd/assets/card.jpg
+image: https://raw.githubusercontent.com/36North/Pandora-for-Hermes/5f53d65390c0bc79992eb8d37448fdc0a20fa9bd/assets/card.jpg
 screenshots:
-  - https://raw.githubusercontent.com/36North/Pandora-for-EXELYN/5f53d65390c0bc79992eb8d37448fdc0a20fa9bd/assets/chip-store.jpg
+  - https://raw.githubusercontent.com/36North/Pandora-for-Hermes/5f53d65390c0bc79992eb8d37448fdc0a20fa9bd/assets/chip-store.jpg
 readme: true
 platforms:
   - windows

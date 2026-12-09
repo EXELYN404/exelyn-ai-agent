@@ -1,5 +1,5 @@
 name: scope-recall
-repo: https://github.com/c410979729-bit/scope-recall-exelyn
+repo: https://github.com/c410979729-bit/scope-recall-hermes
 sha: 6c49a94cb08f63fc89cc46b17faf6aa5c02ea235
 subdir: distribution/exelyn
 title: Scope Recall
@@ -9,7 +9,7 @@ tier: community
 category: memory
 requires_exelyn: ">=0.22.5"
 version: "4.0.4"
-docs_url: https://github.com/c410979729-bit/scope-recall-exelyn/blob/6c49a94cb08f63fc89cc46b17faf6aa5c02ea235/docs/install/exelyn.md
+docs_url: https://github.com/c410979729-bit/scope-recall-hermes/blob/6c49a94cb08f63fc89cc46b17faf6aa5c02ea235/docs/install/hermes.md
 readme: true
 platforms: [linux, macos, windows]
 capabilities:

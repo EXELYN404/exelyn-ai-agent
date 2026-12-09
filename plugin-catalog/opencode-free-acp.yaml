@@ -1,6 +1,6 @@
 name: opencode-free-acp
 title: OpenCode Free (ACP)
-repo: https://github.com/cryptobredda/exelyn-opencode-free-acp
+repo: https://github.com/cryptobredda/hermes-opencode-free-acp
 sha: 0ef669a84c024661c03d34768c118275e93aa713
 version: "0.4.0"
 requires_exelyn: ">=0.22.2"
@@ -8,7 +8,7 @@ maintainer: cryptobredda
 tier: community
 category: models
 platforms: [linux, macos, windows]
-docs_url: https://github.com/cryptobredda/exelyn-opencode-free-acp#readme
+docs_url: https://github.com/cryptobredda/hermes-opencode-free-acp#readme
 readme: true
 description: >-
   Real OpenCode CLI over ACP as a EXELYN model provider, with curated free-model

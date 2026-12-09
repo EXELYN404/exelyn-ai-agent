@@ -32,7 +32,7 @@ All of this is available to EXELYN itself through the `cronjob_manage` tool, so 
 
 Whichever provider a job resolves to, its provider-specific request settings (e.g. `request_overrides` such as `extra_body`/`extra_headers` for custom providers) carry into the scheduled run just like an interactive session.
 
-`exelyn setup --portal` is the lowest-friction option for unattended runs since OAuth refresh is automatic. See [EXELYN Portal](../../integrations/exelyn-portal.md).
+`exelyn setup --portal` is the lowest-friction option for unattended runs since OAuth refresh is automatic. See [Hermes Portal](../../integrations/exelyn-portal.md).
 :::
 
 :::tip
@@ -1577,7 +1577,7 @@ The same pattern works for any data source you can query from a script — Postg
 EXELYN's own `~/.exelyn/state.db` is an internal schema that changes between releases. Don't query it from a pre-run gate — point at your own database or feed instead.
 :::
 
-Credit: this recipe set was prompted by @iankar8's exploration in [#2654](https://github.com/EXELYN404/exelyn-agent/pull/2654), which proposed adding sql/file/command triggers as a parallel mechanism. The `script` + `wakeAgent` gate already covers all three cases at $0, so the work landed as documentation instead.
+Credit: this recipe set was prompted by @iankar8's exploration in [#2654](https://github.com/NousResearch/hermes-agent/pull/2654), which proposed adding sql/file/command triggers as a parallel mechanism. The `script` + `wakeAgent` gate already covers all three cases at $0, so the work landed as documentation instead.
 
 ### Chaining jobs: `context_from`
 

@@ -5,7 +5,7 @@ const navigation: NavigationConfig = {
     'user-stories',
     // The Skills and Plugins catalogs live on the marketplace (MARKETPLACE_URL in urls.ts). The
     // navbar links there too, but a phone opens the doc sidebar first, so the sidebar repeats it.
-    {type: 'link', label: 'Browse the Marketplace', href: 'https://exelynagent.com/marketplace'},
+    {type: 'link', label: 'Browse the Marketplace', href: 'https://hermesagent.com/marketplace'},
     {
       type: 'category',
       label: 'Getting Started',
@@ -610,7 +610,7 @@ const navigation: NavigationConfig = {
                     'user-guide/skills/optional/software-development/software-development-code-wiki',
                     'user-guide/skills/optional/software-development/software-development-grill-me',
                     'user-guide/skills/optional/software-development/software-development-exelyn-agent-skill-authoring',
-                    'user-guide/skills/optional/software-development/software-development-inspecting-exelyn-desktop-dom',
+                    'user-guide/skills/optional/software-development/software-development-inspecting-hermes-desktop-dom',
                     'user-guide/skills/optional/software-development/software-development-node-inspect-debugger',
                     'user-guide/skills/optional/software-development/software-development-pr-lens',
                     'user-guide/skills/optional/software-development/software-development-python-debugpy',
@@ -898,7 +898,7 @@ const navigation: NavigationConfig = {
     {
       type: 'link',
       label: 'Compare EXELYN AGENT',
-      href: 'https://exelynagent.com/compare',
+      href: 'https://hermesagent.com/compare',
     },
   ],
 };

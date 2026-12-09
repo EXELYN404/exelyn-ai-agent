@@ -8,7 +8,7 @@ description: "Inspect verified accounting provider capability matrices across Xe
 maintainer: AccountingKit
 tier: community
 category: tools
-docs_url: https://github.com/accountingkit/mcp/tree/6d6f7f942c3df8172ca3371c0bad92dbf246de35/exelyn/accountingkit
+docs_url: https://github.com/accountingkit/mcp/tree/6d6f7f942c3df8172ca3371c0bad92dbf246de35/hermes/accountingkit
 requires_exelyn: ">=0.21.6"
 readme: true
 platforms: []

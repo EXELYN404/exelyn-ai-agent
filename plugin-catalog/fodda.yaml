@@ -1,6 +1,6 @@
 name: fodda
 title: Fodda Market Intelligence
-repo: https://github.com/fodda-ai/exelyn-plugin
+repo: https://github.com/fodda-ai/hermes-plugin
 sha: 097d2c33bf66a72cf94805c185e6b5d1b42f49ed
 subdir: ""
 version: "1.0.0"
@@ -8,7 +8,7 @@ description: "Expert-curated market, consumer, and competitive intelligence for 
 maintainer: fodda-ai
 tier: community
 category: tools
-docs_url: https://github.com/fodda-ai/exelyn-plugin#readme
+docs_url: https://github.com/fodda-ai/hermes-plugin#readme
 requires_exelyn: ">=0.21.5"
 readme: true
 platforms: []

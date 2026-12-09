@@ -1,5 +1,5 @@
 name: exelyn-tenuo
-repo: https://github.com/tenuo-ai/exelyn-tenuo
+repo: https://github.com/tenuo-ai/hermes-tenuo
 sha: 0bd7a19722bca8d6045ce4317cc4d451688772eb
 description: >-
   Signed, expiring tool permissions for EXELYN. Constrain tool names and
@@ -18,7 +18,7 @@ maintainer: tenuo-ai
 tier: community
 category: tools
 requires_exelyn: ">=0.20"
-docs_url: https://github.com/tenuo-ai/exelyn-tenuo
+docs_url: https://github.com/tenuo-ai/hermes-tenuo
 version: "0.3.1"
 capabilities:
   provides_tools: []

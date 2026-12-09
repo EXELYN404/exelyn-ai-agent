@@ -1,5 +1,5 @@
 name: exelyn-devin-acp
-repo: https://github.com/raffr85/exelyn-devin-acp
+repo: https://github.com/raffr85/hermes-devin-acp
 subdir: exelyn_plugin/devin-acp
 sha: bc462808e4549824a963c4845bafe2612fe77195
 title: Devin ACP
@@ -8,7 +8,7 @@ maintainer: raffr85
 tier: community
 category: models
 requires_exelyn: ">=0.23.2"
-docs_url: https://github.com/raffr85/exelyn-devin-acp#readme
+docs_url: https://github.com/raffr85/hermes-devin-acp#readme
 version: "0.3.2"
 readme: false
 platforms:

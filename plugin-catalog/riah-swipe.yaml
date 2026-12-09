@@ -8,7 +8,7 @@ maintainer: Riah Studio
 tier: community
 category: tools
 requires_exelyn: ">=0.21.5"
-docs_url: https://github.com/RiahStudio/riah-swipe/tree/513609d47b27a2703a2fd5bcb2fa54ce35d3d966/exelyn-plugin#readme
+docs_url: https://github.com/RiahStudio/riah-swipe/tree/513609d47b27a2703a2fd5bcb2fa54ce35d3d966/hermes-plugin#readme
 version: "0.1.0"
 readme: true
 platforms: []

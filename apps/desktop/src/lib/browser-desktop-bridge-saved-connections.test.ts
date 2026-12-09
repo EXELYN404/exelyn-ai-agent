@@ -198,7 +198,7 @@ afterEach(() => {
   delete win.__EXELYN_UI_SURFACE__
   clearWebappSession()
   Reflect.deleteProperty(win, 'exelynDesktop')
-  document.documentElement.removeAttribute('data-exelyn-desktop-host')
+  document.documentElement.removeAttribute('data-hermes-desktop-host')
   window.localStorage.clear()
   window.history.replaceState(null, '', '/#/')
   $connection.set(null)
@@ -586,7 +586,7 @@ describe('a Webapp on a machine with saved gateway connections', () => {
     )
 
     Reflect.deleteProperty(win, 'exelynDesktop')
-    document.documentElement.removeAttribute('data-exelyn-desktop-host')
+    document.documentElement.removeAttribute('data-hermes-desktop-host')
     win.__EXELYN_AUTH_REQUIRED__ = true
     window.addEventListener('exelyn:browser-reauth-required', event => event.preventDefault(), { once: true })
     vi.stubGlobal(

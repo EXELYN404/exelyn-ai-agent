@@ -1,5 +1,5 @@
 name: zaprite
-repo: https://github.com/welliv/exelyn-zaprite
+repo: https://github.com/welliv/hermes-zaprite
 # Full SHA of the commit that landed this plugin tree on main.
 # Not the commit that writes this pin. Branches, tags, and short SHAs are rejected.
 sha: "2422546b20ed0d4b59e931061d0017e8f9004583"
@@ -8,12 +8,12 @@ maintainer: welliv
 tier: community
 category: tools
 requires_exelyn: ">=0.21.6"
-docs_url: https://github.com/welliv/exelyn-zaprite
+docs_url: https://github.com/welliv/hermes-zaprite
 version: "0.1.0"
-image: "https://raw.githubusercontent.com/welliv/exelyn-zaprite/2422546b20ed0d4b59e931061d0017e8f9004583/docs/demo-poster.png"
+image: "https://raw.githubusercontent.com/welliv/hermes-zaprite/2422546b20ed0d4b59e931061d0017e8f9004583/docs/demo-poster.png"
 screenshots:
-  - "https://raw.githubusercontent.com/welliv/exelyn-zaprite/2422546b20ed0d4b59e931061d0017e8f9004583/docs/demo-poster.png"
-  - "https://raw.githubusercontent.com/welliv/exelyn-zaprite/2422546b20ed0d4b59e931061d0017e8f9004583/docs/demo-approval.png"
+  - "https://raw.githubusercontent.com/welliv/hermes-zaprite/2422546b20ed0d4b59e931061d0017e8f9004583/docs/demo-poster.png"
+  - "https://raw.githubusercontent.com/welliv/hermes-zaprite/2422546b20ed0d4b59e931061d0017e8f9004583/docs/demo-approval.png"
 title: Zaprite
 readme: true
 platforms: []

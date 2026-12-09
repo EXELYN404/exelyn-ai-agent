@@ -8,7 +8,7 @@ maintainer: Ryze-AI-Adgent
 tier: community
 category: tools
 requires_exelyn: ">=0.21.6"
-docs_url: https://github.com/Ryze-AI-Adgent/ads-seo-cursor-plugin/tree/ac6797db4cd30c3e461140350fc13a1f99dcee74/exelyn#readme
+docs_url: https://github.com/Ryze-AI-Adgent/ads-seo-cursor-plugin/tree/ac6797db4cd30c3e461140350fc13a1f99dcee74/hermes#readme
 version: "1.0.0"
 image: https://raw.githubusercontent.com/Ryze-AI-Adgent/ads-seo-cursor-plugin/ac6797db4cd30c3e461140350fc13a1f99dcee74/logo.png
 platforms: []

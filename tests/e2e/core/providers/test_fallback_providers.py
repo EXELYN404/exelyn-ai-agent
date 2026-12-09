@@ -11,7 +11,7 @@ Proven here:
   the FULL conversation (system prompt, turn 1's prompt and answer, turn 2's prompt) and is
   reported as the model that served the turn;
 * a primary whose credentials cannot be resolved walks ``fallback_providers`` at
-  resolution time: a EXELYN Portal OAuth refresh answered with 5xx (an ``AuthError``) does,
+  resolution time: a Hermes Portal OAuth refresh answered with 5xx (an ``AuthError``) does,
   and one that cannot connect at all (an outage: connection refused) must too (#120608).
 """
 
@@ -108,7 +108,7 @@ def test_persistent_primary_503_is_answered_by_fallback_with_full_conversation(t
     assert len(answers) == 1, db_messages(h, run.session_id)
 
 
-# EXELYN Portal credential-resolution outage (#120608) ------------------------------------
+# Hermes Portal credential-resolution outage (#120608) ------------------------------------
 
 
 def _jwt(claims: dict) -> str:
@@ -123,8 +123,8 @@ def _expired_exelyn_auth() -> dict:
     past = int(time.time()) - 3600
     iso = time.strftime("%Y-%m-%dT%H:%M:%S+00:00", time.gmtime(past))
     return {"version": 1, "active_provider": "exelyn", "providers": {"exelyn": {
-        "portal_base_url": "https://portal.exelyn404.com",
-        "inference_base_url": "https://inference-api.exelyn404.com/v1",
+        "portal_base_url": "https://portal.nousresearch.com",
+        "inference_base_url": "https://inference-api.nousresearch.com/v1",
         "client_id": "exelyn-cli", "token_type": "Bearer", "scope": "inference:invoke",
         "access_token": _jwt({"sub": "e2e-user", "scope": "inference:invoke", "exp": past}),
         "refresh_token": "refresh-e2e", "obtained_at": iso, "expires_in": 3600, "expires_at": iso,

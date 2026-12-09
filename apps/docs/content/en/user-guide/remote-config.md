@@ -25,7 +25,7 @@ cannot select the backend, because the backend is what serves config.
 |---|---|
 | `EXELYN_CONFIG_BACKEND=remote` | Use the config plane instead of `config.yaml` (default `file`). |
 | `EXELYN_CONFIG_INSTANCE_ID` | This agent's id in the plane. EXELYN Cloud sets it; on-prem the operator sets it when registering the agent. Required. |
-| `EXELYN_CONFIG_REMOTE_URL` | The plane's base URL (default `https://config-config.exelyn404.com`). |
+| `EXELYN_CONFIG_REMOTE_URL` | The plane's base URL (default `https://config-config.nousresearch.com`). |
 
 The agent authenticates as itself:
 

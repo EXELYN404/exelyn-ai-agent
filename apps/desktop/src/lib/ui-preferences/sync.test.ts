@@ -56,7 +56,7 @@ function memoryStore(initial: null | Record<string, string>) {
 }
 
 const DENSITY = 'exelyn.desktop.sessionListDensity'
-const MODE = 'exelyn-desktop-mode-v1'
+const MODE = 'hermes-desktop-mode-v1'
 const DRAFT = 'exelyn.desktop.composerQueue.v1'
 
 describe('machine UI preferences sync', () => {

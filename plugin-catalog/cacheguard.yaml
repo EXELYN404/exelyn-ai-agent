@@ -1,6 +1,6 @@
 name: cacheguard
 title: Cacheguard
-repo: https://github.com/AIverflow/exelyn-cacheguard
+repo: https://github.com/AIverflow/hermes-cacheguard
 sha: cd10b3d5ec35b6c9adc5598cc3e00ba9ddab2937
 version: "0.8.1"
 description: >-
@@ -33,7 +33,7 @@ maintainer: AIverflow
 tier: community
 category: tools
 requires_exelyn: ">=0.23.3"
-docs_url: https://github.com/AIverflow/exelyn-cacheguard#readme
+docs_url: https://github.com/AIverflow/hermes-cacheguard#readme
 known_issues:
   - "Uses private EXELYN names (token usage, single-query check, provider and model normalizers); if one is missing it says so in /cacheguard and does less."
   - "In-process plugin mode only: ctx.post_message needs the live gateway adapter."

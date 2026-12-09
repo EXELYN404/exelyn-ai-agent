@@ -1,6 +1,6 @@
 # EXELYN plugin-catalog entry for exelyn-frihet v0.2.2.
 #
-# Catalog: EXELYN404/exelyn-agent/plugin-catalog/frihet.yaml
+# Catalog: NousResearch/hermes-agent/plugin-catalog/frihet.yaml
 # Per the catalog rules (plugin-catalog/README.md):
 # - The maintainer of the plugin repository (Frihet-io) is the only one
 #   authorised to submit the entry.
@@ -12,7 +12,7 @@
 #   commit of Frihet-io/exelyn-frihet. Update via a new PR whenever we
 #   ship a meaningful change (rule 4 of the catalog admission policy).
 name: frihet
-repo: https://github.com/Frihet-io/exelyn-frihet
+repo: https://github.com/Frihet-io/hermes-frihet
 # Pinned SHA — Frihet-io/exelyn-frihet @ v0.2.2 (tagged)
 # Adds read-only /frihet brief with the canonical monetary and temporal contract.
 #
@@ -79,7 +79,7 @@ description: "Official EXELYN AGENT integration for Frihet — discoverability, 
 maintainer: Frihet-io
 tier: community
 category: tools
-docs_url: https://github.com/Frihet-io/exelyn-frihet#readme
+docs_url: https://github.com/Frihet-io/hermes-frihet#readme
 requires_exelyn: ">=0.21.5"
 version: "0.2.2"
 # Capabilities mirror plugin.yaml exactly.

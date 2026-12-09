@@ -1,6 +1,6 @@
 name: linkbunny-placement-checker
 title: LinkBunny Placement Checker
-repo: https://github.com/hboon/linkbunny-placement-checker-exelyn
+repo: https://github.com/hboon/linkbunny-placement-checker-hermes
 sha: 6639d3544bc850395bde33128883ab228924a10f
 description: Check a public page for a specific backlink and see its href, anchor text, and nofollow status.
 maintainer: hboon

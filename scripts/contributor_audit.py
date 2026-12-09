@@ -65,11 +65,11 @@ IGNORED_PATTERNS = [
 IGNORED_EMAILS = {
     "noreply@anthropic.com",
     "noreply@github.com",
-    "noreply@exelyn404.com",
+    "noreply@nousresearch.com",
     "cursoragent@cursor.com",
-    "exelyn@exelyn404.com",
+    "exelyn@nousresearch.com",
     "exelyn-audit@example.com",
-    "exelynbot@exelyn404.com",
+    "exelynbot@nousresearch.com",
     "exelyn@habibilabs.dev",
     "omx@oh-my-codex.dev",
     "codex@openai.com",
@@ -123,7 +123,7 @@ def gh_pr_list():
         result = subprocess.run(
             [
                 "gh", "pr", "list",
-                "--repo", "EXELYN404/exelyn-agent",
+                "--repo", "NousResearch/hermes-agent",
                 "--state", "merged",
                 "--json", "number,title,body,author,mergedAt",
                 "--limit", "300",

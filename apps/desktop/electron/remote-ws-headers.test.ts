@@ -221,14 +221,14 @@ describe('OAuth login and registry extra headers', () => {
     const scopedHeaders = { ...accessHeaders, 'X-Api-Key': 'configured-secret' }
 
     const sources = collectRemoteHeaderSources({
-      connections: [{ kind: 'remote', url: 'https://gateway.example/exelyn', headers: scopedHeaders }]
+      connections: [{ kind: 'remote', url: 'https://gateway.example/hermes', headers: scopedHeaders }]
     })
 
     attachRemoteRequestHeaderListener(oauthSession, url => resolveRemoteRequestHeaders(url, { sources }))
 
     const initial = vi.fn()
     listeners[0](
-      { id: 1, url: 'https://gateway.example/exelyn/login', requestHeaders: { Origin: 'app://exelyn' } },
+      { id: 1, url: 'https://gateway.example/hermes/login', requestHeaders: { Origin: 'app://exelyn' } },
       initial
     )
     expect(initial).toHaveBeenCalledWith({
@@ -239,7 +239,7 @@ describe('OAuth login and registry extra headers', () => {
     listeners[0](
       {
         id: 1,
-        url: 'https://gateway.example/exelyn/ready',
+        url: 'https://gateway.example/hermes/ready',
         requestHeaders: { Origin: 'app://exelyn', Cookie: 'session=live', ...scopedHeaders }
       },
       sameScope
@@ -252,7 +252,7 @@ describe('OAuth login and registry extra headers', () => {
       [2, 'https://gateway.example/login'],
       [3, 'https://identity.example/callback']
     ] as const) {
-      listeners[0]({ id, url: 'https://gateway.example/exelyn/start', requestHeaders: {} }, vi.fn())
+      listeners[0]({ id, url: 'https://gateway.example/hermes/start', requestHeaders: {} }, vi.fn())
 
       const redirected = vi.fn()
       listeners[0](

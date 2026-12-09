@@ -228,8 +228,8 @@ test('Portal composer status stack keeps a solid fill matching the composer acro
       sandbox.exelynHome,
       {
         ...DISCOVERY_SPLASHES_SEEN,
-        'exelyn-desktop-mode-v1': 'dark',
-        'exelyn-desktop-theme-v2': 'portal'
+        'hermes-desktop-mode-v1': 'dark',
+        'hermes-desktop-theme-v2': 'portal'
       },
       { overwrite: true }
     )

@@ -586,7 +586,7 @@ gateway:
     unknown_subcommand: "Sottocomando /usage sconosciuto: `{args}`. Prova `/usage` o `/usage reset [--force]`."
     reset_wrong_provider: "I reset dei limiti accumulati sono disponibili solo con il provider openai-codex. Cambia prima con `/model`."
   credits:
-    not_logged_in: "Non hai effettuato l'accesso a EXELYN Portal. Accedi per vedere il saldo dei crediti e ricaricare."
+    not_logged_in: "Non hai effettuato l'accesso a Hermes Portal. Accedi per vedere il saldo dei crediti e ricaricare."
   verbose:
     not_enabled: "Il comando `/verbose` non è abilitato per le piattaforme di messaggistica.\n\nAbilitalo in `config.yaml`:\n```yaml\ndisplay:\n  tool_progress_command: true\n```"
     mode_off: "⚙️ Progresso strumenti: **OFF** — nessuna attività degli strumenti mostrata."
@@ -899,7 +899,7 @@ gateway:
     db_then_restart: "{action} Poi `exelyn {profile_arg}gateway restart`."
     db_unavailable: "⚠️ Database delle sessioni non disponibile — i messaggi potrebbero non essere salvati e /resume sarà vuoto. Causa: {cause}. {action}"
   exelyn_grant:
-    expiring: "⚠️ L'accesso a EXELYN Portal di questo gateway scade il {when} (tra circa {days} giorno/i). Dopo, i modelli EXELYN e gli strumenti di Tool Gateway smetteranno di funzionare qui. Per rinnovarlo, inviami /login in un messaggio diretto oppure esegui `exelyn auth add exelyn --type oauth` sull'host."
+    expiring: "⚠️ L'accesso a Hermes Portal di questo gateway scade il {when} (tra circa {days} giorno/i). Dopo, i modelli EXELYN e gli strumenti di Tool Gateway smetteranno di funzionare qui. Per rinnovarlo, inviami /login in un messaggio diretto oppure esegui `exelyn auth add exelyn --type oauth` sull'host."
   cron_store:
     unwritable: "⚠️ L'archivio cron {store} non è scrivibile ({error}) dal {since}. I job pianificati vengono saltati finché non accetta di nuovo scritture. Soluzione: {fix}."
     recovered: "✅ L'archivio cron {store} è di nuovo scrivibile; {skipped} esecuzione/i saltata/e, ogni job viene recuperato una volta."
@@ -1727,7 +1727,7 @@ cli:
     subcommand_usage: "Uso: /billing [topup|upgrade]"
     load_failed: "{label}: {error}"
     load_failed_label: "Impossibile caricare la fatturazione"
-    not_logged_in: "Non hai effettuato l'accesso a EXELYN Portal."
+    not_logged_in: "Non hai effettuato l'accesso a Hermes Portal."
     run_portal_then: "Esegui `exelyn portal` per accedere, poi {cmd}."
     org_line: "Org: {org}"
     org_line_role: "Org: {org} · {role}"
@@ -2494,7 +2494,7 @@ cli:
     empty_base_url: "⚠️  Il resolver del provider ha restituito un URL base vuoto. Controlla la configurazione del provider o esegui: exelyn setup"
     switching_to_fallback: "⚠️  {reason} — passo al fallback: {provider} / {model}"
     first_run_no_provider: "☤ Nessun provider di inferenza è ancora configurato — rimediamo subito."
-    first_run_pick_provider: "Sceglierai un provider (l'OAuth di EXELYN Portal è il più rapido; nessuna chiave API richiesta) e un modello."
+    first_run_pick_provider: "Sceglierai un provider (l'OAuth di Hermes Portal è il più rapido; nessuna chiave API richiesta) e un modello."
     first_run_prompt: "Configurare un provider adesso? [S/n]:"
     first_run_skipped: "Saltato. Esegui 'exelyn model' o 'exelyn setup' in qualsiasi momento."
     first_run_cancelled: "Configurazione annullata. Esegui 'exelyn model' in qualsiasi momento."

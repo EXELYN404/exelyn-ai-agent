@@ -133,14 +133,14 @@ test('a client’s localStorage import only adds the keys a store lacks', async 
   const root = scratchHome()
   const file = uiPreferencesPath(root)
 
-  await writeUiPreferences(file, { values: { 'exelyn-desktop-mode-v1': 'dark' } })
+  await writeUiPreferences(file, { values: { 'hermes-desktop-mode-v1': 'dark' } })
 
   const seeded = await writeUiPreferences(file, {
     seed: true,
-    values: { 'exelyn-desktop-mode-v1': 'light', 'exelyn-desktop-theme-v2': 'exelyn' }
+    values: { 'hermes-desktop-mode-v1': 'light', 'hermes-desktop-theme-v2': 'exelyn' }
   })
 
-  assert.deepEqual(seeded.values, { 'exelyn-desktop-mode-v1': 'dark', 'exelyn-desktop-theme-v2': 'exelyn' })
+  assert.deepEqual(seeded.values, { 'hermes-desktop-mode-v1': 'dark', 'hermes-desktop-theme-v2': 'exelyn' })
   assert.deepEqual(readUiPreferences(file).values, seeded.values)
 })
 
@@ -151,16 +151,16 @@ test.skipIf(process.platform === 'win32' || process.getuid?.() === 0)(
   async () => {
     const home = scratchHome()
     const file = uiPreferencesPath(home)
-    await writeUiPreferences(file, { values: { 'exelyn-desktop-theme-v2': 'exelyn', 'exelyn.desktop.keybinds': '{}' } })
+    await writeUiPreferences(file, { values: { 'hermes-desktop-theme-v2': 'exelyn', 'exelyn.desktop.keybinds': '{}' } })
     const before = fs.readFileSync(file, 'utf8')
     fs.chmodSync(file, 0)
 
     try {
-      await assert.rejects(writeUiPreferences(file, { values: { 'exelyn-desktop-mode-v1': 'dark' } }), /unreadable/)
+      await assert.rejects(writeUiPreferences(file, { values: { 'hermes-desktop-mode-v1': 'dark' } }), /unreadable/)
 
       const pythonWrite = promisify(execFile)(
         python,
-        ['-c', 'from exelyn_cli.ui_preferences import write_preferences as w; w({"exelyn-desktop-mode-v1": "dark"})'],
+        ['-c', 'from exelyn_cli.ui_preferences import write_preferences as w; w({"hermes-desktop-mode-v1": "dark"})'],
         { cwd: repo, env: pythonEnv(home, home) }
       )
 

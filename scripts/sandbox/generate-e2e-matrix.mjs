@@ -47,7 +47,7 @@ import { fileURLToPath } from 'node:url';
  *   builds into the checkout without registering an OS entry point;
  *   packaged-app installs a signed bundle. Its native in-app update pair
  *   is declared separately, not crossed with source-checkout update methods.
- * @typedef {InstallMethod | 'exelyn-update' | 'open-app-update' | 'exelyn-desktop-app-update'} UpdateMethod
+ * @typedef {InstallMethod | 'exelyn-update' | 'open-app-update' | 'hermes-desktop-app-update'} UpdateMethod
  *   Every install method doubles as an update method (re-run it over the
  *   existing install), plus the updater CLI and the two app-update
  *   variants. The variants differ by launch surface: open-app-update
@@ -55,7 +55,7 @@ import { fileURLToPath } from 'node:url';
  *   (Start Menu / Desktop shortcuts) -- today only the windows desktop
  *   installer's stage registers one (install.sh --include-desktop
  *   builds the app but registers nothing), so these legs pair with a
- *   desktop-installer install; exelyn-desktop-app-update starts the app
+ *   desktop-installer install; hermes-desktop-app-update starts the app
  *   via `exelyn desktop`, which every install method provides on every
  *   OS that ships the desktop app. Both then update through the app's
  *   own Update button.
@@ -141,7 +141,7 @@ function startLabel(from, to) {
 export const SPEC = {
   windows: {
     install: [
-      // irm https://exelyn.exelyn404.com/install.ps1 | iex
+      // irm https://hermes.nousresearch.com/install.ps1 | iex
       { method: 'installer-script' },
       // The same one-liner with -IncludeDesktop: builds EXELYN.exe AND
       // registers Start Menu / Desktop shortcuts, so it is a second real
@@ -160,7 +160,7 @@ export const SPEC = {
       // exe (the entry point the desktop installer created).
       { method: 'open-app-update' },
       // Same button, app launched via `exelyn desktop`.
-      { method: 'exelyn-desktop-app-update' },
+      { method: 'hermes-desktop-app-update' },
     ],
   },
   macos: {
@@ -178,7 +178,7 @@ export const SPEC = {
       // but registers no OS entry point, so open-app-update legs pair
       // with a desktop-installer install (the published dmg).
       { method: 'open-app-update' },
-      { method: 'exelyn-desktop-app-update' },
+      { method: 'hermes-desktop-app-update' },
     ],
   },
   linux: {
@@ -194,7 +194,7 @@ export const SPEC = {
       // linux, so there is no open-app-update; `exelyn desktop` is always
       // the source-mode path (build apps/desktop from the checkout, launch
       // electron) and is the one app surface a linux install has.
-      { method: 'exelyn-desktop-app-update' },
+      { method: 'hermes-desktop-app-update' },
     ],
   },
 };
@@ -340,7 +340,7 @@ export function selectRoute(matrices, route) {
  */
 export function methodNeedsDesktop(m) {
   return m.startsWith('desktop-installer') || m === 'installer-script+desktop' ||
-    m === 'open-app-update' || m === 'exelyn-desktop-app-update';
+    m === 'open-app-update' || m === 'hermes-desktop-app-update';
 }
 
 /**

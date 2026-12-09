@@ -1,6 +1,6 @@
 name: morse-provider
 title: Morse
-repo: https://github.com/trymorse/exelyn-provider-morse
+repo: https://github.com/trymorse/hermes-provider-morse
 sha: 15b8532df9b8defaf2fc808b853e3741c1a74fd9
 description: >-
   Morse as a EXELYN model provider: private, OpenAI-compatible inference for open-weight chat
@@ -18,7 +18,7 @@ maintainer: trymorse
 tier: community
 category: models
 requires_exelyn: ">=0.22.5"
-docs_url: https://github.com/trymorse/exelyn-provider-morse#readme
+docs_url: https://github.com/trymorse/hermes-provider-morse#readme
 version: "1.0.0"
 platforms: []
 known_issues:

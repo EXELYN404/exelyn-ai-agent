@@ -90,7 +90,7 @@ export function useModelPickerFilterState(
     [pickerOpenId, portal]
   )
 
-  // eslint-disable-next-line exelyn-desktop/no-atom-mirrored-ref -- the close event reports the filter state the user last chose; the cleanup cannot read render-time state
+  // eslint-disable-next-line hermes-desktop/no-atom-mirrored-ref -- the close event reports the filter state the user last chose; the cleanup cannot read render-time state
   useEffect(() => {
     if (!portal) {
       return

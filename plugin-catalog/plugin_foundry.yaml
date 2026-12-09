@@ -1,6 +1,6 @@
 name: plugin_foundry
 title: Plugin Foundry
-repo: https://github.com/dolepee/exelyn-plugin-foundry
+repo: https://github.com/dolepee/hermes-plugin-foundry
 sha: 9345a56954d219f923a05712a7a68e44df5099a2
 description: >-
   Turn a narrow plugin request into a native EXELYN plugin: manifest, entry
@@ -25,7 +25,7 @@ tier: community
 category: automation
 requires_exelyn: ">=0.23.0"
 version: "0.1.5"
-docs_url: https://github.com/dolepee/exelyn-plugin-foundry/blob/9345a56954d219f923a05712a7a68e44df5099a2/README.md
+docs_url: https://github.com/dolepee/hermes-plugin-foundry/blob/9345a56954d219f923a05712a7a68e44df5099a2/README.md
 platforms: []
 known_issues:
   - "Declared runtime floor is EXELYN >=0.23.0. The public plugin API at 0.21.5 was audited, but runtime and approval acceptance is only recorded on v0.23."

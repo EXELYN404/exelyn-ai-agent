@@ -7,7 +7,7 @@ description: "iOS App Store market data in EXELYN: young apps that already earn,
 maintainer: synthentica
 tier: community
 category: tools
-docs_url: https://github.com/synthentica/fledly#exelyn-agent
+docs_url: https://github.com/synthentica/fledly#hermes-agent
 requires_exelyn: ">=0.21.6"
 readme: true
 platforms: []

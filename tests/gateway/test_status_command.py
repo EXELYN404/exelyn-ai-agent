@@ -191,7 +191,7 @@ async def test_status_command_uses_most_recent_persisted_model_route(tmp_path):
             tokens=TokenCounts(input_tokens=60),
             api_call_count=6,
             route=BillingRoute(model="upstage/solar-pro4:free", billing_provider="exelyn",
-                               billing_base_url="https://inference-api.exelyn404.com/v1/"),
+                               billing_base_url="https://inference-api.nousresearch.com/v1/"),
         ))
         db.usage.flush_usage()
         # Reproduce the inconsistent legacy summary observed in #87227.
@@ -199,7 +199,7 @@ async def test_status_command_uses_most_recent_persisted_model_route(tmp_path):
         db.usage.set_billing_route(
             "sess-1",
             provider="exelyn",
-            base_url="https://inference-api.exelyn404.com/v1/",
+            base_url="https://inference-api.nousresearch.com/v1/",
         )
 
         result = await runner._handle_message(_make_event("/status"))

@@ -285,13 +285,13 @@ def _web_feature(web_cfg: dict[str, object], tool_enabled: bool, managed: bool, 
 
 
 def managed_image_partner(config: dict[str, object]) -> Optional[str]:
-    """Partner the image request is dispatched to (``"FAL"``, ``"Krea"`` or ``"EXELYN Portal"``);
+    """Partner the image request is dispatched to (``"FAL"``, ``"Krea"`` or ``"Hermes Portal"``);
     ``None`` when a direct vendor owns it. Reads the stored values the way the runtime dispatcher
     does, so the label and the route cannot disagree."""
     from tools.image_generation_managed import FAL, KREA, PORTAL, managed_route
 
     section = _section(config, "image_gen")
-    return {FAL: "FAL", KREA: "Krea", PORTAL: "EXELYN Portal"}.get(
+    return {FAL: "FAL", KREA: "Krea", PORTAL: "Hermes Portal"}.get(
         managed_route(section.get("provider"), section.get("model")))
 
 
@@ -630,7 +630,7 @@ def prompt_enable_tool_gateway(config: dict[str, object], *, force_fresh: bool =
     return changed
 
 
-# Inline EXELYN Portal login for the Tool Gateway picker (`exelyn tools`)
+# Inline Hermes Portal login for the Tool Gateway picker (`exelyn tools`)
 
 
 def ensure_exelyn_portal_access(*, capability: str = "the EXELYN Tool Gateway", coverage_category: Optional[str] = None) -> bool:
@@ -669,21 +669,21 @@ def _confirm(prompt: str) -> Optional[bool]:
 
 
 def _run_exelyn_portal_login_only(*, capability: str) -> bool:
-    """Run the EXELYN Portal device-code OAuth and persist credentials only (no model selection, no
+    """Run the Hermes Portal device-code OAuth and persist credentials only (no model selection, no
     provider switch, no Tool Gateway bulk prompt). ``False`` if the user declined or the flow failed."""
     try:
         from exelyn_cli import auth
     except Exception as exc:  # pragma: no cover - defensive
-        print(f"  Could not start EXELYN Portal login: {exc}")
+        print(f"  Could not start Hermes Portal login: {exc}")
         return False
     print()
-    print(f"  {capability} requires a EXELYN Portal login.")
-    proceed = _confirm("  Log in to EXELYN Portal now? [Y/n]: ")
+    print(f"  {capability} requires a Hermes Portal login.")
+    proceed = _confirm("  Log in to Hermes Portal now? [Y/n]: ")
     if proceed is None:
         print()
         return False
     if not proceed:
-        print("  Skipped EXELYN Portal login.")
+        print("  Skipped Hermes Portal login.")
         return False
     try:
         # Snapshot active_provider so a tool-config login never silently switches inference to EXELYN.
@@ -694,7 +694,7 @@ def _run_exelyn_portal_login_only(*, capability: str) -> bool:
         from exelyn_cli.anon_auth import is_guest_state
 
         shared = auth._read_shared_exelyn_state()
-        if shared and not is_guest_state(shared) and _confirm("  Found existing EXELYN OAuth credentials. Import them? [Y/n]: ") is not False:
+        if shared and not is_guest_state(shared) and _confirm("  Found existing Hermes OAuth credentials. Import them? [Y/n]: ") is not False:
             auth_state = auth._try_import_shared_exelyn_state(timeout_seconds=15.0)
         if auth_state is None:
             auth_state = auth._exelyn_device_code_login()
@@ -712,7 +712,7 @@ def _run_exelyn_portal_login_only(*, capability: str) -> bool:
         handoff = drain()  # a replaced free tier hands its apps over once both saves land
         auth._sync_exelyn_pool_from_auth_store()
         settle_after_upgrade(auth_state)  # a config left on the free tier's route moves to the account
-        print("  EXELYN Portal login successful.")
+        print("  Hermes Portal login successful.")
         for line in (line for view in handoff for line in result_lines(view)):
             print(f"  {line}")
         return True
@@ -723,5 +723,5 @@ def _run_exelyn_portal_login_only(*, capability: str) -> bool:
         # _exelyn_device_code_login raises SystemExit on subscription_required (guidance already printed).
         return False
     except Exception as exc:
-        print(f"  EXELYN Portal login failed: {exc}")
+        print(f"  Hermes Portal login failed: {exc}")
         return False

@@ -1,5 +1,5 @@
 name: home-dashboard
-repo: https://github.com/albertocvrrbs/exelyn-home-dashboard
+repo: https://github.com/albertocvrrbs/hermes-home-dashboard
 sha: 993ac13c11541ae6e99ca816206746a1e727f503
 description: >-
   Personalizable rice-style Home page for EXELYN Web and Desktop: draggable, resizable widgets
@@ -24,16 +24,16 @@ maintainer: albertocvrrbs
 tier: community
 category: desktop
 requires_exelyn: ">=0.21.5"
-docs_url: https://github.com/albertocvrrbs/exelyn-home-dashboard#readme
+docs_url: https://github.com/albertocvrrbs/hermes-home-dashboard#readme
 version: "1.10.4"
-image: https://raw.githubusercontent.com/albertocvrrbs/exelyn-home-dashboard/993ac13c11541ae6e99ca816206746a1e727f503/assets/catalog-banner.png
+image: https://raw.githubusercontent.com/albertocvrrbs/hermes-home-dashboard/993ac13c11541ae6e99ca816206746a1e727f503/assets/catalog-banner.png
 screenshots:
-  - https://raw.githubusercontent.com/albertocvrrbs/exelyn-home-dashboard/993ac13c11541ae6e99ca816206746a1e727f503/assets/screenshot-home.png
-  - https://raw.githubusercontent.com/albertocvrrbs/exelyn-home-dashboard/993ac13c11541ae6e99ca816206746a1e727f503/assets/screenshot-board.png
-  - https://raw.githubusercontent.com/albertocvrrbs/exelyn-home-dashboard/993ac13c11541ae6e99ca816206746a1e727f503/assets/screenshot-board-flow.png
-  - https://raw.githubusercontent.com/albertocvrrbs/exelyn-home-dashboard/993ac13c11541ae6e99ca816206746a1e727f503/assets/screenshot-live-cards.png
-  - https://raw.githubusercontent.com/albertocvrrbs/exelyn-home-dashboard/993ac13c11541ae6e99ca816206746a1e727f503/assets/screenshot-board-model-picker.png
-  - https://raw.githubusercontent.com/albertocvrrbs/exelyn-home-dashboard/993ac13c11541ae6e99ca816206746a1e727f503/assets/screenshot-spend.png
+  - https://raw.githubusercontent.com/albertocvrrbs/hermes-home-dashboard/993ac13c11541ae6e99ca816206746a1e727f503/assets/screenshot-home.png
+  - https://raw.githubusercontent.com/albertocvrrbs/hermes-home-dashboard/993ac13c11541ae6e99ca816206746a1e727f503/assets/screenshot-board.png
+  - https://raw.githubusercontent.com/albertocvrrbs/hermes-home-dashboard/993ac13c11541ae6e99ca816206746a1e727f503/assets/screenshot-board-flow.png
+  - https://raw.githubusercontent.com/albertocvrrbs/hermes-home-dashboard/993ac13c11541ae6e99ca816206746a1e727f503/assets/screenshot-live-cards.png
+  - https://raw.githubusercontent.com/albertocvrrbs/hermes-home-dashboard/993ac13c11541ae6e99ca816206746a1e727f503/assets/screenshot-board-model-picker.png
+  - https://raw.githubusercontent.com/albertocvrrbs/hermes-home-dashboard/993ac13c11541ae6e99ca816206746a1e727f503/assets/screenshot-spend.png
 capabilities:
   provides_tools:
     - board_read

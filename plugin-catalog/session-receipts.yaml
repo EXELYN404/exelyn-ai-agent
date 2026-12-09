@@ -1,5 +1,5 @@
 name: session-receipts
-repo: https://github.com/ryanomara/exelyn-plugin-receipts
+repo: https://github.com/ryanomara/hermes-plugin-receipts
 sha: 54088cdea3c808dda31406c18690ec27b7b882bc
 title: "Session Receipts: session flight recorder + weekly process digest"
 description: >-
@@ -18,7 +18,7 @@ description: >-
 maintainer: Ryan O'Mara
 tier: community
 category: tools
-docs_url: https://github.com/ryanomara/exelyn-plugin-receipts#readme
+docs_url: https://github.com/ryanomara/hermes-plugin-receipts#readme
 version: "1.2.1"
 platforms: []
 capabilities:

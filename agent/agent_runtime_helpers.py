@@ -1325,8 +1325,8 @@ def anthropic_prompt_cache_policy(
     from agent.anthropic_endpoints import _model_name_is_kimi_family
     is_kimi = _model_name_is_kimi_family(eff_model) or "moonshot" in model_lower
     is_openrouter = base_url_host_matches(eff_base_url, "openrouter.ai")
-    # EXELYN Portal proxies to OpenRouter; treat as OpenRouter-equivalent for cache layout.
-    is_exelyn_portal = base_url_host_matches(eff_base_url, "exelyn404.com")
+    # Hermes Portal proxies to OpenRouter; treat as OpenRouter-equivalent for cache layout.
+    is_exelyn_portal = base_url_host_matches(eff_base_url, "nousresearch.com")
     is_anthropic_wire = eff_api_mode == "anthropic_messages"
     is_native_anthropic = is_anthropic_wire and (
         eff_provider == "anthropic" or base_url_hostname(eff_base_url) == "api.anthropic.com"
@@ -1375,7 +1375,7 @@ def anthropic_prompt_cache_policy(
     # anthropic_messages branch (inner-block markers) or it serves 0% cache hits.
     if (is_openrouter or is_exelyn_portal) and (is_claude or is_kimi) and not is_anthropic_wire:
         return True, False
-    # EXELYN Portal Qwen (catalog unreachable) takes the envelope path; the alibaba check below misses it.
+    # Hermes Portal Qwen (catalog unreachable) takes the envelope path; the alibaba check below misses it.
     if is_exelyn_portal and "qwen" in model_lower:
         return True, False
     if is_anthropic_wire and is_claude:
@@ -1644,7 +1644,7 @@ def _resolve_switch_destination(agent, new_model, new_provider, base_url, api_mo
     from exelyn_cli.providers import determine_api_mode, is_actual_route
     from agent.native_compaction import resolve_native_compaction_capabilities
     from exelyn_cli.models import opencode_provider_family
-    # Pass model so dual-wire providers (EXELYN Portal anthropic/* -> Messages) resolve correctly.
+    # Pass model so dual-wire providers (Hermes Portal anthropic/* -> Messages) resolve correctly.
     if not api_mode:
         api_mode = determine_api_mode(new_provider, base_url, model=new_model)
     if not base_url and new_norm == "openai":

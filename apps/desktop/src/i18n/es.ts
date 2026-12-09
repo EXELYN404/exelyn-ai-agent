@@ -583,7 +583,7 @@ export const esOverrides = {
     handoffLead: 'Continúa la conversación en:',
     links: {
       github: 'Issues de GitHub',
-      portal: 'Soporte de EXELYN Portal',
+      portal: 'Soporte de Hermes Portal',
       discord: 'Discord'
     }
   },
@@ -1904,7 +1904,7 @@ export const esOverrides = {
       sshErrHostKey:
         'La clave del host CAMBIÓ desde la última conexión. Confirma que sea un cambio esperado, ejecuta ssh-keygen -R <host> y vuelve a conectar.',
       sshErrNotInstalled:
-        'EXELYN no está instalado en el host remoto. Instálalo allí (curl -fsSL https://exelyn-agent.exelyn404.com/install.sh | sh) o indica la ruta de EXELYN.',
+        'EXELYN no está instalado en el host remoto. Instálalo allí (curl -fsSL https://hermes-agent.nousresearch.com/install.sh | sh) o indica la ruta de EXELYN.',
       sshErrPlatform:
         'Plataforma remota no compatible. El modo SSH de EXELYN Desktop admite hosts remotos Linux, macOS y Windows.',
       sshErrTimeout: 'La conexión SSH agotó el tiempo de espera. Es posible que el host no responda o esté en reposo.',
@@ -3156,8 +3156,8 @@ export const esOverrides = {
       qrAlt: (platform: string) => `Código QR del bot compartido de ${platform}`,
       managed: 'Gestionado por Team Gateway',
       managedNote: (platform: string) => `Team Gateway gestiona la mensajería en esta instancia, así que el gateway desactiva la conexión directa de ${platform} en cada inicio. Para usarla junto al relay, define GATEWAY_RELAY_ALLOW_DIRECT_PLATFORMS=true en el entorno del gateway (una conexión directa impide que la instancia escale a cero y puede entregar mensajes dos veces).`,
-      managedIntro: 'Las cuentas de este agente se vinculan desde EXELYN Portal.',
-      openPortal: 'Vincular cuentas en EXELYN Portal',
+      managedIntro: 'Las cuentas de este agente se vinculan desde Hermes Portal.',
+      openPortal: 'Vincular cuentas en Hermes Portal',
       noNewAccount: (platform: string) =>
         `El código ya no está activo y no apareció ninguna cuenta nueva. Si tu cuenta de ${platform} no aparece, obtén un código nuevo e inténtalo otra vez.`
     },
@@ -3445,7 +3445,7 @@ export const esOverrides = {
       description:
         'Las sesiones de este perfil se ejecutarán en el EXELYN remoto que indiques, en lugar de en este equipo.',
       urlLabel: 'Dirección remota',
-      urlPlaceholder: 'https://exelyn.example.com',
+      urlPlaceholder: 'https://hermes.example.com',
       urlInvalid: 'Introduce una dirección completa que empiece por http:// o https://',
       tokenLabel: 'Token de acceso',
       tokenPlaceholder: 'Pega el token de sesión remota',
@@ -4529,7 +4529,7 @@ export const esOverrides = {
       'Introduce la URL de tu gateway. EXELYN Desktop detectará si necesita un token o iniciar sesión en el navegador.',
     remoteUrlTitle: 'URL del gateway',
     remoteUrlDesc: 'Usa la URL base del gateway de EXELYN e incluye https:// si es remoto.',
-    remoteUrlPlaceholder: 'https://gateway.example.com/exelyn',
+    remoteUrlPlaceholder: 'https://gateway.example.com/hermes',
     probing: 'Detectando la autenticación del gateway…',
     probeError:
       'EXELYN no puede llegar a esa dirección. Comprueba la URL y que el otro equipo esté ejecutando EXELYN; las opciones de inicio de sesión aparecen cuando responde.',
@@ -5270,7 +5270,7 @@ export const esOverrides = {
         },
         free_tier_rate_limited: {
           title: 'Cupo gratuito agotado',
-          body: 'Inicia sesión o regístrate en EXELYN Portal para continuar, o conecta otro proveedor.'
+          body: 'Inicia sesión o regístrate en Hermes Portal para continuar, o conecta otro proveedor.'
         },
         free_tier_at_capacity: {
           title: 'El nivel gratuito está ocupado',
@@ -5341,7 +5341,7 @@ export const esOverrides = {
       errorOpenEXELYNFolderFailed: 'No se pudo abrir la carpeta de EXELYN',
       errorUpdateApiKey: 'Actualizar clave API',
       errorSignInAgain: (provider: string) => `Volver a iniciar sesión en ${provider}`,
-      errorSignInFreeTier: 'Inicia sesión o regístrate en EXELYN Portal',
+      errorSignInFreeTier: 'Inicia sesión o regístrate en Hermes Portal',
       errorOauthExpired: (provider: string) =>
         `Tu sesión de ${provider} caducó o se revocó. Vuelve a iniciar sesión para seguir chateando.`,
       errorOpenLogs: 'Abrir registros',

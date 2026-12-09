@@ -504,7 +504,7 @@ def _free_tier_exelyn_row(row: dict) -> dict | None:
     if not anon_auth.guest_allowed():
         return None
     if not anon_auth.free_inference_active():
-        return row  # a guest without the welcome trial here: the row is whatever real EXELYN login exists
+        return row  # a guest without the welcome trial here: the row is whatever real Hermes login exists
     out = dict(row)
     out["name"] = anon_auth.FREE_TIER_LABEL
     out["models"] = [anon_auth.GUEST_MODEL]

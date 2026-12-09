@@ -21,7 +21,7 @@ image: https://raw.githubusercontent.com/RajaRenga/RemediGenius-CE/b35dac39c036d
 screenshots:
   - https://raw.githubusercontent.com/RajaRenga/RemediGenius-CE/b35dac39c036db9e38249b13d1bf7c02be7ec6fd/docs/media/spot-v091/board-overview.png
   - https://raw.githubusercontent.com/RajaRenga/RemediGenius-CE/b35dac39c036db9e38249b13d1bf7c02be7ec6fd/docs/media/spot-v091/knowledge.png
-  - https://raw.githubusercontent.com/RajaRenga/RemediGenius-CE/b35dac39c036db9e38249b13d1bf7c02be7ec6fd/docs/media/exelyn-triage/coverage-response.png
+  - https://raw.githubusercontent.com/RajaRenga/RemediGenius-CE/b35dac39c036db9e38249b13d1bf7c02be7ec6fd/docs/media/hermes-triage/coverage-response.png
 requires_exelyn: ">=0.23.1"
 platforms: [windows, macos, linux]
 capabilities:

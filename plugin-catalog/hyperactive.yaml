@@ -20,7 +20,7 @@ screenshots:
   - https://raw.githubusercontent.com/justin06lee/hyperactive/15e51c1ef89ef6b50abefdaf72c33fa28db4d68f/docs/media/screens/06-hands.png
 readme: true
 known_issues:
-  - "A Telegram reaction answers the most recently asked card only (EXELYN does not pass the delivered message id), and the reaction path has not been tested against a live bot yet."
+  - https://raw.githubusercontent.com/justin06lee/hyperactive/15e51c1ef89ef6b50abefdaf72c33fa28db4d68f/docs/media/screens/01-listens.png
   - "Hands: screenshots cover the main display only; no pointer input on Wayland; the macOS paths are covered by script-level tests but have not yet been run on a real Mac."
 platforms: []
 capabilities:

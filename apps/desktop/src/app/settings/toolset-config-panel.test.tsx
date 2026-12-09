@@ -740,7 +740,7 @@ describe('ToolsetConfigPanel', () => {
       expect(notify).not.toHaveBeenCalledWith(expect.objectContaining({ kind: 'success' }))
     })
 
-    it('drives the existing EXELYN OAuth device-code flow from the sign-in action and refetches', async () => {
+    it('drives the existing Hermes OAuth device-code flow from the sign-in action and refetches', async () => {
       const { notify } = await import('@/store/notifications')
 
       getToolsetConfig.mockResolvedValue(exelynBrowserConfig())
@@ -755,7 +755,7 @@ describe('ToolsetConfigPanel', () => {
         flow: 'device_code',
         session_id: 'sess-1',
         user_code: 'EXELYN-1234',
-        verification_url: 'https://portal.exelyn404.com/device?user_code=EXELYN-1234',
+        verification_url: 'https://portal.nousresearch.com/device?user_code=EXELYN-1234',
         poll_interval: 5,
         expires_in: 600
       })
@@ -783,7 +783,7 @@ describe('ToolsetConfigPanel', () => {
 
         await waitFor(() => expect(startOAuthLogin).toHaveBeenCalledWith('exelyn'))
         expect(openSpy).toHaveBeenCalledWith(
-          'https://portal.exelyn404.com/device?user_code=EXELYN-1234',
+          'https://portal.nousresearch.com/device?user_code=EXELYN-1234',
           '_blank',
           'noopener,noreferrer'
         )

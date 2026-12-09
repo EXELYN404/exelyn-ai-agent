@@ -22,11 +22,11 @@ screenshots:
 known_issues:
   - Omarchy foreground control is qualified on ARM64 Apple Silicon/Lume and x86-64 Linux KVM. KVM uses the pinned image, software-rendered graphics and a matching Hyprland module; KVM background input and GPU passthrough are outside the tested scope. Lume background input remains experimental.
   - Linux uses a reviewed preview-grade driver pin; rolling system updates require compatibility checks.
-  - Declares websockets==15.0.1 for gateway scheduling and Pillow>=11.0.0,<14 for screenshot verification; EXELYN requests dependency consent during installation.
+  - https://raw.githubusercontent.com/rbur0425/ownmachine/18707efa80e0376fed216a982677842b3d521244/docs/media/releases/1.1.0/windows.webp
   - Windows support is Windows 11 Enterprise Evaluation x86-64 on Linux KVM/libvirt; Home/Pro, Windows ARM and other hypervisors are not qualified.
   - Administrator firewall/runtime registration and manual guest consent/sign-in are required; Windows first DVD boot needs the private viewer.
   - Linux host reboot acceptance was skipped; firewall-service restart is tested. Broad Windows background/pixel input and clipboard sync are not qualified.
-  - EXELYN must use in-process plugin isolation; keep viewer credentials separate and configure the OwnMachine computer_use backend and shared control directory.
+  - https://raw.githubusercontent.com/rbur0425/ownmachine/18707efa80e0376fed216a982677842b3d521244/docs/media/releases/1.1.0/macos.webp
   - Guest provisioning downloads pinned upstream driver artifacts; Windows installation uses operator-supplied verified Microsoft media; Omarchy KVM requires the pinned x86-64 image, driver and build inputs. Guest-driver updates require separate fresh-guest qualification.
   - Independent ALF-only random-port blocking and reboot persistence of the new security setup are unverified.
   - One initial guest boot hung; later restart checks passed.

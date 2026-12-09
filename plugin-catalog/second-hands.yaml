@@ -5,7 +5,7 @@
 # loadable, declared tools/hooks match registrations, security scan safe, no
 # core override, desktop surface inside the SDK). No self-updating code (rule 3).
 name: second-hands
-repo: https://github.com/zaxcoraider/exelyn-second-hands
+repo: https://github.com/zaxcoraider/hermes-second-hands
 sha: "b9cd7437726b8452ea697d226174fdaf8597ea03"
 description: >-
   Hands-on task coach: a live camera pane in EXELYN Desktop watches your hands
@@ -24,15 +24,15 @@ tier: community
 category: desktop
 requires_exelyn: ">=0.23.0"
 version: "0.1.0"
-docs_url: https://github.com/zaxcoraider/exelyn-second-hands
+docs_url: https://github.com/zaxcoraider/hermes-second-hands
 title: "Second Hands"
-image: https://raw.githubusercontent.com/zaxcoraider/exelyn-second-hands/b9cd7437726b8452ea697d226174fdaf8597ea03/docs/banner.png
+image: https://raw.githubusercontent.com/zaxcoraider/hermes-second-hands/b9cd7437726b8452ea697d226174fdaf8597ea03/docs/banner.png
 screenshots:
-  - https://raw.githubusercontent.com/zaxcoraider/exelyn-second-hands/b9cd7437726b8452ea697d226174fdaf8597ea03/docs/pane-stop.png
-  - https://raw.githubusercontent.com/zaxcoraider/exelyn-second-hands/b9cd7437726b8452ea697d226174fdaf8597ea03/docs/chat-card.png
-  - https://raw.githubusercontent.com/zaxcoraider/exelyn-second-hands/b9cd7437726b8452ea697d226174fdaf8597ea03/docs/alert-lithium.png
-  - https://raw.githubusercontent.com/zaxcoraider/exelyn-second-hands/b9cd7437726b8452ea697d226174fdaf8597ea03/docs/report.png
-  - https://raw.githubusercontent.com/zaxcoraider/exelyn-second-hands/b9cd7437726b8452ea697d226174fdaf8597ea03/docs/chat-card-done.png
+  - https://raw.githubusercontent.com/zaxcoraider/hermes-second-hands/b9cd7437726b8452ea697d226174fdaf8597ea03/docs/pane-stop.png
+  - https://raw.githubusercontent.com/zaxcoraider/hermes-second-hands/b9cd7437726b8452ea697d226174fdaf8597ea03/docs/chat-card.png
+  - https://raw.githubusercontent.com/zaxcoraider/hermes-second-hands/b9cd7437726b8452ea697d226174fdaf8597ea03/docs/alert-lithium.png
+  - https://raw.githubusercontent.com/zaxcoraider/hermes-second-hands/b9cd7437726b8452ea697d226174fdaf8597ea03/docs/report.png
+  - https://raw.githubusercontent.com/zaxcoraider/hermes-second-hands/b9cd7437726b8452ea697d226174fdaf8597ea03/docs/chat-card-done.png
 platforms: []
 capabilities:
   provides_tools:

@@ -25,7 +25,7 @@ test.beforeAll(async () => {
                 await vite.transformIndexHtml(
                   request.url || '/tool-group-grid-containment-test',
                   `<!doctype html>
-<html lang="en" data-exelyn-desktop-host="browser" style="height:100%">
+<html lang="en" data-hermes-desktop-host="browser" style="height:100%">
 <head><meta name="viewport" content="width=device-width, initial-scale=1"></head>
 <body style="margin:0;min-height:100%"><div id="root"></div>
 <script type="module" src="/src/test/tool-group-grid-containment.fixture.tsx"></script></body></html>`

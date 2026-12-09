@@ -28,7 +28,7 @@ const transport = vi.hoisted(() => ({ request: vi.fn(), ready: false }))
 
 vi.mock('@/exelyn', async importOriginal => ({
   ...(await importOriginal<typeof EXELYNApi>()),
-  listOAuthProviders: vi.fn(async () => ({ providers: [makeOAuthProvider('exelyn', 'EXELYN Portal')] })),
+  listOAuthProviders: vi.fn(async () => ({ providers: [makeOAuthProvider('exelyn', 'Hermes Portal')] })),
   getGlobalModelOptions: vi.fn(async () => ({ providers: [] }))
 }))
 vi.mock('@/store/onboarding-scope', async importOriginal => ({
@@ -69,7 +69,7 @@ beforeEach(() => {
     configured: false,
     flow: { status: 'idle' },
     mode: 'oauth',
-    providers: [makeOAuthProvider('exelyn', 'EXELYN Portal')],
+    providers: [makeOAuthProvider('exelyn', 'Hermes Portal')],
     reason: null,
     requested: false,
     firstRunSkipped: false,

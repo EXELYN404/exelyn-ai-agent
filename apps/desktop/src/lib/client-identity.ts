@@ -48,7 +48,7 @@ function versionWithin(ms: number): Promise<string> {
 export async function desktopClientIdentity(): Promise<CanonicalClientIdentity> {
   const client: CanonicalClientIdentity = isBrowserHostedDesktop()
     ? { kind: 'webapp', name: 'exelyn-webapp' }
-    : { kind: 'desktop', name: 'exelyn-desktop' }
+    : { kind: 'desktop', name: 'hermes-desktop' }
 
   const version = await versionWithin(VERSION_WAIT_MS)
 

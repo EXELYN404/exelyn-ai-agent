@@ -1,6 +1,6 @@
 name: exelyn-r0b0t-vibecad
 title: vibeCAD
-repo: https://github.com/r0b0tlab/exelyn-r0b0t-vibeCAD
+repo: https://github.com/r0b0tlab/hermes-r0b0t-vibeCAD
 sha: "edd839b727540875cdb4ec196796495f67598e90"
 description: >
   Profile-driven FDM CAD: executes trusted build123d workspace models or

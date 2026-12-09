@@ -1,6 +1,6 @@
 name: zenifra
 title: Zenifra
-repo: https://github.com/zenifra/exelyn-provider-zenifra
+repo: https://github.com/zenifra/hermes-provider-zenifra
 sha: bd43d132ef13d419be91035520198ec264adb169
 description: >-
   Zenifra as a EXELYN model provider (`--provider zenifra`, alias `zenifra-ai`) over its
@@ -14,7 +14,7 @@ maintainer: zenifra
 tier: community
 category: models
 requires_exelyn: ">=0.22.0"
-docs_url: https://github.com/zenifra/exelyn-provider-zenifra#readme
+docs_url: https://github.com/zenifra/hermes-provider-zenifra#readme
 version: "1.0.0"
 capabilities:
   provides_tools: []

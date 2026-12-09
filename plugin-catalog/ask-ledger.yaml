@@ -1,6 +1,6 @@
 name: ask-ledger
 version: "0.2.0"
-repo: https://github.com/bhaskarduvvuri/exelyn-ask-ledger
+repo: https://github.com/bhaskarduvvuri/hermes-ask-ledger
 sha: 1986b146f7fbddf5437744ec9d72bf8caa88cb8a
 subdir: plugin
 title: Ask Ledger
@@ -9,7 +9,7 @@ maintainer: bhaskarduvvuri
 tier: community
 category: tools
 requires_exelyn: ">=0.22.6"
-docs_url: https://github.com/bhaskarduvvuri/exelyn-ask-ledger#readme
+docs_url: https://github.com/bhaskarduvvuri/hermes-ask-ledger#readme
 platforms: [linux, macos]
 capabilities:
   provides_tools:

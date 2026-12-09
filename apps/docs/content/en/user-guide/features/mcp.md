@@ -977,7 +977,7 @@ platforms:
   webhook:
     enabled: true
     extra:
-      public_url: "https://exelyn.example.com"
+      public_url: "https://hermes.example.com"
 ```
 
 The server then gets three more utility tools:
@@ -1030,7 +1030,7 @@ exelyn plugins install mcp-serve
 }
 ```
 
-It used to be built in as `exelyn mcp serve`. An MCP client configured with `"args": ["mcp", "serve"]` changes them to `["mcp-serve"]`; the tool names and parameters are unchanged, and `exelyn mcp serve` now prints the new spelling and the install line. Tools, the `--tools` mode and its safety limits are documented in the [plugin's README](https://github.com/EXELYN404/exelyn-official-plugins/tree/main/mcp-serve).
+It used to be built in as `exelyn mcp serve`. An MCP client configured with `"args": ["mcp", "serve"]` changes them to `["mcp-serve"]`; the tool names and parameters are unchanged, and `exelyn mcp serve` now prints the new spelling and the install line. Tools, the `--tools` mode and its safety limits are documented in the [plugin's README](https://github.com/NousResearch/hermes-official-plugins/tree/main/mcp-serve).
 
 ## Related docs
 

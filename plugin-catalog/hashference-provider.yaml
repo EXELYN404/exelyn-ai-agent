@@ -1,6 +1,6 @@
 name: hashference-provider
 title: Hashference
-repo: https://github.com/0xalank/exelyn-hashference-provider
+repo: https://github.com/0xalank/hermes-hashference-provider
 sha: 82700f5377a46f0e7bd482c907ed04090b6305be
 subdir: hashference-provider
 version: "1.0.0"
@@ -9,7 +9,7 @@ maintainer: 0xalank
 tier: community
 category: models
 requires_exelyn: ">=0.22.5"
-docs_url: https://github.com/0xalank/exelyn-hashference-provider
+docs_url: https://github.com/0xalank/hermes-hashference-provider
 platforms: []
 capabilities:
   provides_tools: []

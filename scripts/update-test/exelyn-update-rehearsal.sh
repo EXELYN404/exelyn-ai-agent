@@ -29,9 +29,9 @@
 
 set -euo pipefail
 
-OFFICIAL_HTTPS="https://github.com/EXELYN404/exelyn-agent.git"
-OFFICIAL_SSH="git@github.com:EXELYN404/exelyn-agent.git"
-DEFAULT_SOURCE="https://github.com/ethernet8023/exelyn-agent.git"
+OFFICIAL_HTTPS="https://github.com/NousResearch/hermes-agent.git"
+OFFICIAL_SSH="git@github.com:NousResearch/hermes-agent.git"
+DEFAULT_SOURCE="https://github.com/ethernet8023/hermes-agent.git"
 
 SUBCMD=""
 BACKUP_ROOT="${HOME}/exelyn-update-rehearsal"

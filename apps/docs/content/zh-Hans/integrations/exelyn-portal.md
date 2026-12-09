@@ -1,12 +1,12 @@
 ---
 sidebar_position: 1
-title: "EXELYN Portal"
+title: "Hermes Portal"
 description: "一个订阅，300+ 前沿模型，以及 Tool Gateway —— 运行 EXELYN AGENT 的推荐方式"
 ---
 
-# EXELYN Portal
+# Hermes Portal
 
-[EXELYN Portal](https://portal.exelyn404.com) 是 EXELYN404 的统一订阅网关，也是**运行 EXELYN AGENT 的推荐方式**。一次 OAuth 登录，即可替代原本需要手动配置的各模型厂商独立账号、API 密钥和计费关系。
+[Hermes Portal](https://portal.nousresearch.com) 是 EXELYN404 的统一订阅网关，也是**运行 EXELYN AGENT 的推荐方式**。一次 OAuth 登录，即可替代原本需要手动配置的各模型厂商独立账号、API 密钥和计费关系。
 
 如果你只有时间配置一件事，就配置这个。最快路径：
 
@@ -16,7 +16,7 @@ exelyn setup --portal
 
 这条命令会完成 Portal OAuth 认证，让你选择一个 EXELYN 模型，在 `config.yaml` 中将 EXELYN 设为推理提供商，并开启 Tool Gateway。完成后即可立即运行 `exelyn chat`。
 
-还没有订阅？前往 [portal.exelyn404.com/manage-subscription](https://portal.exelyn404.com/manage-subscription) 注册，然后回来运行上面的命令。
+还没有订阅？前往 [portal.nousresearch.com/manage-subscription](https://portal.nousresearch.com/manage-subscription) 注册，然后回来运行上面的命令。
 
 ## 订阅包含的内容
 
@@ -35,7 +35,7 @@ Portal 代理了来自整个生态系统的精选 agentic 模型目录——统�
 | **GLM / Zhipu** | GLM-4.6、GLM-4-Plus |
 | **MiniMax** | M2.7、M1 |
 | **xAI** | Grok-4、Grok-3 |
-| **EXELYN** | EXELYN-4-70B、EXELYN-4-405B（对话，见[下方说明](#a-note-on-exelyn-4)） |
+| **EXELYN** | EXELYN-4-70B、EXELYN-4-405B（对话，见[下方说明](#a-note-on-hermes-4)） |
 | **+ 其他所有模型** | 240+ 额外模型——完整的 agentic 前沿生态 |
 
 底层上，Portal 会为每个模型选择最合适的后端——部分模型通过 OpenRouter 路由，其他模型则通过专有或备用提供商，且某个模型的路由方式可能随时间调整。所有用量都统一计入你的 EXELYN 订阅。在会话中途用 `/model` 即可在 Claude Sonnet 4.6（适合代码）和 Gemini 2.5 Pro（适合长上下文）之间切换——无需新凭证，无需充值，不会遇到余额为零的意外报错。
@@ -81,7 +81,7 @@ EXELYN404 自家的 **EXELYN 4** 系列（EXELYN-4-70B、EXELYN-4-405B）通过 
 /model deepseek/deepseek-v3.2          # 高性价比代码模型
 ```
 
-Portal 自身的[模型信息页](https://portal.exelyn404.com/info)也有相同警告，因此这不是 EXELYN 侧的主观意见——这是 EXELYN404 的官方指导。
+Portal 自身的[模型信息页](https://portal.nousresearch.com/info)也有相同警告，因此这不是 EXELYN 侧的主观意见——这是 EXELYN404 的官方指导。
 
 ## 配置
 
@@ -93,14 +93,14 @@ exelyn setup --portal
 
 一次性完成全部配置：
 
-1. 打开浏览器跳转至 portal.exelyn404.com 进行 OAuth 登录
+1. 打开浏览器跳转至 portal.nousresearch.com 进行 OAuth 登录
 2. 将 refresh token 存储至 `~/.exelyn/auth.json`
 3. 让你从精选列表中选择一个 EXELYN 模型（也可跳过以保留当前模型）
 4. 在 `~/.exelyn/config.yaml` 中将 EXELYN 设为推理提供商（当你选择模型时）
 5. 开启 Tool Gateway（网页、图像、TTS、浏览器路由）
 6. 返回终端，即可运行 `exelyn chat`
 
-如果还没有订阅，请先在 [portal.exelyn404.com/manage-subscription](https://portal.exelyn404.com/manage-subscription) 注册。
+如果还没有订阅，请先在 [portal.nousresearch.com/manage-subscription](https://portal.nousresearch.com/manage-subscription) 注册。
 
 ### 已有安装——在现有提供商旁添加 Portal
 
@@ -108,7 +108,7 @@ exelyn setup --portal
 
 ```bash
 exelyn model
-# 从提供商列表中选择 "EXELYN Portal"
+# 从提供商列表中选择 "Hermes Portal"
 # 浏览器打开，登录，完成
 ```
 
@@ -127,7 +127,7 @@ OAuth 需要浏览器，但回调的 loopback 运行在 EXELYN 所在的机器�
 ### 查看当前配置状态
 
 ```bash
-exelyn portal            # 登录 EXELYN Portal 并完成配置（一键引导）
+exelyn portal            # 登录 Hermes Portal 并完成配置（一键引导）
 exelyn portal info       # 登录状态、订阅信息、模型与 gateway 路由
 exelyn portal tools      # 详细的 Tool Gateway 目录及每个工具的路由信息
 exelyn portal open       # 在浏览器中打开订阅管理页面
@@ -138,18 +138,18 @@ exelyn portal open       # 在浏览器中打开订阅管理页面
 `exelyn portal info` 给出高层概览：
 
 ```
-  EXELYN Portal
+  Hermes Portal
   ───────────
   Auth:    ✓ logged in
-  Portal:  https://portal.exelyn404.com
+  Portal:  https://portal.nousresearch.com
   Model:   ✓ using EXELYN as inference provider
 
   Tool Gateway
   ────────────
-  Web search & extract  via EXELYN Portal
-  Image generation      via EXELYN Portal
-  Text-to-speech        via EXELYN Portal
-  Browser automation    via EXELYN Portal
+  Web search & extract  via Hermes Portal
+  Image generation      via Hermes Portal
+  Text-to-speech        via Hermes Portal
+  Browser automation    via Hermes Portal
   Cloud terminal        not configured
 ```
 
@@ -194,7 +194,7 @@ Tool Gateway 是按工具单独选择启用的，而非全部或全不。完整�
 
 随时管理套餐、查看用量或升级/取消：
 
-- **网页端：** [portal.exelyn404.com/manage-subscription](https://portal.exelyn404.com/manage-subscription)
+- **网页端：** [portal.nousresearch.com/manage-subscription](https://portal.nousresearch.com/manage-subscription)
 - **CLI 快捷方式：** `exelyn portal open`（在默认浏览器中打开同一页面）
 
 ## 配置参考
@@ -205,7 +205,7 @@ Tool Gateway 是按工具单独选择启用的，而非全部或全不。完整�
 model:
   provider: exelyn
   default: anthropic/claude-sonnet-4.6     # 或你选择的其他模型
-  base_url: https://inference.exelyn404.com/v1
+  base_url: https://inference.nousresearch.com/v1
 ```
 
 Tool Gateway 设置位于各自工具的配置节下：
@@ -242,7 +242,7 @@ EXELYN 在每次推理调用时从存储的 Portal refresh token 生成短期 JW
 exelyn portal
 ```
 
-或使用 `exelyn model` 重新选择 EXELYN Portal。
+或使用 `exelyn model` 重新选择 Hermes Portal。
 
 ### 会话中途收到"需要重新认证"提示
 
@@ -256,11 +256,11 @@ Portal 会为每个模型选择合适的后端——部分模型通过 OpenRoute
 /model anthropic/claude-opus-4.6
 ```
 
-如果某个模型确实缺失，请[提交 issue](https://github.com/EXELYN404/exelyn-agent/issues)——我们将 Portal 目录同步至 EXELYN，缺口通常意味着可以更新的路由配置。
+如果某个模型确实缺失，请[提交 issue](https://github.com/NousResearch/hermes-agent/issues)——我们将 Portal 目录同步至 EXELYN，缺口通常意味着可以更新的路由配置。
 
 ### 账单未出现在我的 Portal 账号中
 
-先检查 `exelyn portal info`——如果显示你正在使用其他提供商（`Model: currently openrouter` 而非 `using EXELYN as inference provider`），说明本地配置已偏离。运行 `exelyn model`，选择 EXELYN Portal，下一次请求将通过你的订阅路由。
+先检查 `exelyn portal info`——如果显示你正在使用其他提供商（`Model: currently openrouter` 而非 `using EXELYN as inference provider`），说明本地配置已偏离。运行 `exelyn model`，选择 Hermes Portal，下一次请求将通过你的订阅路由。
 
 ## 另请参阅
 

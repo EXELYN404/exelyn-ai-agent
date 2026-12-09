@@ -125,7 +125,7 @@ function buildExport(t) {
     appId: "A1B2C3D4E5", apiKey: "0123456789abcdef0123456789abcdef", indexName: "exelyn docs",
   }));
   writeFileSync(writePublic("oauth", "client-metadata.json"), JSON.stringify({
-    client_id: "https://exelyn404.github.io/exelyn-agent/docs/oauth/client-metadata.json",
+    client_id: "https://nousresearch.github.io/hermes-agent/docs/oauth/client-metadata.json",
     client_name: "EXELYN AGENT",
     application_type: "native",
     grant_types: ["authorization_code", "refresh_token"],
@@ -463,7 +463,7 @@ test("rejects a missing absolute same-origin asset URL", (t) => {
   const { appDir, outDir } = buildExport(t);
   const page = path.join(outDir, "index.html");
   writeFileSync(page, readFileSync(page, "utf8").replace(
-    "/docs/_next/static/app.js", "https://exelynagent.com/docs/missing.js"));
+    "/docs/_next/static/app.js", "https://hermesagent.com/docs/missing.js"));
   const result = runValidator(appDir);
   assert.notEqual(result.status, 0);
   assert.ok(result.stderr.includes("missing.js"), result.stderr);
@@ -691,7 +691,7 @@ test("rejects an oauth client_id that is not the published metadata URL", (t) =>
 test("rejects a placeholder redirect URI in the OAuth metadata", (t) => {
   const { appDir } = buildExport(t);
   rewriteArtifact(appDir, path.join("oauth", "client-metadata.json"), JSON.stringify({
-    client_id: "https://exelyn404.github.io/exelyn-agent/docs/oauth/client-metadata.json",
+    client_id: "https://nousresearch.github.io/hermes-agent/docs/oauth/client-metadata.json",
     redirect_uris: ["https://example.com/callback"],
   }));
   const result = runValidator(appDir);

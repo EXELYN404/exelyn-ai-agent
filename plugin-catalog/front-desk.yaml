@@ -1,5 +1,5 @@
 name: front-desk
-repo: https://github.com/percyhendrux123-prog/exelyn-front-desk
+repo: https://github.com/percyhendrux123-prog/hermes-front-desk
 sha: "212fc3fda800e8aa609cbca3fe184013f20cda95"
 version: "0.2.0"
 title: "Front Desk"
@@ -8,7 +8,7 @@ maintainer: percyhendrux123-prog
 tier: community
 category: automation
 requires_exelyn: ">=0.23.3"
-docs_url: https://github.com/percyhendrux123-prog/exelyn-front-desk/blob/212fc3fda800e8aa609cbca3fe184013f20cda95/README.md
+docs_url: https://github.com/percyhendrux123-prog/hermes-front-desk/blob/212fc3fda800e8aa609cbca3fe184013f20cda95/README.md
 readme: true
 platforms: [macos, linux]
 capabilities:

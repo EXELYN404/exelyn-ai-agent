@@ -16,7 +16,7 @@ Provider-side prompt caches (Anthropic, OpenAI, OpenRouter) are scoped to the ac
 :::
 
 :::tip
-Credential pools are mainly for API-key providers (OpenRouter, Anthropic). A single [EXELYN Portal](../../integrations/exelyn-portal.md) OAuth covers 300+ models, so most users don't need a pool when on Portal.
+Credential pools are mainly for API-key providers (OpenRouter, Anthropic). A single [Hermes Portal](../../integrations/exelyn-portal.md) OAuth covers 300+ models, so most users don't need a pool when on Portal.
 :::
 
 ## How It Works
@@ -255,7 +255,7 @@ holding the same login rotated it first — or, for EXELYN, the agent holds no P
 pair to refresh with), the pool logs one WARNING naming the entry and the repair
 command (`exelyn auth add <provider>`), and the credential leaves rotation — marked `dead`, or dropped
 when it only mirrored a token file the pool has just cleared — until you sign in again. This applies to Anthropic, Codex, xAI
-and EXELYN OAuth logins alike. A dead credential never re-enters rotation on a timer, so a lost login
+and Hermes OAuth logins alike. A dead credential never re-enters rotation on a timer, so a lost login
 shows up once in the log instead of failing quietly every hour.
 
 **Every Codex login in an always-on home is dead: sign in again, do not wait for adoption.** EXELYN

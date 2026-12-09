@@ -53,7 +53,7 @@ The same label also names the connection, not just one session: after its
 every reconnect, and ignores an error reply (an older owner refuses the unknown param for that
 call only). An owner listing `client-identity-v1` in `runtime.describe` capabilities keeps it for
 the connection's life; a malformed label leaves the earlier one in place and answers `4001` (an
-unknown key in it `4000`, like any unknown param). The Desktop app sends `exelyn-desktop` /
+unknown key in it `4000`, like any unknown param). The Desktop app sends `hermes-desktop` /
 `desktop` and the Webapp `exelyn-webapp` / `webapp`.
 
 An owner listing `client-activity-v1` answers `client.capabilities` with `client_activity: true`

@@ -19,7 +19,7 @@ _FALLBACK = {"provider": "anthropic", "model": "claude-sonnet-5", "api_key": "k"
 
 def _primary_auth_fails(**kw):
     if kw.get("requested") is None:  # the primary, resolved from config.yaml
-        raise AuthError("No access token found for EXELYN Portal", provider="exelyn")
+        raise AuthError("No access token found for Hermes Portal", provider="exelyn")
     return dict(_FALLBACK)
 
 
@@ -37,10 +37,10 @@ def _run(runner, ctx, *extra):
 
     patches = [
         patch("exelyn_cli.runtime_provider.resolve_runtime_provider", side_effect=_primary_auth_fails),
-        patch("exelyn_cli.runtime_provider._get_model_config", return_value={"provider": "exelyn", "default": "exelyn-5"}),
+        patch("exelyn_cli.runtime_provider._get_model_config", return_value={"provider": "exelyn", "default": "hermes-5"}),
         patch("gateway.run._load_gateway_config",
               return_value={"fallback_providers": [{"provider": "anthropic", "model": "claude-sonnet-5"}]}),
-        patch("gateway.run._resolve_gateway_model", return_value="exelyn-5"),
+        patch("gateway.run._resolve_gateway_model", return_value="hermes-5"),
         patch("gateway.run._get_channel_override", return_value=None),
         patch("gateway.run._credential_pool_for_provider", return_value=None),
         *extra,

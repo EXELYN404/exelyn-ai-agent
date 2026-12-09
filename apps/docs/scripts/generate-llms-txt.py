@@ -22,8 +22,8 @@ use, web search, and 22 messaging platforms were absent from the index every
 LLM reads to learn what EXELYN does.
 
 Both publish at:
-  https://exelynagent.com/docs/llms.txt
-  https://exelynagent.com/docs/llms-full.txt
+  https://hermesagent.com/docs/llms.txt
+  https://hermesagent.com/docs/llms-full.txt
 
 The `/docs/` prefix is not a mistake — the Next app is exported with
 `basePath: '/docs'`, so everything in `apps/docs/public/` is served under the
@@ -46,7 +46,7 @@ DOCS_APP = SCRIPT_DIR.parent
 DOCS = DOCS_APP / "content" / "en"
 STATIC = DOCS_APP / "public"
 
-SITE_BASE = "https://exelynagent.com/docs"
+SITE_BASE = "https://hermesagent.com/docs"
 
 # The product story: which pages lead, and in what order. Everything not named
 # here is still indexed — ABSORB decides where it lands — so this list is safe
@@ -322,17 +322,17 @@ def emit_llms_index() -> str:
         "and a messaging gateway that lives on 21+ messaging platforms — 19 native to "
         "the gateway plus IRC and Microsoft Teams via plugins (Telegram, Discord, Slack, "
         "SMS, Matrix, ...). Runs on local, Docker, SSH, Daytona, Modal, Vercel Sandbox or plugin "
-        "backends. Works with EXELYN Portal, OpenRouter, OpenAI, Anthropic, Google, or any "
+        "backends. Works with Hermes Portal, OpenRouter, OpenAI, Anthropic, Google, or any "
         "OpenAI-compatible endpoint."
     )
     lines.append("")
     lines.append(
-        "Install: `curl -fsSL https://raw.githubusercontent.com/EXELYN404/"
+        "Install: `curl -fsSL https://raw.githubusercontent.com/NousResearch/"
         "exelyn-agent/main/scripts/install.sh | bash`  "
         "(Linux, macOS, WSL2)"
     )
     lines.append("")
-    lines.append("Repo: https://github.com/EXELYN404/exelyn-agent")
+    lines.append("Repo: https://github.com/NousResearch/hermes-agent")
     lines.append("")
 
     for section, items in SECTIONS:
@@ -494,7 +494,7 @@ def _line_kinds(body: str) -> list[tuple[bool, str]]:
 
 
 def _callout_label(kind: str, title: str | None) -> str:
-    """`tip` + `Fastest path: EXELYN Portal` → `**Tip — Fastest path: EXELYN Portal**`."""
+    """`tip` + `Fastest path: Hermes Portal` → `**Tip — Fastest path: Hermes Portal**`."""
     label = kind[0].upper() + kind[1:]
     return f"**{label} — {title}**" if title else f"**{label}**"
 
@@ -687,8 +687,8 @@ def emit_llms_full() -> str:
             "Started, Using EXELYN, Features, Messaging, Integrations, Guides, "
             "Developer Guide, Reference, then everything else.\n"
         ),
-        "Canonical site: https://exelynagent.com/docs\n",
-        "Short index: https://exelynagent.com/docs/llms.txt\n",
+        "Canonical site: https://hermesagent.com/docs\n",
+        "Short index: https://hermesagent.com/docs/llms.txt\n",
         "\n---\n\n",
     ]
 

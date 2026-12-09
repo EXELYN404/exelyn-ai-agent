@@ -17,7 +17,7 @@ from typing import Any, Dict, Optional
 from .credentials import plane_token
 from .destination import checked_url, display_url, open_credentialed
 
-DEFAULT_URL = "https://config-config.exelyn404.com"
+DEFAULT_URL = "https://config-config.nousresearch.com"
 URL_ENV = "EXELYN_CONFIG_REMOTE_URL"
 INSTANCE_ENV = "EXELYN_CONFIG_INSTANCE_ID"
 _HTTP_TIMEOUT_S = 15.0

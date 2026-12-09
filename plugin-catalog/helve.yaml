@@ -1,6 +1,6 @@
 name: helve
 title: Helve
-repo: https://github.com/helve-dev/exelyn-plugin
+repo: https://github.com/helve-dev/hermes-plugin
 sha: d7298e1d3211b98893bb5cf74d3de92c926f6b18
 description: >-
   Connect EXELYN AGENT to 330+ third-party APIs across 260+ providers (web
@@ -15,7 +15,7 @@ description: >-
 maintainer: helve-dev
 tier: community
 category: tools
-docs_url: https://github.com/helve-dev/exelyn-plugin#readme
+docs_url: https://github.com/helve-dev/hermes-plugin#readme
 requires_exelyn: ">=0.19.0"
 version: "0.1.0"
 readme: true

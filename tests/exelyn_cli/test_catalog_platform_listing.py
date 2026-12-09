@@ -12,7 +12,7 @@ from gateway.platform_registry import PlatformEntry, platform_registry
 from exelyn_constants import get_exelyn_home
 
 
-LABS = "https://github.com/EXELYN404/exelyn-labs-plugins"
+LABS = "https://github.com/NousResearch/hermes-labs-plugins"
 
 
 @pytest.fixture
@@ -21,7 +21,7 @@ def fixture_catalog(monkeypatch):
     from exelyn_cli import plugin_catalog
     from exelyn_cli.plugin_catalog import PluginCatalogEntry
 
-    def entry(name, tier, repo="https://github.com/EXELYN404/exelyn-official-plugins", category="platform"):
+    def entry(name, tier, repo="https://github.com/NousResearch/hermes-official-plugins", category="platform"):
         return PluginCatalogEntry(name=name, repo=repo, sha="1" * 40, description=f"{name} platform. More words.",
                                   maintainer="EXELYN404", tier=tier, category=category)
 
@@ -91,7 +91,7 @@ def test_platform_plugin_installed_after_import_is_labelled_and_masked():
 
 
 def _install_late_platform(dir_name: str, platform: str, *, catalog_name: str = "",
-                           repo: str = "https://github.com/EXELYN404/exelyn-official-plugins") -> None:
+                           repo: str = "https://github.com/NousResearch/hermes-official-plugins") -> None:
     """What an installer running in another process leaves behind: the tree, its install record when
     it came from the catalog, and the enable in config.yaml."""
     import json

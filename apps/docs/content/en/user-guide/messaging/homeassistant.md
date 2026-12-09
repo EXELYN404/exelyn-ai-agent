@@ -7,7 +7,7 @@ sidebar_position: 5
 
 # Home Assistant Integration
 
-EXELYN AGENT integrates with [Home Assistant](https://www.home-assistant.io/) through the official **`homeassistant` plugin** from the [plugin catalog](../features/plugins.md). The plugin is maintained by EXELYN404 in [EXELYN404/exelyn-official-plugins](https://github.com/EXELYN404/exelyn-official-plugins/tree/main/homeassistant) and is not part of EXELYN core. It provides two things:
+EXELYN AGENT integrates with [Home Assistant](https://www.home-assistant.io/) through the official **`homeassistant` plugin** from the [plugin catalog](../features/plugins.md). The plugin is maintained by EXELYN404 in [EXELYN404/exelyn-official-plugins](https://github.com/NousResearch/hermes-official-plugins/tree/main/homeassistant) and is not part of EXELYN core. It provides two things:
 
 1. **Gateway platform** — subscribes to real-time state changes via WebSocket and responds to events
 2. **Smart home tools** — four LLM-callable tools (the `homeassistant` toolset) for querying and controlling devices via the REST API

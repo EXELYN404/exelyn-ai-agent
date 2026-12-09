@@ -8,7 +8,7 @@ description: "Give EXELYN a computer of its own: box is a cloud Linux desktop wi
 maintainer: Simular
 tier: community
 category: tools
-docs_url: https://github.com/simular-ai/box-plugin/tree/main/exelyn#readme
+docs_url: https://github.com/simular-ai/box-plugin/tree/main/hermes#readme
 requires_exelyn: ">=0.22.5"
 readme: true
 platforms: []

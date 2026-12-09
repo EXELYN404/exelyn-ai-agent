@@ -1,5 +1,5 @@
 name: exelyn-roam
-repo: https://github.com/vcruz305/exelyn-roam
+repo: https://github.com/vcruz305/hermes-roam
 sha: 8b9fba41fea77f2fe2d6d572cffd43039d2da11f
 description: >-
   Encrypted, host-scoped sync of the EXELYN AGENT home between your own machines:
@@ -30,11 +30,11 @@ maintainer: Victor Cruz
 tier: community
 category: tools
 title: "EXELYN Roam"
-docs_url: https://github.com/vcruz305/exelyn-roam#readme
+docs_url: https://github.com/vcruz305/hermes-roam#readme
 readme: true
 requires_exelyn: ">=0.22.0"
 version: "0.5.6"
-image: https://raw.githubusercontent.com/vcruz305/exelyn-roam/8b9fba41fea77f2fe2d6d572cffd43039d2da11f/assets/catalog-banner.png
+image: https://raw.githubusercontent.com/vcruz305/hermes-roam/8b9fba41fea77f2fe2d6d572cffd43039d2da11f/assets/catalog-banner.png
 known_issues:
   - >-
     The git backend is unsuitable for large homes: git hosts cap file sizes

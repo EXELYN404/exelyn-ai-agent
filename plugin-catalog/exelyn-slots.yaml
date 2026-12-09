@@ -1,5 +1,5 @@
 name: exelyn-slots
-repo: https://github.com/tuancookiez-hub/exelyn-slots
+repo: https://github.com/tuancookiez-hub/hermes-slots
 sha: c672c9653936244ac5217fd9a17376a048ba799e
 version: "0.1.0"
 title: Slot Pet
@@ -8,11 +8,11 @@ maintainer: tuancookiez-hub
 tier: community
 category: desktop
 requires_exelyn: ">=0.22.7"
-docs_url: https://github.com/tuancookiez-hub/exelyn-slots/tree/c672c9653936244ac5217fd9a17376a048ba799e
-image: https://raw.githubusercontent.com/tuancookiez-hub/exelyn-slots/c672c9653936244ac5217fd9a17376a048ba799e/docs/images/machine.png
+docs_url: https://github.com/tuancookiez-hub/hermes-slots/tree/c672c9653936244ac5217fd9a17376a048ba799e
+image: https://raw.githubusercontent.com/tuancookiez-hub/hermes-slots/c672c9653936244ac5217fd9a17376a048ba799e/docs/images/machine.png
 screenshots:
-  - https://raw.githubusercontent.com/tuancookiez-hub/exelyn-slots/c672c9653936244ac5217fd9a17376a048ba799e/docs/images/machine.png
-  - https://raw.githubusercontent.com/tuancookiez-hub/exelyn-slots/c672c9653936244ac5217fd9a17376a048ba799e/docs/images/bank.png
+  - https://raw.githubusercontent.com/tuancookiez-hub/hermes-slots/c672c9653936244ac5217fd9a17376a048ba799e/docs/images/machine.png
+  - https://raw.githubusercontent.com/tuancookiez-hub/hermes-slots/c672c9653936244ac5217fd9a17376a048ba799e/docs/images/bank.png
 platforms: []
 capabilities:
   provides_tools: []
@@ -20,4 +20,4 @@ capabilities:
   provides_middleware: []
   requires_env: []
 known_issues:
-  - "The machine's first position is the bottom right corner, the same place EXELYN Plant starts. With both installed, drag one aside; each remembers where it was put."
+  - https://raw.githubusercontent.com/tuancookiez-hub/hermes-slots/c672c9653936244ac5217fd9a17376a048ba799e/docs/images/machine.png

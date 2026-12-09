@@ -1,12 +1,12 @@
 ---
 sidebar_position: 0
 title: "Run Nemotron 3 Ultra free in EXELYN AGENT"
-description: "Try NVIDIA Nemotron 3 Ultra on EXELYN Portal — free June 4–18 — with day 0 support in EXELYN AGENT"
+description: "Try NVIDIA Nemotron 3 Ultra on Hermes Portal — free June 4–18 — with day 0 support in EXELYN AGENT"
 ---
 
 # Run Nemotron 3 Ultra free in EXELYN AGENT
 
-EXELYN404 has been inducted into the **Nemotron Coalition** of leading AI labs working with **NVIDIA** to advance open frontier foundation models. In honor of this, we've partnered with **Nebius** to provide **Nemotron 3 Ultra** free on [EXELYN Portal](https://portal.exelyn404.com) for two weeks (**June 4th – June 18th**). Follow the instructions below to try the model in your EXELYN AGENT today.
+EXELYN404 has been inducted into the **Nemotron Coalition** of leading AI labs working with **NVIDIA** to advance open frontier foundation models. In honor of this, we've partnered with **Nebius** to provide **Nemotron 3 Ultra** free on [Hermes Portal](https://portal.nousresearch.com) for two weeks (**June 4th – June 18th**). Follow the instructions below to try the model in your EXELYN AGENT today.
 
 :::info[Limited-time offer]
 The `nvidia/nemotron-3-ultra:free` tier is available from **June 4th to June 18th**. The `:free` tag is what keeps it on the no-cost plan — pick that exact variant.
@@ -20,11 +20,11 @@ The simplest path: a one-click installer with a guided, point-and-click setup. N
 
 ### 1. Download and install
 
-[Download the EXELYN Desktop installer](https://exelynagent.com/) for macOS or Windows, then open it. On first launch it finishes setting itself up (usually under a minute).
+[Download the EXELYN Desktop installer](https://hermesagent.com/) for macOS or Windows, then open it. On first launch it finishes setting itself up (usually under a minute).
 
-### 2. Connect EXELYN Portal
+### 2. Connect Hermes Portal
 
-When the app opens, you'll see a "Let's get you set up" screen. Click **EXELYN Portal** (marked **Recommended**). Your browser opens — create a [EXELYN Portal](https://portal.exelyn404.com) account (or sign in), choose the **Free** plan, and authorize EXELYN. The app connects automatically.
+When the app opens, you'll see a "Let's get you set up" screen. Click **Hermes Portal** (marked **Recommended**). Your browser opens — create a [Hermes Portal](https://portal.nousresearch.com) account (or sign in), choose the **Free** plan, and authorize EXELYN. The app connects automatically.
 
 ### 3. Pick the free Nemotron 3 Ultra model
 
@@ -49,16 +49,16 @@ Prefer the terminal?
 On macOS/Linux/WSL2/Android, run
 
 ```bash
-curl -fsSL https://exelynagent.com/install.sh | bash
+curl -fsSL https://hermesagent.com/install.sh | bash
 ```
 
 On Windows, run
 
 ```powershell
-iex (irm https://exelynagent.com/install.ps1)
+iex (irm https://hermesagent.com/install.ps1)
 ```
 
-Prefer to review first? Download [`install.sh`](https://exelynagent.com/install.sh), inspect it, then run it.
+Prefer to review first? Download [`install.sh`](https://hermesagent.com/install.sh), inspect it, then run it.
 
 After it finishes, reload your shell:
 
@@ -72,11 +72,11 @@ source ~/.bashrc   # or source ~/.zshrc
 exelyn setup
 ```
 
-At **How do you want to power EXELYN?**, select **Sign in to EXELYN Portal**. EXELYN opens a browser tab and waits for you to finish the next steps.
+At **How do you want to power EXELYN?**, select **Sign in to Hermes Portal**. EXELYN opens a browser tab and waits for you to finish the next steps.
 
-### 3. Create a EXELYN Portal account
+### 3. Create a Hermes Portal account
 
-In the browser, create a [EXELYN Portal](https://portal.exelyn404.com) account (or sign in) and choose the **Free** plan.
+In the browser, create a [Hermes Portal](https://portal.nousresearch.com) account (or sign in) and choose the **Free** plan.
 
 ### 4. Connect your account
 
@@ -111,13 +111,13 @@ Already set up with another model?
 
 ## Troubleshooting
 
-- **Don't see the model in the list?** Make sure you finished the EXELYN Portal connection and that you're on the **Free** plan. In the CLI, `exelyn portal info` confirms you're logged in and routing through EXELYN.
+- **Don't see the model in the list?** Make sure you finished the Hermes Portal connection and that you're on the **Free** plan. In the CLI, `exelyn portal info` confirms you're logged in and routing through EXELYN.
 - **Picked the wrong variant?** Re-select `nvidia/nemotron-3-ultra:free` — the `:free` suffix is required to stay on the no-cost tier.
 - **Browser didn't open / you're on a remote host (CLI)?** See [OAuth over SSH / Remote Hosts](./oauth-over-ssh.md) for port-forwarding workarounds.
 
 ## See also
 
 - **[Desktop App](../user-guide/desktop.md)** — The native one-click app (macOS, Windows, Linux)
-- **[Run EXELYN AGENT with EXELYN Portal](./run-exelyn-with-exelyn-portal.md)** — Full Portal walkthrough: models, Tool Gateway, and verification
-- **[EXELYN Portal integration](../integrations/exelyn-portal.md)** — What's in the subscription
+- **[Run EXELYN AGENT with Hermes Portal](./run-exelyn-with-exelyn-portal.md)** — Full Portal walkthrough: models, Tool Gateway, and verification
+- **[Hermes Portal integration](../integrations/exelyn-portal.md)** — What's in the subscription
 - **[Quickstart](../getting-started/quickstart.mdx)** — Install-to-chat in under 5 minutes

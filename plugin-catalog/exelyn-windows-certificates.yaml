@@ -1,5 +1,5 @@
 name: exelyn-windows-certificates
-repo: https://github.com/Yicheng-Mark/exelyn-windows-plugins
+repo: https://github.com/Yicheng-Mark/hermes-windows-plugins
 sha: 11ab27aa089cf302ac628e49534a39a0da91eba9
 subdir: windows-certificates
 description: >-
@@ -27,7 +27,7 @@ maintainer: Yicheng-Mark
 tier: community
 category: tools
 requires_exelyn: ">=0.21.4"
-docs_url: https://github.com/Yicheng-Mark/exelyn-windows-plugins/tree/main/windows-certificates
+docs_url: https://github.com/Yicheng-Mark/hermes-windows-plugins/tree/main/windows-certificates
 version: "0.1.0"
 platforms:
 - windows

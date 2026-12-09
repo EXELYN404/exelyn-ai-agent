@@ -6670,7 +6670,7 @@ function installMediaPermissions() {
 //   * WebSocket upgrades require a single-use ``?ticket=`` minted at
 //     ``POST /api/auth/ws-ticket`` (cookie-authed). The legacy ``?token=``
 //     path is unconditionally rejected by gated gateways.
-//   * EXELYN Portal now issues a 24h ROTATING, reuse-detected refresh token
+//   * Hermes Portal now issues a 24h ROTATING, reuse-detected refresh token
 //     alongside the ~15-min access token (Portal NAS #293 / exelyn #37247).
 //     Both are set as HttpOnly cookies (``exelyn_session_at`` ~15 min,
 //     ``exelyn_session_rt`` 24h). When the AT cookie lapses but the RT cookie
@@ -7473,7 +7473,7 @@ async function freshGatewayWsUrl(profile, webContentsId) {
 // --- EXELYN Cloud: system-browser sign-in, discovery, per-agent bearers -----
 //
 // The "cloud" connection mode signs the desktop in to the EXELYN portal ONCE as
-// the public OAuth client `exelyn-desktop` — in the user's default browser
+// the public OAuth client `hermes-desktop` — in the user's default browser
 // (RFC 8252 loopback + PKCE), where the portal handles login, team choice and
 // consent. The resulting desktop token set (portal-session.ts) then:
 //   - authenticates discovery   → GET {portal}/api/agents with a bearer;
@@ -14623,7 +14623,7 @@ ipcMain.handle('exelyn:connection-config:oauth-logout', async (_event, rawUrl) =
 })
 
 // --- EXELYN Cloud ---
-// One system-browser sign-in (client `exelyn-desktop`) powers discovery and the
+// One system-browser sign-in (client `hermes-desktop`) powers discovery and the
 // silent per-agent token exchange. See the EXELYN Cloud helpers above.
 registerEXELYNCloudIpc(ipcMain, exelynCloud, {
   portalBaseUrl: resolvePortalBaseUrl,

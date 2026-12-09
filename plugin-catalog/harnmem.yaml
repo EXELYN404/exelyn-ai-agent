@@ -19,7 +19,7 @@ maintainer: ys118
 tier: community
 category: memory
 requires_exelyn: ">=0.22.5"
-docs_url: https://github.com/ys118/harnmem/blob/20c644ef4276284494519ed96305bb371ff05dc3/docs/design/13-exelyn-adapter.md
+docs_url: https://github.com/ys118/harnmem/blob/20c644ef4276284494519ed96305bb371ff05dc3/docs/design/13-hermes-adapter.md
 readme: true
 capabilities:
   provides_tools:

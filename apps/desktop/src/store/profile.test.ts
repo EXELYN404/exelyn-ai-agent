@@ -65,7 +65,7 @@ const profile = (name: string, isDefault = false): ProfileInfo => ({
 })
 
 const remoteConn = (over: Partial<EXELYNConnection> = {}): EXELYNConnection =>
-  ({ baseUrl: 'https://exelyn-roy.tail.ts.net', mode: 'remote', profile: 'vps-remote', ...over }) as EXELYNConnection
+  ({ baseUrl: 'https://hermes-roy.tail.ts.net', mode: 'remote', profile: 'vps-remote', ...over }) as EXELYNConnection
 
 const localConn = (over: Partial<EXELYNConnection> = {}): EXELYNConnection =>
   ({ baseUrl: '', mode: 'local', profile: 'default', ...over }) as EXELYNConnection

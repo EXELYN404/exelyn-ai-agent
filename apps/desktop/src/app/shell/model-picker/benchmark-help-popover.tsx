@@ -258,7 +258,7 @@ export function BenchmarkHelpPopover({ copy, onOpenChange, pickerOpenId }: Bench
         <a
           aria-label={`${copy.viewBench}${copy.opensInNewTab}`}
           className="mp-help-link"
-          href="https://portal.exelyn404.com/bench"
+          href="https://portal.nousresearch.com/bench"
           onClick={event => {
             const input =
               event.detail === 0

@@ -49,8 +49,8 @@ class TestDiscordToolPreviewFormatting:
         from agent.display import ToolPreview
 
         adapter = _make_discord_adapter()
-        url = "https://exelyn-agent.exelyn404.com/docs/gateway/discord/tool-progress"
-        visible = "https://exelyn-agent.exelyn404..."
+        url = "https://hermes-agent.nousresearch.com/docs/gateway/discord/tool-progress"
+        visible = "https://hermes-agent.nousresearch..."
 
         out = adapter.format_tool_preview(ToolPreview(visible, truncated=True, url=url))
 
@@ -89,7 +89,7 @@ class TestDiscordToolPreviewFormatting:
         from gateway.stream_events import ToolCallChunk
 
         adapter = _make_discord_adapter()
-        url = "https://exelyn-agent.exelyn404.com/docs/gateway/discord/tool-progress"
+        url = "https://hermes-agent.nousresearch.com/docs/gateway/discord/tool-progress"
         visible = url[:37] + "..."
 
         out = adapter.format_tool_event(

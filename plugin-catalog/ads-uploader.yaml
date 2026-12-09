@@ -6,7 +6,7 @@ maintainer: Ads Uploader
 tier: community
 category: tools
 requires_exelyn: ">=0.22.0"
-docs_url: https://adsuploader.com/meta-ads-mcp/exelyn-agent?utm_source=exelyn&utm_medium=listing
+docs_url: https://adsuploader.com/meta-ads-mcp/hermes-agent?utm_source=hermes&utm_medium=listing
 version: "1.2.5"
 title: Ads Uploader for Meta Ads
 readme: true

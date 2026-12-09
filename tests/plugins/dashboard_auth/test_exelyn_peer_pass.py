@@ -1,4 +1,4 @@
-"""EXELYN Portal agent passes on the peer route.
+"""Hermes Portal agent passes on the peer route.
 
 The Portal mints short-lived passes for one agent (``aud`` = the agent's client_id). A pass that
 carries ``agent_dashboard:access`` is a dashboard sign-in; a peer pass carries only the peer

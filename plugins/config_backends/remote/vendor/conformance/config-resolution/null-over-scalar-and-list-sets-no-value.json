@@ -7,7 +7,7 @@
       "kind": "global",
       "values": {
         "model": {
-          "default": "exelyn-4-405b",
+          "default": "hermes-4-405b",
           "provider": "exelyn"
         },
         "tools": {

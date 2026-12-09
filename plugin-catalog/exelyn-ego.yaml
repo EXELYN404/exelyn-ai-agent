@@ -1,6 +1,6 @@
 name: exelyn-ego
 title: EXELYN Ego
-repo: https://github.com/loop2zero/exelyn-ego
+repo: https://github.com/loop2zero/hermes-ego
 sha: eb78591c94db8d817f27a28ebca9453ef4028633
 subdir: plugins/exelyn-ego
 version: "0.1.0"
@@ -8,7 +8,7 @@ description: "EXELYN Ego reads and saves pages in the user's ego(lite) browser t
 maintainer: Shawn Yuan
 tier: community
 category: tools
-docs_url: https://github.com/loop2zero/exelyn-ego/tree/main/plugins/exelyn-ego
+docs_url: https://github.com/loop2zero/hermes-ego/tree/main/plugins/hermes-ego
 # plugin.json has no requires_exelyn field (catalog rule 14). This entry is
 # the only floor. Live installer that will run validate: EXELYN AGENT v0.23.0
 # (2026.9.24). Do not raise this above 0.23.0 until a newer EXELYN is confirmed.

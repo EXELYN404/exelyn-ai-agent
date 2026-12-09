@@ -8,7 +8,7 @@ description: "The broadband deals available at an exact UK address, priced on th
 maintainer: FindBroadband
 tier: community
 category: tools
-docs_url: https://github.com/FindBroadband/mcp/tree/main/plugins/findbroadband-deals
+docs_url: https://github.com/FindBroadband/mcp/tree/main/plugins/internet-outage-checker
 requires_exelyn: ">=0.21.6"
 readme: true
 platforms: []

@@ -1,5 +1,5 @@
 name: jalancost
-repo: https://github.com/Apihpih96/exelyn-jalancost
+repo: https://github.com/Apihpih96/hermes-jalancost
 sha: aa3f8f9254de3366c442996ca4d12b6760206fe4
 subdir: jalancost
 description: Offline Malaysian road-trip fuel and toll estimates with per-person splits, calculated only from user-supplied values.
@@ -7,7 +7,7 @@ maintainer: Apihpih96
 tier: community
 category: tools
 requires_exelyn: ">=0.22.7"
-docs_url: https://github.com/Apihpih96/exelyn-jalancost
+docs_url: https://github.com/Apihpih96/hermes-jalancost
 version: "0.1.0"
 readme: true
 platforms: []

@@ -1,5 +1,5 @@
 name: exelyn-sanctuary
-repo: https://github.com/Med34000/exelyn-sanctuary
+repo: https://github.com/Med34000/hermes-sanctuary
 sha: 79c77390b9d926fa50c9973152f801c7127c8238
 subdir: exelyn-sanctuary
 title: EXELYN Sanctuary
@@ -8,19 +8,19 @@ maintainer: Med34000
 tier: community
 category: desktop
 requires_exelyn: ">=0.22.5"
-docs_url: https://github.com/Med34000/exelyn-sanctuary#readme
+docs_url: https://github.com/Med34000/hermes-sanctuary#readme
 version: "2.7.3"
-image: https://raw.githubusercontent.com/Med34000/exelyn-sanctuary/79c77390b9d926fa50c9973152f801c7127c8238/docs/catalog/banner.jpg
+image: https://raw.githubusercontent.com/Med34000/hermes-sanctuary/79c77390b9d926fa50c9973152f801c7127c8238/docs/catalog/banner.jpg
 screenshots:
-  - https://raw.githubusercontent.com/Med34000/exelyn-sanctuary/79c77390b9d926fa50c9973152f801c7127c8238/docs/demo.gif
-  - https://raw.githubusercontent.com/Med34000/exelyn-sanctuary/79c77390b9d926fa50c9973152f801c7127c8238/docs/panorama.jpg
-  - https://raw.githubusercontent.com/Med34000/exelyn-sanctuary/79c77390b9d926fa50c9973152f801c7127c8238/docs/catalog/today-en.jpg
-  - https://raw.githubusercontent.com/Med34000/exelyn-sanctuary/79c77390b9d926fa50c9973152f801c7127c8238/docs/catalog/desktop-pane.jpg
-  - https://raw.githubusercontent.com/Med34000/exelyn-sanctuary/79c77390b9d926fa50c9973152f801c7127c8238/docs/catalog/clearing-en.jpg
+  - https://raw.githubusercontent.com/Med34000/hermes-sanctuary/79c77390b9d926fa50c9973152f801c7127c8238/docs/demo.gif
+  - https://raw.githubusercontent.com/Med34000/hermes-sanctuary/79c77390b9d926fa50c9973152f801c7127c8238/docs/panorama.jpg
+  - https://raw.githubusercontent.com/Med34000/hermes-sanctuary/79c77390b9d926fa50c9973152f801c7127c8238/docs/catalog/today-en.jpg
+  - https://raw.githubusercontent.com/Med34000/hermes-sanctuary/79c77390b9d926fa50c9973152f801c7127c8238/docs/catalog/desktop-pane.jpg
+  - https://raw.githubusercontent.com/Med34000/hermes-sanctuary/79c77390b9d926fa50c9973152f801c7127c8238/docs/catalog/clearing-en.jpg
 readme: true
 platforms: []
 known_issues:
-  - "EXELYN Desktop connected to a remote EXELYN does not install the pane by itself: use Capabilities, Plugins, Install from Git with Med34000/exelyn-sanctuary/exelyn-sanctuary (Force reinstall if the plugin is already on the server), then quit and reopen the app."
+  - https://raw.githubusercontent.com/Med34000/hermes-sanctuary/79c77390b9d926fa50c9973152f801c7127c8238/docs/demo.gif
 capabilities:
   provides_tools: []
   provides_hooks:

@@ -1,7 +1,7 @@
 ---
 sidebar_position: 16
 title: "Manage EXELYN Cloud with MCP"
-description: "Connect EXELYN AGENT to the EXELYN Portal MCP server so your local agent can list, start, stop, and manage your EXELYN Cloud instances conversationally"
+description: "Connect EXELYN AGENT to the Hermes Portal MCP server so your local agent can list, start, stop, and manage your EXELYN Cloud instances conversationally"
 ---
 
 # Manage EXELYN Cloud with MCP
@@ -10,7 +10,7 @@ Python dependency commands on this page use a
 [PM-prepared source checkout](../reference/package-management.md#developer-workflow).
 After a dependency change, reactivate the checkout and restart EXELYN.
 
-[EXELYN Cloud](https://portal.exelyn404.com/cloud) runs hosted EXELYN AGENT instances for you. Normally you manage them from the `/agents` page in the [EXELYN Portal](../integrations/exelyn-portal.md). This guide connects your **local** EXELYN AGENT to the Portal's MCP server so you can manage those cloud instances by just asking — "list my cloud agents", "restart the stopped one", "what's it costing me" — without leaving your terminal.
+[EXELYN Cloud](https://portal.nousresearch.com/cloud) runs hosted EXELYN AGENT instances for you. Normally you manage them from the `/agents` page in the [Hermes Portal](../integrations/exelyn-portal.md). This guide connects your **local** EXELYN AGENT to the Portal's MCP server so you can manage those cloud instances by just asking — "list my cloud agents", "restart the stopped one", "what's it costing me" — without leaving your terminal.
 
 It's a standard [MCP](../user-guide/features/mcp.md) server hosted by EXELYN404, gated by the same OAuth login you already use for the Portal. Once connected, EXELYN gets two tools it can call on your behalf.
 
@@ -32,7 +32,7 @@ Every call runs against **your** org with your Portal identity, and membership i
 
 ## Prerequisites
 
-- A [EXELYN Portal](../integrations/exelyn-portal.md) account with [EXELYN Cloud](https://portal.exelyn404.com/cloud) access (at least one instance, or the ability to create one).
+- A [Hermes Portal](../integrations/exelyn-portal.md) account with [EXELYN Cloud](https://portal.nousresearch.com/cloud) access (at least one instance, or the ability to create one).
 - MCP support installed. If you used the standard install script it's already there; otherwise:
 
   ```bash
@@ -45,7 +45,7 @@ You do **not** need a separate API key or client secret — the server uses OAut
 ## Step 1: add the server
 
 ```bash
-exelyn mcp add --url https://portal.exelyn404.com/mcp --auth oauth exelyn-cloud
+exelyn mcp add --url https://portal.nousresearch.com/mcp --auth oauth exelyn-cloud
 ```
 
 `--auth oauth` tells EXELYN this is an OAuth-protected HTTP server. On first connect EXELYN:
@@ -112,7 +112,7 @@ After `exelyn mcp add`, the server lives in `~/.exelyn/config.yaml`:
 ```yaml
 mcp_servers:
   exelyn-cloud:
-    url: "https://portal.exelyn404.com/mcp"
+    url: "https://portal.nousresearch.com/mcp"
     auth: oauth
 ```
 
@@ -125,7 +125,7 @@ The server exposes both read (`agents`) and mutating (`agent`) tools. If you wan
 ```yaml
 mcp_servers:
   exelyn-cloud:
-    url: "https://portal.exelyn404.com/mcp"
+    url: "https://portal.nousresearch.com/mcp"
     auth: oauth
     tools:
       include: [agents]
@@ -146,7 +146,7 @@ The stored client registration no longer matches the server (for example, you co
 ```bash
 exelyn mcp remove exelyn-cloud
 rm -f ~/.exelyn/mcp-tokens/exelyn-cloud.*
-exelyn mcp add --url https://portal.exelyn404.com/mcp --auth oauth exelyn-cloud
+exelyn mcp add --url https://portal.nousresearch.com/mcp --auth oauth exelyn-cloud
 ```
 
 ### The tools aren't showing up after adding the server
@@ -173,7 +173,7 @@ The OAuth browser callback runs on the machine where EXELYN is running. On a rem
 
 ## See also
 
-- **[EXELYN Portal](../integrations/exelyn-portal.md)** — the subscription, models, and Tool Gateway behind the same login
+- **[Hermes Portal](../integrations/exelyn-portal.md)** — the subscription, models, and Tool Gateway behind the same login
 - **[Use MCP with EXELYN](./use-mcp-with-exelyn.md)** — connecting and filtering MCP servers in general
 - **[MCP feature overview](../user-guide/features/mcp.md)** — what MCP is and how EXELYN uses it
 - **[MCP configuration reference](../reference/mcp-config-reference.md)** — every `mcp_servers` field, including `auth: oauth`

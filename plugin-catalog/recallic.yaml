@@ -13,7 +13,7 @@ maintainer: Recallic
 tier: community
 category: memory
 requires_exelyn: ">=0.23.5"
-docs_url: https://github.com/Recallic/Recallic/tree/main/integrations/exelyn#readme
+docs_url: https://github.com/Recallic/Recallic/tree/main/integrations/hermes#readme
 capabilities:
   provides_tools: []
   provides_hooks: []

@@ -3,7 +3,7 @@
 
 Background
 ----------
-A EXELYN bootstrap session (client_id ``exelyn-cli-vps``) can take a terminal
+A EXELYN bootstrap session (client_id ``hermes-cli-vps``) can take a terminal
 ``invalid_grant`` and be quarantined locally — the refresh path clears the dead
 tokens from ``auth.json`` and stamps
 ``providers.exelyn.last_auth_error.relogin_required = true``. From then on every
@@ -58,7 +58,7 @@ except ImportError:  # pragma: no cover - non-POSIX
 # paths can never be confused: BOOTSTRAP seeds a fresh volume; REBOOTSTRAP
 # overwrites a terminally-dead EXELYN entry on an existing volume.
 REBOOTSTRAP_ENV = "EXELYN_AUTH_JSON_REBOOTSTRAP"
-BOOTSTRAP_CLIENT_ID = "exelyn-cli-vps"
+BOOTSTRAP_CLIENT_ID = "hermes-cli-vps"
 
 
 def _exelyn_entry_is_terminal(exelyn_state: Any) -> bool:

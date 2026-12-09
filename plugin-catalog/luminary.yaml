@@ -8,7 +8,7 @@ maintainer: alertxsto
 tier: community
 category: memory
 requires_exelyn: ">=0.22.5"
-docs_url: https://github.com/alertxsto/luminary-memory/blob/main/docs/exelyn-integration.md
+docs_url: https://github.com/alertxsto/luminary-memory/blob/main/docs/hermes-integration.md
 capabilities:
   provides_tools: []
   provides_hooks:

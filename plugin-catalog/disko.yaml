@@ -1,6 +1,6 @@
 name: disko
 title: disko
-repo: https://github.com/emirkaan5/exelyn-disko
+repo: https://github.com/emirkaan5/hermes-disko
 sha: 61ca000468eb69482ce4db67b657bd8fb54d1e93
 description: >-
   Run and steer a disko AI DJ set on your Mac from any EXELYN chat. disko's model picks each
@@ -24,12 +24,12 @@ maintainer: emirkaan5
 tier: community
 category: tools
 requires_exelyn: ">=0.21.5"
-docs_url: https://github.com/emirkaan5/exelyn-disko/blob/61ca000468eb69482ce4db67b657bd8fb54d1e93/README.md
+docs_url: https://github.com/emirkaan5/hermes-disko/blob/61ca000468eb69482ce4db67b657bd8fb54d1e93/README.md
 version: "0.4.2"
 readme: true
-image: https://raw.githubusercontent.com/emirkaan5/exelyn-disko/61ca000468eb69482ce4db67b657bd8fb54d1e93/docs/banner.jpg
+image: https://raw.githubusercontent.com/emirkaan5/hermes-disko/61ca000468eb69482ce4db67b657bd8fb54d1e93/docs/banner.jpg
 screenshots:
-  - https://raw.githubusercontent.com/emirkaan5/exelyn-disko/61ca000468eb69482ce4db67b657bd8fb54d1e93/docs/screenshot.jpg
+  - https://raw.githubusercontent.com/emirkaan5/hermes-disko/61ca000468eb69482ce4db67b657bd8fb54d1e93/docs/screenshot.jpg
 platforms: [macos]
 capabilities:
   provides_tools:

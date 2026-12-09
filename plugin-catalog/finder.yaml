@@ -1,5 +1,5 @@
 name: finder
-repo: https://github.com/oways/exelyn-finder
+repo: https://github.com/oways/hermes-finder
 sha: 592c677c65c0b4a862c8c355fbbed366b079753b
 subdir: ""
 description: "Sidebar tab that searches and filters EXELYN projects and sessions, including by project name, which the built-in search cannot. All, Projects and Sessions views; right-click a project to add a session, copy its folder path, rename, recolour, reorder or delete, and right-click a session to open, copy id, tag, archive or delete; plus per-session and per-project token and cost stats and a live context meter. Desktop only; no agent tools, hooks, middleware or env vars."
@@ -7,11 +7,11 @@ maintainer: oways
 tier: community
 category: desktop
 requires_exelyn: ">=0.22"
-docs_url: https://github.com/oways/exelyn-finder#readme
+docs_url: https://github.com/oways/hermes-finder#readme
 version: "1.2.0"
 title: "Finder"
 readme: true
-image: https://raw.githubusercontent.com/oways/exelyn-finder/592c677c65c0b4a862c8c355fbbed366b079753b/assets/banner.png
+image: https://raw.githubusercontent.com/oways/hermes-finder/592c677c65c0b4a862c8c355fbbed366b079753b/assets/banner.png
 platforms: []
 capabilities:
   provides_tools: []

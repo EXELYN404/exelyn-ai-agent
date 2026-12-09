@@ -17,15 +17,15 @@ import pytest
 from agent.secret_scope import set_multiplex_active, set_secret_scope, reset_secret_scope
 from plugins.config_backends.remote import credentials
 
-STAGING = "https://portal.staging-exelyn404.com"
-OTHER = "https://portal.other-exelyn404.com"
+STAGING = "https://portal.staging-nousresearch.com"
+OTHER = "https://portal.other-nousresearch.com"
 
 
 def _profile(home: Path, portal: str) -> Path:
     home.mkdir(parents=True, exist_ok=True)
     (home / ".env").write_text(f"EXELYN_PORTAL_BASE_URL={portal}\n", encoding="utf-8")
     exelyn = {"access_token": "expired-access", "refresh_token": f"refresh-for-{portal}",
-            "client_id": "exelyn-cli-vps", "portal_base_url": portal,
+            "client_id": "hermes-cli-vps", "portal_base_url": portal,
             "expires_at": "2000-01-01T00:00:00+00:00"}
     (home / "auth.json").write_text(json.dumps(
         {"version": 1, "active_provider": "exelyn", "providers": {"exelyn": exelyn}}), encoding="utf-8")
@@ -191,14 +191,14 @@ def test_launch_profile_keeps_its_env_only_override_frozen_at_activation(tmp_pat
 def test_secondary_never_borrows_the_launch_profiles_env_override(launch_home, monkeypatch, refreshes):
     """A secondary with no Portal override of its own routes on its stored (allowlisted) URL, never
     on the launch profile's process-env override."""
-    secondary = _profile(launch_home / "profiles" / "work", "https://portal.exelyn404.com")
+    secondary = _profile(launch_home / "profiles" / "work", "https://portal.nousresearch.com")
     (secondary / ".env").write_text("", encoding="utf-8")
     monkeypatch.setenv("EXELYN_PORTAL_BASE_URL", STAGING)
     set_multiplex_active(True)
 
     _in_fresh_thread(lambda: credentials.plane_token(secondary))
 
-    assert refreshes == [("https://portal.exelyn404.com", "refresh-for-https://portal.exelyn404.com")]
+    assert refreshes == [("https://portal.nousresearch.com", "refresh-for-https://portal.nousresearch.com")]
 
 
 def test_single_profile_binds_nothing(launch_home, refreshes, monkeypatch):

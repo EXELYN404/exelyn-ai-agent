@@ -443,7 +443,7 @@ test('HADESK-379: shared bleeding borderless cards and one text edge across widt
     )
 
     provider.script('U1-lib', [
-      { text: ['LIBRARY_SEED_OK see https://exelyn-agent.exelyn404.com/docs and `/tmp/notes.md`.'] }
+      { text: ['LIBRARY_SEED_OK see https://hermes-agent.nousresearch.com/docs and `/tmp/notes.md`.'] }
     ])
 
     const context = await browser.newContext({ colorScheme: 'dark', viewport: { width: 1440, height: 900 } })

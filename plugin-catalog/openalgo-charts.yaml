@@ -1,4 +1,4 @@
-# Entrada para o plugin-catalog do EXELYN (EXELYN404/exelyn-agent).
+# Entrada para o plugin-catalog do EXELYN (NousResearch/hermes-agent).
 #
 # Destino: plugin-catalog/openalgo-charts.yaml no repositório upstream, via PR.
 # Sem isso o cartão em Settings -> Plugins mostra apenas "on disk" (plugin instalado
@@ -6,7 +6,7 @@
 # catálogo privado). Validado com exelyn_cli.plugin_catalog.entry_from_mapping.
 name: openalgo-charts
 title: OpenAlgo Charts
-repo: https://github.com/godaliens/exelyn-plugin-openalgo-charts
+repo: https://github.com/godaliens/hermes-plugin-openalgo-charts
 sha: 5b8f1c33bde9cdaf8c023875d3e706aa6c7c1479
 tier: community
 category: desktop
@@ -24,8 +24,8 @@ requires_exelyn: ">=0.21.5"
 platforms:
   - linux
   - macos
-image: https://raw.githubusercontent.com/godaliens/exelyn-plugin-openalgo-charts/5b8f1c33bde9cdaf8c023875d3e706aa6c7c1479/assets/banner.jpg
+image: https://raw.githubusercontent.com/godaliens/hermes-plugin-openalgo-charts/5b8f1c33bde9cdaf8c023875d3e706aa6c7c1479/assets/banner.jpg
 screenshots:
-  - https://raw.githubusercontent.com/godaliens/exelyn-plugin-openalgo-charts/5b8f1c33bde9cdaf8c023875d3e706aa6c7c1479/assets/screenshot-1.jpg
-docs_url: https://github.com/godaliens/exelyn-plugin-openalgo-charts#readme
+  - https://raw.githubusercontent.com/godaliens/hermes-plugin-openalgo-charts/5b8f1c33bde9cdaf8c023875d3e706aa6c7c1479/assets/screenshot-1.jpg
+docs_url: https://github.com/godaliens/hermes-plugin-openalgo-charts#readme
 capabilities: {}

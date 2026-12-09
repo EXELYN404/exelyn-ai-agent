@@ -1,7 +1,7 @@
 (function () {
   "use strict";
   // exelyn-achievements dashboard plugin
-  // Originally authored by @PCinkusz — https://github.com/PCinkusz/exelyn-achievements (MIT).
+  // Originally authored by @PCinkusz — https://github.com/PCinkusz/hermes-achievements (MIT).
   // Bundled into exelyn-agent. Upstream repo remains the staging ground for new
   // badges and UI iteration; the in-progress scan banner below is a small addition
   // layered on top of the original dist bundle.
@@ -257,7 +257,7 @@
     ctx.fillStyle = "#8b95a8";
     ctx.font = "600 20px ui-monospace, 'SF Mono', Menlo, monospace";
     ctx.textBaseline = "bottom";
-    ctx.fillText("EXELYN AGENT  ·  exelyn-agent.exelyn404.com", 70, H - 40);
+    ctx.fillText("EXELYN AGENT  ·  hermes-agent.nousresearch.com", 70, H - 40);
 
     // "UNLOCKED" stamp upper-right
     ctx.textBaseline = "top";
@@ -339,7 +339,7 @@
         tier_part: tierPart,
         name: achievement.name,
       });
-      return tmpl + "\n\n@EXELYN404 · https://exelyn-agent.exelyn404.com";
+      return tmpl + "\n\n@EXELYN404 · https://hermes-agent.nousresearch.com";
     }
 
     function shareOnX() {

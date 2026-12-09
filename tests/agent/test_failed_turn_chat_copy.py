@@ -240,7 +240,7 @@ def _anthropic_agent(token):
 
 
 @pytest.mark.parametrize("token, signed_in", [
-    ("sk-ant-oat01-" + "x" * 40, True),   # Claude Code / EXELYN login, or an ANTHROPIC_TOKEN setup-token
+    ("sk-ant-oat01-" + "x" * 40, True),   # Claude Code / Hermes login, or an ANTHROPIC_TOKEN setup-token
     ("sk-ant-api03-" + "k" * 40, False),  # a Console API key keeps the key copy
 ])
 def test_anthropic_401_on_a_sign_in_gets_relogin_copy_not_api_key_copy(token, signed_in, monkeypatch, tmp_path):

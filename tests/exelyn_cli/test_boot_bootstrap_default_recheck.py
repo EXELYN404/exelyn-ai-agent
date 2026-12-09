@@ -164,7 +164,7 @@ def test_settled_marker_fallback_spawns_for_unrecorded_home(install, tmp_path, m
 
     entry = {
         "name": "exelyn-security",
-        "repo": "https://github.com/EXELYN404/exelyn-official-plugins",
+        "repo": "https://github.com/NousResearch/hermes-official-plugins",
         "sha": "a" * 40,
         "description": "security plugin",
         "maintainer": "EXELYN404",

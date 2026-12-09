@@ -1,4 +1,4 @@
-"""Normalized EXELYN Portal account entitlement helpers."""
+"""Normalized Hermes Portal account entitlement helpers."""
 
 from __future__ import annotations
 
@@ -180,7 +180,7 @@ def exelyn_portal_billing_url(account_info: Optional[EXELYNPortalAccountInfo] = 
     try:
         from exelyn_cli.auth import DEFAULT_EXELYN_PORTAL_URL
     except Exception:
-        DEFAULT_EXELYN_PORTAL_URL = "https://portal.exelyn404.com"
+        DEFAULT_EXELYN_PORTAL_URL = "https://portal.nousresearch.com"
 
     base = account_info.portal_base_url if account_info is not None else None
     if not _nonblank(base):
@@ -257,29 +257,29 @@ def format_exelyn_portal_entitlement_message(
                 return None
             if account_info.tool_gateway_entitled:
                 return (
-                    f"{capability} isn't included with your current EXELYN Portal access. "
+                    f"{capability} isn't included with your current Hermes Portal access. "
                     f"Add credits or a subscription to enable it at {billing_url}."
                 )
         elif account_info.tool_gateway_entitled:
             return None
     if account_info is None:
         return (
-            f"EXELYN could not verify your EXELYN Portal entitlement, so {capability} is unavailable. "
+            f"EXELYN could not verify your Hermes Portal entitlement, so {capability} is unavailable. "
             f"Run `exelyn model` to refresh your login, or check billing at {billing_url}."
         )
     if not account_info.logged_in:
         if account_info.inference_credential_present:
             return (
-                f"EXELYN inference credentials are configured, but EXELYN cannot verify your EXELYN Portal "
+                f"EXELYN inference credentials are configured, but EXELYN cannot verify your Hermes Portal "
                 f"paid access for {capability}. Log in with `exelyn model` to enable Portal-managed "
                 f"features. Billing and credits are managed at {billing_url}."
             )
         return (
-            f"Log in to EXELYN Portal to use {capability}: run `exelyn model`. "
+            f"Log in to Hermes Portal to use {capability}: run `exelyn model`. "
             f"Billing and credits are managed at {billing_url}."
         )
     if account_info.paid_service_access is None:
-        detail = f"EXELYN could not verify your EXELYN Portal paid access, so {capability} is unavailable."
+        detail = f"EXELYN could not verify your Hermes Portal paid access, so {capability} is unavailable."
         if account_info.error:
             detail += f" Account lookup failed: {account_info.error}."
         if include_refresh_hint:
@@ -289,7 +289,7 @@ def format_exelyn_portal_entitlement_message(
     reason = access.reason if access else None
     if reason == "account_missing":
         return (
-            f"EXELYN could not find a EXELYN Portal account or organisation for this login, so {capability} "
+            f"EXELYN could not find a Hermes Portal account or organisation for this login, so {capability} "
             f"is unavailable. Run `exelyn model` to authenticate again; if the problem persists, contact EXELYN support."
         )
     if reason == "no_usable_credits" or account_info.paid_service_access is False:
@@ -298,7 +298,7 @@ def format_exelyn_portal_entitlement_message(
             message += " If you recently bought credits, run `exelyn model` to refresh EXELYN."
         return message
     return (
-        f"Your EXELYN Portal account does not currently have paid service access, "
+        f"Your Hermes Portal account does not currently have paid service access, "
         f"so {capability} is unavailable. Add credits or update billing at {billing_url}."
     )
 
@@ -325,27 +325,27 @@ def _no_paid_access_message(
         elif cap is not None:
             cap_detail = f" Your organisation's per-member spend cap is ${cap:.2f}."
         return (
-            f"Your EXELYN Portal access is paused because you've exceeded the per-member spend cap set by "
+            f"Your Hermes Portal access is paused because you've exceeded the per-member spend cap set by "
             f"your organisation.{cap_detail}{credit_detail} Ask your organisation admin to raise the "
             f"member spend cap at {billing_url}, then run `exelyn model` to refresh."
         )
     if active and paid:
         return (
-            f"Your EXELYN Portal credits are exhausted{credit_detail}, so {capability} is unavailable. "
+            f"Your Hermes Portal credits are exhausted{credit_detail}, so {capability} is unavailable. "
             f"Top up or renew credits at {billing_url}."
         )
     if active and paid is False:
         return (
-            f"Your current EXELYN Portal plan does not include paid service access, "
+            f"Your current Hermes Portal plan does not include paid service access, "
             f"so {capability} is unavailable. Upgrade or add credits at {billing_url}."
         )
     if active is False:
         return (
-            f"Your EXELYN Portal account has no active subscription or usable credits{credit_detail}, "
+            f"Your Hermes Portal account has no active subscription or usable credits{credit_detail}, "
             f"so {capability} is unavailable. Subscribe or add credits at {billing_url}."
         )
     return (
-        f"Your EXELYN Portal account has no usable paid credits{credit_detail}, so "
+        f"Your Hermes Portal account has no usable paid credits{credit_detail}, so "
         f"{capability} is unavailable. Add credits or update billing at {billing_url}."
     )
 
@@ -358,7 +358,7 @@ def reset_exelyn_portal_account_info_cache() -> None:
 
 
 def get_exelyn_portal_account_info(*, force_fresh: bool = False, min_jwt_ttl_seconds: int = 60) -> EXELYNPortalAccountInfo:
-    """Normalized EXELYN Portal account entitlement.
+    """Normalized Hermes Portal account entitlement.
 
     A valid unexpired OAuth JWT serves as a local snapshot (UX gating only; the server stays
     authoritative). ``force_fresh=True`` always calls ``/api/oauth/account`` and bypasses the cache.
@@ -443,7 +443,7 @@ def _account_identity(access_token: str, portal_base_url: Optional[str]) -> str:
 
 
 def _current_account_identity() -> Optional[str]:
-    """``_account_identity`` for the persisted EXELYN login, without a refresh or network call. None
+    """``_account_identity`` for the persisted Hermes login, without a refresh or network call. None
     when logged out."""
     from exelyn_cli.auth import get_provider_auth_state
 
@@ -608,7 +608,7 @@ def _pool_entry_is_portal_oauth(entry: Any) -> bool:
 
 
 def _fetch_exelyn_account_info(access_token: str, portal_base_url: Optional[str] = None) -> dict[str, Any]:
-    base = (portal_base_url or "https://portal.exelyn404.com").rstrip("/")
+    base = (portal_base_url or "https://portal.nousresearch.com").rstrip("/")
     headers = {"Authorization": f"Bearer {access_token}", "Accept": "application/json"}
     req = urllib.request.Request(f"{base}/api/oauth/account", headers=headers)
     with open_credentialed_url(req, timeout=8) as resp:

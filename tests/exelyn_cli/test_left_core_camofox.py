@@ -18,7 +18,7 @@ from exelyn_cli.config_defaults import DEFAULT_CONFIG
 
 _CATALOG_ENTRY = """\
 name: camofox
-repo: https://github.com/EXELYN404/exelyn-official-plugins
+repo: https://github.com/NousResearch/hermes-official-plugins
 sha: 0123456789abcdef0123456789abcdef01234567
 subdir: camofox
 description: Camofox anti-detection browser backend (fixture).

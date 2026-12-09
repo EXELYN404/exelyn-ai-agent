@@ -1,5 +1,5 @@
 name: renor
-repo: https://github.com/renorai/exelyn-renor
+repo: https://github.com/renorai/hermes-renor
 sha: "91320b6f936205b8566e6d6444a420d9bed553d0"
 version: "0.2.0"
 title: Renor
@@ -8,7 +8,7 @@ maintainer: renorai
 tier: community
 category: memory
 requires_exelyn: ">=0.21.6"
-docs_url: https://github.com/renorai/exelyn-renor#readme
+docs_url: https://github.com/renorai/hermes-renor#readme
 readme: true
 capabilities:
   provides_tools: []

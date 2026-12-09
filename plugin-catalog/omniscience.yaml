@@ -1,5 +1,5 @@
 name: omniscience
-repo: https://github.com/KeyArgo/exelyn-omniscience
+repo: https://github.com/KeyArgo/hermes-omniscience
 sha: e78ab9fc2ddc0347446629fe4c4faef024c8d0e6
 title: Omniscience
 description: "Local observability for EXELYN AGENT: a live graph of every session, turn, model request, tool call and subagent, plain-English failure briefings, and deterministic replay of a stored run. Disclosure: records sanitized metadata only (IDs, timings, model and provider names, token counts, statuses, error types, tool names, argument names and character counts) from observer hooks into a local SQLite database in the active profile's plugin-data directory; prompts, history, assistant text, tool argument values and results, request and response bodies, headers, environment values and credentials are never stored. The viewer is a separate process that binds 127.0.0.1, needs a per-launch key and opens the recording read-only; its write actions save settings, privacy flags and previewed problem bundles in that plugin-data directory. The recorder makes no network calls. Opt-in features the user starts: /omni insight sends a metadata-only digest to the EXELYN model through ctx.llm; the brake asks EXELYN' local run API to stop a chat; other-harness usage reads token counts from the session files of harnesses the user enables; the DGX Sparks source polls hosts the user configures. No stored credentials, no telemetry, no self-updater."
@@ -8,10 +8,10 @@ tier: community
 category: tools
 requires_exelyn: ">=0.23.0"
 version: "1.0.0"
-docs_url: https://github.com/KeyArgo/exelyn-omniscience/blob/e78ab9fc2ddc0347446629fe4c4faef024c8d0e6/docs/INSTALL.md
+docs_url: https://github.com/KeyArgo/hermes-omniscience/blob/e78ab9fc2ddc0347446629fe4c4faef024c8d0e6/docs/INSTALL.md
 screenshots:
-  - https://raw.githubusercontent.com/KeyArgo/exelyn-omniscience/e78ab9fc2ddc0347446629fe4c4faef024c8d0e6/docs/screenshots/hero.png
-  - https://raw.githubusercontent.com/KeyArgo/exelyn-omniscience/e78ab9fc2ddc0347446629fe4c4faef024c8d0e6/docs/img/window-map.png
+  - https://raw.githubusercontent.com/KeyArgo/hermes-omniscience/e78ab9fc2ddc0347446629fe4c4faef024c8d0e6/docs/screenshots/hero.png
+  - https://raw.githubusercontent.com/KeyArgo/hermes-omniscience/e78ab9fc2ddc0347446629fe4c4faef024c8d0e6/docs/img/window-map.png
 platforms: []
 capabilities:
   provides_tools: []

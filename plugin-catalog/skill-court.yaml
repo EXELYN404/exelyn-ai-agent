@@ -1,6 +1,6 @@
 name: skill-court
 title: Skill Court
-repo: https://github.com/saatvik333/exelyn-skill-court
+repo: https://github.com/saatvik333/hermes-skill-court
 sha: acaef68123bf574c1f19b0a89878a93abfb80172
 subdir: skill-court
 version: "1.2.1"
@@ -9,18 +9,18 @@ description: "Skill Court tests the skills your agent writes. With automatic tri
 maintainer: saatvik333
 tier: community
 category: tools
-docs_url: https://github.com/saatvik333/exelyn-skill-court/tree/acaef68123bf574c1f19b0a89878a93abfb80172/skill-court
-image: https://raw.githubusercontent.com/saatvik333/exelyn-skill-court/acaef68123bf574c1f19b0a89878a93abfb80172/docs/banner.png
+docs_url: https://github.com/saatvik333/hermes-skill-court/tree/acaef68123bf574c1f19b0a89878a93abfb80172/skill-court
+image: https://raw.githubusercontent.com/saatvik333/hermes-skill-court/acaef68123bf574c1f19b0a89878a93abfb80172/docs/banner.png
 screenshots:
-  - https://raw.githubusercontent.com/saatvik333/exelyn-skill-court/acaef68123bf574c1f19b0a89878a93abfb80172/docs/loop.png
-  - https://raw.githubusercontent.com/saatvik333/exelyn-skill-court/acaef68123bf574c1f19b0a89878a93abfb80172/docs/desktop.png
+  - https://raw.githubusercontent.com/saatvik333/hermes-skill-court/acaef68123bf574c1f19b0a89878a93abfb80172/docs/loop.png
+  - https://raw.githubusercontent.com/saatvik333/hermes-skill-court/acaef68123bf574c1f19b0a89878a93abfb80172/docs/desktop.png
 readme: true
 platforms: [linux, macos]
 known_issues:
   - "Without a reachable Docker or Podman, trials run answer-only: they test what a skill makes the agent say or decide, not procedures that need terminal or file tools."
   - "In codex_app_server mode only quarantines set for every model apply."
-  - "Appeals import EXELYN' skill frontmatter parser and skills_guard scan, which are not in the published plugin API yet (issue #150975); without them an appeal refuses to draft or apply."
-  - "Rapid replay-profile create/delete can trigger a EXELYN core race that leaks a hosted-room poller (repeating 'state.db was replaced' log lines until a gateway restart); fix offered in #150937 was closed unmerged."
+  - https://raw.githubusercontent.com/saatvik333/hermes-skill-court/acaef68123bf574c1f19b0a89878a93abfb80172/docs/loop.png
+  - https://raw.githubusercontent.com/saatvik333/hermes-skill-court/acaef68123bf574c1f19b0a89878a93abfb80172/docs/desktop.png
 capabilities:
   provides_tools: []
   provides_hooks:

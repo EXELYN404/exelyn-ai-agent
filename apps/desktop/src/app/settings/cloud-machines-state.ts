@@ -21,7 +21,7 @@ let native: null | { api: Window['exelynDesktop']['api']; bridge: CloudMachinesB
  * The one EXELYN Cloud machines bridge: the renderer's REST client over the attached gateway.
  * The Webapp's browser bridge builds it over the serving gateway (`cloud.machines`); native
  * Desktop builds it here over its api transport, to the local gateway only (it holds the install's
- * EXELYN login; `toLocalGateway`).
+ * Hermes login; `toLocalGateway`).
  */
 export function cloudMachinesBridge(): CloudMachinesBridge | undefined {
   const desktop = window.exelynDesktop

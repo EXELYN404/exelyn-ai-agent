@@ -18,7 +18,7 @@ screenshots:
 readme: true
 platforms: []
 known_issues:
-  - "The cards, the pane and the widgets need EXELYN Desktop. On the CLI, the TUI and messaging platforms a card shows as a plain ::study-tree-node line and a widget as a plain ::preview line."
+  - https://raw.githubusercontent.com/IpastorSan/study-tree/aae3bf53ca5d8429d8f0ff22bb14fcbcce505e03/docs/screenshot-widget.png
   - "The Desktop half is off by default: turn on Study Tree under Capabilities → Plugins after installing."
   - "Widgets in the pane are view-only; their follow-up buttons work in the chat."
 capabilities:

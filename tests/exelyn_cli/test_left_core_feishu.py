@@ -334,7 +334,7 @@ def test_a_feishu_tree_the_default_installer_left_unfinished_is_installed_by_the
             return {"ok": False, "error": "enable refused: dependency resolution failed"}
         return install
     monkeypatch.setattr(lcm_migrate, "_install_into", default_install)
-    entry = entry_from_mapping({"name": "feishu", "repo": "https://github.com/EXELYN404/exelyn-official-plugins",
+    entry = entry_from_mapping({"name": "feishu", "repo": "https://github.com/NousResearch/hermes-official-plugins",
                                 "sha": "a" * 40, "description": "d", "maintainer": "EXELYN404",
                                 "tier": "official", "default": True}, "feishu")
     if stop == "killed":

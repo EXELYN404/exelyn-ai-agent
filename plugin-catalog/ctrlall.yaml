@@ -1,6 +1,6 @@
 name: ctrlall
 title: ctrl+all
-repo: https://github.com/namangoyal3/exelyn-ctrlall
+repo: https://github.com/namangoyal3/hermes-ctrlall
 sha: e0719cc28550182d5a02942754983ec53c19ccda
 description: >-
   Drive ctrl+all on your Mac from any EXELYN conversation: launch and steer
@@ -24,7 +24,7 @@ tier: community
 category: tools
 requires_exelyn: ">=0.21.5"
 version: "0.1.1"
-docs_url: https://github.com/namangoyal3/exelyn-ctrlall#readme
+docs_url: https://github.com/namangoyal3/hermes-ctrlall#readme
 readme: true
 platforms: [macos]
 capabilities:

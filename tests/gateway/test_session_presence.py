@@ -15,7 +15,7 @@ import pytest
 from tests.gateway.test_local_desktop_identity import _connect
 from tests.waiting import async_wait_until
 
-DESKTOP = {'name': 'exelyn-desktop', 'version': '2.1.0', 'kind': 'desktop'}
+DESKTOP = {'name': 'hermes-desktop', 'version': '2.1.0', 'kind': 'desktop'}
 
 
 def _peer(identity):
@@ -183,11 +183,11 @@ async def test_viewers_are_the_attached_connections_with_their_hello(tmp_path, m
         seen = sorted(_viewers(conn, sid), key=lambda v: v['name'] or '')
         assert seen == [
             {'name': None, 'kind': None, 'idle_seconds': None, 'basis': None, 'can_alert': None},
-            {'name': 'exelyn-desktop', 'kind': 'desktop', 'idle_seconds': 7.0, 'basis': 'system', 'can_alert': True},
+            {'name': 'hermes-desktop', 'kind': 'desktop', 'idle_seconds': 7.0, 'basis': 'system', 'can_alert': True},
         ]
         await _report(other, [sid], 1)
         await other.call('session.detach', session_id=sid, subscription_id=subscription)
-        assert [v['name'] for v in _viewers(conn, sid)] == ['exelyn-desktop']
+        assert [v['name'] for v in _viewers(conn, sid)] == ['hermes-desktop']
         await desktop.connection.close()
         assert _viewers(conn, sid) == []
         assert _viewers(conn, 'no-such-session') == []
@@ -602,32 +602,32 @@ async def test_active_clients_tracks_non_chat_views_withdraw_detach_away_and_clo
         await desktop.call('client.capabilities', client=DESKTOP)
 
         def desktop_entry():
-            return next((c for c in _active_clients(conn.authority) if c['name'] == 'exelyn-desktop'), None)
+            return next((c for c in _active_clients(conn.authority) if c['name'] == 'hermes-desktop'), None)
 
         # Unattached client on a non-chat view reporting explicit can_alert=True is active connection-wide.
         assert (await _report(desktop, [], 4, can_alert=True))['result'] == {}
-        assert [v['name'] for v in _viewers(conn, sid) if v['name'] == 'exelyn-desktop'] == []
+        assert [v['name'] for v in _viewers(conn, sid) if v['name'] == 'hermes-desktop'] == []
         assert desktop_entry() == {
-            'name': 'exelyn-desktop', 'kind': 'desktop', 'idle_seconds': 4.0, 'basis': 'system', 'can_alert': True,
+            'name': 'hermes-desktop', 'kind': 'desktop', 'idle_seconds': 4.0, 'basis': 'system', 'can_alert': True,
         }
 
         # Attaching and then detaching drops per-session report but keeps connection-level report.
         sub = (await _attach(desktop, sid))['subscription_id']
         assert (await _report(desktop, [sid], 2, can_alert=True))['result'] == {}
-        assert next(v for v in _viewers(conn, sid) if v['name'] == 'exelyn-desktop')['idle_seconds'] == 2.0
+        assert next(v for v in _viewers(conn, sid) if v['name'] == 'hermes-desktop')['idle_seconds'] == 2.0
         await desktop.call('session.detach', session_id=sid, subscription_id=sub)
-        assert [v['name'] for v in _viewers(conn, sid) if v['name'] == 'exelyn-desktop'] == []
+        assert [v['name'] for v in _viewers(conn, sid) if v['name'] == 'hermes-desktop'] == []
         assert desktop_entry()['idle_seconds'] == 2.0 and desktop_entry()['can_alert'] is True
 
         # Re-attaching then reporting sessions=[] with can_alert=True drops per-session viewer evidence only.
         await _attach(desktop, sid)
         assert (await _report(desktop, [sid], 2, can_alert=True))['result'] == {}
         assert (await _report(desktop, [], 1, can_alert=True))['result'] == {}
-        desktop_viewer = next(v for v in _viewers(conn, sid) if v['name'] == 'exelyn-desktop')
+        desktop_viewer = next(v for v in _viewers(conn, sid) if v['name'] == 'hermes-desktop')
         assert (desktop_viewer['idle_seconds'], desktop_viewer['basis'], desktop_viewer['can_alert']) == (
             None, None, None)
         assert desktop_entry() == {
-            'name': 'exelyn-desktop', 'kind': 'desktop', 'idle_seconds': 1.0, 'basis': 'system', 'can_alert': True,
+            'name': 'hermes-desktop', 'kind': 'desktop', 'idle_seconds': 1.0, 'basis': 'system', 'can_alert': True,
         }
 
         # Legacy withdraw (sessions=[] omitting can_alert) clears both per-session and connection-level presence.
@@ -635,7 +635,7 @@ async def test_active_clients_tracks_non_chat_views_withdraw_detach_away_and_clo
         assert desktop_entry()['basis'] == 'input'
         assert (await _report(desktop, [], 0))['result'] == {}
         assert desktop_entry() == {
-            'name': 'exelyn-desktop', 'kind': 'desktop', 'idle_seconds': None, 'basis': None, 'can_alert': None,
+            'name': 'hermes-desktop', 'kind': 'desktop', 'idle_seconds': None, 'basis': None, 'can_alert': None,
         }
 
         # Explicit can_alert=False with sessions=[] also clears connection-level presence (including seen input).
@@ -680,7 +680,7 @@ async def test_active_clients_enumerates_and_dedupes_across_multiplexed_profiles
             'result'] == {}
 
         expected = [
-            {'name': 'exelyn-desktop', 'kind': 'desktop', 'idle_seconds': 3.0, 'basis': 'system', 'can_alert': True},
+            {'name': 'hermes-desktop', 'kind': 'desktop', 'idle_seconds': 3.0, 'basis': 'system', 'can_alert': True},
             {'name': 'exelyn-webapp', 'kind': 'webapp', 'idle_seconds': 5.0, 'basis': 'page', 'can_alert': True},
         ]
         for authority in (launch, beta):

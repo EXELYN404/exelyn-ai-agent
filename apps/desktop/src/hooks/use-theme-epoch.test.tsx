@@ -31,7 +31,7 @@ afterEach(async () => {
   root.className = originalClass
   delete root.dataset.exelynMode
   delete root.dataset.exelynTheme
-  window.document.getElementById('exelyn-desktop-custom-css')?.remove()
+  window.document.getElementById('hermes-desktop-custom-css')?.remove()
   await flush()
 })
 
@@ -123,7 +123,7 @@ describe('theme repaint subscriptions', () => {
 
   it('keeps geometry-driven authored CSS observable without changing its consumers', async () => {
     const style = window.document.createElement('style')
-    style.id = 'exelyn-desktop-custom-css'
+    style.id = 'hermes-desktop-custom-css'
     style.textContent = ':root { --author-width: var(--workspace-left); }'
     window.document.head.append(style)
     const repaint = vi.fn()
@@ -139,7 +139,7 @@ describe('theme repaint subscriptions', () => {
 
   it('ignores geometry under authored CSS that never reads it (a palette-only skin like Portal)', async () => {
     const style = window.document.createElement('style')
-    style.id = 'exelyn-desktop-custom-css'
+    style.id = 'hermes-desktop-custom-css'
     style.textContent = ':root { --ui-bg-chrome: var(--theme-background-seed); }'
     window.document.head.append(style)
     const repaint = vi.fn()
@@ -182,7 +182,7 @@ describe('theme repaint subscriptions', () => {
           mode: root.dataset.exelynMode,
           primary: root.style.getPropertyValue('--theme-primary'),
           font: root.style.getPropertyValue('--dt-font-sans'),
-          css: window.document.getElementById('exelyn-desktop-custom-css')?.textContent
+          css: window.document.getElementById('hermes-desktop-custom-css')?.textContent
         })
       }, [epoch])
 

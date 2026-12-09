@@ -8,15 +8,15 @@ maintainer: matthewdonsemail-lab, deepmroot
 tier: community
 category: tools
 requires_exelyn: ">=0.23.1"
-docs_url: https://github.com/matthewdonsemail-lab/log/blob/0617800662667187a62cd3670eee95e6b8e88468/exelynPlugin/README.md
+docs_url: https://github.com/matthewdonsemail-lab/log/blob/0617800662667187a62cd3670eee95e6b8e88468/hermesPlugin/README.md
 version: "0.2.0"
-image: https://raw.githubusercontent.com/matthewdonsemail-lab/log/0617800662667187a62cd3670eee95e6b8e88468/exelynPlugin/docs/banner.jpg
+image: https://raw.githubusercontent.com/matthewdonsemail-lab/log/0617800662667187a62cd3670eee95e6b8e88468/hermesPlugin/docs/banner.jpg
 screenshots:
-  - https://raw.githubusercontent.com/matthewdonsemail-lab/log/0617800662667187a62cd3670eee95e6b8e88468/exelynPlugin/docs/screenshots/dashboard.png
-  - https://raw.githubusercontent.com/matthewdonsemail-lab/log/0617800662667187a62cd3670eee95e6b8e88468/exelynPlugin/docs/screenshots/xInbox.jpg
-  - https://raw.githubusercontent.com/matthewdonsemail-lab/log/0617800662667187a62cd3670eee95e6b8e88468/exelynPlugin/docs/screenshots/platforms.jpg
-  - https://raw.githubusercontent.com/matthewdonsemail-lab/log/0617800662667187a62cd3670eee95e6b8e88468/exelynPlugin/docs/screenshots/indexes.jpg
-  - https://raw.githubusercontent.com/matthewdonsemail-lab/log/0617800662667187a62cd3670eee95e6b8e88468/exelynPlugin/docs/screenshots/yourVoice.jpg
+  - https://raw.githubusercontent.com/matthewdonsemail-lab/log/0617800662667187a62cd3670eee95e6b8e88468/hermesPlugin/docs/screenshots/dashboard.png
+  - https://raw.githubusercontent.com/matthewdonsemail-lab/log/0617800662667187a62cd3670eee95e6b8e88468/hermesPlugin/docs/screenshots/xInbox.jpg
+  - https://raw.githubusercontent.com/matthewdonsemail-lab/log/0617800662667187a62cd3670eee95e6b8e88468/hermesPlugin/docs/screenshots/platforms.jpg
+  - https://raw.githubusercontent.com/matthewdonsemail-lab/log/0617800662667187a62cd3670eee95e6b8e88468/hermesPlugin/docs/screenshots/indexes.jpg
+  - https://raw.githubusercontent.com/matthewdonsemail-lab/log/0617800662667187a62cd3670eee95e6b8e88468/hermesPlugin/docs/screenshots/yourVoice.jpg
 readme: true
 platforms: []
 capabilities:

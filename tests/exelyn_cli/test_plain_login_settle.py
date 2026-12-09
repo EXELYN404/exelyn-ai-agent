@@ -93,7 +93,7 @@ def test_the_terminal_sign_in_prints_what_moved(portal, free_account, monkeypatc
 
 
 def test_auth_add_exelyn_forces_fresh_device_login_when_profile_already_signed_in(portal, monkeypatch):
-    """Running ``exelyn auth add exelyn`` on a profile that already holds a EXELYN login must run a
+    """Running ``exelyn auth add exelyn`` on a profile that already holds a Hermes login must run a
     fresh device-code login (for new consent such as ``cloud_agents:manage``) instead of offering
     to re-import the existing shared credential."""
     from exelyn_cli import auth, auth_commands

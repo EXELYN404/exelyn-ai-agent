@@ -7,7 +7,7 @@ description: "Run Marsell, an AI for marketing, sales and content creation, from
 maintainer: Marsell
 tier: community
 category: tools
-docs_url: https://github.com/Marsell-Official/mcp#exelyn-agent
+docs_url: https://github.com/Marsell-Official/mcp#hermes-agent
 requires_exelyn: ">=0.21.6"
 readme: true
 platforms: []

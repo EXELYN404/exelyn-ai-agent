@@ -8,7 +8,7 @@ own; each cell then publishes a NEW upstream commit (or a new release record), s
 a real fetch, checkout and rebuild, never the "already current" branch.
 
 After the seed the sandbox loses the ``insteadOf`` rewrite: the checkout's origin is the official
-``https://github.com/EXELYN404/exelyn-agent.git`` again, and inside the namespace the only way
+``https://github.com/NousResearch/hermes-agent.git`` again, and inside the namespace the only way
 to reach it is the test's proxy, which routes ``github.com`` to a git smart-HTTP server over the
 same bare origin. The partial clone (``--filter=blob:none``) makes every lazy blob fetch of the
 checkout cross that proxy too.
@@ -35,8 +35,8 @@ from tests.e2e.core.upgrade import _helpers as H
 from tests.e2e.core.upgrade import _install_helpers as I
 from tests.e2e.core.upgrade.network import _netedge as N
 
-ASSETS = "exelyn-assets.exelyn404.com"
-REPOSITORY = "EXELYN404/exelyn-agent"
+ASSETS = "hermes-assets.nousresearch.com"
+REPOSITORY = "NousResearch/hermes-agent"
 # Hosts a correctly isolated update must never reach directly; with the proxy they appear in
 # the proxy log as "refused" (the proxy has no route for them).
 PUBLIC_INDEXES = ("pypi.org", "files.pythonhosted.org", "registry.npmjs.org")
@@ -222,7 +222,7 @@ def assert_isolated(inst: Installed) -> None:
     probe = (
         "import socket,sys\n"
         "bad=[]\n"
-        "for host in ('github.com','pypi.org','exelyn-assets.exelyn404.com'):\n"
+        "for host in ('github.com','pypi.org','hermes-assets.nousresearch.com'):\n"
         "    try: socket.getaddrinfo(host,443); bad.append('dns:'+host)\n"
         "    except OSError: pass\n"
         "for ip in ('140.82.112.3','1.1.1.1'):\n"
@@ -240,7 +240,7 @@ def assert_isolated(inst: Installed) -> None:
 
 
 # ---------------------------------------------------------------------------
-# Release-channel records (the R2 objects under https://exelyn-assets.exelyn404.com/).
+# Release-channel records (the R2 objects under https://hermes-assets.nousresearch.com/).
 # ---------------------------------------------------------------------------
 
 def canonical(value: object) -> bytes:

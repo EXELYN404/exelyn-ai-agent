@@ -1,6 +1,6 @@
 name: exelyn-egm
 title: EXELYN EGM
-repo: https://github.com/willbohn/exelyn-egm
+repo: https://github.com/willbohn/hermes-egm
 sha: 44ae53d6fee642f1bdfa306e0a322d86db106588
 description: Fresh-context, tool-free design reviews with checked source evidence and EGM workflow skills.
 maintainer: willbohn
@@ -8,11 +8,11 @@ tier: community
 category: tools
 requires_exelyn: ">=0.22.7"
 version: "0.5.0"
-docs_url: https://github.com/willbohn/exelyn-egm#quickstart
-image: https://raw.githubusercontent.com/willbohn/exelyn-egm/44ae53d6fee642f1bdfa306e0a322d86db106588/assets/banner.jpg
+docs_url: https://github.com/willbohn/hermes-egm#quickstart
+image: https://raw.githubusercontent.com/willbohn/hermes-egm/44ae53d6fee642f1bdfa306e0a322d86db106588/assets/banner.jpg
 screenshots:
-  - https://raw.githubusercontent.com/willbohn/exelyn-egm/44ae53d6fee642f1bdfa306e0a322d86db106588/assets/how-it-works.svg
-  - https://raw.githubusercontent.com/willbohn/exelyn-egm/44ae53d6fee642f1bdfa306e0a322d86db106588/assets/activation-modes.svg
+  - https://raw.githubusercontent.com/willbohn/hermes-egm/44ae53d6fee642f1bdfa306e0a322d86db106588/assets/how-it-works.svg
+  - https://raw.githubusercontent.com/willbohn/hermes-egm/44ae53d6fee642f1bdfa306e0a322d86db106588/assets/activation-modes.svg
 readme: true
 platforms: [linux]
 capabilities:

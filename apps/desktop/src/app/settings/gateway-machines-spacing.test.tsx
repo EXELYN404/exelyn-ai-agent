@@ -38,7 +38,7 @@ beforeEach(() => {
     value: {
       cloud: {
         discover: vi.fn().mockResolvedValue({ agents: [], org: null }),
-        status: vi.fn().mockResolvedValue({ portalBaseUrl: 'https://portal.exelyn404.com', signedIn: true })
+        status: vi.fn().mockResolvedValue({ portalBaseUrl: 'https://portal.nousresearch.com', signedIn: true })
       },
       connections: { list },
       getConnectionConfig,

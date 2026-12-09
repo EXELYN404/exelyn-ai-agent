@@ -38,7 +38,7 @@ def test_title_generation_on_mandatory_exelyn_model_drops_task_extra_body_reason
         timeout=30.0,
         extra_body=extra_body,
         reasoning_config={"enabled": False},
-        base_url="https://inference-api.exelyn404.com/v1",
+        base_url="https://inference-api.nousresearch.com/v1",
         task="title_generation",
     )
 
@@ -61,7 +61,7 @@ def test_title_generation_on_mandatory_exelyn_model_drops_task_extra_body_reason
 
     client = openai.OpenAI(
         api_key="test-key",
-        base_url="https://inference-api.exelyn404.com/v1",
+        base_url="https://inference-api.nousresearch.com/v1",
         http_client=httpx.Client(transport=httpx.MockTransport(handler)),
     )
     client.chat.completions.create(**kwargs)
@@ -146,7 +146,7 @@ def test_floored_custom_route_still_drops_caller_extra_body_reasoning(monkeypatc
         (
             "exelyn",
             "google/gemini-4-neon",
-            "https://inference-api.exelyn404.com/v1",
+            "https://inference-api.nousresearch.com/v1",
             None,
             {"enabled": True, "effort": "medium"},
         ),
@@ -229,7 +229,7 @@ def test_no_reasoning_config_preserves_explicit_extra_body_controls():
         messages=[{"role": "user", "content": "hi"}],
         extra_body={"reasoning_effort": "xhigh"},
         reasoning_config=None,
-        base_url="https://inference-api.exelyn404.com/v1",
+        base_url="https://inference-api.nousresearch.com/v1",
         task="compression",
     )
     assert exelyn_kwargs["extra_body"]["reasoning_effort"] == "xhigh"

@@ -22,7 +22,7 @@ description: >-
 maintainer: RajaRenga
 tier: community
 category: tools
-docs_url: https://github.com/RajaRenga/iacgenius-ce/tree/7ba880ee2968adbbd80b41341d49fc69797887a5/profiles/iacgenius/plugins/iacg-desk#readme
+docs_url: https://github.com/RajaRenga/iacgenius-ce/tree/7ba880ee2968adbbd80b41341d49fc69797887a5/profiles/iacgenius/dashboard-plugins/iacg-board#readme
 image: https://raw.githubusercontent.com/RajaRenga/iacgenius-ce/7ba880ee2968adbbd80b41341d49fc69797887a5/docs/media/marketplace-banner.png
 screenshots:
   - https://raw.githubusercontent.com/RajaRenga/iacgenius-ce/7ba880ee2968adbbd80b41341d49fc69797887a5/docs/media/screens/01-board.png

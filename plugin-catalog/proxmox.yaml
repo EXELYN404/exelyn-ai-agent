@@ -1,5 +1,5 @@
 name: proxmox
-repo: https://github.com/cgray2222/exelyn-proxmox
+repo: https://github.com/cgray2222/hermes-proxmox
 sha: a760374f32b957449cf2abd7f484b90777ee4ff8
 description: 'Proxmox VE for EXELYN AGENT: six pve_* tools (cluster inventory, per-guest status
   and config, node health and storage, snapshot list/create/delete, recent backup job results,
@@ -13,7 +13,7 @@ maintainer: cgray2222
 tier: community
 category: tools
 title: "Proxmox VE"
-docs_url: https://github.com/cgray2222/exelyn-proxmox#readme
+docs_url: https://github.com/cgray2222/hermes-proxmox#readme
 requires_exelyn: ">=0.21.5"
 version: "0.1.2"
 platforms: []

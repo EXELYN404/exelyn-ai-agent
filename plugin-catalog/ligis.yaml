@@ -9,7 +9,7 @@ tier: community
 category: tools
 version: "0.1.0"
 requires_exelyn: ">=0.23.1"
-docs_url: https://github.com/sneldao/ligis/tree/main/exelyn-plugin
+docs_url: https://github.com/sneldao/ligis/tree/main/hermes-plugin
 readme: true
 platforms: []
 capabilities:

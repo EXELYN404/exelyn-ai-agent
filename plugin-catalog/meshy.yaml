@@ -1,6 +1,6 @@
 name: meshy
 title: Meshy
-repo: https://github.com/EXELYN404/exelyn-official-plugins
+repo: https://github.com/NousResearch/hermes-official-plugins
 sha: e4bebe24b33aabd1680aec8409b6d79699b3a8d0
 subdir: meshy
 version: "0.5.1"
@@ -21,8 +21,8 @@ maintainer: EXELYN404
 tier: official
 category: tools
 requires_exelyn: ">=0.22.3"
-docs_url: https://github.com/EXELYN404/exelyn-official-plugins/tree/main/meshy
-image: https://raw.githubusercontent.com/EXELYN404/exelyn-official-plugins/e4bebe24b33aabd1680aec8409b6d79699b3a8d0/assets/meshy.jpg
+docs_url: https://github.com/NousResearch/hermes-official-plugins/tree/main/meshy
+image: https://raw.githubusercontent.com/NousResearch/hermes-official-plugins/e4bebe24b33aabd1680aec8409b6d79699b3a8d0/assets/meshy.jpg
 platforms: [windows, macos, linux]
 capabilities:
   provides_tools: []

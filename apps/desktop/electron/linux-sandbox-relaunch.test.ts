@@ -200,7 +200,7 @@ describe('Linux runtime --no-sandbox relaunch', () => {
       const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'exelyn-appimage-relaunch-'))
       const report = path.join(dir, 'report')
       const image = path.join(dir, 'EXELYN.AppImage')
-      const shortDir = '/run/user/1000/exelyn-desktop'
+      const shortDir = '/run/user/1000/hermes-desktop'
       const events: string[] = []
 
       fs.writeFileSync(

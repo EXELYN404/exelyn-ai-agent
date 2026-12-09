@@ -61,7 +61,7 @@ FIRST_TASKS: tuple[FirstTask, ...] = (
         "exelyn", "Explain how EXELYN works", lambda facts, picks: False, ("exelyn-agent", "claude-design", "p5js"),
         goal="build a living page that shows how EXELYN works, from the real docs and this install",
         steps=(
-            "Read https://exelyn-agent.exelyn404.com/docs/llms.txt once with web_extract. Open a page only to "
+            "Read https://hermes-agent.nousresearch.com/docs/llms.txt once with web_extract. Open a page only to "
             "check a fact you show.",
             "Read this install: the model, how many skills are installed, the connected apps, and what this chat did "
             "(tools called, skills loaded, their name and picks).",

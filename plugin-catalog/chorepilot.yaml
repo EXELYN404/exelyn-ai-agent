@@ -8,7 +8,7 @@ description: "Your house and family chore board as EXELYN tools, through ChorePi
 maintainer: WestWaters
 tier: community
 category: tools
-docs_url: https://github.com/WestWaters/ChorePilot/blob/main/docs/EXELYN.md
+docs_url: https://github.com/WestWaters/ChorePilot/blob/main/docs/HERMES.md
 requires_exelyn: ">=0.21.5"
 readme: true
 platforms: []

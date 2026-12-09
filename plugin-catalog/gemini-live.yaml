@@ -1,6 +1,6 @@
 name: gemini-live
 title: Gemini Live for EXELYN
-repo: https://github.com/cineglobe/exelyn-gemini-live
+repo: https://github.com/cineglobe/hermes-gemini-live
 sha: b6c2f24354aeed1a8b5651b62944d14ed96a472d
 description: >-
   Full-duplex Gemini Live voice calls in EXELYN Desktop and the web dashboard. The voice takes the
@@ -26,12 +26,12 @@ maintainer: cineglobe
 tier: community
 category: voice
 requires_exelyn: ">=0.22.5"
-docs_url: https://github.com/cineglobe/exelyn-gemini-live#readme
+docs_url: https://github.com/cineglobe/hermes-gemini-live#readme
 version: "1.2.1"
-image: https://raw.githubusercontent.com/cineglobe/exelyn-gemini-live/b6c2f24354aeed1a8b5651b62944d14ed96a472d/docs/assets/banner.png
+image: https://raw.githubusercontent.com/cineglobe/hermes-gemini-live/b6c2f24354aeed1a8b5651b62944d14ed96a472d/docs/assets/banner.png
 screenshots:
-  - https://raw.githubusercontent.com/cineglobe/exelyn-gemini-live/b6c2f24354aeed1a8b5651b62944d14ed96a472d/docs/assets/approval.png
-  - https://raw.githubusercontent.com/cineglobe/exelyn-gemini-live/b6c2f24354aeed1a8b5651b62944d14ed96a472d/docs/assets/transcript.png
+  - https://raw.githubusercontent.com/cineglobe/hermes-gemini-live/b6c2f24354aeed1a8b5651b62944d14ed96a472d/docs/assets/approval.png
+  - https://raw.githubusercontent.com/cineglobe/hermes-gemini-live/b6c2f24354aeed1a8b5651b62944d14ed96a472d/docs/assets/transcript.png
 platforms: []
 capabilities:
   provides_tools: []

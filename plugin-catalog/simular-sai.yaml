@@ -8,7 +8,7 @@ description: "Give EXELYN a computer: hand tasks that need a screen (web apps be
 maintainer: Simular
 tier: community
 category: tools
-docs_url: https://github.com/simular-ai/sai-claude-plugin/tree/main/exelyn#readme
+docs_url: https://github.com/simular-ai/sai-claude-plugin/tree/main/hermes#readme
 requires_exelyn: ">=0.21.6"
 readme: true
 platforms: []

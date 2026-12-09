@@ -1,6 +1,6 @@
 name: templeos
 title: TempleOS for EXELYN
-repo: https://github.com/mojomast/exelyn-templeos
+repo: https://github.com/mojomast/hermes-templeos
 sha: 3d18800b9c23d483775e304e7bed9a334bde7c64
 subdir: ""
 description: >-
@@ -57,20 +57,20 @@ tier: community
 category: desktop
 requires_exelyn: ">=0.23.0"
 version: "0.3.1"
-docs_url: https://github.com/mojomast/exelyn-templeos#readme
+docs_url: https://github.com/mojomast/hermes-templeos#readme
 readme: true
 platforms: []
 screenshots:
-  - https://raw.githubusercontent.com/mojomast/exelyn-templeos/3d18800b9c23d483775e304e7bed9a334bde7c64/docs/images/pane-1920x1240.png
-  - https://raw.githubusercontent.com/mojomast/exelyn-templeos/3d18800b9c23d483775e304e7bed9a334bde7c64/docs/images/pane-typing.png
-  - https://raw.githubusercontent.com/mojomast/exelyn-templeos/3d18800b9c23d483775e304e7bed9a334bde7c64/docs/images/pane-narrow.png
-  - https://raw.githubusercontent.com/mojomast/exelyn-templeos/3d18800b9c23d483775e304e7bed9a334bde7c64/docs/images/pane-agent-log.png
-  - https://raw.githubusercontent.com/mojomast/exelyn-templeos/3d18800b9c23d483775e304e7bed9a334bde7c64/docs/images/pane-user-driving.png
-  - https://raw.githubusercontent.com/mojomast/exelyn-templeos/3d18800b9c23d483775e304e7bed9a334bde7c64/docs/images/pane-onboarding.png
+  - https://raw.githubusercontent.com/mojomast/hermes-templeos/3d18800b9c23d483775e304e7bed9a334bde7c64/docs/images/pane-1920x1240.png
+  - https://raw.githubusercontent.com/mojomast/hermes-templeos/3d18800b9c23d483775e304e7bed9a334bde7c64/docs/images/pane-typing.png
+  - https://raw.githubusercontent.com/mojomast/hermes-templeos/3d18800b9c23d483775e304e7bed9a334bde7c64/docs/images/pane-narrow.png
+  - https://raw.githubusercontent.com/mojomast/hermes-templeos/3d18800b9c23d483775e304e7bed9a334bde7c64/docs/images/pane-agent-log.png
+  - https://raw.githubusercontent.com/mojomast/hermes-templeos/3d18800b9c23d483775e304e7bed9a334bde7c64/docs/images/pane-user-driving.png
+  - https://raw.githubusercontent.com/mojomast/hermes-templeos/3d18800b9c23d483775e304e7bed9a334bde7c64/docs/images/pane-onboarding.png
 known_issues:
   - "FAT floppy push is experimental; bake-off did not see hot-added FAT12 as A: on TinkerOS live CD."
   - "Primary host is Linux x86_64. Apple Silicon and Windows are untested."
-  - "Temple of EXELYN 0.1.3 is the default flavor, pinned to the official GitHub release ISO and a preinstalled disk image; TinkerOS, TempleOS 5.03, and ZealOS remain optional. No ISO is bundled."
+  - https://raw.githubusercontent.com/mojomast/hermes-templeos/3d18800b9c23d483775e304e7bed9a334bde7c64/docs/images/pane-1920x1240.png
 capabilities:
   provides_tools:
     - templeos_vm

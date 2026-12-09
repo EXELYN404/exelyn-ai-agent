@@ -17,19 +17,19 @@ description: "在 Linux、macOS、WSL2 或原生 Windows 上安装 EXELYN AGENT"
 基于 git 的安装方式，跟踪 `main` 分支，可立即获取最新变更：
 
 ```bash
-curl -fsSL https://exelynagent.com/install.sh | bash
+curl -fsSL https://hermesagent.com/install.sh | bash
 ```
 
 <a id="windows原生powershell"></a>
 
 ### Windows（原生，PowerShell） [#windows-native]
 
-原生 Windows 无需 WSL 即可运行 EXELYN——CLI、gateway、TUI 和工具均可原生运行。（原生安装与 WSL2 安装可干净共存；唯一仅限 WSL2 的功能见下方功能说明。）遇到 bug 请[提交 issue](https://github.com/EXELYN404/exelyn-agent/issues)。
+原生 Windows 无需 WSL 即可运行 EXELYN——CLI、gateway、TUI 和工具均可原生运行。（原生安装与 WSL2 安装可干净共存；唯一仅限 WSL2 的功能见下方功能说明。）遇到 bug 请[提交 issue](https://github.com/NousResearch/hermes-agent/issues)。
 
 打开 PowerShell 并运行：
 
 ```powershell
-iex (irm https://exelynagent.com/install.ps1)
+iex (irm https://hermesagent.com/install.ps1)
 ```
 
 源码安装脚本克隆仓库，再由 PM 准备 Python 3.14、Node.js、npm、pnpm、ripgrep、FFmpeg 和 Python 依赖。
@@ -86,7 +86,7 @@ exelyn config set     # 设置单个配置项
 exelyn setup          # 或运行完整的设置向导一次性配置所有内容
 ```
 
-:::tip[最快路径：EXELYN Portal]
+:::tip[最快路径：Hermes Portal]
 一个订阅涵盖 300+ 个模型以及 [Tool Gateway](../user-guide/features/tool-gateway.md)（网络搜索、图像生成、TTS、云端浏览器）。无需逐一管理各工具的密钥：
 
 ```bash

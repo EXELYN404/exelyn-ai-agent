@@ -14,8 +14,8 @@ Read the live EXELYN desktop DOM/CSS over CDP.
 
 | | |
 |---|---|
-| Source | Optional — install with `exelyn skills install official/software-development/inspecting-exelyn-desktop-dom` |
-| Path | `optional-skills/software-development/inspecting-exelyn-desktop-dom` |
+| Source | Optional — install with `exelyn skills install official/software-development/inspecting-hermes-desktop-dom` |
+| Path | `optional-skills/software-development/inspecting-hermes-desktop-dom` |
 | Version | `1.0.0` |
 | Author | EXELYN AGENT |
 | License | MIT |
@@ -57,7 +57,7 @@ CDP; hand aesthetics to the user.
 - Reading renderer console errors the user mentions but can't copy out
 
 **Don't use for:** perf profiling or heap work (`node-inspect-debugger`,
-`debugging-exelyn-desktop`), or anything where the real question is "does this
+`debugging-hermes-desktop`), or anything where the real question is "does this
 look right".
 
 ## The port

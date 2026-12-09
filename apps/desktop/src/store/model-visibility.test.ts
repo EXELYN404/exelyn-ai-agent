@@ -55,15 +55,15 @@ describe('model visibility', () => {
     const known = new Set([
       modelVisibilityKey('claude-sub', 'sonnet'),
       modelVisibilityKey('claude-sub', 'haiku'),
-      modelVisibilityKey('exelyn', 'exelyn-4')
+      modelVisibilityKey('exelyn', 'hermes-4')
     ])
 
-    const providers = [provider('claude-sub', ['sonnet', 'haiku', 'opus']), provider('exelyn', ['exelyn-4', 'exelyn-5'])]
+    const providers = [provider('claude-sub', ['sonnet', 'haiku', 'opus']), provider('exelyn', ['hermes-4', 'hermes-5'])]
     const visible = effectiveVisibleKeys(stored, providers, known)
 
     expect(visible.has(modelVisibilityKey('claude-sub', 'opus'))).toBe(true)
     expect(visible.has(modelVisibilityKey('claude-sub', 'haiku'))).toBe(false)
-    expect(visible.has(modelVisibilityKey('exelyn', 'exelyn-5'))).toBe(false)
+    expect(visible.has(modelVisibilityKey('exelyn', 'hermes-5'))).toBe(false)
 
     // No snapshot yet (pre-upgrade store): nothing counts as new, hide choices stay verbatim.
     expect(effectiveVisibleKeys(stored, providers, null).has(modelVisibilityKey('claude-sub', 'opus'))).toBe(false)
@@ -74,12 +74,12 @@ describe('model visibility', () => {
     const stored = new Set([emptyProviderSentinelKey('exelyn')])
 
     const visible = effectiveVisibleKeys(stored, [
-      provider('exelyn', ['exelyn-3-llama-3.1-70b', 'exelyn-3-llama-3.1-8b']),
+      provider('exelyn', ['hermes-3-llama-3.1-70b', 'hermes-3-llama-3.1-8b']),
       provider('ollama', ['qwen3:latest'])
     ])
 
-    expect(visible.has(modelVisibilityKey('exelyn', 'exelyn-3-llama-3.1-70b'))).toBe(false)
-    expect(visible.has(modelVisibilityKey('exelyn', 'exelyn-3-llama-3.1-8b'))).toBe(false)
+    expect(visible.has(modelVisibilityKey('exelyn', 'hermes-3-llama-3.1-70b'))).toBe(false)
+    expect(visible.has(modelVisibilityKey('exelyn', 'hermes-3-llama-3.1-8b'))).toBe(false)
     // Sentinel itself is stripped from the result.
     expect(visible.has(emptyProviderSentinelKey('exelyn'))).toBe(false)
     // Other providers still get defaults.
@@ -339,13 +339,13 @@ describe('seedKnownModels', () => {
     window.localStorage.setItem('exelyn.desktop.visible-models', JSON.stringify(['exelyn::']))
 
     const store = await loadStore()
-    const providers = [featuredProvider('exelyn', ['exelyn-4', 'exelyn-5'], ['exelyn-4', 'exelyn-5'])]
+    const providers = [featuredProvider('exelyn', ['hermes-4', 'hermes-5'], ['hermes-4', 'hermes-5'])]
 
     store.seedKnownModels(providers)
 
     const visible = store.effectiveVisibleKeys(store.$visibleModels.get(), providers)
-    expect(visible.has(modelVisibilityKey('exelyn', 'exelyn-4'))).toBe(false)
-    expect(visible.has(modelVisibilityKey('exelyn', 'exelyn-5'))).toBe(false)
+    expect(visible.has(modelVisibilityKey('exelyn', 'hermes-4'))).toBe(false)
+    expect(visible.has(modelVisibilityKey('exelyn', 'hermes-5'))).toBe(false)
   })
 
   it('leaves a fresh install unseeded: no stored set, nothing to adopt', async () => {

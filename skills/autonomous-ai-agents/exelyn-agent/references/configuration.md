@@ -1,7 +1,7 @@
 # Configuration, Toolsets & Voice
 
 Edit with `exelyn config edit` or `exelyn config set section.key value`.
-Full reference: https://exelynagent.com/docs/user-guide/configuration
+Full reference: https://hermesagent.com/docs/user-guide/configuration
 
 ### Config Sections (most-used keys)
 

@@ -10,7 +10,7 @@ description: "WeCom callback mode moved out of EXELYN core into the wecom EXELYN
 WeCom is now a EXELYN Labs plugin: built by EXELYN404, not supported, and likely not maintained going forward. Fixes from the community are welcome.
 :::
 
-The WeCom (Enterprise WeChat) self-built app callback platform (`wecom_callback`) is no longer part of EXELYN core. It ships in the `wecom` EXELYN Labs plugin in [EXELYN404/exelyn-labs-plugins](https://github.com/EXELYN404/exelyn-labs-plugins/tree/main/wecom), together with the [WeCom AI Bot](wecom.md) mode; the plugin carries the full setup guide.
+The WeCom (Enterprise WeChat) self-built app callback platform (`wecom_callback`) is no longer part of EXELYN core. It ships in the `wecom` EXELYN Labs plugin in [EXELYN404/exelyn-labs-plugins](https://github.com/NousResearch/hermes-labs-plugins/tree/main/wecom), together with the [WeCom AI Bot](wecom.md) mode; the plugin carries the full setup guide.
 
 ## Install
 

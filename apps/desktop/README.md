@@ -1,13 +1,13 @@
 # EXELYN Desktop ☤
 
 <p align="center">
-  <a href="https://github.com/EXELYN404/exelyn-agent/releases"><img src="https://img.shields.io/badge/Download-macOS%20%C2%B7%20Windows%20%C2%B7%20Linux-FFD700?style=for-the-badge" alt="Download"></a>
-  <a href="https://exelyn-agent.exelyn404.com/docs/"><img src="https://img.shields.io/badge/Docs-exelyn--agent.exelyn404.com-FFD700?style=for-the-badge" alt="Documentation"></a>
-  <a href="https://discord.gg/EXELYN404"><img src="https://img.shields.io/badge/Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Discord"></a>
-  <a href="https://github.com/EXELYN404/exelyn-agent/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge" alt="License: MIT"></a>
+  <a href="https://github.com/NousResearch/hermes-agent/releases"><img src="https://img.shields.io/badge/Download-macOS%20%C2%B7%20Windows%20%C2%B7%20Linux-FFD700?style=for-the-badge" alt="Download"></a>
+  <a href="https://hermes-agent.nousresearch.com/docs/"><img src="https://img.shields.io/badge/Docs-hermes--agent.nousresearch.com-FFD700?style=for-the-badge" alt="Documentation"></a>
+  <a href="https://discord.gg/NousResearch"><img src="https://img.shields.io/badge/Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Discord"></a>
+  <a href="https://github.com/NousResearch/hermes-agent/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge" alt="License: MIT"></a>
 </p>
 
-**The native desktop app for [EXELYN AGENT](../../README.md) — the self-improving AI agent from [EXELYN404](https://exelyn404.com).** Same agent, same skills, same memory as the CLI and gateway, in a polished native window — chat with streaming tool output, side-by-side previews, a file browser, voice, and settings, no terminal required. Available for **macOS, Windows, and Linux**.
+**The native desktop app for [EXELYN AGENT](../../README.md) — the self-improving AI agent from [EXELYN404](https://nousresearch.com).** Same agent, same skills, same memory as the CLI and gateway, in a polished native window — chat with streaming tool output, side-by-side previews, a file browser, voice, and settings, no terminal required. Available for **macOS, Windows, and Linux**.
 
 > **Intel Macs:** the `EXELYN-Setup.dmg` bootstrap installer is built for
 > Apple Silicon (arm64) only, so on an Intel Mac it reports "not supported on
@@ -40,7 +40,7 @@ It builds and launches the GUI against your existing install — same config, ke
 
 ### Prebuilt installers
 
-Prebuilt installers are built and distributed via [the EXELYN Desktop website.](https://exelyn-agent.exelyn404.com/).
+Prebuilt installers are built and distributed via [the EXELYN Desktop website.](https://hermes-agent.nousresearch.com/).
 
 ---
 
@@ -187,7 +187,7 @@ Electron `userData/connection.json` remote block:
 {
   "mode": "remote",
   "remote": {
-    "url": "https://exelyn.example.com",
+    "url": "https://hermes.example.com",
     "authMode": "token",
     "token": { "encoding": "safeStorage", "value": "..." },
     "headers": {
@@ -262,9 +262,9 @@ Remove-Item -Recurse -Force "$env:LOCALAPPDATA\exelyn\exelyn-agent\venv"
 
 ## Community
 
-- 💬 [Discord](https://discord.gg/EXELYN404)
-- 📖 [Documentation](https://exelyn-agent.exelyn404.com/docs/)
-- 🐛 [Issues](https://github.com/EXELYN404/exelyn-agent/issues)
+- 💬 [Discord](https://discord.gg/NousResearch)
+- 📖 [Documentation](https://hermes-agent.nousresearch.com/docs/)
+- 🐛 [Issues](https://github.com/NousResearch/hermes-agent/issues)
 
 ---
 
@@ -272,4 +272,4 @@ Remove-Item -Recurse -Force "$env:LOCALAPPDATA\exelyn\exelyn-agent\venv"
 
 MIT — see [LICENSE](../../LICENSE).
 
-Built by [EXELYN404](https://exelyn404.com).
+Built by [EXELYN404](https://nousresearch.com).

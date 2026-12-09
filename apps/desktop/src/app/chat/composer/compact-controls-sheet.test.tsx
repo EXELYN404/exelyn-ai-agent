@@ -70,7 +70,7 @@ function sampleModel(): ChatBarState['model'] {
 
 function Harness({
   compactControls,
-  cwd = '/home/user/exelyn-desktop',
+  cwd = '/home/user/hermes-desktop',
   model = sampleModel(),
   onChangeCwd = vi.fn(async () => {}),
   profile = 'default'
@@ -130,7 +130,7 @@ const SEEDED_REPO_STATUS = {
 }
 
 function seedRepoStatus() {
-  $repoStatusByCwd.set({ '/home/user/exelyn-desktop': SEEDED_REPO_STATUS })
+  $repoStatusByCwd.set({ '/home/user/hermes-desktop': SEEDED_REPO_STATUS })
 }
 
 describe('ComposerCompactControlsSheet (HADESK-369)', () => {
@@ -138,14 +138,14 @@ describe('ComposerCompactControlsSheet (HADESK-369)', () => {
     setApprovalModeForProfile.mockClear()
     setActiveProject.mockClear()
     $widthClass.set('compact')
-    $currentCwd.set('/home/user/exelyn-desktop')
+    $currentCwd.set('/home/user/hermes-desktop')
     $gatewayState.set('open')
     $approvalModes.set({ default: 'smart' })
     $projectTree.set([
       {
         id: 'proj-1',
         label: 'EXELYN Desktop',
-        path: '/home/user/exelyn-desktop',
+        path: '/home/user/hermes-desktop',
         repos: [],
         sessionCount: 2
       },
@@ -206,7 +206,7 @@ describe('ComposerCompactControlsSheet (HADESK-369)', () => {
     render(<Harness compactControls />)
 
     const trigger = screen.getByTestId('composer-compact-controls-trigger')
-    expect(trigger.textContent).toContain('exelyn-desktop')
+    expect(trigger.textContent).toContain('hermes-desktop')
     expect(trigger.textContent).not.toContain('EXELYN Desktop')
 
     act(() => $projectTree.set(projects))
@@ -376,7 +376,7 @@ describe('ComposerCompactControlsSheet (HADESK-369)', () => {
     fireEvent.pointerDown(within(sheet).getByRole('button', { name: 'New branch' }), { button: 0, ctrlKey: false })
     fireEvent.click(await screen.findByRole('menuitem', { name: 'New branch from bb/hitbox' }))
 
-    expect($worktreeDialog.get()).toMatchObject({ base: 'bb/hitbox', repoPath: '/home/user/exelyn-desktop' })
+    expect($worktreeDialog.get()).toMatchObject({ base: 'bb/hitbox', repoPath: '/home/user/hermes-desktop' })
     await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Session controls' })).toBeNull())
   })
 })

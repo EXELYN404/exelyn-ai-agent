@@ -151,7 +151,7 @@ def build_dashboard_parser(
     dashboard_subparsers = dashboard_parser.add_subparsers(dest="dashboard_subcommand")
     dashboard_register_parser = dashboard_subparsers.add_parser(
         "register",
-        help="Register a self-hosted dashboard with EXELYN Portal (writes the OAuth client ID to .env)",
+        help="Register a self-hosted dashboard with Hermes Portal (writes the OAuth client ID to .env)",
         description="Register this install as a self-hosted dashboard with your EXELYN "
             "Portal account. Creates an OAuth client, writes "
             "EXELYN_DASHBOARD_OAUTH_CLIENT_ID into ~/.exelyn/.env, and prints "
@@ -162,10 +162,10 @@ def build_dashboard_parser(
     dashboard_register_parser.add_argument(
         "--redirect-uri", dest="redirect_uri", default=None,
         help="Optional public HTTPS OAuth redirect URI for the dashboard, e.g. "
-            "https://exelyn.example.com/auth/callback. Omit for localhost-only use.")
+            "https://hermes.example.com/auth/callback. Omit for localhost-only use.")
     dashboard_register_parser.add_argument(
         "--portal-url", dest="portal_url", default=None,
-        help="Override the EXELYN Portal base URL for registration (default: the "
+        help="Override the Hermes Portal base URL for registration (default: the "
             "portal you logged into). The access token must be valid at this "
             "portal. Also settable via EXELYN_DASHBOARD_PORTAL_URL. Mainly for "
             "testing against a staging/preview portal.")

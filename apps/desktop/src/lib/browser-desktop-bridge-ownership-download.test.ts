@@ -234,7 +234,7 @@ const win = window
 afterEach(() => {
   clearWebappSession()
   Reflect.deleteProperty(win, 'exelynDesktop')
-  document.documentElement.removeAttribute('data-exelyn-desktop-host')
+  document.documentElement.removeAttribute('data-hermes-desktop-host')
   window.history.replaceState(null, '', '/#/')
   setApiRequestConnection(null)
   setApiRequestProfile(null)

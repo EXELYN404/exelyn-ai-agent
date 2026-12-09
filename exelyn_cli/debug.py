@@ -647,9 +647,9 @@ def _run_debug_share_exelyn(args, *, log_lines: int, redact: bool) -> None:
     print("\nShare this private link with the EXELYN team — only EXELYN staff "
           "(via Google login) can open it.\n"
           "\nPick up the discussion in:\n"
-          "  GitHub Issues        https://github.com/EXELYN404/exelyn-agent/issues\n"
-          "  EXELYN Portal Support  https://portal.exelyn404.com/help\n"
-          "  Discord              https://discord.gg/EXELYN404")
+          "  GitHub Issues        https://github.com/NousResearch/hermes-agent/issues\n"
+          "  Hermes Portal Support  https://portal.nousresearch.com/help\n"
+          "  Discord              https://discord.gg/NousResearch")
 
 
 def run_debug_delete(args):

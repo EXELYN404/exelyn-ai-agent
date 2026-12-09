@@ -109,7 +109,7 @@ beforeEach(() => {
   selectConnection.mockReset().mockResolvedValue(undefined)
   getConnectionConfig.mockResolvedValue(localConnection)
   saveConnectionConfig.mockResolvedValue(localConnection)
-  cloudStatus.mockResolvedValue({ portalBaseUrl: 'https://portal.exelyn404.com', signedIn: true })
+  cloudStatus.mockResolvedValue({ portalBaseUrl: 'https://portal.nousresearch.com', signedIn: true })
   cloudDiscover.mockResolvedValue({ agents: [], org: null })
   Object.defineProperty(window, 'exelynDesktop', {
     configurable: true,
@@ -129,7 +129,7 @@ afterEach(() => {
   $shellChoice.set(null)
   Reflect.deleteProperty(window, '__EXELYN_AUTH_REQUIRED__')
   Reflect.deleteProperty(window, 'exelynDesktop')
-  window.document.documentElement.removeAttribute('data-exelyn-desktop-host')
+  window.document.documentElement.removeAttribute('data-hermes-desktop-host')
   vi.unstubAllGlobals()
   vi.restoreAllMocks()
   vi.clearAllMocks()

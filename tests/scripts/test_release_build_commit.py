@@ -113,7 +113,7 @@ def test_commit_build_cli_claims_only_the_resolved_remote_commit(fixture_repo):
         result, calls = invoke('--build-commit', revision)
         assert result.returncode == 0, result.stderr
         assert tip in result.stdout
-        assert 'https://exelyn-assets.exelyn404.com/releases/tag/commit.' in result.stdout
+        assert 'https://hermes-assets.nousresearch.com/releases/tag/commit.' in result.stdout
         assert 'Dry run: no tag was created' in result.stdout
         assert not any(call[1:3] == ['workflow', 'run'] for call in calls)
     assert git(repo, 'show-ref', '--heads', '--tags') == before and claims(upstream) == []
@@ -130,7 +130,7 @@ def test_commit_build_cli_claims_only_the_resolved_remote_commit(fixture_repo):
     dispatches = [call for call in calls if call[1:3] == ['workflow', 'run']]
     assert dispatches == [['gh', 'workflow', 'run', 'stable-release.yml', '--ref', 'main',
                            '--repo', 'fixture-owner/fixture-repo', '-f', f'tag={tag}']]
-    assert f'https://exelyn-assets.exelyn404.com/releases/tag/{tag}/index.html' in result.stdout
+    assert f'https://hermes-assets.nousresearch.com/releases/tag/{tag}/index.html' in result.stdout
     assert git(upstream, 'rev-parse', 'refs/heads/main') == tip
 
 
@@ -145,14 +145,14 @@ def test_commit_build_dispatch_is_repository_independent(fixture_repo):
                            '--repo', 'fixture-owner/fixture-repo', '-f', f'tag={tag}']]
     assert 'disposable' not in result.stdout.lower()
     # The upstream URL selects only the repository the claim and dispatch go to.
-    git(repo, 'remote', 'set-url', 'origin', 'https://github.com/EXELYN404/exelyn-agent.git')
+    git(repo, 'remote', 'set-url', 'origin', 'https://github.com/NousResearch/hermes-agent.git')
     result, calls = invoke('--build-commit', tip, '--publish',
-                           extra={'PROBE_UPSTREAM_URL': 'https://github.com/EXELYN404/exelyn-agent.git'})
+                           extra={'PROBE_UPSTREAM_URL': 'https://github.com/NousResearch/hermes-agent.git'})
     assert result.returncode == 0, result.stderr
     tag = claims(upstream)[-1]
     dispatches = [call for call in calls if call[1:3] == ['workflow', 'run']]
     assert dispatches == [['gh', 'workflow', 'run', 'stable-release.yml', '--ref', 'main',
-                           '--repo', 'EXELYN404/exelyn-agent', '-f', f'tag={tag}']]
+                           '--repo', 'NousResearch/hermes-agent', '-f', f'tag={tag}']]
 
 
 def test_commit_build_on_another_default_branch_builds_tagless_without_a_claim(fixture_repo):
@@ -173,7 +173,7 @@ def test_commit_build_on_another_default_branch_builds_tagless_without_a_claim(f
                            '--repo', 'fixture-owner/fixture-repo', '-f', f'build_commit={tip}', '-f', 'tag=',
                            '-f', 'upload_release=false', '-f', 'termux_upgrade_from_tag=',
                            '-f', 'bundle_env={"EXELYN_DATA_DIR_SUFFIX": "x"}']]
-    assert f'https://exelyn-assets.exelyn404.com/releases/commit/{tip}/index.html' in result.stdout
+    assert f'https://hermes-assets.nousresearch.com/releases/commit/{tip}/index.html' in result.stdout
     # A lane choice needs Stable Release; it is refused before anything is dispatched.
     result, calls = invoke('--build-commit', tip, '--publish', '--with', 'termux', extra=trunk)
     assert result.returncode != 0 and 'Traceback' not in result.stderr

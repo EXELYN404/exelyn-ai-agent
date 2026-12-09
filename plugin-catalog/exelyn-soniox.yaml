@@ -1,5 +1,5 @@
 name: exelyn-soniox
-repo: https://github.com/XimilalaXiang/exelyn-soniox
+repo: https://github.com/XimilalaXiang/hermes-soniox
 sha: 79f8d1dec5fcdc75e22ec34e857e5b4e2b8828bf
 description: >-
   Native BYOK Soniox text-to-speech and asynchroexelyn speech-to-text providers with configurable
@@ -13,7 +13,7 @@ tier: community
 version: "0.2.1"
 category: voice
 requires_exelyn: ">=0.22.4"
-docs_url: https://github.com/XimilalaXiang/exelyn-soniox#readme
+docs_url: https://github.com/XimilalaXiang/hermes-soniox#readme
 platforms: []
 known_issues:
   - Realtime WebSocket TTS/STT is not implemented; v0.2.1 uses file-based synthesis and asynchroexelyn transcription.

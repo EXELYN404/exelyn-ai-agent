@@ -1192,7 +1192,7 @@ def test_a_turn_another_surface_runs_ahead_of_this_one_is_painted_before_its_rep
     Desktop turn's frames first and hands them to the CLI's painter, in order and before this turn's
     reply, instead of dropping them."""
     desk_row = {"admission_id": "adm-desk", "status": "started", "input_id": "desk-sub", "text": "DESK ASK",
-                "client": {"name": "exelyn-desktop", "kind": "desktop"}}
+                "client": {"name": "hermes-desktop", "kind": "desktop"}}
     agent, _client = make_agent([
         {"jsonrpc": "2.0", "method": "event", "params": {
             "type": "session.info", "session_id": SID, "payload": {"pending": [desk_row]}}},

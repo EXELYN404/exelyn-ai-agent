@@ -1,5 +1,5 @@
 name: exelyn-make-it-smart
-repo: https://github.com/tesla963/exelyn-make-it-smart
+repo: https://github.com/tesla963/hermes-make-it-smart
 sha: f06d4ecba73a0ba1a92ebeb0108e1368532bee59
 description: >-
   Canonical catalog over every EXELYN profile. Reads the local state.db files, names each session
@@ -22,7 +22,7 @@ description: >-
 maintainer: tesla963
 tier: community
 category: general
-docs_url: https://github.com/tesla963/exelyn-make-it-smart#readme
+docs_url: https://github.com/tesla963/hermes-make-it-smart#readme
 version: "0.32.0"
 platforms: []
 capabilities:

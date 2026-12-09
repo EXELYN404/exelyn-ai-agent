@@ -168,8 +168,8 @@ def mini_docs(tmp_path, gen, monkeypatch):
         "\n"
         "Intro paragraph.\n"
         "\n"
-        ":::tip[Fastest path: EXELYN Portal]\n"
-        "Use EXELYN Portal to get running.\n"
+        ":::tip[Fastest path: Hermes Portal]\n"
+        "Use Hermes Portal to get running.\n"
         ":::\n"
         "\n"
         ":::warning\n"
@@ -199,9 +199,9 @@ def test_llms_full_callouts_become_readable_labels(mini_docs):
     and the directive markers gone."""
     full = mini_docs.emit_llms_full()
 
-    assert "**Tip — Fastest path: EXELYN Portal**" in full
+    assert "**Tip — Fastest path: Hermes Portal**" in full
     assert "**Warning**" in full
-    assert "Use EXELYN Portal to get running." in full
+    assert "Use Hermes Portal to get running." in full
     assert "Secrets stay in `.env`." in full
     assert ":::" not in full, "renderer directive syntax leaked into llms-full.txt"
 
@@ -317,7 +317,7 @@ def test_llms_full_rewrites_links_whose_text_wraps_a_line(mini_docs, tmp_path):
     )
     full = mini_docs.emit_llms_full()
 
-    assert "[multi-gateway\nguide](https://exelynagent.com/docs/user-guide/other#setup)" in full
+    assert "[multi-gateway\nguide](https://hermesagent.com/docs/user-guide/other#setup)" in full
     assert "./other.md" not in full
 
 
@@ -380,7 +380,7 @@ def test_llms_full_leaves_indented_code_blocks_alone(mini_docs, tmp_path):
     assert "    :::tip[Example]\n    [x](./installation.md)\n    :::" in full
     assert "**Tip — Example**" not in full
     assert "**Tip — Real one**" in full
-    assert "an indented [continuation](https://exelynagent.com/docs/user-guide/other)" in full
+    assert "an indented [continuation](https://hermesagent.com/docs/user-guide/other)" in full
 
 
 def test_llms_full_leaves_inline_code_link_examples_alone(mini_docs, tmp_path):

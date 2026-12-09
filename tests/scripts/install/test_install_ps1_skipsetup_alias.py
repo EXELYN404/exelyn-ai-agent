@@ -2,7 +2,7 @@
 
 The staged-installer rework (92686159d1) dropped the ``-SkipSetup`` switch from
 install.ps1's ``param()`` block, so wrappers written against the old spelling
-(exelyn-desktop passes ``-SkipSetup -NonInteractive -EXELYNHome ...``) die at
+(hermes-desktop passes ``-SkipSetup -NonInteractive -EXELYNHome ...``) die at
 parameter binding with ``NamedParameterNotFound`` before any stage runs. The
 switch is back as a deprecated alias that folds into ``-NonInteractive``.
 

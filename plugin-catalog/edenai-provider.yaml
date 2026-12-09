@@ -1,5 +1,5 @@
 name: edenai-provider
-repo: https://github.com/edenai/exelyn-edenai-provider
+repo: https://github.com/edenai/hermes-edenai-provider
 sha: c6408e158ae155ddde471d13bba041685fdc8cff
 subdir: model-providers/edenai
 title: "Eden AI"
@@ -8,7 +8,7 @@ maintainer: edenai
 tier: community
 category: models
 requires_exelyn: ">=0.23.4"
-docs_url: https://github.com/edenai/exelyn-edenai-provider#readme
+docs_url: https://github.com/edenai/hermes-edenai-provider#readme
 version: "1.0.0"
 platforms: []
 capabilities:

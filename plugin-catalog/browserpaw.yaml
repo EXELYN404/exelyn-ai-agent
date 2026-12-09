@@ -7,7 +7,7 @@ maintainer: GoldenLoaf24h
 tier: community
 category: web
 requires_exelyn: ">=0.21.5"
-docs_url: "https://github.com/GoldenLoaf24h/browserpaw/tree/main/plugins/browserpaw-exelyn#readme"
+docs_url: "https://github.com/GoldenLoaf24h/browserpaw/tree/main/plugins/browserpaw-hermes#readme"
 version: "5.0.1"
 capabilities:
   provides_tools:

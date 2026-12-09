@@ -216,7 +216,7 @@ def test_channel_artifacts_assemble_validates_per_arch_bundles_and_rejects_incom
         "version": "2.0.0",
         "windowsVersion": "2.0.0.0",
         "releaseTag": "v2.0.0",
-        "repository": "EXELYN404/exelyn-agent",
+        "repository": "NousResearch/hermes-agent",
         "publicBase": "https://cdn.example",
         "identity": identity,
         "bundleEnv": {},

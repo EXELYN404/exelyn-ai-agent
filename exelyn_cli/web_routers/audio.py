@@ -117,7 +117,7 @@ async def transcribe_audio_upload(
     try:
         with http_failure("Desktop voice transcription failed", 500, "Transcription failed"):
             with tempfile.NamedTemporaryFile(
-                prefix="exelyn-desktop-voice-", suffix=_audio_extension_for_mime(mime_type),
+                prefix="hermes-desktop-voice-", suffix=_audio_extension_for_mime(mime_type),
                 delete=False,
             ) as tmp:
                 tmp.write(audio_bytes)

@@ -56,7 +56,7 @@ afterEach(() => {
   delete win.__EXELYN_UI_SURFACE__
   clearWebappSession()
   Reflect.deleteProperty(win, 'exelynDesktop')
-  document.documentElement.removeAttribute('data-exelyn-desktop-host')
+  document.documentElement.removeAttribute('data-hermes-desktop-host')
   vi.unstubAllGlobals()
   vi.restoreAllMocks()
 })

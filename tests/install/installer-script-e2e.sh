@@ -35,7 +35,7 @@
 #   --update-method  exelyn-update      `exelyn update`
 #                    installer-script   re-run install.sh (HEAD's copy)
 #                    installer-script+desktop  re-run with --include-desktop
-#                    exelyn-desktop-app-update  launch the app via `exelyn
+#                    hermes-desktop-app-update  launch the app via `exelyn
 #                                       desktop` (spawn captured, Playwright
 #                                       drives it) and click Update now
 #   --install-ref    what to install first; anything git resolves. Default:
@@ -83,8 +83,8 @@ case "$INSTALL_METHOD" in
   *) echo "error: --install-method must be installer-script or installer-script+desktop, got '$INSTALL_METHOD'" >&2; exit 1 ;;
 esac
 case "$UPDATE_METHOD" in
-  exelyn-update|installer-script|installer-script+desktop|exelyn-desktop-app-update) ;;
-  *) echo "error: --update-method must be exelyn-update, installer-script, installer-script+desktop or exelyn-desktop-app-update, got '$UPDATE_METHOD'" >&2; exit 1 ;;
+  exelyn-update|installer-script|installer-script+desktop|hermes-desktop-app-update) ;;
+  *) echo "error: --update-method must be exelyn-update, installer-script, installer-script+desktop or hermes-desktop-app-update, got '$UPDATE_METHOD'" >&2; exit 1 ;;
 esac
 
 REPO_ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
@@ -292,8 +292,8 @@ assert_redirect_is_transport_only() {
   # Either official form is valid: the installer clones over SSH or HTTPS
   # depending on the environment, and both are "the official URL" as far as
   # channel resolution is concerned.
-  local official_https='https://github.com/EXELYN404/exelyn-agent.git'
-  local official_ssh='git@github.com:EXELYN404/exelyn-agent.git'
+  local official_https='https://github.com/NousResearch/hermes-agent.git'
+  local official_ssh='git@github.com:NousResearch/hermes-agent.git'
   local configured observed
   configured="$(git -C "$INSTALL_DIR" config --get remote.origin.url)"
   case "$configured" in
@@ -451,7 +451,7 @@ case "$UPDATE_METHOD" in
     source_build_env run_source_installer "$REPO_ROOT" "$WORK_ROOT" "$LOG_DIR" "$TARGET_SHA" "$TARGET_LABEL" desktop
     assert_desktop_artifact "$TARGET_LABEL"
     ;;
-  exelyn-desktop-app-update)
+  hermes-desktop-app-update)
     # The real user surface: `exelyn desktop` launches the app, the user
     # clicks Settings -> About -> Update now. Playwright must OWN the spawn
     # (it needs the inspection pipe), so the driver intercepts the product's

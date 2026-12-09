@@ -1,6 +1,6 @@
 name: amuxai
 title: Amux AI
-repo: https://github.com/amuxai/exelyn-provider-amuxai
+repo: https://github.com/amuxai/hermes-provider-amuxai
 sha: 4606c1d8187b4ce1b9a1a1b02a5bfc7395f6b643
 version: "1.0.0"
 description: >-
@@ -25,8 +25,8 @@ maintainer: Amux AI
 tier: community
 category: models
 requires_exelyn: ">=0.22.5"
-docs_url: https://amux.ai/integrations/exelyn-agent
-image: https://raw.githubusercontent.com/amuxai/exelyn-provider-amuxai/4606c1d8187b4ce1b9a1a1b02a5bfc7395f6b643/assets/banner.jpg
+docs_url: https://amux.ai/integrations/hermes-agent
+image: https://raw.githubusercontent.com/amuxai/hermes-provider-amuxai/4606c1d8187b4ce1b9a1a1b02a5bfc7395f6b643/assets/banner.jpg
 platforms: []
 capabilities:
   provides_tools: []

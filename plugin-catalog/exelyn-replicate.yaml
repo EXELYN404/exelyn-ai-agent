@@ -7,17 +7,17 @@ description: >-
   providers; outputs are downloaded into the active profile cache. Requires a
   Replicate API token. Video defaults to Pruna P-Video's 5-second 720p draft
   preview, without audio. No streaming voice or native image editing.
-repo: https://github.com/jacebenson/exelyn-replicate
+repo: https://github.com/jacebenson/hermes-replicate
 sha: 3b3548eecebaf9613e4ad4e214a7443adbccffdc
 version: "1.1.1"
 maintainer: jacebenson
 tier: community
 category: models
 requires_exelyn: ">=0.23.1"
-docs_url: https://github.com/jacebenson/exelyn-replicate#readme
-image: https://raw.githubusercontent.com/jacebenson/exelyn-replicate/3b3548eecebaf9613e4ad4e214a7443adbccffdc/docs/assets/banner-1200.png
+docs_url: https://github.com/jacebenson/hermes-replicate#readme
+image: https://raw.githubusercontent.com/jacebenson/hermes-replicate/3b3548eecebaf9613e4ad4e214a7443adbccffdc/docs/assets/banner-1200.png
 screenshots:
-  - https://raw.githubusercontent.com/jacebenson/exelyn-replicate/3b3548eecebaf9613e4ad4e214a7443adbccffdc/docs/assets/model-showcase.png
+  - https://raw.githubusercontent.com/jacebenson/hermes-replicate/3b3548eecebaf9613e4ad4e214a7443adbccffdc/docs/assets/model-showcase.png
 readme: true
 known_issues:
   - Nonstandard model schemas may require explicit input/output mappings and extra inputs.

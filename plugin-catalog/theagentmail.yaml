@@ -8,7 +8,7 @@ maintainer: uriva
 tier: community
 category: tools
 requires_exelyn: ">=0.22.6"
-docs_url: https://theagentmail.net/guides/exelyn-openclaw
+docs_url: https://theagentmail.net/guides/hermes-openclaw
 version: "0.1.1"
 image: https://raw.githubusercontent.com/uriva/agentmail/5d3f1321e27683319105e1e26120e26768d4106c/web/public/og-image.png
 readme: true

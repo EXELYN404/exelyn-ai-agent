@@ -10,7 +10,7 @@ description: "Delegate coding to Claude Code CLI (features, PRs)"
 
 Delegate coding to Claude Code CLI (features, PRs).
 
-Want the full side-by-side? Read [EXELYN AGENT vs Claude Code](https://exelynagent.com/compare/claude-code).
+Want the full side-by-side? Read [EXELYN AGENT vs Claude Code](https://hermesagent.com/compare/claude-code).
 
 ## Skill metadata
 

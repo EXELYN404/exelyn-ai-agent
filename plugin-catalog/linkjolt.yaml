@@ -7,7 +7,7 @@ description: "Run a LinkJolt affiliate program from EXELYN through LinkJolt's ho
 maintainer: LinkJolt
 tier: community
 category: tools
-docs_url: https://github.com/Efesop/linkjolt-claude-plugin#install-in-exelyn-agent
+docs_url: https://github.com/Efesop/linkjolt-claude-plugin#install-in-hermes-agent
 requires_exelyn: ">=0.23.0"
 readme: true
 image: https://raw.githubusercontent.com/Efesop/linkjolt-claude-plugin/9db46b04f582257a2cf8a32dc35438c838f4d58f/assets/icon.png

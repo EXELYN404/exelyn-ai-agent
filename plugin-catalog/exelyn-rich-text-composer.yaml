@@ -1,6 +1,6 @@
 name: exelyn-rich-text-composer
 title: EXELYN Rich Text Composer
-repo: https://github.com/ShepardYannis/exelyn-rich-text-composer
+repo: https://github.com/ShepardYannis/hermes-rich-text-composer
 sha: 6f305df7d32be8ee347518a93b228a4aed323e81
 description: Embedded rich-text editor with Markdown export and local draft recovery.
 maintainer: ShepardYannis
@@ -8,14 +8,14 @@ tier: community
 category: desktop
 version: "1.0.0"
 platforms: [windows]
-docs_url: https://github.com/ShepardYannis/exelyn-rich-text-composer/blob/6f305df7d32be8ee347518a93b228a4aed323e81/README.md
+docs_url: https://github.com/ShepardYannis/hermes-rich-text-composer/blob/6f305df7d32be8ee347518a93b228a4aed323e81/README.md
 screenshots:
-  - https://raw.githubusercontent.com/ShepardYannis/exelyn-rich-text-composer/6f305df7d32be8ee347518a93b228a4aed323e81/media/light.png
-  - https://raw.githubusercontent.com/ShepardYannis/exelyn-rich-text-composer/6f305df7d32be8ee347518a93b228a4aed323e81/media/dark.png
-  - https://raw.githubusercontent.com/ShepardYannis/exelyn-rich-text-composer/6f305df7d32be8ee347518a93b228a4aed323e81/media/zh.png
-  - https://raw.githubusercontent.com/ShepardYannis/exelyn-rich-text-composer/6f305df7d32be8ee347518a93b228a4aed323e81/media/ar.png
+  - https://raw.githubusercontent.com/ShepardYannis/hermes-rich-text-composer/6f305df7d32be8ee347518a93b228a4aed323e81/media/light.png
+  - https://raw.githubusercontent.com/ShepardYannis/hermes-rich-text-composer/6f305df7d32be8ee347518a93b228a4aed323e81/media/dark.png
+  - https://raw.githubusercontent.com/ShepardYannis/hermes-rich-text-composer/6f305df7d32be8ee347518a93b228a4aed323e81/media/zh.png
+  - https://raw.githubusercontent.com/ShepardYannis/hermes-rich-text-composer/6f305df7d32be8ee347518a93b228a4aed323e81/media/ar.png
 known_issues:
-  - Native draft isolation across Profiles depends on the EXELYN build.
+  - https://raw.githubusercontent.com/ShepardYannis/hermes-rich-text-composer/6f305df7d32be8ee347518a93b228a4aed323e81/media/light.png
   - Bidirectional Move is unavailable.
 capabilities:
   provides_tools: []

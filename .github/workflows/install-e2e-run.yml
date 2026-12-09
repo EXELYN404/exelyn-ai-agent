@@ -46,7 +46,7 @@ on:
         required: true
         type: string
       update-method:
-        description: 'How the install updates to HEAD. Supported: exelyn-update (the updater), installer-script (re-run the one-liner), installer-script+desktop (re-run with --include-desktop), exelyn-desktop-app-update (launch via exelyn desktop under Playwright, click Update now). open-app-update runs only where an OS entry point exists (see the per-OS run workflows); pairs without one skip.'
+        description: 'How the install updates to HEAD. Supported: exelyn-update (the updater), installer-script (re-run the one-liner), installer-script+desktop (re-run with --include-desktop), hermes-desktop-app-update (launch via exelyn desktop under Playwright, click Update now). open-app-update runs only where an OS entry point exists (see the per-OS run workflows); pairs without one skip.'
         required: true
         type: string
       install-ref:
@@ -87,13 +87,13 @@ jobs:
     name: install & update
     # The pairs the driver can run today; anything else natively skips.
     # Desktop-surface methods (+desktop installs,
-    # exelyn-desktop-app-update) also need the starting tag to ship
+    # hermes-desktop-app-update) also need the starting tag to ship
     # apps/desktop (their flags shipped with it).
     if: >-
       (inputs.install-method == 'installer-script'
         || (inputs.install-method == 'installer-script+desktop' && inputs.tag-has-desktop))
       && (contains(fromJSON('["exelyn-update", "installer-script"]'), inputs.update-method)
-        || (contains(fromJSON('["installer-script+desktop", "exelyn-desktop-app-update"]'), inputs.update-method) && inputs.tag-has-desktop))
+        || (contains(fromJSON('["installer-script+desktop", "hermes-desktop-app-update"]'), inputs.update-method) && inputs.tag-has-desktop))
     runs-on: ${{ inputs.runner }}
     timeout-minutes: ${{ inputs.timeout-minutes }}
 

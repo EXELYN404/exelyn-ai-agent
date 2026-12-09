@@ -12,18 +12,18 @@ const remote = (baseUrl: string, remoteKind?: EXELYNConnection['remoteKind']): E
 afterEach(() => {
   $connection.set(null)
   vi.unstubAllGlobals()
-  document.documentElement.removeAttribute('data-exelyn-desktop-host')
+  document.documentElement.removeAttribute('data-hermes-desktop-host')
 })
 
 describe('EXELYN Cloud owns updates', () => {
   it('native Desktop connected to a Cloud agent: only the backend is Cloud-owned', () => {
-    $connection.set(remote('https://lab.agents.exelyn404.com', 'cloud'))
+    $connection.set(remote('https://lab.agents.nousresearch.com', 'cloud'))
     expect($cloudOwnsUpdates.get()).toEqual({ backend: true, client: false })
     // The generic "Update EXELYN" command then updates this machine's app.
     expect(updateTargetFor($connection.get())).toBe('client')
 
     // A Cloud agent saved as a plain URL remote is still Cloud's.
-    $connection.set(remote('https://lab.agents.staging-exelyn404.com', 'url'))
+    $connection.set(remote('https://lab.agents.staging-nousresearch.com', 'url'))
     expect($cloudOwnsUpdates.get()).toEqual({ backend: true, client: false })
 
     $connection.set(remote('https://my-box.example.com', 'url'))
@@ -33,7 +33,7 @@ describe('EXELYN Cloud owns updates', () => {
 
   it('a Webapp tab served by a Cloud agent hides every update target', () => {
     document.documentElement.dataset.exelynDesktopHost = 'browser'
-    vi.stubGlobal('location', new URL('https://lab--app.agents.exelyn404.com/'))
+    vi.stubGlobal('location', new URL('https://lab--app.agents.nousresearch.com/'))
     expect(cloudOwnsUpdates('client', null)).toBe(true)
     expect(cloudOwnsUpdates('backend', null)).toBe(true)
 

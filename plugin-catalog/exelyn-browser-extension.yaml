@@ -1,6 +1,6 @@
 name: exelyn-browser-extension
 title: EXELYN Browser Extension
-repo: https://github.com/abundantbeing/exelyn-browser-extension
+repo: https://github.com/abundantbeing/hermes-browser-extension
 sha: 438460d460e67855d1183f6fc7a149292f3f722f
 subdir: companion-plugin
 version: "0.4.1"
@@ -9,14 +9,14 @@ maintainer: abundantbeing
 tier: community
 category: web
 requires_exelyn: ">=0.22"
-docs_url: https://github.com/abundantbeing/exelyn-browser-extension/blob/438460d460e67855d1183f6fc7a149292f3f722f/companion-plugin/install.md
-image: https://raw.githubusercontent.com/abundantbeing/exelyn-browser-extension/a97e191dc4670222a3689a0dc4092ea20d391c37/assets/readme/catalog-cover.jpg
+docs_url: https://github.com/abundantbeing/hermes-browser-extension/blob/438460d460e67855d1183f6fc7a149292f3f722f/companion-plugin/install.md
+image: https://raw.githubusercontent.com/abundantbeing/hermes-browser-extension/a97e191dc4670222a3689a0dc4092ea20d391c37/assets/readme/catalog-cover.jpg
 screenshots:
-  - https://raw.githubusercontent.com/abundantbeing/exelyn-browser-extension/438460d460e67855d1183f6fc7a149292f3f722f/assets/readme/exelyn-browser-control.png
+  - https://raw.githubusercontent.com/abundantbeing/hermes-browser-extension/438460d460e67855d1183f6fc7a149292f3f722f/assets/readme/hermes-browser-control.png
 readme: true
 platforms: []
 known_issues:
-  - Install the browser extension separately; this entry installs only the EXELYN-side plugin. The API server must be enabled, and gateway routes load at startup.
+  - https://raw.githubusercontent.com/abundantbeing/hermes-browser-extension/438460d460e67855d1183f6fc7a149292f3f722f/assets/readme/hermes-browser-control.png
   - Remove the older exelyn-browser-companion plugin before installing this renamed plugin to avoid duplicate context-tool registrations.
   - On a multiplexed gateway, EXELYN Control and plugin status for a named profile need EXELYN to serve that profile's own plugin routes under /p/<profile>/api/plugins/ (#147703); until then use the default profile there. Host-isolated plugins cannot register the API-server routes.
 capabilities:

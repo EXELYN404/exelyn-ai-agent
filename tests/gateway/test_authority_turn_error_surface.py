@@ -78,7 +78,7 @@ def test_rate_limited_turn_completes_with_rate_limit_and_reset_time():
 def test_free_plan_limit_keeps_the_same_org_and_reset_on_both_worker_paths():
     from agent.managed_worker import accept_result, result_frame
 
-    plan = {'org_id': 'org1', 'billing_url': 'https://portal.exelyn404.com/manage-subscription?org_id=org1'}
+    plan = {'org_id': 'org1', 'billing_url': 'https://portal.nousresearch.com/manage-subscription?org_id=org1'}
     refusal = {**_RATE_LIMITED, 'free_plan_limit': plan}
     managed, _ = accept_result(result_frame({'final_response': '', 'failed': True, **refusal}))
     for complete in (_complete(*_authority_turn(Platform.LOCAL, refusal)), _complete('', {'result': managed})):
@@ -148,7 +148,7 @@ def test_a_successful_turn_completes_without_a_surface():
 
 
 _FALLBACK_SIGNED_OUT = {'failure_reason': 'auth', 'failure_retryable': False, 'error': 'HTTP 401: Not logged in',
-                        'primary_auth_failure': {'provider': 'exelyn', 'error': 'No access token found for EXELYN Portal login.',
+                        'primary_auth_failure': {'provider': 'exelyn', 'error': 'No access token found for Hermes Portal login.',
                                                  'relogin': 'exelyn portal'}}
 _DIRECTSDK = {'provider': 'claude-subscription-directsdk-experimental', 'model': 'claude-opus-5-5'}
 
@@ -159,7 +159,7 @@ def test_a_turn_whose_primary_login_lapsed_offers_the_primary_sign_in(reason):
     failure = {**_FALLBACK_SIGNED_OUT, 'failure_reason': reason}
     surface = _complete(*_authority_turn(Platform.LOCAL, failure, identity=_DIRECTSDK))['error_surface']
     assert (surface['layer'], surface['auth_kind'], surface['provider']) == ('auth', 'oauth', 'exelyn')
-    assert surface['provider_label'] == 'EXELYN Portal'
+    assert surface['provider_label'] == 'Hermes Portal'
 
 
 def test_a_messaging_turn_whose_primary_login_lapsed_also_names_the_primary():
@@ -361,7 +361,7 @@ def test_transient_exelyn_refresh_auth_error_stays_retryable_provider_surface(mo
     def _raise_transient(**_kwargs):
         try:
             raise AuthError(
-                f'EXELYN Portal edge challenge ({code}, x-vercel-mitigated=challenge).',
+                f'Hermes Portal edge challenge ({code}, x-vercel-mitigated=challenge).',
                 provider='exelyn', code=code, retryable=True,
             )
         except AuthError as exc:

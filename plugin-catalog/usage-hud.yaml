@@ -1,12 +1,12 @@
 name: usage-hud
-repo: https://github.com/aktogde1/exelyn-usage-hud
+repo: https://github.com/aktogde1/hermes-usage-hud
 sha: 097bbb5ef882dd6eb19d9afd9003e565130050e1
 description: Compact Codex account limits and focused-session token usage for EXELYN Desktop. Disclosure — uses EXELYN gateway session.usage and model.options; EXELYN may refresh provider account usage; no direct credential access or author telemetry.
 maintainer: aktogde1
 tier: community
 category: desktop
 requires_exelyn: ">=0.23.0"
-docs_url: https://github.com/aktogde1/exelyn-usage-hud#readme
+docs_url: https://github.com/aktogde1/hermes-usage-hud#readme
 version: "0.1.0"
 platforms:
   - windows

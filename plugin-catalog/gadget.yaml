@@ -1,5 +1,5 @@
 name: gadget
-repo: https://github.com/Adolanium/exelyn-gadget-sdk
+repo: https://github.com/Adolanium/hermes-gadget-sdk
 sha: da48d2570553ff3a8090e32b0eab0c9eb71a7684
 subdir: plugin
 title: EXELYN Gadget
@@ -8,14 +8,14 @@ maintainer: Adolanium
 tier: community
 category: platform
 requires_exelyn: ">=0.21.6"
-docs_url: https://adolanium.github.io/exelyn-gadget-sdk/docs/connect-exelyn.html
+docs_url: https://adolanium.github.io/hermes-gadget-sdk/docs/connect-hermes.html
 version: "0.6.0"
-image: https://raw.githubusercontent.com/Adolanium/exelyn-gadget-sdk/5160f509b285821a8b999ec365fa49f158d4a5e9/docs/images/banner.webp
+image: https://raw.githubusercontent.com/Adolanium/hermes-gadget-sdk/5160f509b285821a8b999ec365fa49f158d4a5e9/docs/images/banner.webp
 screenshots:
-  - https://raw.githubusercontent.com/Adolanium/exelyn-gadget-sdk/5160f509b285821a8b999ec365fa49f158d4a5e9/docs/images/sim-window.png
-  - https://raw.githubusercontent.com/Adolanium/exelyn-gadget-sdk/5160f509b285821a8b999ec365fa49f158d4a5e9/docs/images/screen-listening.png
-  - https://raw.githubusercontent.com/Adolanium/exelyn-gadget-sdk/5160f509b285821a8b999ec365fa49f158d4a5e9/docs/images/screen-reply.png
-  - https://raw.githubusercontent.com/Adolanium/exelyn-gadget-sdk/5160f509b285821a8b999ec365fa49f158d4a5e9/docs/images/screen-prompt.png
+  - https://raw.githubusercontent.com/Adolanium/hermes-gadget-sdk/5160f509b285821a8b999ec365fa49f158d4a5e9/docs/images/sim-window.png
+  - https://raw.githubusercontent.com/Adolanium/hermes-gadget-sdk/5160f509b285821a8b999ec365fa49f158d4a5e9/docs/images/screen-listening.png
+  - https://raw.githubusercontent.com/Adolanium/hermes-gadget-sdk/5160f509b285821a8b999ec365fa49f158d4a5e9/docs/images/screen-reply.png
+  - https://raw.githubusercontent.com/Adolanium/hermes-gadget-sdk/5160f509b285821a8b999ec365fa49f158d4a5e9/docs/images/screen-prompt.png
 capabilities:
   provides_tools:
     - gadget_devices

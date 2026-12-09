@@ -12,7 +12,7 @@ async function identityFrom(getVersion?: () => Promise<Version>) {
 
 const identity = async (getVersion?: () => Promise<Version>) => (await identityFrom(getVersion))()
 
-const DESKTOP = { kind: 'desktop', name: 'exelyn-desktop' }
+const DESKTOP = { kind: 'desktop', name: 'hermes-desktop' }
 
 describe('desktopClientIdentity', () => {
   afterEach(() => {

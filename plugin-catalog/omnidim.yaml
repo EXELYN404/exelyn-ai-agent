@@ -9,7 +9,7 @@ category: voice
 requires_exelyn: ">=0.23.0"
 docs_url: https://docs.omnidim.io/docs/mcp
 version: "0.24.1"
-image: https://raw.githubusercontent.com/Omnidim/skills/9841728355a6fc5e04497dd60472c61c715c2141/assets/exelyn-banner.png
+image: https://raw.githubusercontent.com/Omnidim/skills/9841728355a6fc5e04497dd60472c61c715c2141/assets/hermes-banner.png
 platforms: []
 capabilities:
   provides_tools: []

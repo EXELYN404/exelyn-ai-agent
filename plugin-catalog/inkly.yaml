@@ -8,7 +8,7 @@ description: "Run your eSignature and document signing workflows directly from E
 maintainer: Inkly
 tier: community
 category: tools
-docs_url: https://github.com/inkly-so/inkly-mcp/tree/main/exelyn#readme
+docs_url: https://github.com/inkly-so/inkly-mcp/tree/main/hermes#readme
 requires_exelyn: ">=0.21.6"
 readme: true
 platforms: []

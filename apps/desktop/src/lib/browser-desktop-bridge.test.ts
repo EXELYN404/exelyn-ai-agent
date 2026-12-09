@@ -29,7 +29,7 @@ afterEach(() => {
   delete win.__EXELYN_DASHBOARD_PROFILE__
   clearWebappSession()
   Reflect.deleteProperty(win, 'exelynDesktop')
-  document.documentElement.removeAttribute('data-exelyn-desktop-host')
+  document.documentElement.removeAttribute('data-hermes-desktop-host')
   Reflect.deleteProperty(navigator, 'clipboard')
   window.history.replaceState(null, '', '/#/')
   $connection.set(null)

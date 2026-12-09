@@ -1,5 +1,5 @@
 name: vet402
-repo: https://github.com/kzmttkc/vet402-exelyn
+repo: https://github.com/kzmttkc/vet402-hermes
 sha: faeebd3f4f40f8e5c611e047811ce3796c37bf53
 version: "0.3.0"
 subdir: vet402
@@ -8,7 +8,7 @@ maintainer: kzmttkc
 tier: community
 category: tools
 requires_exelyn: ">=0.22.2"
-docs_url: https://github.com/kzmttkc/vet402-exelyn/blob/main/vet402/README.md
+docs_url: https://github.com/kzmttkc/vet402-hermes/blob/main/vet402/README.md
 capabilities:
   provides_tools:
   - vet402_check

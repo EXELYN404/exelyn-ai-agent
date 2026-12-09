@@ -8,7 +8,7 @@ description: "Search and read your meetings in Yogurt, the free, open-source mee
 maintainer: Frigade
 tier: community
 category: tools
-docs_url: https://github.com/FrigadeHQ/yogurt/tree/main/integrations/exelyn#readme
+docs_url: https://github.com/FrigadeHQ/yogurt/tree/main/integrations/hermes#readme
 requires_exelyn: ">=0.21.6"
 readme: true
 platforms: []

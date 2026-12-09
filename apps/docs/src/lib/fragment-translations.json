@@ -56,7 +56,7 @@
     "security-notes": "安全说明"
   },
   "/integrations/exelyn-portal": {
-    "a-note-on-exelyn-4": "关于-exelyn-4-的说明",
+    "a-note-on-hermes-4": "关于-hermes-4-的说明",
     "mixing-the-gateway-with-your-own-backends": "将-gateway-与自有后端混用",
     "token-handling": "令牌处理"
   },
@@ -75,7 +75,7 @@
   "/reference/environment-variables": {
     "microsoft-graph-teams-meetings": "microsoft-graphteams-会议",
     "nemo-relay": null,
-    "web-dashboard--exelyn-desktop": null
+    "web-dashboard--hermes-desktop": null
   },
   "/reference/faq": {
     "is-my-data-sent-anywhere": "我的数据会被发送到哪里",
@@ -207,7 +207,7 @@
   "/user-guide/features/web-dashboard": {
     "authentication-gated-mode": null,
     "chat": "chat聊天",
-    "connecting-exelyn-desktop-to-a-remote-backend": null
+    "connecting-hermes-desktop-to-a-remote-backend": null
   },
   "/user-guide/features/web-search": {
     "option-a--self-host-with-docker-recommended": "方案-a--使用-docker-自托管推荐"

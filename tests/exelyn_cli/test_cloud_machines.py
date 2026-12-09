@@ -1,7 +1,7 @@
-"""EXELYN Cloud machines: the gateway lists the machines of this install's own EXELYN login, auto-saves
+"""EXELYN Cloud machines: the gateway lists the machines of this install's own Hermes login, auto-saves
 them into the shared gateway-connections store, and mints machine passes for relayed Cloud rows.
 
-A real HTTP server stands in for EXELYN Portal; the routes, the install login, the connections store
+A real HTTP server stands in for Hermes Portal; the routes, the install login, the connections store
 and the relay's target resolution are the production ones, against a temp ``EXELYN_HOME``.
 """
 
@@ -226,7 +226,7 @@ def test_relay_dials_an_auto_cloud_row_with_a_pass_from_its_accounts_listing(gat
 
 
 def _install_login(home, token, **state):
-    """The profile's own EXELYN login becomes *token* (None = ``exelyn auth logout exelyn``), with
+    """The profile's own Hermes login becomes *token* (None = ``exelyn auth logout exelyn``), with
     *state* (``scope=``...) written beside it as a sign-in or refresh writes it."""
     auth = json.loads((home / "auth.json").read_text())
     exelyn = auth["providers"].pop("exelyn", None) or auth.pop("_signed_out")

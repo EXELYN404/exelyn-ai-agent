@@ -99,7 +99,7 @@ it('waits out a sleeping Cloud machine’s cold start past the socket’s 15 s b
   expect(fetchMock.mock.calls.length).toBe(calls)
 })
 
-it('turns the relay’s refused EXELYN login into a sign-in on the serving gateway, whichever connection is shown', async () => {
+it('turns the relay’s refused Hermes login into a sign-in on the serving gateway, whichever connection is shown', async () => {
   const { relays } = relaysAnswering(() => Promise.resolve(refused()))
 
   const api = vi.fn(async (_request: EXELYNApiRequest) => ({ providers: [] }))
@@ -115,13 +115,13 @@ it('turns the relay’s refused EXELYN login into a sign-in on the serving gatew
 
   prompt?.action?.onClick()
   await vi.waitFor(() => expect(api).toHaveBeenCalled())
-  // The EXELYN login is the install's: the sign-in never goes to the remote connection on screen.
+  // The Hermes login is the install's: the sign-in never goes to the remote connection on screen.
   expect($desktopOnboarding.get().targetScope).toEqual({ connectionId: 'local', profile: 'default' })
   expect(api.mock.calls.map(([request]) => request.connectionId)).toEqual(api.mock.calls.map(() => 'local'))
   closeManualOnboarding()
 })
 
-it('meets a refused EXELYN login on any relayed request the user makes with one prompt worded for its cause', async () => {
+it('meets a refused Hermes login on any relayed request the user makes with one prompt worded for its cause', async () => {
   const { relays } = relaysAnswering(() => Promise.resolve(refused('portal_signin_required')))
   await relays.gateways()
 

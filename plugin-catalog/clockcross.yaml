@@ -31,7 +31,7 @@ maintainer: rodricksz4h5
 tier: community
 category: tools
 requires_exelyn: ">=0.22.0"
-docs_url: https://github.com/rodricksz4h5/clockcross/tree/bf77f0079b3512e1059b758a3a7f9ca4e94e4d0f/exelyn
+docs_url: https://github.com/rodricksz4h5/clockcross/tree/bf77f0079b3512e1059b758a3a7f9ca4e94e4d0f/hermes
 capabilities:
   provides_tools:
     - cdc_check

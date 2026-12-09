@@ -1,12 +1,12 @@
 ---
 sidebar_position: 1
-title: "Run EXELYN AGENT with EXELYN Portal"
+title: "Run EXELYN AGENT with Hermes Portal"
 description: "Start-to-finish walkthrough: subscribe, set up, switch models, enable gateway tools, and verify routing"
 ---
 
-# Run EXELYN AGENT with EXELYN Portal
+# Run EXELYN AGENT with Hermes Portal
 
-This guide walks you through running EXELYN AGENT on a [EXELYN Portal](https://portal.exelyn404.com) subscription end to end — from signing up to verifying that every tool routes correctly. If you just want the overview of what the Portal is and what's in the subscription, see the [EXELYN Portal integration page](../integrations/exelyn-portal.md). This page is the task script.
+This guide walks you through running EXELYN AGENT on a [Hermes Portal](https://portal.nousresearch.com) subscription end to end — from signing up to verifying that every tool routes correctly. If you just want the overview of what the Portal is and what's in the subscription, see the [Hermes Portal integration page](../integrations/exelyn-portal.md). This page is the task script.
 
 ## Prerequisites
 
@@ -18,7 +18,7 @@ You do **not** need: an OpenAI key, an Anthropic key, a web search account, a FA
 
 ## 1. Get a subscription
 
-Open [portal.exelyn404.com/manage-subscription](https://portal.exelyn404.com/manage-subscription), sign up, and pick a plan.
+Open [portal.nousresearch.com/manage-subscription](https://portal.nousresearch.com/manage-subscription), sign up, and pick a plan.
 
 Already subscribed? Skip to step 2.
 
@@ -30,7 +30,7 @@ exelyn setup --portal
 
 This single command does five things:
 
-1. Opens your browser to portal.exelyn404.com for OAuth login
+1. Opens your browser to portal.nousresearch.com for OAuth login
 2. Stores the refresh token at `~/.exelyn/auth.json`
 3. Sets `model.provider: exelyn` in `~/.exelyn/config.yaml`
 4. Picks a default agentic model (`anthropic/claude-sonnet-4.6` or similar)
@@ -63,21 +63,21 @@ exelyn portal info
 You should see:
 
 ```
-  EXELYN Portal
+  Hermes Portal
   ───────────
   Auth:    ✓ logged in
-  Portal:  https://portal.exelyn404.com
+  Portal:  https://portal.nousresearch.com
   Model:   ✓ using EXELYN as inference provider
 
   Tool Gateway
   ────────────
-  Web search & extract  via EXELYN Portal
-  Image generation      via EXELYN Portal
-  Text-to-speech        via EXELYN Portal
-  Browser automation    via EXELYN Portal
+  Web search & extract  via Hermes Portal
+  Image generation      via Hermes Portal
+  Text-to-speech        via Hermes Portal
+  Browser automation    via Hermes Portal
 ```
 
-If any line shows something other than "via EXELYN Portal" or the auth line says "not logged in", jump to [Troubleshooting](#troubleshooting) below.
+If any line shows something other than "via Hermes Portal" or the auth line says "not logged in", jump to [Troubleshooting](#troubleshooting) below.
 
 ## 4. Run your first conversation
 
@@ -122,7 +122,7 @@ exelyn config set model.default anthropic/claude-sonnet-4.6
 
 EXELYN-4-70B and EXELYN-4-405B are available on the Portal at deep discounts, but they're **chat/reasoning models**, not tool-call-tuned. They will struggle with multi-step agent loops. Use them for conversation/research work through the [subscription proxy](../user-guide/features/subscription-proxy.md) from non-agent tools. For EXELYN AGENT itself, stick to the frontier agentic models above.
 
-The Portal's own [info page](https://portal.exelyn404.com/info) carries this warning too — it's the official EXELYN guidance, not just a EXELYN-side opinion.
+The Portal's own [info page](https://portal.nousresearch.com/info) carries this warning too — it's the official EXELYN guidance, not just a EXELYN-side opinion.
 
 ## 6. (Optional) Customize Tool Gateway routing
 
@@ -136,7 +136,7 @@ exelyn tools
 # → TTS              → "EXELYN Subscription"     (recommended)
 ```
 
-These rows appear in `exelyn tools` even before you've logged into EXELYN Portal — if you pick "EXELYN Subscription" without an active session, EXELYN runs the Portal login inline (without changing your inference provider or your other tools).
+These rows appear in `exelyn tools` even before you've logged into Hermes Portal — if you pick "EXELYN Subscription" without an active session, EXELYN runs the Portal login inline (without changing your inference provider or your other tools).
 
 Verify your mix with:
 
@@ -144,7 +144,7 @@ Verify your mix with:
 exelyn portal tools
 ```
 
-You'll see per-tool routing — `via EXELYN Portal` for the ones routed through the subscription, and the partner name (`browserbase`, `firecrawl`, etc.) for the ones using your own keys.
+You'll see per-tool routing — `via Hermes Portal` for the ones routed through the subscription, and the partner name (`browserbase`, `firecrawl`, etc.) for the ones using your own keys.
 
 ## 7. (Optional) Enable voice mode
 
@@ -200,12 +200,12 @@ Or interactively:
 
 ```bash
 exelyn model
-# pick EXELYN Portal
+# pick Hermes Portal
 ```
 
 Re-verify with `exelyn portal info`.
 
-### Tool Gateway tools showing partner names instead of "via EXELYN Portal"
+### Tool Gateway tools showing partner names instead of "via Hermes Portal"
 
 Per-tool config is overriding the gateway. Run:
 
@@ -235,7 +235,7 @@ The Portal catalog draws on OpenRouter's model list (300+) plus models served th
 /model openai/o1-2025-12-17
 ```
 
-If a model is genuinely unavailable, [open an issue](https://github.com/EXELYN404/exelyn-agent/issues) — most gaps are routing config we can update.
+If a model is genuinely unavailable, [open an issue](https://github.com/NousResearch/hermes-agent/issues) — most gaps are routing config we can update.
 
 ### Billing not appearing on my Portal account
 
@@ -268,7 +268,7 @@ That's the deal. If you're using more than two of those backends anyway, the sub
 
 ## See also
 
-- **[EXELYN Portal integration page](../integrations/exelyn-portal.md)** — Overview of what's in the subscription
+- **[Hermes Portal integration page](../integrations/exelyn-portal.md)** — Overview of what's in the subscription
 - **[Tool Gateway](../user-guide/features/tool-gateway.mdx)** — Full details on every gateway-routed tool
 - **[Subscription proxy](../user-guide/features/subscription-proxy.md)** — Use your Portal subscription from non-EXELYN tools
 - **[Voice mode](../user-guide/features/voice-mode.md)** — Set up voice conversations on the Portal subscription

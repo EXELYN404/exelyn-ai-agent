@@ -54,7 +54,7 @@ const APP = (() => {
   }
 })()
 
-const FRESH_SANDBOX_ROOT = path.join(os.tmpdir(), 'exelyn-desktop-fresh-install')
+const FRESH_SANDBOX_ROOT = path.join(os.tmpdir(), 'hermes-desktop-fresh-install')
 
 function die(message) {
   console.error(`\n${message}`)

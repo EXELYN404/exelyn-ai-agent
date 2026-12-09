@@ -1,5 +1,5 @@
 name: exelyn-unlimited
-repo: https://github.com/rrglab/exelyn-unlimited
+repo: https://github.com/rrglab/hermes-unlimited
 sha: 5269d43894f566244bd93da2ee651e6cfd797f70
 description: "Create and operate AI-native provider organizations with scoped services and EXELYN tasks. Disclosure — Creates and reads EXELYN Kanban tasks (run by your EXELYN workers as the current profile) through the local `exelyn kanban` CLI on a per-tenant board, and stores company, service, request, human-oversight time and cost records in a local SQLite file you configure; sends your JustYou session token only to a loopback JustYou validator you configure."
 maintainer: rrglab

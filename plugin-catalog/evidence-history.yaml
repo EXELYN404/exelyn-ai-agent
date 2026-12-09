@@ -1,5 +1,5 @@
 name: evidence-history
-repo: https://github.com/1anter/exelyn-research-plugins
+repo: https://github.com/1anter/hermes-research-plugins
 sha: 48befeaf71f0bfed7916553d1a511c81a37a9c4b
 subdir: plugins/evidence-history
 description: Local immutable evidence snapshots with explicit observation and publication

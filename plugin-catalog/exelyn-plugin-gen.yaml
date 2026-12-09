@@ -1,11 +1,11 @@
 name: exelyn-plugin-gen
-repo: https://github.com/iruzen-dono/exelyn-plugin-gen
+repo: https://github.com/iruzen-dono/hermes-plugin-gen
 sha: 75899f960d8358731255172add8232344c9084b8
 description: Generate, scaffold, and extend EXELYN AGENT plugins from simple descriptions.
 maintainer: iruzen-dono
 tier: community
 category: tools
-docs_url: https://github.com/iruzen-dono/exelyn-plugin-gen#readme
+docs_url: https://github.com/iruzen-dono/hermes-plugin-gen#readme
 capabilities:
   provides_tools:
   - plugin_add_skill

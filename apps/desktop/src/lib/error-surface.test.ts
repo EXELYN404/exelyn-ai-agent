@@ -32,7 +32,7 @@ describe('parseErrorSurface', () => {
       code: 'free_plan_limit',
       org_id: 'org1',
       resets_at: 1900000000,
-      billing_url: 'https://portal.exelyn404.com/manage-subscription?org_id=org1'
+      billing_url: 'https://portal.nousresearch.com/manage-subscription?org_id=org1'
     }
 
     expect(parseErrorSurface(payload)).toMatchObject({
@@ -459,7 +459,7 @@ describe('error card actions: one main action, at most one second option', () =>
 describe('signed-out OAuth provider auth surfaces (HADESK-207)', () => {
   it('routes OAuth-only providers to sign-in even when an older backend omitted auth_kind', () => {
     for (const [provider, label] of [
-      ['exelyn', 'EXELYN Portal'],
+      ['exelyn', 'Hermes Portal'],
       ['openai-codex', 'ChatGPT or Codex Subscription'],
       ['xai-oauth', 'xAI Grok'],
       ['minimax-oauth', 'MiniMax']
@@ -474,8 +474,8 @@ describe('signed-out OAuth provider auth surfaces (HADESK-207)', () => {
 
   it('recovers EXELYN and sibling OAuth sign-in from a bare older-backend auth surface using the error text', () => {
     const bare = { code: 'auth_permanent', layer: 'auth', retryable: false }
-    const exelyn = parseErrorSurface(bare, '⚠️ EXELYN is not logged into EXELYN Portal.')!
-    expect(exelyn).toMatchObject({ authKind: 'oauth', provider: 'exelyn', providerLabel: 'EXELYN Portal' })
+    const exelyn = parseErrorSurface(bare, '⚠️ EXELYN is not logged into Hermes Portal.')!
+    expect(exelyn).toMatchObject({ authKind: 'oauth', provider: 'exelyn', providerLabel: 'Hermes Portal' })
     expect(errorCardActions(exelyn)).toEqual({ primary: 'sign_in_again', secondary: 'retry' })
     expect(errorCardText(en.assistant.thread, exelyn).title).not.toMatch(/API key/i)
 
@@ -494,7 +494,7 @@ describe('signed-out OAuth provider auth surfaces (HADESK-207)', () => {
     // Control: an explicit backend auth_kind='api_key' is never overridden.
     const explicitKey = parseErrorSurface(
       { ...bare, auth_kind: 'api_key', provider: 'openrouter' },
-      'EXELYN is not logged into EXELYN Portal.'
+      'EXELYN is not logged into Hermes Portal.'
     )!
     expect(explicitKey.authKind).toBe('api_key')
     expect(errorCardActions(explicitKey)).toEqual({ primary: 'update_api_key', secondary: 'retry' })

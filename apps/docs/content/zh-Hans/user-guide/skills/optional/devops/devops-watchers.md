@@ -81,7 +81,7 @@ python $EXELYN_HOME/skills/devops/watchers/scripts/watch_rss.py \
 
 ```bash
 python $EXELYN_HOME/skills/devops/watchers/scripts/watch_github.py \
-  --name exelyn-issues --repo EXELYN404/exelyn-agent --scope issues
+  --name exelyn-issues --repo NousResearch/hermes-agent --scope issues
 ```
 
 轮询任意 JSON API：

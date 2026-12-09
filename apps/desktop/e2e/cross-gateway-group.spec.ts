@@ -40,7 +40,7 @@ const LENT_PROFILE = 'coder'
 
 /** The model block every probe home uses: the EXELYN inference API (key from EXELYN_API_KEY) or nothing (mock). */
 const MODEL = REAL_KEY
-  ? ['model:', `  default: ${REAL_MODEL}`, '  provider: custom', '  base_url: https://inference-api.exelyn404.com/v1',
+  ? ['model:', `  default: ${REAL_MODEL}`, '  provider: custom', '  base_url: https://inference-api.nousresearch.com/v1',
     '  key_env: EXELYN_API_KEY', '  context_length: 200000', ''].join(NL)
   : ''
 

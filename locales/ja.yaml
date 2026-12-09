@@ -586,7 +586,7 @@ gateway:
     unknown_subcommand: "不明な /usage サブコマンド: `{args}`。`/usage` または `/usage reset [--force]` をお試しください。"
     reset_wrong_provider: "バンクされた使用制限リセットは openai-codex プロバイダーでのみ利用できます。まず `/model` で切り替えてください。"
   credits:
-    not_logged_in: "EXELYN Portal にログインしていません。ログインすると残高の確認とチャージができます。"
+    not_logged_in: "Hermes Portal にログインしていません。ログインすると残高の確認とチャージができます。"
   verbose:
     not_enabled: "`/verbose` コマンドはメッセージングプラットフォームで有効になっていません。\n\n`config.yaml` で有効にしてください:\n```yaml\ndisplay:\n  tool_progress_command: true\n```"
     mode_off: "⚙️ ツール進捗: **OFF** — ツールの動作は表示されません。"
@@ -899,7 +899,7 @@ gateway:
     db_then_restart: "{action} その後 `exelyn {profile_arg}gateway restart` を実行してください。"
     db_unavailable: "⚠️ セッションデータベースが利用できません — メッセージが保存されず、/resume が空になる可能性があります。原因: {cause}。{action}"
   exelyn_grant:
-    expiring: "⚠️ このゲートウェイの EXELYN Portal サインインは {when} に期限切れになります（あと約 {days} 日）。期限後は、ここで EXELYN モデルと Tool Gateway のツールが使えなくなります。更新するには、ダイレクトメッセージで /login を送るか、ホストで `exelyn auth add exelyn --type oauth` を実行してください。"
+    expiring: "⚠️ このゲートウェイの Hermes Portal サインインは {when} に期限切れになります（あと約 {days} 日）。期限後は、ここで EXELYN モデルと Tool Gateway のツールが使えなくなります。更新するには、ダイレクトメッセージで /login を送るか、ホストで `exelyn auth add exelyn --type oauth` を実行してください。"
   cron_store:
     unwritable: "⚠️ cron ストア {store} は {since} から書き込みできません（{error}）。書き込みが可能になるまで、スケジュール済みジョブはスキップされます。対処: {fix}。"
     recovered: "✅ cron ストア {store} は再び書き込み可能になりました。スキップされた実行 {skipped} 件、各ジョブは 1 回だけ追いつき実行されます。"
@@ -1727,7 +1727,7 @@ cli:
     subcommand_usage: "使い方: /billing [topup|upgrade]"
     load_failed: "{label}: {error}"
     load_failed_label: "請求情報を読み込めませんでした"
-    not_logged_in: "EXELYN Portal にログインしていません。"
+    not_logged_in: "Hermes Portal にログインしていません。"
     run_portal_then: "`exelyn portal` を実行してログインし、その後 {cmd} を実行してください。"
     org_line: "組織: {org}"
     org_line_role: "組織: {org} · {role}"
@@ -2494,7 +2494,7 @@ cli:
     empty_base_url: "⚠️  プロバイダーリゾルバーが空のベース URL を返しました。プロバイダー設定を確認するか、次を実行してください: exelyn setup"
     switching_to_fallback: "⚠️  {reason} — フォールバックに切り替えます: {provider} / {model}"
     first_run_no_provider: "☤ 推論プロバイダーがまだ設定されていません — 今から設定しましょう。"
-    first_run_pick_provider: "プロバイダー（EXELYN Portal の OAuth が最速で、API キー不要です）とモデルを選択します。"
+    first_run_pick_provider: "プロバイダー（Hermes Portal の OAuth が最速で、API キー不要です）とモデルを選択します。"
     first_run_prompt: "今すぐプロバイダーを設定しますか？ [Y/n]:"
     first_run_skipped: "スキップしました。'exelyn model' または 'exelyn setup' はいつでも実行できます。"
     first_run_cancelled: "セットアップをキャンセルしました。'exelyn model' はいつでも実行できます。"

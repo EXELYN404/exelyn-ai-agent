@@ -1,6 +1,6 @@
 name: pepper
 title: Pepper for EXELYN
-repo: https://github.com/Akshay-Scalelabs/pepper-exelyn-plugin
+repo: https://github.com/Akshay-Scalelabs/pepper-hermes-plugin
 sha: bf42bff14f992cf6252169039eb6909f3ee5ca66
 description: "Say “parlay this” to find a ParlayTix ticket or preview two outcome rights for one you own. Resume the same split across chats, review a listing for the other side in your wallet, or set a budget watch and ask for updates. Disclosure — crypto-adjacent ticketing: talks only to the ParlayTix hosted MCP server (mcp.parlaytix.xyz, OAuth via EXELYN) and can preview/create ticket splits that mint outcome-right NFTs on Base, prepare checkout and listing reviews, and create/activate/answer Scout watches; payment, purchase and listing signing happen in the user's ParlayTix wallet, and write calls are gated by EXELYN approval only when the server is configured `trust: untrusted` as the README instructs."
 maintainer: Akshay-Scalelabs
@@ -8,9 +8,9 @@ tier: community
 category: tools
 version: "0.5.3"
 requires_exelyn: ">=0.21.5"
-docs_url: https://github.com/Akshay-Scalelabs/pepper-exelyn-plugin/blob/bf42bff14f992cf6252169039eb6909f3ee5ca66/README.md
+docs_url: https://github.com/Akshay-Scalelabs/pepper-hermes-plugin/blob/bf42bff14f992cf6252169039eb6909f3ee5ca66/README.md
 screenshots:
-  - https://raw.githubusercontent.com/Akshay-Scalelabs/pepper-exelyn-plugin/bf42bff14f992cf6252169039eb6909f3ee5ca66/docs/ticket-review.png
+  - https://raw.githubusercontent.com/Akshay-Scalelabs/pepper-hermes-plugin/bf42bff14f992cf6252169039eb6909f3ee5ca66/docs/ticket-review.png
 known_issues:
   - Live splitting requires ParlayTix admission for the specific account and verified ticket.
 capabilities:

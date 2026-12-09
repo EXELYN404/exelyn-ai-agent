@@ -203,7 +203,7 @@ afterEach(() => {
   delete win.__EXELYN_BASE_PATH__
   delete win.__EXELYN_DASHBOARD_PROFILE__
   delete win.__EXELYN_UI_SURFACE__
-  window.document.documentElement.removeAttribute('data-exelyn-desktop-host')
+  window.document.documentElement.removeAttribute('data-hermes-desktop-host')
   clearWebappSession()
   window.localStorage.clear()
   window.history.replaceState(null, '', '/#/')
@@ -302,7 +302,7 @@ it('boots the URL opened by notification-worker.js for a cold relayed click onto
         return null
       }
     },
-    registration: { scope: 'https://hub.example/exelyn/' },
+    registration: { scope: 'https://hub.example/hermes/' },
     skipWaiting: () => Promise.resolve(),
     URL,
     URLSearchParams

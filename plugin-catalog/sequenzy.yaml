@@ -8,7 +8,7 @@ description: "Run Sequenzy email marketing through Sequenzy's hosted MCP server 
 maintainer: Sequenzy
 tier: community
 category: tools
-docs_url: https://github.com/Sequenzy/skills/tree/main/plugins/sequenzy#install-in-exelyn-agent
+docs_url: https://github.com/Sequenzy/skills/tree/main/plugins/sequenzy#install-in-hermes-agent
 requires_exelyn: ">=0.21.6"
 readme: true
 platforms: []

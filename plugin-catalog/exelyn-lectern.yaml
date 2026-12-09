@@ -1,6 +1,6 @@
 name: exelyn-lectern
 title: EXELYN Lectern
-repo: https://github.com/Fiction000/exelyn-lectern
+repo: https://github.com/Fiction000/hermes-lectern
 sha: ec89465544bbec0bd6cfea82df8e60dd20d49dfd
 version: "0.5.0"
 description: >-
@@ -31,13 +31,13 @@ maintainer: Fiction000
 tier: community
 category: desktop
 requires_exelyn: ">=0.21.5"
-docs_url: https://github.com/Fiction000/exelyn-lectern#readme
+docs_url: https://github.com/Fiction000/hermes-lectern#readme
 readme: true
-image: https://raw.githubusercontent.com/Fiction000/exelyn-lectern/ec89465544bbec0bd6cfea82df8e60dd20d49dfd/assets/banner.png
+image: https://raw.githubusercontent.com/Fiction000/hermes-lectern/ec89465544bbec0bd6cfea82df8e60dd20d49dfd/assets/banner.png
 screenshots:
-  - https://raw.githubusercontent.com/Fiction000/exelyn-lectern/ec89465544bbec0bd6cfea82df8e60dd20d49dfd/screenshots/dashboard-changed-by-exelyn.png
-  - https://raw.githubusercontent.com/Fiction000/exelyn-lectern/ec89465544bbec0bd6cfea82df8e60dd20d49dfd/screenshots/reader-image.png
-  - https://raw.githubusercontent.com/Fiction000/exelyn-lectern/ec89465544bbec0bd6cfea82df8e60dd20d49dfd/screenshots/safe-save-compare.png
+  - https://raw.githubusercontent.com/Fiction000/hermes-lectern/ec89465544bbec0bd6cfea82df8e60dd20d49dfd/screenshots/dashboard-changed-by-hermes.png
+  - https://raw.githubusercontent.com/Fiction000/hermes-lectern/ec89465544bbec0bd6cfea82df8e60dd20d49dfd/screenshots/reader-image.png
+  - https://raw.githubusercontent.com/Fiction000/hermes-lectern/ec89465544bbec0bd6cfea82df8e60dd20d49dfd/screenshots/safe-save-compare.png
 platforms: [linux, macos]
 known_issues:
   - "Tested on macOS only; Linux is untested. Windows is not supported (the vault path must start with /)."

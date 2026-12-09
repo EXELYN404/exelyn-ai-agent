@@ -1,6 +1,6 @@
 name: helper
 title: Helper
-repo: https://github.com/benhens/exelyn-helper
+repo: https://github.com/benhens/hermes-helper
 sha: 7629e8d23ef96eb789304b9192b977c857f6ea75
 version: "0.1.0"
 requires_exelyn: ">=0.23.0"
@@ -8,7 +8,7 @@ description: "Desktop page for people who are new to EXELYN: a Dashboard with ni
 maintainer: benhens
 tier: community
 category: desktop
-docs_url: https://github.com/benhens/exelyn-helper#readme
+docs_url: https://github.com/benhens/hermes-helper#readme
 readme: true
 capabilities:
   provides_tools: []

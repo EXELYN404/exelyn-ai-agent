@@ -9,7 +9,7 @@ maintainer: BarendPotijk
 tier: community
 category: general
 requires_exelyn: ">=0.23.0"
-docs_url: https://github.com/BarendPotijk/compache/blob/main/docs/integrations.md#exelyn
+docs_url: https://github.com/BarendPotijk/compache/blob/main/docs/integrations.md#hermes
 known_issues:
   - "It sends no keep-warm pings: EXELYN sends the requests. compache's proxy does."
   - "Uses agent.context_compressor and exelyn_cli.config, which are not documented as public."

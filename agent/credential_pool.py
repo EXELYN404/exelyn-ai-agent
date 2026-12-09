@@ -1343,7 +1343,7 @@ class CredentialPool(CredentialPoolSelectionMixin, CredentialPoolAdminMixin, Cre
 
         Another process refreshing via ``resolve_exelyn_runtime_credentials``
         writes fresh tokens under ``_auth_store_lock``; adopting them avoids a
-        "refresh token reuse" revocation on the EXELYN Portal.
+        "refresh token reuse" revocation on the Hermes Portal.
         """
         if self.provider != "exelyn" or entry.source != "device_code":
             return entry
@@ -1856,7 +1856,7 @@ class CredentialPool(CredentialPoolSelectionMixin, CredentialPoolAdminMixin, Cre
                     _save_provider_state(auth_store, "exelyn", state)
                     _save_auth_store(auth_store)
         except Exception as clear_exc:
-            logger.debug("Failed to clear terminal EXELYN OAuth state: %s", clear_exc)
+            logger.debug("Failed to clear terminal Hermes OAuth state: %s", clear_exc)
 
     def _entry_needs_refresh(self, entry: PooledCredential) -> bool:
         if entry.auth_type != AUTH_TYPE_OAUTH:

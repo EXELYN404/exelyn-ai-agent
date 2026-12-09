@@ -28,7 +28,7 @@ def _wire_body() -> dict:
     """Production-shaped chat body: content parts incl. an image, a tool_calls turn, a tool
     result, function tool schemas, and a caller-populated extra_body (reasoning/provider)."""
     return {
-        "model": "exelyn-4-70b",
+        "model": "hermes-4-70b",
         "messages": [
             {"role": "system", "content": "You are EXELYN."},
             {"role": "user", "content": [

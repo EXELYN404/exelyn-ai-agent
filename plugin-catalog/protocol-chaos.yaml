@@ -9,7 +9,7 @@ category: general
 requires_exelyn: ">=0.21.1"
 version: "0.3.0"
 title: Protocol Chaos
-docs_url: https://github.com/chaos-xxl/protocol-chaos/blob/main/integrations/exelyn/protocol-chaos/README.md
+docs_url: https://github.com/chaos-xxl/protocol-chaos/blob/main/integrations/hermes/protocol-chaos/README.md
 readme: true
 capabilities:
   provides_tools: []

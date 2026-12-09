@@ -137,8 +137,8 @@ async function waitForOverviewVisible(page: Page): Promise<void> {
 test('main-window pane dividers track the pointer 1:1 without snapping across Webapp UI scales', async () => {
   await withWebapp('scaled-sash-drag', async (sandbox, _provider, browser) => {
     seedUiPreferences(sandbox.exelynHome, {
-      'exelyn-desktop-mode-v1': 'dark',
-      'exelyn-desktop-tips-enabled-v1': 'false',
+      'hermes-desktop-mode-v1': 'dark',
+      'hermes-desktop-tips-enabled-v1': 'false',
       'exelyn.desktop.guidance.v1': JSON.stringify(GUIDANCE)
     })
 

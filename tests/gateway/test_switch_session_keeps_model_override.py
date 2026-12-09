@@ -13,7 +13,7 @@ import pytest
 from gateway.config import GatewayConfig, Platform
 from gateway.session import SessionSource, SessionStore
 
-OVERRIDE = {"model": "exelyn/exelyn-4", "provider": "exelyn"}
+OVERRIDE = {"model": "exelyn/hermes-4", "provider": "exelyn"}
 
 
 @pytest.fixture

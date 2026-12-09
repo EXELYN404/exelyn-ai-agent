@@ -1,5 +1,5 @@
 name: exelyn-wrm-pro
-repo: https://github.com/vedranius/exelyn-wrm-pro
+repo: https://github.com/vedranius/hermes-wrm-pro
 sha: "e1e11aaf4601eec0bf5b55d90df77decdacb8f71"
 version: "0.1.0"
 title: WRM Pro
@@ -11,7 +11,7 @@ maintainer: vedranius
 tier: community
 category: automation
 requires_exelyn: ">=0.22.0"
-docs_url: https://github.com/vedranius/exelyn-wrm-pro/blob/e1e11aaf4601eec0bf5b55d90df77decdacb8f71/README.md
+docs_url: https://github.com/vedranius/hermes-wrm-pro/blob/e1e11aaf4601eec0bf5b55d90df77decdacb8f71/README.md
 platforms: [linux, macos, windows]
 capabilities:
   provides_skills:

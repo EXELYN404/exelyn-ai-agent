@@ -8,7 +8,7 @@ maintainer: memtomem
 tier: community
 category: general
 requires_exelyn: ">=0.21.5"
-docs_url: https://github.com/memtomem/memtomem/tree/4cc62e36d73405c23fe0d025b7857ac1d81e0458/packages/memtomem-exelyn-plugin
+docs_url: https://github.com/memtomem/memtomem/tree/4cc62e36d73405c23fe0d025b7857ac1d81e0458/packages/memtomem-hermes-plugin
 capabilities:
   provides_tools: []
   provides_hooks: []

@@ -2,7 +2,7 @@
 name = "exelyn-bootstrap"
 version = "0.0.0"
 description = "EXELYN Setup — signed installer that drives scripts/install.ps1"
-authors = ["EXELYN404 <info@exelyn404.com>"]
+authors = ["EXELYN404 <info@nousresearch.com>"]
 edition = "2021"
 rust-version = "1.77"
 

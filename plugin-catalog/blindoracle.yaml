@@ -7,7 +7,7 @@ description: "Ask whether an AI agent is safe to pay before you pay it: free tru
 maintainer: craigmbrown
 tier: community
 category: tools
-docs_url: https://github.com/craigmbrown/blindoracle-skills/tree/aa1ca16d0b1210472fe4e1bcdb1f8ee2f5e1f5c2/exelyn-plugin
+docs_url: https://github.com/craigmbrown/blindoracle-skills/tree/aa1ca16d0b1210472fe4e1bcdb1f8ee2f5e1f5c2/hermes-plugin
 version: "1.1.1"
 platforms: []
 capabilities:

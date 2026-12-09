@@ -1,6 +1,6 @@
 name: rex
 title: Rex
-repo: https://github.com/kshitijk4poor/exelyn-rex-plugin
+repo: https://github.com/kshitijk4poor/hermes-rex-plugin
 sha: ee19fe921d8dd0c2f1cec14d8cb080a4126b0754
 version: "1.3.0"
 description: >-
@@ -14,7 +14,7 @@ maintainer: kshitijk4poor
 tier: community
 category: tools
 requires_exelyn: ">=0.22.3"
-docs_url: https://github.com/kshitijk4poor/exelyn-rex-plugin#readme
+docs_url: https://github.com/kshitijk4poor/hermes-rex-plugin#readme
 platforms: [macos]
 capabilities:
   provides_tools: []

@@ -83,7 +83,7 @@ BASE_URLS = {
 # and local endpoints. Keys are ``base-url:<label>``; they sit outside the registry coverage check.
 BASE_URL_ONLY = {
     "base-url:openrouter": ("anthropic/claude-opus-5.5", "https://openrouter.ai/api/v1"),
-    "base-url:exelyn": ("anthropic/claude-opus-5.5", "https://inference-api.exelyn404.com/v1"),
+    "base-url:exelyn": ("anthropic/claude-opus-5.5", "https://inference-api.nousresearch.com/v1"),
     "base-url:kimi": ("kimi-k3", "https://api.moonshot.ai/v1"),
     "base-url:kimi-coding": ("kimi-k3", "https://api.kimi.com/coding/v1"),
     "base-url:tokenhub": ("hunyuan-t1", "https://tokenhub.tencentmaas.com/v1"),
@@ -96,7 +96,7 @@ BASE_URL_ONLY = {
 
 # Values that legitimately differ per run or per release; everything else compares exactly.
 _VOLATILE = (
-    (re.compile(r"client=exelyn-client-v[^\"]*"), "client=exelyn-client-v<VERSION>"),
+    (re.compile(r"client=hermes-client-v[^\"]*"), "client=hermes-client-v<VERSION>"),
     (re.compile(r'"promptId": "[0-9a-f-]{36}"'), '"promptId": "<UUID>"'),
 )
 

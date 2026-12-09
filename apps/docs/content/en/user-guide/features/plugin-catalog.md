@@ -14,7 +14,7 @@ can install by name with a single command:
 exelyn plugins install <name>
 ```
 
-Browse it on the **[EXELYN Marketplace](https://exelynagent.com/marketplace)**, with search, categories,
+Browse it on the **[EXELYN Marketplace](https://hermesagent.com/marketplace)**, with search, categories,
 tier labels (Official / Verified / Community) and an install button or CLI command
 for every entry. Each entry has its own page at `/marketplace/<name>` with the
 description, the pinned commit, optional screenshots, the README from the
@@ -33,7 +33,7 @@ same reviewed commit this page describes.
 ## What's in an entry
 
 Each catalog entry is a small YAML file in the
-[`plugin-catalog/`](https://github.com/EXELYN404/exelyn-agent/tree/main/plugin-catalog)
+[`plugin-catalog/`](https://github.com/NousResearch/hermes-agent/tree/main/plugin-catalog)
 directory of the exelyn-agent repository, declaring:
 
 | Field | Meaning |
@@ -227,7 +227,7 @@ unreviewed name index. Install such plugins by `owner/repo` or Git URL instead
 ### Live refresh
 
 The docs build publishes the catalog as one JSON document
-(`https://exelyn-agent.exelyn404.com/docs/api/plugin-catalog.json`).
+(`https://hermes-agent.nousresearch.com/docs/api/plugin-catalog.json`).
 `search`/`install`/`update` fetch it at most every six hours and cache it under
 `~/.exelyn/cache/`, so new entries and removals reach installed clients without
 updating EXELYN. Offline, the cached copy is used for up to 24 hours, then the
@@ -260,7 +260,7 @@ The complete guidelines live in
 what to check before you submit, how the PR and review work, every admission
 rule, and how pin updates, delisting and removal work. That page mirrors the
 canonical rules in the
-[plugin-catalog README](https://github.com/EXELYN404/exelyn-agent/tree/main/plugin-catalog).
+[plugin-catalog README](https://github.com/NousResearch/hermes-agent/tree/main/plugin-catalog).
 
 In short, a listed plugin is submitted by its owner (or added in a reviewed
 maintainer sweep), lives in a public repository, pins an exact commit, passes
@@ -274,5 +274,5 @@ code or Desktop UI at runtime.
   configuration
 - [Built-in Plugins](built-in-plugins.md) — plugins that ship with EXELYN
 - [Build a EXELYN Plugin](../../developer-guide/plugins/index.md) — write your own
-- [EXELYN Marketplace](https://exelynagent.com/marketplace) — browse the catalog
+- [EXELYN Marketplace](https://hermesagent.com/marketplace) — browse the catalog
 - [Submitting to the plugin catalog](../../developer-guide/plugins/catalog-submission.md) — admission rules and the submission guide

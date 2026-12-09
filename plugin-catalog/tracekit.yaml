@@ -7,7 +7,7 @@ maintainer: Cygnux-Labs
 tier: community
 category: tools
 requires_exelyn: ">=0.22.5"
-docs_url: https://github.com/Cygnux-Labs/Tracekit/wiki/Integrations-EXELYN
+docs_url: https://github.com/Cygnux-Labs/Tracekit/wiki/Integrations-Hermes
 version: "0.2.0"
 capabilities:
   provides_tools: []

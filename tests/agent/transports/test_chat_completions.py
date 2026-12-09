@@ -717,11 +717,11 @@ class TestChatCompletionsGeminiNativeExtraBodyStrip:
 
     def test_tags_preserved_on_exelyn_endpoint(self, transport):
         kw = transport.build_kwargs(
-            "exelyn-3-405b",
+            "hermes-3-405b",
             [{"role": "user", "content": "hi"}],
             None,
             provider_profile=self._exelyn_profile(),
-            base_url="https://inference.exelyn404.com/v1",
+            base_url="https://inference.nousresearch.com/v1",
             session_id="s1",
             max_tokens=None,
         )

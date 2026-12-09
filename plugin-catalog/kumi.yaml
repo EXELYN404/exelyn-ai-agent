@@ -9,19 +9,19 @@ maintainer: user1303836
 tier: community
 category: tools
 requires_exelyn: ">=0.22.7"
-docs_url: https://github.com/user1303836/kumi/blob/9ab8a1ed795b8c8880eaec5afd31b9608a37ba8a/docs/en/EXELYN.md
-image: https://raw.githubusercontent.com/user1303836/kumi/9ab8a1ed795b8c8880eaec5afd31b9608a37ba8a/docs/assets/exelyn/banner.png
+docs_url: https://github.com/user1303836/kumi/blob/9ab8a1ed795b8c8880eaec5afd31b9608a37ba8a/docs/en/HERMES.md
+image: https://raw.githubusercontent.com/user1303836/kumi/9ab8a1ed795b8c8880eaec5afd31b9608a37ba8a/docs/assets/hermes/banner.png
 screenshots:
-  - https://raw.githubusercontent.com/user1303836/kumi/9ab8a1ed795b8c8880eaec5afd31b9608a37ba8a/docs/assets/exelyn/screenshots/catalog-2-map.png
-  - https://raw.githubusercontent.com/user1303836/kumi/9ab8a1ed795b8c8880eaec5afd31b9608a37ba8a/docs/assets/exelyn/screenshots/catalog-5-live-set.png
-  - https://raw.githubusercontent.com/user1303836/kumi/9ab8a1ed795b8c8880eaec5afd31b9608a37ba8a/docs/assets/exelyn/screenshots/catalog-1-pane.png
-  - https://raw.githubusercontent.com/user1303836/kumi/9ab8a1ed795b8c8880eaec5afd31b9608a37ba8a/docs/assets/exelyn/screenshots/catalog-8-make.png
-  - https://raw.githubusercontent.com/user1303836/kumi/9ab8a1ed795b8c8880eaec5afd31b9608a37ba8a/docs/assets/exelyn/screenshots/catalog-7-palette.png
+  - https://raw.githubusercontent.com/user1303836/kumi/9ab8a1ed795b8c8880eaec5afd31b9608a37ba8a/docs/assets/hermes/screenshots/catalog-2-map.png
+  - https://raw.githubusercontent.com/user1303836/kumi/9ab8a1ed795b8c8880eaec5afd31b9608a37ba8a/docs/assets/hermes/screenshots/catalog-5-live-set.png
+  - https://raw.githubusercontent.com/user1303836/kumi/9ab8a1ed795b8c8880eaec5afd31b9608a37ba8a/docs/assets/hermes/screenshots/catalog-1-pane.png
+  - https://raw.githubusercontent.com/user1303836/kumi/9ab8a1ed795b8c8880eaec5afd31b9608a37ba8a/docs/assets/hermes/screenshots/catalog-8-make.png
+  - https://raw.githubusercontent.com/user1303836/kumi/9ab8a1ed795b8c8880eaec5afd31b9608a37ba8a/docs/assets/hermes/screenshots/catalog-7-palette.png
 readme: true
 platforms: []
 known_issues:
-  - "Your DAW runs on the computer that runs EXELYN: Ableton Live 12 on macOS or Windows (tested on 12.4; 12.0–12.3 untested, with no offline renders), REAPER 7+ or Renoise 3.5+ (macOS, Windows, Linux)."
-  - "In EXELYN Desktop, switch Kumi on under Capabilities → Plugins to see its pane and sound map."
+  - https://raw.githubusercontent.com/user1303836/kumi/9ab8a1ed795b8c8880eaec5afd31b9608a37ba8a/docs/assets/hermes/screenshots/catalog-2-map.png
+  - https://raw.githubusercontent.com/user1303836/kumi/9ab8a1ed795b8c8880eaec5afd31b9608a37ba8a/docs/assets/hermes/screenshots/catalog-5-live-set.png
   - "Kumi reads WAV and AIFF; MP3, FLAC and other compressed audio need an ffmpeg you already have, allowed at setup."
   - "Listening in Live uses Max for Live: setup installs Kumi's Kumi Ears device."
 capabilities:

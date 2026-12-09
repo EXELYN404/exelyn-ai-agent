@@ -17,7 +17,7 @@ screenshots:
   - https://raw.githubusercontent.com/jamesEmerson112/Riz/09203664d364458b39b2b44f11f21be1347bbe3d/media/pick.gif
 platforms: [linux, macos]
 known_issues:
-  - "Needs the arm host from the same repository running beside EXELYN: python -m so101_host fetch-model, then python -m so101_host serve (add --view to watch the arm)."
+  - https://raw.githubusercontent.com/jamesEmerson112/Riz/09203664d364458b39b2b44f11f21be1347bbe3d/media/correct.gif
   - "The real-arm driver (LeRobot) is tested against a mock robot only; it hasn't been run on hardware yet."
 capabilities:
   provides_tools:

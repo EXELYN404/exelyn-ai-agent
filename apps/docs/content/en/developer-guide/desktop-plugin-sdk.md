@@ -83,7 +83,7 @@ differences. Radio ships as a bundled SDK-only plugin, off by default. Enable it
 in **Capabilities → Plugins** for free live streams, station search, and status-bar
 playback controls with an audio-reactive waveform. It uses the existing plugin
 toggle and contributes nothing while disabled. Reference demos live in the companion
-[`exelyn-example-plugins`](https://github.com/EXELYN404/exelyn-example-plugins)
+[`exelyn-example-plugins`](https://github.com/NousResearch/hermes-example-plugins)
 repo.
 
 ## Two shells — classic and the redesign [#two-shells]
@@ -483,7 +483,7 @@ host.onEvent('gateway.ready', () => {
 Both doors persist per agent, so a plugin-driven switch sticks exactly like a
 manual pick. To tint the *active* theme rather than replace it, use
 `setAccentOverride(hex)` and clear it in `ctx.onDispose` — the official
-[Accent Picker](https://github.com/EXELYN404/exelyn-official-plugins/tree/main/accent-picker)
+[Accent Picker](https://github.com/NousResearch/hermes-official-plugins/tree/main/accent-picker)
 plugin is the worked example (it is also a complete, installable disk plugin).
 
 #### Styling the chat switch — `data-session-switching`
@@ -2573,7 +2573,7 @@ enable/disable contract as a disk plugin. The two differences:
 
 No desktop plugins ship in the core tree today; the shipped app stays uncluttered
 and demos live in the
-[`exelyn-example-plugins`](https://github.com/EXELYN404/exelyn-example-plugins)
+[`exelyn-example-plugins`](https://github.com/NousResearch/hermes-example-plugins)
 companion repo.
 
 ## Security model
@@ -2655,10 +2655,10 @@ pipeline as a trust boundary.
 
 The canonical, always-current export list is `apps/desktop/src/sdk/index.ts`.
 
-### Agents: the `exelyn-desktop-plugins` skill
+### Agents: the `hermes-desktop-plugins` skill
 
 When an agent writes a desktop plugin, it should load the bundled
-**`exelyn-desktop-plugins`** skill — it carries the same contract as this page in
+**`hermes-desktop-plugins`** skill — it carries the same contract as this page in
 agent-facing form, with a ready-to-copy `templates/plugin.js`. This page is the
 human/developer reference; the skill is the working checklist.
 

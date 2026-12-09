@@ -20,7 +20,7 @@ If you prefer a POSIX environment for `fork` semantics or Linux-style file watch
 Open **PowerShell** (or Windows Terminal) and run:
 
 ```powershell
-iex (irm https://raw.githubusercontent.com/EXELYN404/exelyn-agent/main/scripts/install.ps1)
+iex (irm https://raw.githubusercontent.com/NousResearch/hermes-agent/main/scripts/install.ps1)
 ```
 
 No admin rights required. The installer goes to `%LOCALAPPDATA%\exelyn\` and adds `exelyn` to your **User PATH** — open a new terminal after it finishes.
@@ -28,7 +28,7 @@ No admin rights required. The installer goes to `%LOCALAPPDATA%\exelyn\` and add
 **Installer options** use a scriptblock:
 
 ```powershell
-& ([scriptblock]::Create((irm https://exelynagent.com/install.ps1))) -NonInteractive -Channel main
+& ([scriptblock]::Create((irm https://hermesagent.com/install.ps1))) -NonInteractive -Channel main
 ```
 
 | Parameter | Purpose |
@@ -114,7 +114,7 @@ replacing libraries already loaded by a running process. There is no tiered
 pip fallback to silently reduce the installed feature set.
 
 :::tip[Skip provider hunting on Windows]
-On Windows, per-tool API key setup (Firecrawl, FAL, Browser Use, OpenAI TTS) is the highest-friction part of getting a useful agent. A [EXELYN Portal](./features/tool-gateway.mdx) subscription covers the model **and** all of those tools through one OAuth login. After the installer finishes, run `exelyn setup --portal` to wire everything up.
+On Windows, per-tool API key setup (Firecrawl, FAL, Browser Use, OpenAI TTS) is the highest-friction part of getting a useful agent. A [Hermes Portal](./features/tool-gateway.mdx) subscription covers the model **and** all of those tools through one OAuth login. After the installer finishes, run `exelyn setup --portal` to wire everything up.
 :::
 
 ## Feature matrix

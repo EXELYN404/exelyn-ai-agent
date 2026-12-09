@@ -21,8 +21,8 @@ known_issues:
   - Reading a page and acting on it in the same turn is asked about by design; the next turn starts clean.
   - Third-party (MCP) tools it does not know stay free after outside content unless declared in tool_tiers or listed in untrusted_content_tools, or mode is strict.
   - The browser_exec check is an allow-list over the parsed code, not a sandbox; code it does not know is asked about after outside content.
-  - The Desktop page's mode switch uses plugin RPC (EXELYN 0.23.1 or newer); on older versions the page shows decisions but cannot switch the mode.
-  - One audit trail per OS user; EXELYN profiles each read their own guard.yaml but share the trail.
+  - https://raw.githubusercontent.com/xMannixx/Agent-Security-Guard/c024e2447e492254cf8b4ed27c51a8a7a552de7a/docs/images/desktop-page.png
+  - https://raw.githubusercontent.com/xMannixx/Agent-Security-Guard/c024e2447e492254cf8b4ed27c51a8a7a552de7a/docs/images/desktop-mode-confirm.png
 capabilities:
   provides_tools: []
   provides_hooks:

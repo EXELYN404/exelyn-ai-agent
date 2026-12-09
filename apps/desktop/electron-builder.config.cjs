@@ -80,7 +80,7 @@ const artifactVersionPattern =
 
 /** @typedef {import("app-builder-lib").Configuration} Configuration */
 
-const [owner, repo] = (process.env.GITHUB_REPOSITORY || 'EXELYN404/exelyn-agent').split('/')
+const [owner, repo] = (process.env.GITHUB_REPOSITORY || 'NousResearch/hermes-agent').split('/')
 if (!owner || !repo) {
   throw new Error(`invalid GITHUB_REPOSITORY ${process.env.GITHUB_REPOSITORY}`)
 }
@@ -323,7 +323,7 @@ module.exports = {
   },
   linux: {
     category: 'Development',
-    maintainer: 'EXELYN404 <support@exelyn404.com>',
+    maintainer: 'EXELYN404 <support@nousresearch.com>',
     synopsis: light
       ? 'Remote-only desktop client for EXELYN AGENT.'
       : 'Native desktop shell for EXELYN AGENT.',

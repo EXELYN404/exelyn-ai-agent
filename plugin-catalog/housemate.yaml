@@ -18,10 +18,10 @@ screenshots:
   - https://raw.githubusercontent.com/RaYYeR220/housemate/09c1a1d0a88bfa8762cee6b3ccf94271b0f172c5/docs/screens/satellite-card.png
   - https://raw.githubusercontent.com/RaYYeR220/housemate/09c1a1d0a88bfa8762cee6b3ccf94271b0f172c5/docs/screens/rooms-speaking-dark.png
 known_issues:
-  - The wake phrase is "Hey Jarvis" (openWakeWord's stock model). A custom "Hey EXELYN" model missed our accuracy bar on non-US accents and is not shipped.
+  - https://raw.githubusercontent.com/RaYYeR220/housemate/09c1a1d0a88bfa8762cee6b3ccf94271b0f172c5/docs/screens/rooms-arbitration-light.png
   - openWakeWord's wake-word models are CC BY-NC-SA 4.0, so the wake pipeline is for non-commercial use.
-  - Needs speech-to-text turned on in EXELYN (stt.enabled, any provider) and a text-to-speech voice.
-  - On EXELYN 0.23.0 the Rooms page uses the plugin's REST routes; the plugin RPC path for newer builds is unit-tested only. Tested in the Webapp, not in the native Desktop app.
+  - https://raw.githubusercontent.com/RaYYeR220/housemate/09c1a1d0a88bfa8762cee6b3ccf94271b0f172c5/docs/screens/satellite-speaking.png
+  - https://raw.githubusercontent.com/RaYYeR220/housemate/09c1a1d0a88bfa8762cee6b3ccf94271b0f172c5/docs/screens/satellite-approval.png
   - The first answer after a gateway restart takes about 7 s.
   - Tested on Windows 11 with Chrome; macOS and Safari are untested.
 capabilities:

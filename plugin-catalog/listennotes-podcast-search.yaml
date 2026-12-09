@@ -21,7 +21,7 @@ maintainer: PodcastAPI
 tier: community
 category: tools
 requires_exelyn: ">=0.23.5"
-docs_url: https://github.com/PodcastAPI/skills/blob/351d9f26bb6fa44227555d38b76d15d476cf535e/plugins/podcast-search-exelyn/README.md
+docs_url: https://github.com/PodcastAPI/skills/blob/351d9f26bb6fa44227555d38b76d15d476cf535e/plugins/podcast-search-hermes/README.md
 version: "1.0.0"
 readme: true
 platforms: []

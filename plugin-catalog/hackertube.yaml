@@ -22,8 +22,8 @@ capabilities:
   provides_middleware: []
   requires_env: []
 known_issues:
-  - Requires macOS/Linux and EXELYN CLI on PATH; macOS verified, Linux integration unrun.
+  - https://raw.githubusercontent.com/rcmiller01/hackertube/3776106fafe492e36565050812152ad9c8ed9524/docs/receipts/final-demo/videos.jpg
   - Local cancellation cannot revoke remote processing or billing already accepted by a provider.
   - Model rankings can be partial or omit categories; no broad relevance guarantee is claimed.
   - Podcast Index is optional and not live-tested; Reddit remains disabled pending approval.
-  - Local retention cannot execute while EXELYN is stopped; cleanup precedes access after restart and exported backups are operator-managed.
+  - https://raw.githubusercontent.com/rcmiller01/hackertube/3776106fafe492e36565050812152ad9c8ed9524/docs/receipts/final-demo/podcasts.jpg

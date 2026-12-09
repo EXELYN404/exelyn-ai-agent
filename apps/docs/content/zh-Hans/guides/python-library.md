@@ -15,7 +15,7 @@ EXELYN 不仅仅是一个 CLI 工具。你可以直接导入 `AIAgent`，在自�
 克隆 EXELYN 并创建受支持的可编辑开发环境：
 
 ```bash
-git clone https://github.com/EXELYN404/exelyn-agent.git
+git clone https://github.com/NousResearch/hermes-agent.git
 cd exelyn-agent
 source ./activate
 ```

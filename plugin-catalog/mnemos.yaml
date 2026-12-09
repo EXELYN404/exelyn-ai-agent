@@ -8,9 +8,9 @@ maintainer: Riley-Coyote
 tier: community
 category: memory
 requires_exelyn: ">=0.23.0"
-docs_url: https://github.com/Riley-Coyote/mnemos-mcp/tree/17ff72f12380a434102534bbdfc8b9661035ad2d/exelyn-plugin#readme
+docs_url: https://github.com/Riley-Coyote/mnemos-mcp/tree/17ff72f12380a434102534bbdfc8b9661035ad2d/hermes-plugin#readme
 version: "0.7.0"
-image: https://raw.githubusercontent.com/Riley-Coyote/mnemos-mcp/17ff72f12380a434102534bbdfc8b9661035ad2d/exelyn-plugin/docs/banner.png
+image: https://raw.githubusercontent.com/Riley-Coyote/mnemos-mcp/17ff72f12380a434102534bbdfc8b9661035ad2d/hermes-plugin/docs/banner.png
 readme: true
 known_issues:
   - "If you connected Mnemos before with `mnemos connect exelyn`, install with --force, which replaces the folder connect wrote. The agent keeps its memory and its settings."

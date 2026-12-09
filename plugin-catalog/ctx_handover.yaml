@@ -9,8 +9,8 @@ maintainer: GottZ
 tier: community
 category: tools
 requires_exelyn: ">=0.22.6"
-docs_url: https://github.com/GottZ/ctx/blob/135f0e4ba95f80f88e2ef123a3464a9a2810a153/integrations/exelyn/plugin/ctx_handover/README.md
-image: https://raw.githubusercontent.com/GottZ/ctx/135f0e4ba95f80f88e2ef123a3464a9a2810a153/integrations/exelyn/assets/ctx_handover.webp
+docs_url: https://github.com/GottZ/ctx/blob/135f0e4ba95f80f88e2ef123a3464a9a2810a153/integrations/hermes/plugin/ctx_handover/README.md
+image: https://raw.githubusercontent.com/GottZ/ctx/135f0e4ba95f80f88e2ef123a3464a9a2810a153/integrations/hermes/assets/ctx_handover.webp
 capabilities:
   provides_tools: [handover]
   provides_hooks: [pre_llm_call, pre_tool_call, post_llm_call, post_compaction]

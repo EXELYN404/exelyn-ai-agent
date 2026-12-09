@@ -7,8 +7,8 @@ description: "Honcho is memory infrastructure for building stateful agents that 
 maintainer: plastic-labs
 tier: community
 category: memory
-image: https://raw.githubusercontent.com/plastic-labs/honcho/b36280b3f83aa12b53b81b04dd66c95a4e7a2143/exelyn-plugin-honcho/docs/banner.png
-docs_url: https://docs.honcho.dev/v3/guides/integrations/exelyn
+image: https://raw.githubusercontent.com/plastic-labs/honcho/b36280b3f83aa12b53b81b04dd66c95a4e7a2143/hermes-plugin-honcho/docs/banner.png
+docs_url: https://docs.honcho.dev/v3/guides/integrations/hermes
 capabilities:
   provides_tools: []
   provides_hooks:

@@ -2,7 +2,7 @@
 
 EXELYN separates dependency preparation, product builds, and distribution
 packaging. The compiler and agent-assembly interfaces live in
-[`scripts/build/README.md`](https://github.com/EXELYN404/exelyn-agent/blob/main/scripts/build/README.md). These are current
+[`scripts/build/README.md`](https://github.com/NousResearch/hermes-agent/blob/main/scripts/build/README.md). These are current
 interfaces, not proof that every distribution passed native acceptance.
 
 ## Providers, products, and distributions
@@ -243,7 +243,7 @@ admission, generation selection, and transaction state. Both paths use
 | Nix TUI | TUI | `$out/lib/exelyn-tui/{dist/entry.js,package.json}` |
 | Nix web | Web | `$out/index.html` and assets |
 | Nix agent | Agent with TUI/web references | `$out/bin`, `$out/share/exelyn-agent`, `$out/ui-tui`, `manifest.json`, and `command-map.json` |
-| Nix desktop | Icons and desktop UI, with the Nix agent | `$out/share/exelyn-desktop` and `$out/bin/exelyn-desktop` |
+| Nix desktop | Icons and desktop UI, with the Nix agent | `$out/share/hermes-desktop` and `$out/bin/hermes-desktop` |
 | Termux | TUI and agent | `OUT/exelyn-agent_<version>_aarch64.deb`, installed at `$PREFIX/lib/exelyn-agent/` |
 
 Native payloads contain `exelyn-agent`, `tools`, `venv`, `pm-runtime`, `bin`,
@@ -299,7 +299,7 @@ format on a fresh native runner, then runs the same composer/provider/reply
 check as install-e2e. Windows universal assembly stages bytes before the smoke;
 its canary feed is published separately only after both native smoke matrices
 pass. macOS feed publication and stable candidate acceptance are likewise gated.
-See [install and chat acceptance](https://github.com/EXELYN404/exelyn-agent/blob/main/tests/install/README.md#post-build-artifact-smoke)
+See [install and chat acceptance](https://github.com/NousResearch/hermes-agent/blob/main/tests/install/README.md#post-build-artifact-smoke)
 for covered formats, checkpoint evidence and the Store/Linux/no-upload limits.
 
 `scripts.releases.handoff fetch --public-base URL` downloads a staged artifact

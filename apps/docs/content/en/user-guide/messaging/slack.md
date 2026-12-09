@@ -260,7 +260,7 @@ EXELYN command with its description.
 
 Under the hood: EXELYN ships with a generated Slack app manifest (see
 Step 1, Option A) that declares every command in
-[`COMMAND_REGISTRY`](https://github.com/EXELYN404/exelyn-agent/blob/main/exelyn_cli/commands.py)
+[`COMMAND_REGISTRY`](https://github.com/NousResearch/hermes-agent/blob/main/hermes_cli/commands.py)
 as a slash command. In Socket Mode, Slack routes the command event
 through the WebSocket regardless of the manifest's `url` field.
 

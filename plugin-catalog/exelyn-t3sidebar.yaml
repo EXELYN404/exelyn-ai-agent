@@ -1,5 +1,5 @@
 name: exelyn-t3sidebar
-repo: https://github.com/V1rgul/exelyn-plugin-t3sidebar
+repo: https://github.com/V1rgul/hermes-plugin-t3sidebar
 sha: 5989b1d88ff6061204df2d0807363f69ae576c56
 version: "0.2.2"
 title: T3 Sidebar
@@ -8,19 +8,19 @@ maintainer: V1rgul
 tier: community
 category: desktop
 requires_exelyn: ">=0.23.0"
-docs_url: https://github.com/V1rgul/exelyn-plugin-t3sidebar/blob/5989b1d88ff6061204df2d0807363f69ae576c56/README.md
+docs_url: https://github.com/V1rgul/hermes-plugin-t3sidebar/blob/5989b1d88ff6061204df2d0807363f69ae576c56/README.md
 screenshots:
-  - https://raw.githubusercontent.com/V1rgul/exelyn-plugin-t3sidebar/5989b1d88ff6061204df2d0807363f69ae576c56/docs/images/draft.png
-  - https://raw.githubusercontent.com/V1rgul/exelyn-plugin-t3sidebar/5989b1d88ff6061204df2d0807363f69ae576c56/docs/images/limits.png
-  - https://raw.githubusercontent.com/V1rgul/exelyn-plugin-t3sidebar/5989b1d88ff6061204df2d0807363f69ae576c56/docs/images/usage.png
-  - https://raw.githubusercontent.com/V1rgul/exelyn-plugin-t3sidebar/5989b1d88ff6061204df2d0807363f69ae576c56/docs/images/working.png
-  - https://raw.githubusercontent.com/V1rgul/exelyn-plugin-t3sidebar/5989b1d88ff6061204df2d0807363f69ae576c56/docs/images/session-project.png
-  - https://raw.githubusercontent.com/V1rgul/exelyn-plugin-t3sidebar/5989b1d88ff6061204df2d0807363f69ae576c56/docs/images/settings.png
+  - https://raw.githubusercontent.com/V1rgul/hermes-plugin-t3sidebar/5989b1d88ff6061204df2d0807363f69ae576c56/docs/images/draft.png
+  - https://raw.githubusercontent.com/V1rgul/hermes-plugin-t3sidebar/5989b1d88ff6061204df2d0807363f69ae576c56/docs/images/limits.png
+  - https://raw.githubusercontent.com/V1rgul/hermes-plugin-t3sidebar/5989b1d88ff6061204df2d0807363f69ae576c56/docs/images/usage.png
+  - https://raw.githubusercontent.com/V1rgul/hermes-plugin-t3sidebar/5989b1d88ff6061204df2d0807363f69ae576c56/docs/images/working.png
+  - https://raw.githubusercontent.com/V1rgul/hermes-plugin-t3sidebar/5989b1d88ff6061204df2d0807363f69ae576c56/docs/images/session-project.png
+  - https://raw.githubusercontent.com/V1rgul/hermes-plugin-t3sidebar/5989b1d88ff6061204df2d0807363f69ae576c56/docs/images/settings.png
 known_issues:
-  - "Limits page: the backend samples every openai-codex and anthropic pool account every 5 minutes with each account's own token from EXELYN's pool, through EXELYN's read-only usage fetch (no refresh on 401). At most hourly it lists the banked reset credits of the Codex account EXELYN currently uses, sent by EXELYN with its own sign-in. No token is stored or logged."
-  - "Limits page: when EXELYN's anthropic pool is empty, it reads Claude Code's login ($CLAUDE_CONFIG_DIR or ~/.claude/.credentials.json) to show that account's limits and plan (api.anthropic.com/api/oauth/usage and /api/oauth/profile). An expired token is refreshed by EXELYN's own Claude Code resolver, reached through EXELYN's public usage fetch, which writes it back for Claude Code."
-  - "Unsent draft text, with its session's folder, is stored in the plugin's own data on the EXELYN host so every Desktop connected to it can restore the draft; a cleared draft leaves a marker without text for 30 days."
-  - "The backend uses EXELYN internals (session DB, live session registry and mutation helpers, pool account routing helpers); a EXELYN release that moves them can break the sidebar, Usage or Limits page until the plugin is updated."
+  - https://raw.githubusercontent.com/V1rgul/hermes-plugin-t3sidebar/5989b1d88ff6061204df2d0807363f69ae576c56/docs/images/draft.png
+  - https://raw.githubusercontent.com/V1rgul/hermes-plugin-t3sidebar/5989b1d88ff6061204df2d0807363f69ae576c56/docs/images/limits.png
+  - https://raw.githubusercontent.com/V1rgul/hermes-plugin-t3sidebar/5989b1d88ff6061204df2d0807363f69ae576c56/docs/images/usage.png
+  - https://raw.githubusercontent.com/V1rgul/hermes-plugin-t3sidebar/5989b1d88ff6061204df2d0807363f69ae576c56/docs/images/working.png
 capabilities:
   provides_tools: []
   provides_hooks: [pre_llm_call, on_session_end]

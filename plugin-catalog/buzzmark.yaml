@@ -7,7 +7,7 @@ description: "Write, plan and schedule social media posts in a business's own vo
 maintainer: Piik Labs
 tier: community
 category: tools
-docs_url: https://github.com/piiklabs/buzzmark-mcp#install-in-exelyn-agent
+docs_url: https://github.com/piiklabs/buzzmark-mcp#install-in-hermes-agent
 requires_exelyn: ">=0.21.6"
 readme: true
 platforms: []

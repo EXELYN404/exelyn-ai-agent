@@ -1,6 +1,6 @@
 name: archytan-lite
 title: Archytan Lite
-repo: https://github.com/High-ArchyTech-Solutions/exelyn-archytan-lite
+repo: https://github.com/High-ArchyTech-Solutions/hermes-archytan-lite
 sha: 047396e5cfada681ed0f62da35dc588da494b9d1
 subdir: archytan-lite
 version: "0.1.2"
@@ -9,8 +9,8 @@ maintainer: High-ArchyTech-Solutions
 tier: community
 category: tools
 requires_exelyn: ">=0.22.6"
-docs_url: https://github.com/High-ArchyTech-Solutions/exelyn-archytan-lite/blob/047396e5cfada681ed0f62da35dc588da494b9d1/README.md
-image: https://raw.githubusercontent.com/High-ArchyTech-Solutions/exelyn-archytan-lite/047396e5cfada681ed0f62da35dc588da494b9d1/docs/banner.png
+docs_url: https://github.com/High-ArchyTech-Solutions/hermes-archytan-lite/blob/047396e5cfada681ed0f62da35dc588da494b9d1/README.md
+image: https://raw.githubusercontent.com/High-ArchyTech-Solutions/hermes-archytan-lite/047396e5cfada681ed0f62da35dc588da494b9d1/docs/banner.png
 readme: true
 platforms: []
 known_issues:

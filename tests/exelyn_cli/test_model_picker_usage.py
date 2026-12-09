@@ -124,16 +124,16 @@ def test_usage_basis_reads_the_top_level_field_kept_with_the_exelyn_catalog(monk
                "usage_basis": {"model_id": " base/m ", "name": "Base Model"}}
     monkeypatch.setattr(mp, "_get_json", lambda *a, **k: payload)
     monkeypatch.setattr(mp, "_seed_reasoning_caps", lambda *a, **k: None)
-    key = "https://exelyn.example" + mp._pricing_auth_fingerprint("k")
-    mp.fetch_models_with_pricing("k", "https://exelyn.example", force_refresh=True, include_sale_original=True)
+    key = "https://hermes.example" + mp._pricing_auth_fingerprint("k")
+    mp.fetch_models_with_pricing("k", "https://hermes.example", force_refresh=True, include_sale_original=True)
     assert mp._usage_basis_by_catalog[key] == {"model_id": "base/m", "name": "Base Model"}
     # No name: the id. Absent or malformed: dropped, never a stale basis.
     payload["usage_basis"] = {"model_id": "base/m"}
-    mp.fetch_models_with_pricing("k", "https://exelyn.example", force_refresh=True, include_sale_original=True)
+    mp.fetch_models_with_pricing("k", "https://hermes.example", force_refresh=True, include_sale_original=True)
     assert mp._usage_basis_by_catalog[key] == {"model_id": "base/m", "name": "base/m"}
     for bad in (None, "base/m", {"model_id": ""}, {"model_id": 7}):
         payload["usage_basis"] = bad
-        mp.fetch_models_with_pricing("k", "https://exelyn.example", force_refresh=True, include_sale_original=True)
+        mp.fetch_models_with_pricing("k", "https://hermes.example", force_refresh=True, include_sale_original=True)
         assert key not in mp._usage_basis_by_catalog
     # Other catalogs never keep one.
     payload["usage_basis"] = {"model_id": "base/m"}
@@ -152,21 +152,21 @@ def test_portal_sent_names_are_sanitized_before_any_terminal_prints_them(monkeyp
                "usage_basis": {"model_id": "base/m\x1b]0;pwned\x07", "name": "\x1b[31mBase\r\nModel\U000E0041"}}
     monkeypatch.setattr(mp, "_get_json", lambda *a, **k: payload)
     monkeypatch.setattr(mp, "_seed_reasoning_caps", lambda *a, **k: None)
-    key = "https://exelyn.example" + mp._pricing_auth_fingerprint("k")
-    rows = mp.fetch_models_with_pricing("k", "https://exelyn.example", force_refresh=True, include_sale_original=True)
+    key = "https://hermes.example" + mp._pricing_auth_fingerprint("k")
+    rows = mp.fetch_models_with_pricing("k", "https://hermes.example", force_refresh=True, include_sale_original=True)
     assert mp._usage_basis_by_catalog[key] == {"model_id": "base/m", "name": "Base Model"}
     assert rows["a/m"]["name"] == "Model A"
     # Capped at 64 characters with an ellipsis.
     payload["usage_basis"] = {"model_id": "base/m", "name": "N" * 500}
-    mp.fetch_models_with_pricing("k", "https://exelyn.example", force_refresh=True, include_sale_original=True)
+    mp.fetch_models_with_pricing("k", "https://hermes.example", force_refresh=True, include_sale_original=True)
     name = mp._usage_basis_by_catalog[key]["name"]
     assert len(name) == 64 and name.endswith("…")
     # Nothing printable left: the name falls back to the id; an id with nothing left drops the basis.
     payload["usage_basis"] = {"model_id": "base/m", "name": "\x1b[0m\x07"}
-    mp.fetch_models_with_pricing("k", "https://exelyn.example", force_refresh=True, include_sale_original=True)
+    mp.fetch_models_with_pricing("k", "https://hermes.example", force_refresh=True, include_sale_original=True)
     assert mp._usage_basis_by_catalog[key]["name"] == "base/m"
     payload["usage_basis"] = {"model_id": "\x1b[0m \x07"}
-    mp.fetch_models_with_pricing("k", "https://exelyn.example", force_refresh=True, include_sale_original=True)
+    mp.fetch_models_with_pricing("k", "https://hermes.example", force_refresh=True, include_sale_original=True)
     assert key not in mp._usage_basis_by_catalog
 
 def test_window_picker_shows_the_multiplier_not_prices_or_bars(monkeypatch):
@@ -428,7 +428,7 @@ def test_catalog_parse_keeps_the_multiplier_for_exelyn_only(monkeypatch):
     ]}
     monkeypatch.setattr(mp, "_get_json", lambda *a, **k: payload)
     monkeypatch.setattr(mp, "_seed_reasoning_caps", lambda *a, **k: None)
-    exelyn = mp.fetch_models_with_pricing("k", "https://exelyn.example", force_refresh=True,
+    exelyn = mp.fetch_models_with_pricing("k", "https://hermes.example", force_refresh=True,
                                         include_sale_original=True)
     assert exelyn["a/m"]["usage_multiplier"] == 3 and "usage_basis" not in exelyn["a/m"]
     assert exelyn["base/m"]["usage_multiplier"] == 1 and "usage_basis" not in exelyn["base/m"]
@@ -563,7 +563,7 @@ def test_catalog_reads_never_answer_from_another_profiles_cache(monkeypatch):
     monkeypatch.setattr(mp, "peek_cached_pricing", lambda base_url: dict(_MULTIPLIERS))  # another profile's catalog
     monkeypatch.setattr(mp, "get_pricing_for_provider", lambda provider, **kw: {})  # this profile: cold
     monkeypatch.setattr(mpu, "exelyn_picker_usage", lambda **kw: _window_usage())
-    assert pl.cached_pricing("https://inference-api.exelyn404.com/v1") == {}
+    assert pl.cached_pricing("https://inference-api.nousresearch.com/v1") == {}
     providers = [{"slug": "exelyn", "api_url": "https://x/v1", "models": ["example/model-b"]}]
     msp._attach_window_model_notes(providers)
     assert "model_labels" not in providers[0]

@@ -67,7 +67,7 @@ describe('MarkdownLink authored labels', () => {
     render(
       <MarkdownTextContent
         isRunning={false}
-        text="[`my fix`](https://github.com/EXELYN404/exelyn-agent/pull/164443#discussion_r4809715896)"
+        text="[`my fix`](https://github.com/NousResearch/hermes-agent/pull/164443#discussion_r4809715896)"
       />
     )
 
@@ -76,13 +76,13 @@ describe('MarkdownLink authored labels', () => {
     expect(anchor.textContent).toBe('my fix')
     expect(anchor.querySelector('code')?.textContent).toBe('my fix')
     expect(anchor.getAttribute('href')).toBe(
-      'https://github.com/EXELYN404/exelyn-agent/pull/164443#discussion_r4809715896'
+      'https://github.com/NousResearch/hermes-agent/pull/164443#discussion_r4809715896'
     )
   })
 
   it('shortens a bare GitHub pull-request URL to PR #N', () => {
     render(
-      <MarkdownTextContent isRunning={false} text="See https://github.com/EXELYN404/exelyn-agent/pull/164443" />
+      <MarkdownTextContent isRunning={false} text="See https://github.com/NousResearch/hermes-agent/pull/164443" />
     )
 
     expect(screen.getByRole('link').textContent).toBe('PR #164443')
@@ -93,7 +93,7 @@ describe('MarkdownLink authored labels', () => {
     render(
       <MarkdownTextContent
         isRunning={false}
-        text="[`the link preview ticket`](https://linear.app/exelyn/issue/HADESK-455/link-previews#comment-1)"
+        text="[`the link preview ticket`](https://linear.app/hermes/issue/HADESK-455/link-previews#comment-1)"
       />
     )
 
@@ -101,12 +101,12 @@ describe('MarkdownLink authored labels', () => {
 
     expect(anchor.textContent).toBe('the link preview ticket')
     expect(anchor.querySelector('code')?.textContent).toBe('the link preview ticket')
-    expect(anchor.getAttribute('href')).toBe('https://linear.app/exelyn/issue/HADESK-455/link-previews#comment-1')
+    expect(anchor.getAttribute('href')).toBe('https://linear.app/hermes/issue/HADESK-455/link-previews#comment-1')
   })
 
   it('shortens a bare Linear issue URL to its identifier', () => {
     render(
-      <MarkdownTextContent isRunning={false} text="See https://linear.app/exelyn/issue/HADESK-455/link-previews" />
+      <MarkdownTextContent isRunning={false} text="See https://linear.app/hermes/issue/HADESK-455/link-previews" />
     )
 
     expect(screen.getByRole('link').textContent).toBe('HADESK-455')

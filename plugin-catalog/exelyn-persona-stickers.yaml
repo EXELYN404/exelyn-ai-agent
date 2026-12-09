@@ -1,6 +1,6 @@
 name: exelyn-persona-stickers
 title: Persona Stickers
-repo: https://github.com/EricBlack47/exelyn-persona-stickers
+repo: https://github.com/EricBlack47/hermes-persona-stickers
 sha: 7db126a7bfb51d21e53d1520da46c346b0a72611
 description: >-
   Instant persona-aware emotion reaction stickers for EXELYN: stamps pre-baked
@@ -15,7 +15,7 @@ maintainer: EricBlack47
 tier: community
 category: tools
 requires_exelyn: ">=0.20.0"
-docs_url: https://github.com/EricBlack47/exelyn-persona-stickers#readme
+docs_url: https://github.com/EricBlack47/hermes-persona-stickers#readme
 version: "1.0.1"
 platforms: [linux, macos, windows]
 capabilities:

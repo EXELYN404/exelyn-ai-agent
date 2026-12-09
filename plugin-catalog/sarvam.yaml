@@ -1,5 +1,5 @@
 name: sarvam
-repo: https://github.com/Subramanyarao11/exelyn-sarvam
+repo: https://github.com/Subramanyarao11/hermes-sarvam
 sha: 3d036b0d5fdaaca20597b144c2bb14c624df73a7
 subdir: sarvam
 description: >-
@@ -19,7 +19,7 @@ maintainer: Subramanyarao11
 tier: community
 category: voice
 requires_exelyn: ">=0.23.0"
-docs_url: https://github.com/Subramanyarao11/exelyn-sarvam
+docs_url: https://github.com/Subramanyarao11/hermes-sarvam
 version: "0.1.0"
 platforms: []
 capabilities:

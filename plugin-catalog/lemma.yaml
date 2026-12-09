@@ -8,7 +8,7 @@ maintainer: udirobert
 tier: community
 category: tools
 version: "0.3.0"
-docs_url: https://github.com/udirobert/lemma/tree/main/exelyn-plugin
+docs_url: https://github.com/udirobert/lemma/tree/main/hermes-plugin
 platforms: []
 capabilities:
   provides_tools: [lemma_quick_audit, lemma_audit, lemma_doctor, lemma_status, lemma_judge, lemma_improve]

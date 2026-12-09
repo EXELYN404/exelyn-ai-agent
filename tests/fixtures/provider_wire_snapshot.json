@@ -2844,7 +2844,7 @@
  },
  "base-url:exelyn": {
   "api_mode": "chat_completions",
-  "base_url": "https://inference-api.exelyn404.com/v1",
+  "base_url": "https://inference-api.nousresearch.com/v1",
   "high": {
    "extra_body": {
     "reasoning": {
@@ -8193,7 +8193,7 @@
  },
  "exelyn": {
   "api_mode": "chat_completions",
-  "base_url": "https://inference-api.exelyn404.com/v1",
+  "base_url": "https://inference-api.nousresearch.com/v1",
   "high": {
    "extra_body": {
     "reasoning": {
@@ -8202,8 +8202,8 @@
     },
     "session_id": "wire-snapshot",
     "tags": [
-     "product=exelyn-agent",
-     "client=exelyn-client-v<VERSION>",
+     "product=hermes-agent",
+     "client=hermes-client-v<VERSION>",
      "conversation=wire-snapshot"
     ]
    },
@@ -8300,8 +8300,8 @@
    "extra_body": {
     "session_id": "wire-snapshot",
     "tags": [
-     "product=exelyn-agent",
-     "client=exelyn-client-v<VERSION>",
+     "product=hermes-agent",
+     "client=hermes-client-v<VERSION>",
      "conversation=wire-snapshot"
     ]
    },
@@ -8401,8 +8401,8 @@
     },
     "session_id": "wire-snapshot",
     "tags": [
-     "product=exelyn-agent",
-     "client=exelyn-client-v<VERSION>",
+     "product=hermes-agent",
+     "client=hermes-client-v<VERSION>",
      "conversation=wire-snapshot"
     ]
    },

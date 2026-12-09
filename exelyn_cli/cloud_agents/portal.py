@@ -1,4 +1,4 @@
-"""EXELYN Portal's agent API, called with one account's bearer (:class:`Session`).
+"""Hermes Portal's agent API, called with one account's bearer (:class:`Session`).
 
 List (``GET /api/agents``, plus the 409 team picker), read one, start, create (with the
 eligibility check before it), and the
@@ -22,7 +22,7 @@ from typing import Any, Optional
 import httpx
 
 _TIMEOUT_S = 15.0
-CLIENT_ID = "exelyn-cli"
+CLIENT_ID = "hermes-cli"
 _AGENT_ID = re.compile(r"[A-Za-z0-9_-]{1,128}")
 _PASSTHROUGH_STATUSES = frozenset({400, 402, 403, 404, 409, 422, 429, 503})
 # Exchange refusals by OAuth ``error``: (status, code). A portal without the exelyn-cli exchange
@@ -32,10 +32,10 @@ _EXCHANGE_REFUSALS = {"unauthorized_client": (409, "exchange_unsupported"),
                       "invalid_grant": (403, "invalid_grant")}
 
 
-# "Not signed in to EXELYN Portal" is a state of this install, not of the caller's dashboard session:
+# "Not signed in to Hermes Portal" is a state of this install, not of the caller's dashboard session:
 # 409, never 401. Every dashboard client reads a 401 (and the Webapp's AuthWidget a 403) as its own
 # session being refused, so a 401 here would send a no-auth Webapp user to the Webapp sign-in page
-# instead of telling them to sign in to EXELYN Portal.
+# instead of telling them to sign in to Hermes Portal.
 PORTAL_SIGNIN_STATUS = 409
 
 
@@ -78,7 +78,7 @@ def _send(session: Session, method: str, path: str, headers: Optional[dict[str, 
             return client.request(method, f"{session.portal}{path}",
                                   headers={**(headers or {}), "Authorization": f"Bearer {session.token}"}, **kwargs)
     except httpx.HTTPError as exc:
-        raise CloudAgentsError(f"Could not reach EXELYN Portal: {exc}", 502, "portal_unreachable") from None
+        raise CloudAgentsError(f"Could not reach Hermes Portal: {exc}", 502, "portal_unreachable") from None
 
 
 def json_body(response: httpx.Response) -> dict[str, Any]:
@@ -108,7 +108,7 @@ def portal_message(response: httpx.Response, body: dict[str, Any]) -> str:
     for key in ("message", "error_description"):
         if isinstance(body.get(key), str) and body[key]:
             return body[key]
-    return f"EXELYN Portal answered {response.status_code}."
+    return f"Hermes Portal answered {response.status_code}."
 
 
 def _raise_for_status(response: httpx.Response, body: dict[str, Any]) -> None:
@@ -116,13 +116,13 @@ def _raise_for_status(response: httpx.Response, body: dict[str, Any]) -> None:
     if status < 400:
         return
     if status == 401:
-        raise signin_required("Your EXELYN Portal sign-in has expired. Sign in again.")
+        raise signin_required("Your Hermes Portal sign-in has expired. Sign in again.")
     code = body.get("error")
     if status == 403 and not code and "insufficient_scope" in response.headers.get("www-authenticate", ""):
         code = "insufficient_scope"  # RFC 6750 §3: the refusal may name itself only in the header
     if status in _PASSTHROUGH_STATUSES and isinstance(code, str) and code:
         raise CloudAgentsError(portal_message(response, body), status, code, _refusal_extra(response, body))
-    raise CloudAgentsError(f"EXELYN Portal answered {status}.", 502, "portal_error")
+    raise CloudAgentsError(f"Hermes Portal answered {status}.", 502, "portal_error")
 
 
 def _call(session: Session, method: str, path: str, **kwargs: Any) -> tuple[httpx.Response, dict[str, Any]]:
@@ -155,7 +155,7 @@ def _agent(raw: dict[str, Any]) -> dict[str, Any]:
 def _agent_detail(body: dict[str, Any]) -> dict[str, Any]:
     raw = body.get("agent")
     if not isinstance(raw, dict) or not isinstance(raw.get("id"), str):
-        raise CloudAgentsError("EXELYN Portal answered without the agent.", 502, "portal_error")
+        raise CloudAgentsError("Hermes Portal answered without the agent.", 502, "portal_error")
     return {**_agent(raw), "lastError": _text(raw, "lastError", None),
             "statusChangedAt": _text(raw, "statusChangedAt", None)}
 
@@ -202,7 +202,7 @@ def mint_agent_token(session: Session, agent_id: str) -> dict[str, Any]:
         raise CloudAgentsError(portal_message(response, body), *refusal)
     _raise_for_status(response, body)
     if not isinstance(body.get("access_token"), str):
-        raise CloudAgentsError("EXELYN Portal answered without a token.", 502, "portal_error")
+        raise CloudAgentsError("Hermes Portal answered without a token.", 502, "portal_error")
     return {"access_token": body["access_token"], "expires_in": body.get("expires_in"),
             "scope": _text(body, "scope", ""), "token_type": "Bearer"}
 
@@ -224,7 +224,7 @@ def eligibility(session: Session) -> dict[str, Any]:
     ``minBalanceUsd``, ``options``."""
     found = _call(session, "GET", "/api/agents/eligibility")[1].get("eligibility")
     if not isinstance(found, dict):
-        raise CloudAgentsError("EXELYN Portal answered without the eligibility check.", 502, "portal_error")
+        raise CloudAgentsError("Hermes Portal answered without the eligibility check.", 502, "portal_error")
     return found
 
 

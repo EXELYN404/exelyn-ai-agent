@@ -379,7 +379,7 @@ export function CustomEndpointsSettings({
     }
   }
 
-  // eslint-disable-next-line exelyn-desktop/no-atom-mirrored-ref -- lifecycle guard drops stale async completions; it does not mirror an atom
+  // eslint-disable-next-line hermes-desktop/no-atom-mirrored-ref -- lifecycle guard drops stale async completions; it does not mirror an atom
   useEffect(() => {
     let cancelled = false
     mounted.current = true

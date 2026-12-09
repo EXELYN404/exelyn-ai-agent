@@ -1,5 +1,5 @@
 name: xray
-repo: https://github.com/cipoklean/exelyn-xray
+repo: https://github.com/cipoklean/hermes-xray
 sha: 21ca5f6fb5e46fb6d1a0ec2e179d055b96c69f52
 subdir: xray
 title: "Plugin X-Ray"
@@ -9,7 +9,7 @@ tier: community
 category: tools
 requires_exelyn: ">=0.19"
 version: "0.1.0"
-docs_url: https://github.com/cipoklean/exelyn-xray#readme
+docs_url: https://github.com/cipoklean/hermes-xray#readme
 readme: true
 platforms: []
 known_issues:

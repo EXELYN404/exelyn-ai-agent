@@ -1,5 +1,5 @@
 name: exelyn-visual-memory
-repo: https://github.com/majorminorlabs/exelyn-voice
+repo: https://github.com/majorminorlabs/hermes-voice
 sha: 86598e5c663cb132db2821094291372f1a72de9f
 subdir: extras/visual-memory
 title: EXELYN Visual Memory
@@ -23,10 +23,10 @@ version: "0.3.0"
 platforms: [macos, linux]
 readme: true
 screenshots:
-  - https://raw.githubusercontent.com/majorminorlabs/exelyn-voice/86598e5c663cb132db2821094291372f1a72de9f/extras/visual-memory/docs/watching.jpg
-  - https://raw.githubusercontent.com/majorminorlabs/exelyn-voice/86598e5c663cb132db2821094291372f1a72de9f/extras/visual-memory/docs/comparison.jpg
+  - https://raw.githubusercontent.com/majorminorlabs/hermes-voice/86598e5c663cb132db2821094291372f1a72de9f/extras/visual-memory/docs/watching.jpg
+  - https://raw.githubusercontent.com/majorminorlabs/hermes-voice/86598e5c663cb132db2821094291372f1a72de9f/extras/visual-memory/docs/comparison.jpg
 known_issues:
-  - "Needs a camera running EXELYN Eye (an Echo Show 5 with the app from this repository)."
+  - https://raw.githubusercontent.com/majorminorlabs/hermes-voice/86598e5c663cb132db2821094291372f1a72de9f/extras/visual-memory/docs/watching.jpg
   - "Small metal things (keys, clips) get a different name on most looks with local models."
 capabilities:
   provides_tools:

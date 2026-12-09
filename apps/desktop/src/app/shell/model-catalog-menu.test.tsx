@@ -799,12 +799,12 @@ describe('the catalog renders per-model pricing', () => {
     getGlobalModelOptions.mockResolvedValue({
       providers: [
         {
-          models: ['anthropic/claude-sonnet-5', 'exelyn/exelyn-4'],
-          name: 'EXELYN Portal',
+          models: ['anthropic/claude-sonnet-5', 'exelyn/hermes-4'],
+          name: 'Hermes Portal',
           slug: 'exelyn',
           pricing: {
             'anthropic/claude-sonnet-5': { input: '$1.60', output: '$8.00', cache: '$0.16', free: false },
-            'exelyn/exelyn-4': { input: 'free', output: 'free', cache: null, free: true }
+            'exelyn/hermes-4': { input: 'free', output: 'free', cache: null, free: true }
           }
         }
       ]
@@ -826,7 +826,7 @@ describe('the catalog renders per-model pricing', () => {
       providers: [
         {
           models: ['anthropic/claude-sonnet-5'],
-          name: 'EXELYN Portal',
+          name: 'Hermes Portal',
           slug: 'exelyn',
           pricing: {
             'anthropic/claude-sonnet-5': {
@@ -851,11 +851,11 @@ describe('the catalog renders per-model pricing', () => {
     getGlobalModelOptions.mockResolvedValue({
       providers: [
         {
-          models: ['exelyn/exelyn-4'],
-          name: 'EXELYN Portal',
+          models: ['exelyn/hermes-4'],
+          name: 'Hermes Portal',
           slug: 'exelyn',
           pricing: {
-            'exelyn/exelyn-4': { input: 'free', output: 'free', cache: null, free: true }
+            'exelyn/hermes-4': { input: 'free', output: 'free', cache: null, free: true }
           }
         }
       ]
@@ -871,7 +871,7 @@ describe('the catalog renders per-model pricing', () => {
       providers: [
         {
           models: ['anthropic/claude-sonnet-5'],
-          name: 'EXELYN Portal',
+          name: 'Hermes Portal',
           slug: 'exelyn',
           pricing: {
             'anthropic/claude-sonnet-5': {
@@ -898,7 +898,7 @@ describe('the catalog renders per-model pricing', () => {
       providers: [
         {
           models: ['anthropic/claude-sonnet-5', 'anthropic/claude-sonnet-5-fast'],
-          name: 'EXELYN Portal',
+          name: 'Hermes Portal',
           slug: 'exelyn',
           pricing: {
             'anthropic/claude-sonnet-5-fast': {
@@ -922,7 +922,7 @@ describe('the catalog renders per-model pricing', () => {
       providers: [
         {
           models: ['anthropic/claude-sonnet-5'],
-          name: 'EXELYN Portal',
+          name: 'Hermes Portal',
           slug: 'exelyn'
         }
       ]
@@ -948,7 +948,7 @@ describe('model rows give the name the free space', () => {
       providers: [
         {
           models: ['anthropic/claude-sonnet-5'],
-          name: 'EXELYN Portal',
+          name: 'Hermes Portal',
           slug: 'exelyn',
           pricing: {
             'anthropic/claude-sonnet-5': {

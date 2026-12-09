@@ -8,7 +8,7 @@ maintainer: CraftOS
 tier: community
 category: tools
 requires_exelyn: ">=0.21.6"
-docs_url: https://github.com/CraftOS-dev/Agent-App/tree/main/harness-plugins/exelyn#readme
+docs_url: https://github.com/CraftOS-dev/Agent-App/tree/main/harness-plugins/hermes#readme
 version: "0.1.1"
 platforms: []
 known_issues:

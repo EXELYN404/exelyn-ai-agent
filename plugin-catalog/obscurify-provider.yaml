@@ -1,6 +1,6 @@
 name: obscurify-provider
 title: Obscurify.ai
-repo: https://github.com/Obscurify-ai/exelyn-obscurify-provider
+repo: https://github.com/Obscurify-ai/hermes-obscurify-provider
 sha: 72ce6f5cf6d297c01d23198a84c21b561fa0698c
 description: >-
   Obscurify.ai as a EXELYN model provider (`--provider obscurify`, or Obscurify.ai in `exelyn model`):
@@ -17,9 +17,9 @@ maintainer: Obscurify-ai
 tier: community
 category: models
 requires_exelyn: ">=0.22.5"
-docs_url: https://github.com/Obscurify-ai/exelyn-obscurify-provider#readme
+docs_url: https://github.com/Obscurify-ai/hermes-obscurify-provider#readme
 version: "1.0.0"
-image: https://raw.githubusercontent.com/Obscurify-ai/exelyn-obscurify-provider/72ce6f5cf6d297c01d23198a84c21b561fa0698c/docs/card.png
+image: https://raw.githubusercontent.com/Obscurify-ai/hermes-obscurify-provider/72ce6f5cf6d297c01d23198a84c21b561fa0698c/docs/card.png
 platforms: []
 capabilities:
   provides_tools: []

@@ -1,5 +1,5 @@
 name: sieve
-repo: https://github.com/VGFreakXBL/exelyn-sieve
+repo: https://github.com/VGFreakXBL/hermes-sieve
 sha: 9d9ca4c9a49cc5929835f1d4c6a73269f435b124
 subdir: ""
 title: SIEVE
@@ -8,15 +8,15 @@ maintainer: VGFreakXBL
 tier: community
 category: automation
 version: "0.1.0"
-docs_url: https://github.com/VGFreakXBL/exelyn-sieve
+docs_url: https://github.com/VGFreakXBL/hermes-sieve
 readme: true
 platforms: []
 screenshots:
-  - https://raw.githubusercontent.com/VGFreakXBL/exelyn-sieve/9d9ca4c9a49cc5929835f1d4c6a73269f435b124/docs/screenshots/sieve-matrix-pane.png
+  - https://raw.githubusercontent.com/VGFreakXBL/hermes-sieve/9d9ca4c9a49cc5929835f1d4c6a73269f435b124/docs/screenshots/sieve-matrix-pane.png
 known_issues:
   - 'Context slots such as meeting or sleeping are set with /sieve context. This build does not read location or calendar.'
   - 'T4 is a 60-second timer. T5 is an alarm one minute out. They share one tone. T5 is top priority, not a siren.'
-  - 'Closed-app wake is not available in the current official iOS beta. The phone arm needs the EXELYN app open and synced to this profile.'
+  - https://raw.githubusercontent.com/VGFreakXBL/hermes-sieve/9d9ca4c9a49cc5929835f1d4c6a73269f435b124/docs/screenshots/sieve-matrix-pane.png
   - 'A messaging push is an ordinary notification. Focus can silence it, and it does not ring. It is a weaker interrupt than an alarm.'
   - 'The desktop status poll and /sieve probe run tailscale status --json. A missing binary, a timeout, and the first reading are not an outage. That probe does not run when Desktop is closed or the Mac is asleep.'
   - 'The Tailscale/gateway watchdog (scripts/watch.py) is opt-in and does not start itself, and its plist ships as a template. Render and load it once from a terminal: bash scripts/install-watchdog.sh, then launchctl bootstrap. It cannot see an outage while the Mac is asleep.'

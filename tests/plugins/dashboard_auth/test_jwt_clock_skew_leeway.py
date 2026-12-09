@@ -34,7 +34,7 @@ import plugins.dashboard_auth.exelyn as exelyn_plugin
 import plugins.dashboard_auth.self_hosted as oidc_plugin
 from exelyn_cli.dashboard_auth import InvalidCodeError, ProviderError
 
-_ISSUER = "https://auth.example.com/application/o/exelyn"
+_ISSUER = "https://auth.example.com/application/o/hermes"
 _CLIENT_ID = "exelyn-dashboard"
 _PORTAL = "https://portal.example.com"
 _DISCOVERY_DOC = {

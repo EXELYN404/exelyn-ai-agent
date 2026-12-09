@@ -322,7 +322,7 @@ test.beforeAll(async () => {
                 await vite.transformIndexHtml(
                   request.url ?? '/webapp-scaled-screen-test',
                   `<!doctype html>
-<html lang="en" data-exelyn-desktop-host="browser" style="height:100%">
+<html lang="en" data-hermes-desktop-host="browser" style="height:100%">
 <head><meta name="viewport" content="width=device-width, initial-scale=1"></head>
 <body style="margin:0;height:100%;overflow:hidden"><div id="root" style="height:100%"></div>
 <script type="module" src="/src/test/webapp-scaled-screen.fixture.tsx"></script></body></html>`

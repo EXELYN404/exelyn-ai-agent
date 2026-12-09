@@ -9,7 +9,7 @@ tier: community
 category: automation
 requires_exelyn: ">=0.23.1"
 version: "0.1.0"
-docs_url: https://github.com/ryanteoyx/agentic-operations/blob/dd4a6cf563a03b65231e30f3b32338ab1fe5a113/plugin/exelyn_ops/README.md
+docs_url: https://github.com/ryanteoyx/agentic-operations/blob/dd4a6cf563a03b65231e30f3b32338ab1fe5a113/plugin/hermes_ops/README.md
 screenshots:
   - https://raw.githubusercontent.com/ryanteoyx/agentic-operations/dd4a6cf563a03b65231e30f3b32338ab1fe5a113/docs/images/operations-plan.png
 platforms:
@@ -19,7 +19,7 @@ readme: true
 known_issues:
   - Synthetic ERP only; production connectors and company RBAC are not included.
   - Web dashboard supported; no native Desktop extension.
-  - Optional evidence review requires a configured EXELYN model.
+  - https://raw.githubusercontent.com/ryanteoyx/agentic-operations/dd4a6cf563a03b65231e30f3b32338ab1fe5a113/docs/images/operations-plan.png
 capabilities:
   provides_tools:
     - ops_seed_demo

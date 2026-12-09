@@ -7,12 +7,12 @@ maintainer: hyeonsang010716
 tier: community
 category: tools
 requires_exelyn: ">=0.23.0"
-docs_url: https://github.com/hyeonsang010716/OpenDocKit/tree/main/exelyn-plugin
+docs_url: https://github.com/hyeonsang010716/OpenDocKit/tree/main/hermes-plugin
 version: "0.4.1"
 image: https://raw.githubusercontent.com/hyeonsang010716/OpenDocKit/c04b73d19849c0e62ee2947c6950b0e96fd6ef1f/docs/assets/social-preview.png
 screenshots:
-  - https://raw.githubusercontent.com/hyeonsang010716/OpenDocKit/c04b73d19849c0e62ee2947c6950b0e96fd6ef1f/docs/assets/exelyn/demo-hwpx.gif
-  - https://raw.githubusercontent.com/hyeonsang010716/OpenDocKit/c04b73d19849c0e62ee2947c6950b0e96fd6ef1f/docs/assets/exelyn/answer-hwpx.png
+  - https://raw.githubusercontent.com/hyeonsang010716/OpenDocKit/c04b73d19849c0e62ee2947c6950b0e96fd6ef1f/docs/assets/hermes/demo-hwpx.gif
+  - https://raw.githubusercontent.com/hyeonsang010716/OpenDocKit/c04b73d19849c0e62ee2947c6950b0e96fd6ef1f/docs/assets/hermes/answer-hwpx.png
 platforms: []
 capabilities:
   provides_tools: []

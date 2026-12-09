@@ -5,7 +5,7 @@ description: "QQ Bot moved out of EXELYN core into the official qqbot plugin, in
 
 # QQ Bot
 
-The [QQ Bot](https://q.qq.com) gateway platform (Official QQ Bot API v2: C2C, group @-mentions, guild and direct messages, voice transcription) is no longer part of EXELYN core. It ships as the official `qqbot` plugin in [EXELYN404/exelyn-official-plugins](https://github.com/EXELYN404/exelyn-official-plugins/tree/main/qqbot), maintained by EXELYN404, which carries the full setup guide.
+The [QQ Bot](https://q.qq.com) gateway platform (Official QQ Bot API v2: C2C, group @-mentions, guild and direct messages, voice transcription) is no longer part of EXELYN core. It ships as the official `qqbot` plugin in [EXELYN404/exelyn-official-plugins](https://github.com/NousResearch/hermes-official-plugins/tree/main/qqbot), maintained by EXELYN404, which carries the full setup guide.
 
 ## Install
 

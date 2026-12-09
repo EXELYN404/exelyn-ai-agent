@@ -6,7 +6,7 @@ maintainer: Mnemoverse
 tier: community
 category: memory
 version: "1.0.5"
-docs_url: https://mnemoverse.com/docs/api/install-by-host#exelyn-agent
+docs_url: https://mnemoverse.com/docs/api/install-by-host#hermes-agent
 platforms: []
 capabilities:
   provides_tools: []

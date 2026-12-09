@@ -39,7 +39,7 @@ describe('resolveRemoteOauthTicket', () => {
   })
 
   it('classifies only confirmed auth rejection as reauth and retains the pre-mint session copy', async () => {
-    for (const baseUrl of ['https://gateway.example.com', 'https://lab.agents.exelyn404.com']) {
+    for (const baseUrl of ['https://gateway.example.com', 'https://lab.agents.nousresearch.com']) {
       for (const hadNativeSession of [false, true]) {
         for (const statusCode of [401, 403, 500, 502, 503, 504, undefined]) {
           let nativeSession = hadNativeSession
@@ -68,7 +68,7 @@ describe('resolveRemoteOauthTicket', () => {
           const authRejected = statusCode === 401 || statusCode === 403
           expect(isReauthRequiredError(error)).toBe(authRejected)
           expect(error.isCloudBackendDown === true).toBe(
-            baseUrl.includes('.agents.exelyn404.com') && [502, 503, 504].includes(statusCode ?? 0)
+            baseUrl.includes('.agents.nousresearch.com') && [502, 503, 504].includes(statusCode ?? 0)
           )
 
           if (authRejected) {
@@ -144,7 +144,7 @@ describe('resolveRemoteOauthTicket', () => {
     }
   })
 
-  it("hands a Cloud machine's refused EXELYN login back as itself, never as the remote gateway's OAuth copy", async () => {
+  it("hands a Cloud machine's refused Hermes login back as itself, never as the remote gateway's OAuth copy", async () => {
     const refusal = cloudSignInRequiredError('night-owl', 'insufficient_scope', 'Token lacks cloud_agents:manage')
 
     const error = await resolveRemoteOauthTicket(

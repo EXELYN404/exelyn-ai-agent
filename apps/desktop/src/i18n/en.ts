@@ -545,7 +545,7 @@ export const en: Translations = {
     handoffLead: 'Pick up the discussion in:',
     links: {
       github: 'GitHub Issues',
-      portal: 'EXELYN Portal Support',
+      portal: 'Hermes Portal Support',
       discord: 'Discord'
     }
   },
@@ -1533,7 +1533,7 @@ export const en: Translations = {
       sshErrHostKey:
         'The host key has CHANGED since you last connected. Verify this is expected, then run ssh-keygen -R <host> and reconnect.',
       sshErrNotInstalled:
-        'EXELYN is not installed on the remote host. Install it there (curl -fsSL https://exelyn-agent.exelyn404.com/install.sh | sh) or set the EXELYN path.',
+        'EXELYN is not installed on the remote host. Install it there (curl -fsSL https://hermes-agent.nousresearch.com/install.sh | sh) or set the EXELYN path.',
       sshErrPlatform:
         'Unsupported remote platform. EXELYN Desktop SSH mode supports Linux, macOS, and Windows remote hosts.',
       sshErrTimeout: 'SSH connection timed out. The host may be unreachable or asleep.',
@@ -2744,8 +2744,8 @@ export const en: Translations = {
       qrAlt: (platform: string) => `QR code for the shared ${platform} bot`,
       managed: 'Managed by Team Gateway',
       managedNote: (platform: string) => `Team Gateway carries messaging on this deployment, so the gateway turns the direct ${platform} connection off at every start. To run it alongside the relay, set GATEWAY_RELAY_ALLOW_DIRECT_PLATFORMS=true in the gateway's environment (a direct connection keeps the instance from scaling to zero and can deliver messages twice).`,
-      managedIntro: "This agent's accounts are linked from EXELYN Portal.",
-      openPortal: 'Link accounts in EXELYN Portal',
+      managedIntro: "This agent's accounts are linked from Hermes Portal.",
+      openPortal: 'Link accounts in Hermes Portal',
       noNewAccount: (platform: string) =>
         `The code is no longer active and no new account appeared. If your ${platform} account isn't listed, get a new code and try again.`
     },
@@ -2990,7 +2990,7 @@ export const en: Translations = {
       title: (profile: string) => `Connect ${profile} to a remote host`,
       description: 'Sessions in this profile will run on the remote EXELYN you point it at, instead of this computer.',
       urlLabel: 'Remote address',
-      urlPlaceholder: 'https://exelyn.example.com',
+      urlPlaceholder: 'https://hermes.example.com',
       urlInvalid: 'Enter a full address starting with http:// or https://',
       tokenLabel: 'Access token',
       tokenPlaceholder: 'Paste the remote session token',
@@ -4106,7 +4106,7 @@ export const en: Translations = {
     remoteSetupDesc: 'Enter your gateway URL. EXELYN Desktop will detect whether it needs a token or browser sign-in.',
     remoteUrlTitle: 'Gateway URL',
     remoteUrlDesc: 'Use the base URL of the EXELYN gateway, including https:// when remote.',
-    remoteUrlPlaceholder: 'https://gateway.example.com/exelyn',
+    remoteUrlPlaceholder: 'https://gateway.example.com/hermes',
     probing: 'Detecting gateway authentication...',
     probeError:
       "EXELYN can't reach that address. Check the URL and that the other computer is running EXELYN — sign-in options appear once it answers.",
@@ -4783,7 +4783,7 @@ export const en: Translations = {
       errorOpenEXELYNFolderFailed: 'Could not open the EXELYN folder',
       errorUpdateApiKey: 'Update API key',
       errorSignInAgain: provider => `Sign in to ${provider} again`,
-      errorSignInFreeTier: 'Sign in or sign up for EXELYN Portal',
+      errorSignInFreeTier: 'Sign in or sign up for Hermes Portal',
       errorConnectProvider: 'Use a different provider',
       errorOauthExpired: provider => `Your ${provider} sign-in expired or was revoked. Sign in again to keep chatting.`,
       errorOpenLogs: 'Open logs',

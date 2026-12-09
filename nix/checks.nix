@@ -219,7 +219,7 @@ json.dump(sorted(leaf_paths(DEFAULT_CONFIG)), sys.stdout, indent=2)
           from PIL import Image
 
           desktop = Path('${self'.packages.desktop}/share')
-          dist = desktop / 'exelyn-desktop/dist'
+          dist = desktop / 'hermes-desktop/dist'
           launcher = desktop / 'icons/hicolor/1024x1024/apps/exelyn.png'
           for path in [launcher, dist / 'apple-touch-icon.png',
                        dist / 'exelyn-girl.png', dist / 'exelyn-girl-dark.png',
@@ -441,7 +441,7 @@ json.dump(sorted(leaf_paths(DEFAULT_CONFIG)), sys.stdout, indent=2)
         # installs, and not an option value.
         home-manager-desktop =
           let
-            tokenFile = "/run/secrets/exelyn-desktop-token";
+            tokenFile = "/run/secrets/hermes-desktop-token";
 
             enabled = evalHomeSplit {
               programs = {
@@ -466,7 +466,7 @@ json.dump(sorted(leaf_paths(DEFAULT_CONFIG)), sys.stdout, indent=2)
             };
             cfg = enabled.config;
 
-            desktopPackages = builtins.filter (p: (p.pname or "") == "exelyn-desktop") cfg.home.packages;
+            desktopPackages = builtins.filter (p: (p.pname or "") == "hermes-desktop") cfg.home.packages;
             desktop = lib.head desktopPackages;
             wrapper = desktop.installPhase;
 
@@ -518,7 +518,7 @@ json.dump(sorted(leaf_paths(DEFAULT_CONFIG)), sys.stdout, indent=2)
             failures =
               lib.optional (
                 lib.length desktopPackages != 1
-              ) "programs.desktop.enable must install exactly one exelyn-desktop package, got ${toString (lib.length desktopPackages)}"
+              ) "programs.desktop.enable must install exactly one hermes-desktop package, got ${toString (lib.length desktopPackages)}"
               ++ lib.optional (
                 setValue "EXELYN_HOME" != "/home/exelyn-check/.exelyn-work"
               ) "the launcher must carry EXELYN_HOME: a GUI launcher reads no shell profile, so home.sessionVariables never reaches it (got: ${toString (setValue "EXELYN_HOME")})"
@@ -597,7 +597,7 @@ json.dump(sorted(leaf_paths(DEFAULT_CONFIG)), sys.stdout, indent=2)
             };
             cfg = enabled.config;
 
-            desktopPackages = builtins.filter (p: (p.pname or "") == "exelyn-desktop") cfg.home.packages;
+            desktopPackages = builtins.filter (p: (p.pname or "") == "hermes-desktop") cfg.home.packages;
             wrapper = (lib.head desktopPackages).installPhase;
 
             failures =
@@ -1125,11 +1125,11 @@ json.dump(sorted(leaf_paths(DEFAULT_CONFIG)), sys.stdout, indent=2)
         '';
 
         # A pre-existing CLI install must not override the package's backend.
-        desktop-backend = pkgs.runCommand "exelyn-desktop-backend" {
+        desktop-backend = pkgs.runCommand "hermes-desktop-backend" {
           nativeBuildInputs = [ exelyn-agent.python pkgs.cage ];
         } ''
           python3 ${./tests/desktop-backend.py} \
-            ${self'.packages.desktop}/bin/exelyn-desktop ${exelyn-agent}/bin/exelyn
+            ${self'.packages.desktop}/bin/hermes-desktop ${exelyn-agent}/bin/exelyn
           mkdir -p $out
         '';
 

@@ -19,7 +19,7 @@ description: >-
 maintainer: rohitg00
 tier: community
 category: memory
-docs_url: https://github.com/rohitg00/agentmemory/blob/4b592eab3d5134cc42641a0750b33eac8aa69834/integrations/exelyn/README.md
+docs_url: https://github.com/rohitg00/agentmemory/blob/4b592eab3d5134cc42641a0750b33eac8aa69834/integrations/hermes/README.md
 image: https://raw.githubusercontent.com/rohitg00/agentmemory/4b592eab3d5134cc42641a0750b33eac8aa69834/assets/banner.png
 platforms:
   - linux

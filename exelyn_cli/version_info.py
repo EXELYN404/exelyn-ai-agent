@@ -325,7 +325,7 @@ def get_version_info() -> VersionInfo:
     return info
 
 
-def exelyn_user_agent(product: str = "exelyn-cli") -> str:
+def exelyn_user_agent(product: str = "hermes-cli") -> str:
     """``<product>/<base version>`` for an outbound request.
 
     Call it where the request is built, never at module level: a source checkout resolves the

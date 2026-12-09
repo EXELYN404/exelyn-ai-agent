@@ -10,7 +10,7 @@ description: "Delegate coding to OpenAI Codex CLI (features, PRs)"
 
 Delegate coding to OpenAI Codex CLI (features, PRs).
 
-Want the full side-by-side? Read [EXELYN AGENT vs Codex](https://exelynagent.com/compare/codex).
+Want the full side-by-side? Read [EXELYN AGENT vs Codex](https://hermesagent.com/compare/codex).
 
 ## Skill metadata
 

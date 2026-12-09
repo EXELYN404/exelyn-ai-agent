@@ -10,7 +10,7 @@ tier: community
 category: tools
 requires_exelyn: ">=0.23.0"
 platforms: [macos]
-docs_url: https://github.com/AskLoci/loci-plugins/tree/51dca9ab524b7a7953292d2d70ace87bf97ed5ec/loci-exelyn
+docs_url: https://github.com/AskLoci/loci-plugins/tree/51dca9ab524b7a7953292d2d70ace87bf97ed5ec/loci-hermes
 readme: true
 capabilities:
   provides_tools: []

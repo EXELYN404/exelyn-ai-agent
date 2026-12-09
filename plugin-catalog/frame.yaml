@@ -8,7 +8,7 @@ description: "Frame, a verification-driven security agent: scans source for vuln
 maintainer: lambdasec
 tier: community
 category: tools
-docs_url: https://github.com/lambdasec/frame-mcp/tree/main/exelyn
+docs_url: https://github.com/lambdasec/frame-mcp/tree/main/hermes
 requires_exelyn: ">=0.23.2"
 readme: true
 platforms: [linux, macos]

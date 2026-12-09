@@ -62,7 +62,7 @@ export function cloudLoginRequiredError(message: string, cause?: unknown): Cloud
 }
 
 /**
- * The local gateway will not mint a Cloud machine's pass for this EXELYN's EXELYN login (a login made
+ * The local gateway will not mint a Cloud machine's pass for this EXELYN's Hermes login (a login made
  * before the Cloud consent, an expired one, one without a team): only a new EXELYN sign-in helps. It
  * stays a needsCloudLogin verdict for main's classifiers and carries its facts (`cloudSignIn`: the
  * row's id, the portal's `reason`); IPC handlers resolve it as the structured sentinel
@@ -89,7 +89,7 @@ export function cloudSignInRequiredError(
   return error
 }
 
-/** What an IPC handler resolves with for a refused EXELYN login (preload turns it back into the
+/** What an IPC handler resolves with for a refused Hermes login (preload turns it back into the
  *  structured rejection, `apps/shared/src/cloud-signin-ipc.ts`); null for any other failure. */
 export function cloudSignInIpcSentinelOf(error: unknown): CloudSignInIpcSentinel | null {
   return isCloudSignInRequired(error) ? cloudSignInIpcSentinel(error.cloudSignIn) : null
@@ -217,7 +217,7 @@ export function isCloudDiscoveryUnavailable(error: unknown): boolean {
 }
 
 /** An IPC handler whose every answer is main's envelope (apps/shared/src/cloud-signin-ipc.ts): its
- *  result as `ok`, a refused EXELYN login as the sentinel, an expected 404 as `not-found`. Preload
+ *  result as `ok`, a refused Hermes login as the sentinel, an expected 404 as `not-found`. Preload
  *  reads only the variant, so remote data inside `ok` is never mistaken for either. */
 export function withCloudSignInSentinel<A extends unknown[], R>(
   handler: (...args: A) => Promise<R>
@@ -242,7 +242,7 @@ export function withCloudSignInSentinel<A extends unknown[], R>(
 }
 
 /** A boot failure only a new sign-in ends: the gateway's own re-auth (*isReauth*), or a Cloud
- *  machine's refused EXELYN login. Neither is retried by the boot loop. */
+ *  machine's refused Hermes login. Neither is retried by the boot loop. */
 export function needsNewSignIn(error: unknown, isReauth: (error: unknown) => boolean): boolean {
   return isReauth(error) || isCloudSignInRequired(error)
 }

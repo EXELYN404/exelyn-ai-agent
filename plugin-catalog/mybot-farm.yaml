@@ -7,7 +7,7 @@ maintainer: badkangaroo
 tier: community
 category: tools
 requires_exelyn: ">=0.21"
-docs_url: https://mybot.farm/install/exelyn
+docs_url: https://mybot.farm/install/hermes
 version: "0.3.0"
 platforms: []
 capabilities:

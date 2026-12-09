@@ -1,5 +1,5 @@
 name: agents-hub
-repo: https://github.com/mynamezxc/exelyn-agent-hub
+repo: https://github.com/mynamezxc/hermes-agent-hub
 sha: 80117d5c784ac1db11d38422fa60730bdd4a8688
 subdir: ""
 title: Agents Hub
@@ -8,16 +8,16 @@ maintainer: mynamezxc
 tier: community
 category: desktop
 requires_exelyn: ">=0.22.5"
-docs_url: https://github.com/mynamezxc/exelyn-agent-hub#readme
+docs_url: https://github.com/mynamezxc/hermes-agent-hub#readme
 version: "1.6.24"
-image: https://raw.githubusercontent.com/mynamezxc/exelyn-agent-hub/80117d5c784ac1db11d38422fa60730bdd4a8688/docs/banner.png
+image: https://raw.githubusercontent.com/mynamezxc/hermes-agent-hub/80117d5c784ac1db11d38422fa60730bdd4a8688/docs/banner.png
 screenshots:
-  - https://raw.githubusercontent.com/mynamezxc/exelyn-agent-hub/80117d5c784ac1db11d38422fa60730bdd4a8688/docs/screenshots/chat.png
-  - https://raw.githubusercontent.com/mynamezxc/exelyn-agent-hub/80117d5c784ac1db11d38422fa60730bdd4a8688/docs/screenshots/overview.png
-  - https://raw.githubusercontent.com/mynamezxc/exelyn-agent-hub/80117d5c784ac1db11d38422fa60730bdd4a8688/docs/screenshots/steer.png
-  - https://raw.githubusercontent.com/mynamezxc/exelyn-agent-hub/80117d5c784ac1db11d38422fa60730bdd4a8688/docs/screenshots/usage.png
-  - https://raw.githubusercontent.com/mynamezxc/exelyn-agent-hub/80117d5c784ac1db11d38422fa60730bdd4a8688/docs/screenshots/settings.png
-  - https://raw.githubusercontent.com/mynamezxc/exelyn-agent-hub/80117d5c784ac1db11d38422fa60730bdd4a8688/docs/screenshots/chat-dark.png
+  - https://raw.githubusercontent.com/mynamezxc/hermes-agent-hub/80117d5c784ac1db11d38422fa60730bdd4a8688/docs/screenshots/chat.png
+  - https://raw.githubusercontent.com/mynamezxc/hermes-agent-hub/80117d5c784ac1db11d38422fa60730bdd4a8688/docs/screenshots/overview.png
+  - https://raw.githubusercontent.com/mynamezxc/hermes-agent-hub/80117d5c784ac1db11d38422fa60730bdd4a8688/docs/screenshots/steer.png
+  - https://raw.githubusercontent.com/mynamezxc/hermes-agent-hub/80117d5c784ac1db11d38422fa60730bdd4a8688/docs/screenshots/usage.png
+  - https://raw.githubusercontent.com/mynamezxc/hermes-agent-hub/80117d5c784ac1db11d38422fa60730bdd4a8688/docs/screenshots/settings.png
+  - https://raw.githubusercontent.com/mynamezxc/hermes-agent-hub/80117d5c784ac1db11d38422fa60730bdd4a8688/docs/screenshots/chat-dark.png
 readme: true
 platforms: []
 capabilities:

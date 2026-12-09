@@ -1,7 +1,7 @@
 """EXELYN Cloud machines: ``/api/cloud/machines`` and ``/api/cloud/agents*``.
 
 The gateway the app is attached to (the local gateway for Desktop, the serving gateway for the
-Webapp) holds this install's EXELYN login, its listing, the auto-saved Cloud rows and the machine
+Webapp) holds this install's Hermes login, its listing, the auto-saved Cloud rows and the machine
 passes: :mod:`exelyn_cli.cloud_agents`. The EXELYN sign-in is global, so every route runs under the
 DEFAULT profile's scope (its login, its record of install accounts), whichever profile the request
 names or the dashboard is bound to; the gateway-connections store is the shared root file.

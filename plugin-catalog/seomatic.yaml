@@ -8,7 +8,7 @@ description: "SEO agent for your own website through SEOmatic's hosted MCP serve
 maintainer: SEOmatic
 tier: community
 category: tools
-docs_url: https://github.com/Minh42/seomatic-mcp#install-in-exelyn-agent
+docs_url: https://github.com/Minh42/seomatic-mcp#install-in-hermes-agent
 requires_exelyn: ">=0.21.6"
 readme: true
 platforms: []

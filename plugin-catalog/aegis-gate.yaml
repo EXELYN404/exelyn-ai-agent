@@ -1,6 +1,6 @@
 name: aegis-gate
 title: aegis-gate
-repo: https://github.com/Rainyy99/aegis-exelyn
+repo: https://github.com/Rainyy99/aegis-hermes
 sha: 54b260213a1800c85af1194243c82c7262d534aa
 subdir: ""
 version: "0.1.1"
@@ -9,7 +9,7 @@ maintainer: Rainyy99
 tier: community
 category: tools
 requires_exelyn: ">=0.21.5"
-docs_url: https://github.com/Rainyy99/aegis-exelyn#readme
+docs_url: https://github.com/Rainyy99/aegis-hermes#readme
 readme: true
 platforms: []
 known_issues:

@@ -17,11 +17,11 @@ screenshots:
 readme: true
 platforms: [windows, macos, linux]
 known_issues:
-  - "Both halves must be enabled: `exelyn plugins enable pinpoint` and Desktop > Capabilities > Plugins > Pinpoint."
+  - "https://raw.githubusercontent.com/stupidburgers/pinpoint/d97399a6ec82391e736eccdfd0b75f00ef7c7eef/docs/screenshots/01-pins.png"
   - "The consent dialog is owned by Desktop; its text cannot be customised."
   - "Pin clicks and page changes reach the agent by polling every 0.5-1 s (no page-to-plugin push exists)."
   - "Focus-indicator rule is a static CSSOM heuristic; cross-origin stylesheets and iframes and closed shadow roots are not scanned."
-  - "Only tested on Windows 11 with EXELYN 0.22.7; macOS and Linux untested."
+  - "https://raw.githubusercontent.com/stupidburgers/pinpoint/d97399a6ec82391e736eccdfd0b75f00ef7c7eef/docs/screenshots/02-pin-card.png"
 capabilities:
   provides_tools:
     - pinpoint_audit

@@ -1,5 +1,5 @@
 name: exelyn-cobrowse
-repo: https://github.com/sandman-sh/EXELYN-CoBrowse
+repo: https://github.com/sandman-sh/Hermes-CoBrowse
 sha: 77e3c1c6fb792767159fc388cec1ccd3f4352e10
 subdir: ""
 title: "EXELYN CoBrowse"
@@ -9,12 +9,12 @@ tier: community
 category: desktop
 requires_exelyn: ">=0.22.0"
 version: "1.0.0"
-docs_url: https://github.com/sandman-sh/EXELYN-CoBrowse#readme
-image: https://raw.githubusercontent.com/sandman-sh/EXELYN-CoBrowse/77e3c1c6fb792767159fc388cec1ccd3f4352e10/assets/banner.jpg
+docs_url: https://github.com/sandman-sh/Hermes-CoBrowse#readme
+image: https://raw.githubusercontent.com/sandman-sh/Hermes-CoBrowse/77e3c1c6fb792767159fc388cec1ccd3f4352e10/assets/banner.jpg
 screenshots:
-  - https://raw.githubusercontent.com/sandman-sh/EXELYN-CoBrowse/77e3c1c6fb792767159fc388cec1ccd3f4352e10/docs/screenshots/spatial-multiwindow.png
-  - https://raw.githubusercontent.com/sandman-sh/EXELYN-CoBrowse/77e3c1c6fb792767159fc388cec1ccd3f4352e10/docs/screenshots/2fa-handoff.png
-  - https://raw.githubusercontent.com/sandman-sh/EXELYN-CoBrowse/77e3c1c6fb792767159fc388cec1ccd3f4352e10/docs/screenshots/inspector-dom.png
+  - https://raw.githubusercontent.com/sandman-sh/Hermes-CoBrowse/77e3c1c6fb792767159fc388cec1ccd3f4352e10/docs/screenshots/spatial-multiwindow.png
+  - https://raw.githubusercontent.com/sandman-sh/Hermes-CoBrowse/77e3c1c6fb792767159fc388cec1ccd3f4352e10/docs/screenshots/2fa-handoff.png
+  - https://raw.githubusercontent.com/sandman-sh/Hermes-CoBrowse/77e3c1c6fb792767159fc388cec1ccd3f4352e10/docs/screenshots/inspector-dom.png
 readme: true
 platforms: []
 capabilities:

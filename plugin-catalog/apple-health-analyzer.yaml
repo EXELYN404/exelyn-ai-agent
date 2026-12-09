@@ -1,6 +1,6 @@
 name: apple-health-analyzer
 title: Apple Health Data
-repo: https://github.com/krumjahn/apple-health-exelyn
+repo: https://github.com/krumjahn/apple-health-hermes
 sha: 834a19f690766b887d5bcb7f83df67525fbffac1
 description: >-
   Read selected daily metrics from Health Data AI Analyzer on the same Mac.
@@ -18,7 +18,7 @@ tier: community
 category: tools
 version: "0.1.0"
 requires_exelyn: ">=0.23.1"
-docs_url: https://github.com/krumjahn/apple-health-exelyn/blob/834a19f690766b887d5bcb7f83df67525fbffac1/README.md
+docs_url: https://github.com/krumjahn/apple-health-hermes/blob/834a19f690766b887d5bcb7f83df67525fbffac1/README.md
 platforms: [macos]
 known_issues:
   - Requires EXELYN and the Mac app on the same Mac; remote hosts and container loopback are unsupported.
@@ -30,4 +30,4 @@ capabilities:
   provides_hooks: []
   provides_middleware: []
   requires_env: []
-image: https://raw.githubusercontent.com/krumjahn/apple-health-exelyn/d3af46771983793def433a945aca524b2efdd371/docs/exelyn-marketplace-banner.png
+image: https://raw.githubusercontent.com/krumjahn/apple-health-hermes/d3af46771983793def433a945aca524b2efdd371/docs/hermes-marketplace-banner.png

@@ -23,7 +23,7 @@ function makeFakeDesktop(version) {
     path.join(dir, 'product-identity.cjs'),
     "module.exports = { store: false, light: false, displayName: 'EXELYN', appId: 'com.exelyn404.exelyn-bundled', channel: 'latest', artifactNamePascal: 'EXELYNBundled', msixAppIdWithOrg: 'EXELYN404.EXELYNBundled' }\n"
   )
-  fs.writeFileSync(path.join(dir, 'package.json'), JSON.stringify({ name: 'exelyn-desktop', version }))
+  fs.writeFileSync(path.join(dir, 'package.json'), JSON.stringify({ name: 'hermes-desktop', version }))
   return dir
 }
 

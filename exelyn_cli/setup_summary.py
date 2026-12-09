@@ -211,7 +211,7 @@ def _print_setup_summary(config: dict, exelyn_home):
         _setup.print_warning("No inference provider is configured — EXELYN cannot chat yet.")
         _setup._info("  Finish this one step with either of:",
               "    exelyn model            (pick any provider/model)",
-              "    exelyn setup --portal   (EXELYN Portal OAuth, no API key)")
+              "    exelyn setup --portal   (Hermes Portal OAuth, no API key)")
 
     print()
     _setup.print_header("Tool Availability Summary")

@@ -1,5 +1,5 @@
 name: repeat-pause
-repo: https://github.com/percyhendrux123-prog/exelyn-repeat-pause
+repo: https://github.com/percyhendrux123-prog/hermes-repeat-pause
 sha: "dbf36857adb2c1a3c7ea31b94c2de6cfaf4b49df"
 version: "0.1.0"
 title: "Repeat pause"
@@ -20,7 +20,7 @@ maintainer: percyhendrux123-prog
 tier: community
 category: automation
 requires_exelyn: ">=0.22.5"
-docs_url: https://github.com/percyhendrux123-prog/exelyn-repeat-pause/blob/dbf36857adb2c1a3c7ea31b94c2de6cfaf4b49df/README.md
+docs_url: https://github.com/percyhendrux123-prog/hermes-repeat-pause/blob/dbf36857adb2c1a3c7ea31b94c2de6cfaf4b49df/README.md
 readme: true
 platforms: [macos, linux]
 capabilities:

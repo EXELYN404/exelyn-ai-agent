@@ -1,6 +1,6 @@
 name: sealed
 title: Sealed
-repo: https://github.com/kailashrajh/exelyn-sealed
+repo: https://github.com/kailashrajh/hermes-sealed
 sha: 9ab8bd2e6c81d055905e9558358177fca2cee5e2
 subdir: plugins/sealed
 version: "1.0.0"
@@ -9,7 +9,7 @@ maintainer: kailashrajh
 tier: community
 category: tools
 requires_exelyn: ">=0.22.0"
-docs_url: https://github.com/kailashrajh/exelyn-sealed#readme
+docs_url: https://github.com/kailashrajh/hermes-sealed#readme
 readme: true
 platforms: [linux, macos, windows]
 capabilities:

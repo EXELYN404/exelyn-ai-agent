@@ -1,7 +1,7 @@
 name: exelyn-roi
 title: "ROI — Return on Intelligence"
 version: "0.4.0"
-repo: https://github.com/JZarkcn/exelyn-roi
+repo: https://github.com/JZarkcn/hermes-roi
 sha: "b6e870a13e84b9137626ff8ba776a12a1f98dcbe"
 description: "ROI measures your local-inference hardware payback on EXELYN: recovery %, break-even date and a 4-tier verdict, live from your own sessions. Export social share cards and captions for X, Instagram and Xiaohongshu. Disclosure — reads state.db read-only (sessions/tokens/billing metadata across your local profiles; no raw messages); computes locally; no third-party network calls, no telemetry, no credentials read or stored; benchmark API prices, FX and electricity cost are whatever you type in."
 maintainer: JZarkcn
@@ -13,9 +13,9 @@ capabilities:
   provides_hooks: []
   provides_middleware: []
   requires_env: []
-image: "https://raw.githubusercontent.com/JZarkcn/exelyn-roi/b6e870a13e84b9137626ff8ba776a12a1f98dcbe/dev/harness/catalog-shots/roi-sample-lv4.png"
+image: "https://raw.githubusercontent.com/JZarkcn/hermes-roi/b6e870a13e84b9137626ff8ba776a12a1f98dcbe/dev/harness/catalog-shots/roi-sample-lv4.png"
 screenshots:
-  - "https://raw.githubusercontent.com/JZarkcn/exelyn-roi/b6e870a13e84b9137626ff8ba776a12a1f98dcbe/dev/harness/catalog-shots/roi-sample-lv1.png"
-  - "https://raw.githubusercontent.com/JZarkcn/exelyn-roi/b6e870a13e84b9137626ff8ba776a12a1f98dcbe/dev/harness/catalog-shots/roi-sample-lv2.png"
-  - "https://raw.githubusercontent.com/JZarkcn/exelyn-roi/b6e870a13e84b9137626ff8ba776a12a1f98dcbe/dev/harness/catalog-shots/roi-sample-lv3.png"
-  - "https://raw.githubusercontent.com/JZarkcn/exelyn-roi/b6e870a13e84b9137626ff8ba776a12a1f98dcbe/dev/harness/catalog-shots/roi-sample-lv4.png"
+  - "https://raw.githubusercontent.com/JZarkcn/hermes-roi/b6e870a13e84b9137626ff8ba776a12a1f98dcbe/dev/harness/catalog-shots/roi-sample-lv1.png"
+  - "https://raw.githubusercontent.com/JZarkcn/hermes-roi/b6e870a13e84b9137626ff8ba776a12a1f98dcbe/dev/harness/catalog-shots/roi-sample-lv2.png"
+  - "https://raw.githubusercontent.com/JZarkcn/hermes-roi/b6e870a13e84b9137626ff8ba776a12a1f98dcbe/dev/harness/catalog-shots/roi-sample-lv3.png"
+  - "https://raw.githubusercontent.com/JZarkcn/hermes-roi/b6e870a13e84b9137626ff8ba776a12a1f98dcbe/dev/harness/catalog-shots/roi-sample-lv4.png"

@@ -13,7 +13,7 @@ screenshots:
   - https://raw.githubusercontent.com/NeelM0906/Vape-Coach/c767187973e3cfbba3c92fefd82151186de8161f/docs/desktop.png
   - https://raw.githubusercontent.com/NeelM0906/Vape-Coach/c767187973e3cfbba3c92fefd82151186de8161f/docs/pane.png
 known_issues:
-  - "Needs a webcam. Snacking, face-scratching and phone calls can still trigger false alarms; `exelyn vape undo` voids one and its penalty."
+  - https://raw.githubusercontent.com/NeelM0906/Vape-Coach/c767187973e3cfbba3c92fefd82151186de8161f/docs/desktop.png
 capabilities:
   provides_tools:
     - vape_status

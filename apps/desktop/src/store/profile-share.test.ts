@@ -141,7 +141,7 @@ describe('runExportProfileFlow', () => {
     } finally {
       clearWebappSession()
       Reflect.deleteProperty(window, 'exelynDesktop')
-      document.documentElement.removeAttribute('data-exelyn-desktop-host')
+      document.documentElement.removeAttribute('data-hermes-desktop-host')
       $notifications.set([])
       vi.restoreAllMocks()
       vi.unstubAllGlobals()
@@ -279,7 +279,7 @@ describe('importProfileBundle', () => {
   }
 
   afterEach(() => {
-    document.documentElement.removeAttribute('data-exelyn-desktop-host')
+    document.documentElement.removeAttribute('data-hermes-desktop-host')
     Reflect.deleteProperty(window, '__EXELYN_BASE_PATH__')
   })
 

@@ -85,7 +85,7 @@ param(
     # installer-script / installer-script+desktop (from script installs) are
     # implemented; the rest are declared arms so the surface is stable when
     # they land.
-    [ValidateSet("open-app-update", "exelyn-desktop-app-update", "exelyn-update", "desktop-installer@latest", "installer-script", "installer-script+desktop")]
+    [ValidateSet("open-app-update", "hermes-desktop-app-update", "exelyn-update", "desktop-installer@latest", "installer-script", "installer-script+desktop")]
     [string]$Route = "open-app-update",
 
     # The OLD version: the ref served as `main` while the installer runs,
@@ -107,9 +107,9 @@ param(
     # Repo checkout whose HEAD is the update target.
     [string]$RepoRoot = "",
 
-    [string]$WorkRoot = $(if ($env:EXELYN_E2E_WORKROOT) { $env:EXELYN_E2E_WORKROOT } else { Join-Path $env:TEMP "exelyn-desktop-gui-e2e" }),
+    [string]$WorkRoot = $(if ($env:EXELYN_E2E_WORKROOT) { $env:EXELYN_E2E_WORKROOT } else { Join-Path $env:TEMP "hermes-desktop-gui-e2e" }),
 
-    [string]$SetupExeUrl = "https://exelyn-assets.exelyn404.com/EXELYN-Setup.exe",
+    [string]$SetupExeUrl = "https://hermes-assets.nousresearch.com/Hermes-Setup.exe",
 
     # Driver dependencies come from the current checkout lockfile.
     [string]$DriverNode = $env:EXELYN_E2E_NODE
@@ -141,7 +141,7 @@ foreach ($jobOnly in @('EXELYN_RUNTIME_DIR', 'EXELYN_PYTHON', 'VIRTUAL_ENV')) {
 if (-not $RepoRoot) {
     $RepoRoot = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
 }
-# The workflow's EXELYN_E2E_WORKROOT is "<workspace>\..\exelyn-desktop-gui-e2e".
+# The workflow's EXELYN_E2E_WORKROOT is "<workspace>\..\hermes-desktop-gui-e2e".
 # Everything below derives EXELYN_HOME (and so the PM store) from it, and a
 # user's EXELYN_HOME has no ".." segment. With one, Windows reports the store
 # Python's sys.executable normalized while PM names it with the "..", and
@@ -191,8 +191,8 @@ function Confirm-OldChat([string]$Out) {
     $script:ChatFailure = $false
 }
 
-$RepoUrlHttps = "https://github.com/EXELYN404/exelyn-agent.git"
-$RepoUrlSsh   = "git@github.com:EXELYN404/exelyn-agent.git"
+$RepoUrlHttps = "https://github.com/NousResearch/hermes-agent.git"
+$RepoUrlSsh   = "git@github.com:NousResearch/hermes-agent.git"
 
 function Write-Step([string]$Message) {
     Write-Host ""
@@ -703,7 +703,7 @@ function Clear-HistoricalInstallerChurn {
 }
 
 function Invoke-EXELYNDesktopAppUpdate([string]$TargetSha) {
-    # The exelyn-desktop launch surface: `exelyn desktop` runs its whole
+    # The hermes-desktop launch surface: `exelyn desktop` runs its whole
     # real pipeline; the driver intercepts the product's final spawn
     # (argv/cwd/env captured by e2e-assets/launch-capture/sitecustomize.py)
     # and re-executes it under Playwright, which clicks Update now.
@@ -1534,8 +1534,8 @@ function Assert-RedirectIsTransportOnly {
     # `git config --get remote.origin.url`. If the configured URL ever looked
     # like the rehearsal source, channel resolution would fail and this leg
     # would be testing a fork install rather than the real user path.
-    $official = @('https://github.com/EXELYN404/exelyn-agent.git',
-                  'git@github.com:EXELYN404/exelyn-agent.git')
+    $official = @('https://github.com/NousResearch/hermes-agent.git',
+                  'git@github.com:NousResearch/hermes-agent.git')
     $configured = (Invoke-Git @('-C', $InstallDir, 'config', '--get', 'remote.origin.url') | Out-String).Trim()
     Assert-True ($official -contains $configured) "origin stays configured as an official URL (got '$configured')"
     $real = if ($env:EXELYN_E2E_REAL_GIT) { $env:EXELYN_E2E_REAL_GIT } else { 'git' }
@@ -1617,7 +1617,7 @@ function Invoke-PhaseInstall {
 function Invoke-PhaseUpdate {
     $state = Read-State
     $script:ExpectedDesktop = if ($InstallMethod -ne 'installer-script' -or $Route -in @(
-        'installer-script+desktop', 'desktop-installer@latest', 'open-app-update', 'exelyn-desktop-app-update'
+        'installer-script+desktop', 'desktop-installer@latest', 'open-app-update', 'hermes-desktop-app-update'
     )) { 'present' } else { 'absent' }
     $env:EXELYN_HOME = $EXELYNHome
     # Match the POSIX driver's explicit opt-out when a detached updater bypasses
@@ -1630,7 +1630,7 @@ function Invoke-PhaseUpdate {
     # helper used to own this step.
     # The mock provider is journey setup, not an upgrade mutation. Configure it
     # before preservation snapshots so its stable endpoint is part of baseline state.
-    if ($Route -in @('open-app-update', 'exelyn-desktop-app-update', 'desktop-installer@latest')) {
+    if ($Route -in @('open-app-update', 'hermes-desktop-app-update', 'desktop-installer@latest')) {
         Start-JourneyChat
     }
     Set-SourceMainChannel $InstallDir
@@ -1650,7 +1650,7 @@ function Invoke-PhaseUpdate {
             # pairs are dispatched.
             Invoke-GuiUpdateDesktopRoute $state.current
         }
-        "exelyn-desktop-app-update" {
+        "hermes-desktop-app-update" {
             Invoke-EXELYNDesktopAppUpdate $state.current
         }
         "exelyn-update" {

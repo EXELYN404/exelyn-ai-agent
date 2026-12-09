@@ -4,7 +4,7 @@ description: >-
   the question as the next turn; EXELYN arc-border hover; the choice persists
   per block across reload. kind="multi" adds checkbox selection, kind="answer" a per-item
   reply field composed as numbered answers. Single-file desktop plugin, no native components.
-repo: https://github.com/nuonrg/exelyn-plugin-followup-chips
+repo: https://github.com/nuonrg/hermes-plugin-followup-chips
 sha: 77aa42f901a44edb76a8841363acb6d6610c6eb8
 capabilities: {}
 maintainer: nuonrg

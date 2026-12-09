@@ -1,6 +1,6 @@
 # Discussion candidate only. Paired admission and external-process policy need maintainer review.
 name: external-agents
-repo: https://github.com/NomieC/exelyn-external-agents
+repo: https://github.com/NomieC/hermes-external-agents
 sha: c9f7f6cb893d65102519375dced3748a163e0e7d
 subdir: plugins/external-agents
 description: Route ordinary EXELYN delegation to AGY through a native child wrapper.
@@ -10,7 +10,7 @@ category: automation
 title: External Agents for EXELYN
 version: "0.2.0"
 requires_exelyn: ">=0.22.5"
-docs_url: https://github.com/NomieC/exelyn-external-agents/blob/c9f7f6cb893d65102519375dced3748a163e0e7d/README.md
+docs_url: https://github.com/NomieC/hermes-external-agents/blob/c9f7f6cb893d65102519375dced3748a163e0e7d/README.md
 platforms: [macos]
 readme: true
 onboarding: false

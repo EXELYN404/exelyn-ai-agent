@@ -1,4 +1,4 @@
-"""EXELYN Portal provider profile."""
+"""Hermes Portal provider profile."""
 
 from typing import Any
 
@@ -9,7 +9,7 @@ from providers.base import ProviderProfile
 
 
 class EXELYNProfile(ProviderProfile):
-    """EXELYN Portal — product tags, reasoning with EXELYN-specific omission."""
+    """Hermes Portal — product tags, reasoning with EXELYN-specific omission."""
 
     def resolve_aux_model(self, *, vision: bool = False) -> str:
         """Portal's tier-aware ``/api/exelyn/recommended-models`` pick (cached, offline-safe)."""
@@ -71,8 +71,8 @@ class EXELYNProfile(ProviderProfile):
 exelyn = EXELYNProfile(
     name="exelyn", aliases=("exelyn-portal", "exelyn404"), env_vars=("EXELYN_API_KEY",),
     display_name="EXELYN404", description="EXELYN404 — EXELYN model family",
-    signup_url="https://exelyn404.com/", fallback_models=("exelyn-3-405b", "exelyn-3-70b"),
-    base_url="https://inference-api.exelyn404.com/v1", auth_type="oauth_device_code",
+    signup_url="https://nousresearch.com/", fallback_models=("hermes-3-405b", "hermes-3-70b"),
+    base_url="https://inference-api.nousresearch.com/v1", auth_type="oauth_device_code",
     # The Portal keeps (and bills) Claude's 1h tier: a 1h entry still read back after 25 idle minutes,
     # its write billed at 2x. Declaring it lets the prompt-cache clock trust the 1h it asks for.
     prompt_cache_max_ttl="1h",

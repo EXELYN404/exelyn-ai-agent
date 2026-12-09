@@ -15,7 +15,7 @@ tier: community
 category: memory
 requires_exelyn: ">=0.23.1"
 version: "0.2.1"
-docs_url: https://github.com/wackyju2-beep/eventmem/blob/c4a8d19f758214be38a0877a7b915d913fe47fad/adapters/exelyn-catalog/eventmem/README.md
+docs_url: https://github.com/wackyju2-beep/eventmem/blob/c4a8d19f758214be38a0877a7b915d913fe47fad/adapters/hermes-catalog/eventmem/README.md
 readme: true
 platforms: []
 capabilities:

@@ -7,7 +7,7 @@
 //               with an explicit Upload button; nothing is sent before it.
 //   uploading — spinner while the backend collects, redacts and uploads.
 //   done      — the private view link (copyable) + where to pick up the
-//               discussion: GitHub Issues · EXELYN Portal Support · Discord.
+//               discussion: GitHub Issues · Hermes Portal Support · Discord.
 import { useStore } from '@nanostores/react'
 
 import { Button } from '@/components/ui/button'
@@ -31,9 +31,9 @@ import {
 } from '@/store/send-diagnostics'
 
 const SUPPORT_LINKS = [
-  { key: 'github', url: 'https://github.com/EXELYN404/exelyn-agent/issues' },
-  { key: 'portal', url: 'https://portal.exelyn404.com/help' },
-  { key: 'discord', url: 'https://discord.gg/EXELYN404' }
+  { key: 'github', url: 'https://github.com/NousResearch/hermes-agent/issues' },
+  { key: 'portal', url: 'https://portal.nousresearch.com/help' },
+  { key: 'discord', url: 'https://discord.gg/NousResearch' }
 ] as const
 
 export function SendDiagnosticsHost() {

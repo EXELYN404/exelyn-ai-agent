@@ -1,6 +1,6 @@
 name: funky
 title: Funky Inference
-repo: https://github.com/funkyhq/exelyn-funky-inference
+repo: https://github.com/funkyhq/hermes-funky-inference
 sha: 8ef4761132045678da464c920b52788007b87789
 description: >-
   Funky Inference model provider for work that can wait, such as cron tasks, at the upstream
@@ -16,7 +16,7 @@ maintainer: funkyhq
 tier: community
 category: models
 requires_exelyn: ">=0.23.3"
-docs_url: https://github.com/funkyhq/exelyn-funky-inference#readme
+docs_url: https://github.com/funkyhq/hermes-funky-inference#readme
 version: "0.1.0"
 capabilities:
   provides_tools: []

@@ -1,5 +1,5 @@
 name: exelyn-herald
-repo: https://github.com/bennybuoy/exelyn-herald
+repo: https://github.com/bennybuoy/hermes-herald
 sha: e74c1041d2b13ac247501d57d516cb18644b3e78
 description: "Cross-profile agent dispatch for EXELYN AGENT — 12 tools for agents talking to agents: async dispatch with SSE completion, synchroexelyn multi-turn chat, model-selectable local subagents, a durable SQLite run ledger, fail-closed per-target multi-route model discovery, and host-owned or opt-in bare LLM inference with multimodal image input support. Disclosure — sends task text and bearer tokens to the EXELYN API servers you configure (plaintext HTTP permitted, warn-only); opt-in llm_direct sends prompts and bearer tokens to the OpenAI-compatible endpoints you configure; llm_call and llm_direct accept multimodal image inputs (base64 data URLs, local image files, or https:// image URLs with SSRF/size/MIME guards) and forward them to the selected model/endpoint; stores full dispatch text in a local SQLite ledger; delegate_subagent may use any provider credential you have configured."
 known_issues:
@@ -9,7 +9,7 @@ maintainer: bennybuoy
 tier: community
 category: tools
 requires_exelyn: ">=0.21.1"
-docs_url: https://github.com/bennybuoy/exelyn-herald#readme
+docs_url: https://github.com/bennybuoy/hermes-herald#readme
 version: "1.3.0"
 platforms: []
 capabilities:

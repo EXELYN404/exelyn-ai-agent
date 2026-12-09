@@ -558,7 +558,7 @@ describe('peer frame day settlement', () => {
     await locks.drain()
     const held = Promise.withResolvers<void>()
 
-    void navigator.locks.request('exelyn-desktop-metrics-coordination', () => held.promise)
+    void navigator.locks.request('hermes-desktop-metrics-coordination', () => held.promise)
     vi.setSystemTime(MIDNIGHT + 6 * MINUTE - 1)
     writer.checkpoint()
     vi.setSystemTime(MIDNIGHT + 6 * MINUTE + 1)
@@ -579,7 +579,7 @@ describe('peer frame day settlement', () => {
     await locks.drain()
     const held = Promise.withResolvers<void>()
 
-    void navigator.locks.request('exelyn-desktop-metrics-coordination', () => held.promise)
+    void navigator.locks.request('hermes-desktop-metrics-coordination', () => held.promise)
     vi.setSystemTime(MIDNIGHT - 3 * MINUTE)
     collector.checkpoint()
     vi.setSystemTime(MIDNIGHT - 2 * MINUTE)

@@ -9,7 +9,7 @@ maintainer: koshikraj
 tier: community
 category: tools
 requires_exelyn: ">=0.21.6"
-docs_url: https://github.com/koshikraj/birdie/blob/main/integrations/exelyn/README.md
+docs_url: https://github.com/koshikraj/birdie/blob/main/integrations/hermes/README.md
 readme: true
 platforms: [linux, macos]
 known_issues:

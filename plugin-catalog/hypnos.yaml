@@ -16,7 +16,7 @@ readme: true
 platforms: [linux, macos]
 title: Hypnos
 known_issues:
-  - Training needs a separate Python environment with torch; exelyn hypnos doctor prints the command.
+  - "https://raw.githubusercontent.com/0xNoramiya/hypnos/0a809b9085fdeaed63fd909b927afcc41de512de/docs/screenshots/preview-report-dark.png"
   - The Apple Silicon (MLX) backend is not written yet; Macs train on CPU.
   - Without Docker, REM dreams run in lucid mode (pattern checks only, no execution); the morning report says so.
 capabilities:

@@ -1,6 +1,6 @@
 name: tameru
 title: Tameru
-repo: https://github.com/0xWhiteMage/exelyn-tameru-plugin
+repo: https://github.com/0xWhiteMage/hermes-tameru-plugin
 sha: b4429d72f30fcdcd0f5660f99d0e098d555e4af4
 subdir: exelyn_tameru_plugin
 version: "1.9.1"
@@ -8,8 +8,8 @@ description: "Big tool outputs, kept small, nothing lost: old tool results shrin
 maintainer: 0xWhiteMage
 tier: community
 category: general
-docs_url: https://github.com/0xWhiteMage/exelyn-tameru-plugin
-image: https://raw.githubusercontent.com/0xWhiteMage/exelyn-tameru-plugin/b4429d72f30fcdcd0f5660f99d0e098d555e4af4/docs/assets/hero.png
+docs_url: https://github.com/0xWhiteMage/hermes-tameru-plugin
+image: https://raw.githubusercontent.com/0xWhiteMage/hermes-tameru-plugin/b4429d72f30fcdcd0f5660f99d0e098d555e4af4/docs/assets/hero.png
 platforms: [linux]
 known_issues:
   - Full archive recovery requires plugins.isolation to be in_process; host mode limits recovery.

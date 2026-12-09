@@ -1,5 +1,5 @@
 name: stock-runway
-repo: https://github.com/usegreymatter/exelyn-stock-runway
+repo: https://github.com/usegreymatter/hermes-stock-runway
 sha: e3f7b28e1e8fa4f0ce9c65cdf75a0e676a596f69
 subdir: ""
 description: >-
@@ -15,13 +15,13 @@ maintainer: usegreymatter
 tier: community
 category: tools
 requires_exelyn: ">=0.22.2"
-docs_url: https://github.com/usegreymatter/exelyn-stock-runway#readme
+docs_url: https://github.com/usegreymatter/hermes-stock-runway#readme
 version: "0.1.0"
 screenshots:
-  - https://raw.githubusercontent.com/usegreymatter/exelyn-stock-runway/e3f7b28e1e8fa4f0ce9c65cdf75a0e676a596f69/docs/screens/harness-1440-dark.png
-  - https://raw.githubusercontent.com/usegreymatter/exelyn-stock-runway/e3f7b28e1e8fa4f0ce9c65cdf75a0e676a596f69/docs/screens/popup-1440-dark.png
-  - https://raw.githubusercontent.com/usegreymatter/exelyn-stock-runway/e3f7b28e1e8fa4f0ce9c65cdf75a0e676a596f69/docs/screens/card-1440-dark.png
-  - https://raw.githubusercontent.com/usegreymatter/exelyn-stock-runway/e3f7b28e1e8fa4f0ce9c65cdf75a0e676a596f69/docs/screens/harness-360-dark.png
+  - https://raw.githubusercontent.com/usegreymatter/hermes-stock-runway/e3f7b28e1e8fa4f0ce9c65cdf75a0e676a596f69/docs/screens/harness-1440-dark.png
+  - https://raw.githubusercontent.com/usegreymatter/hermes-stock-runway/e3f7b28e1e8fa4f0ce9c65cdf75a0e676a596f69/docs/screens/popup-1440-dark.png
+  - https://raw.githubusercontent.com/usegreymatter/hermes-stock-runway/e3f7b28e1e8fa4f0ce9c65cdf75a0e676a596f69/docs/screens/card-1440-dark.png
+  - https://raw.githubusercontent.com/usegreymatter/hermes-stock-runway/e3f7b28e1e8fa4f0ce9c65cdf75a0e676a596f69/docs/screens/harness-360-dark.png
 readme: true
 platforms: []
 title: Stock Runway

@@ -221,7 +221,7 @@ class TestLiveCatalog:
         assert len(ids) == len(set(ids))                   # deduped
 
     def test_exelyn_portal_picker_excludes_image_api_catalog(self):
-        """EXELYN Portal has no /images route; its picker must not offer
+        """Hermes Portal has no /images route; its picker must not offer
         Image-API-only models it cannot serve."""
         from plugins.image_gen.openrouter import _build_providers
 
@@ -364,7 +364,7 @@ class TestGenerate:
     def test_posts_to_resolved_base_url(self):
         """EXELYN routes to its own base URL — proves the same code serves both."""
         exelyn_runtime = _runtime_ok(
-            provider="exelyn", base_url="https://inference.exelyn404.com/v1", api_key="exelyn-tok"
+            provider="exelyn", base_url="https://inference.nousresearch.com/v1", api_key="exelyn-tok"
         )
         with patch(_RUNTIME, return_value=exelyn_runtime), \
              patch("requests.post", return_value=_mock_chat_response([_PNG_DATA_URI])) as mock_post, \
@@ -377,7 +377,7 @@ class TestGenerate:
         assert result["success"] is True
         assert result["provider"] == "exelyn"
         url = mock_post.call_args[0][0]
-        assert url == "https://inference.exelyn404.com/v1/chat/completions"
+        assert url == "https://inference.nousresearch.com/v1/chat/completions"
 
     def test_api_error(self):
         import requests as req_lib
@@ -553,11 +553,11 @@ class TestImageApiSurface:
         assert mock_post.call_args[0][0].endswith("/chat/completions")
 
     def test_exelyn_never_uses_the_image_api(self):
-        """EXELYN Portal proxies chat-completions and has no /images route."""
+        """Hermes Portal proxies chat-completions and has no /images route."""
         from plugins.image_gen.openrouter import _build_providers
 
         exelyn_runtime = _runtime_ok(
-            provider="exelyn", base_url="https://inference.exelyn404.com/v1", api_key="exelyn-tok"
+            provider="exelyn", base_url="https://inference.nousresearch.com/v1", api_key="exelyn-tok"
         )
         with patch(_RUNTIME, return_value=exelyn_runtime), \
              patch("requests.post", return_value=_mock_chat_response([_PNG_DATA_URI])) as mock_post, \
@@ -566,7 +566,7 @@ class TestImageApiSurface:
             result = exelyn.generate(prompt="a pet", model="openai/gpt-image-2")
 
         assert result["success"] is True
-        assert mock_post.call_args[0][0] == "https://inference.exelyn404.com/v1/chat/completions"
+        assert mock_post.call_args[0][0] == "https://inference.nousresearch.com/v1/chat/completions"
 
     # -- per-model parameter filtering ------------------------------------
 

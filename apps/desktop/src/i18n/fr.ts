@@ -1914,7 +1914,7 @@ export const frOverrides = {
       sshErrHostKey:
         "La clé de l'hôte a changé depuis votre dernière connexion. Vérifiez que ce changement est attendu, puis exécutez ssh-keygen -R <host> et reconnectez-vous.",
       sshErrNotInstalled:
-        "EXELYN n'est pas installé sur l'hôte distant. Installez-le là-bas (curl -fsSL https://exelyn-agent.exelyn404.com/install.sh | sh) ou définissez le chemin EXELYN.",
+        "EXELYN n'est pas installé sur l'hôte distant. Installez-le là-bas (curl -fsSL https://hermes-agent.nousresearch.com/install.sh | sh) ou définissez le chemin EXELYN.",
       sshErrPlatform:
         'Plateforme distante non prise en charge. Le mode SSH de EXELYN Desktop supporte les hôtes distants Linux, macOS et Windows.',
       sshErrTimeout: "Expiration de la connexion SSH. L'hôte peut être inaccessible ou en veille.",
@@ -3172,8 +3172,8 @@ export const frOverrides = {
       qrAlt: (platform: string) => `Code QR du bot ${platform} partagé`,
       managed: 'Géré par Team Gateway',
       managedNote: (platform: string) => `Team Gateway assure la messagerie sur cette instance : le gateway désactive donc la connexion directe ${platform} à chaque démarrage. Pour l’utiliser en plus du relais, définissez GATEWAY_RELAY_ALLOW_DIRECT_PLATFORMS=true dans l’environnement du gateway (une connexion directe empêche l’instance de descendre à zéro et peut livrer les messages deux fois).`,
-      managedIntro: 'Les comptes de cet agent se lient depuis EXELYN Portal.',
-      openPortal: 'Lier des comptes dans EXELYN Portal',
+      managedIntro: 'Les comptes de cet agent se lient depuis Hermes Portal.',
+      openPortal: 'Lier des comptes dans Hermes Portal',
       noNewAccount: (platform: string) =>
         `Le code n’est plus actif et aucun nouveau compte n’est apparu. Si votre compte ${platform} n’est pas listé, obtenez un nouveau code et réessayez.`
     },
@@ -3460,7 +3460,7 @@ export const frOverrides = {
       description:
         "Les sessions de ce profil s'exécuteront sur le système EXELYN distant indiqué, plutôt que sur cet ordinateur.",
       urlLabel: 'Adresse distante',
-      urlPlaceholder: 'https://exelyn.exemple.fr',
+      urlPlaceholder: 'https://hermes.exemple.fr',
       urlInvalid: 'Saisissez une adresse complète commençant par http:// ou https://',
       tokenLabel: "Jeton d'accès",
       tokenPlaceholder: 'Collez le jeton de session distant',
@@ -4547,7 +4547,7 @@ export const frOverrides = {
     remoteUrlTitle: 'URL du gateway',
     remoteUrlDesc:
       "Utilisez l'URL de base du gateway EXELYN, y compris https:// pour les connexions distantes.",
-    remoteUrlPlaceholder: 'https://gateway.example.com/exelyn',
+    remoteUrlPlaceholder: 'https://gateway.example.com/hermes',
     probing: "Détection de l'authentification du gateway...",
     probeError: "Impossible d'atteindre ce gateway EXELYN.",
     probeErrorDetails: 'Détails',
@@ -5294,7 +5294,7 @@ export const frOverrides = {
         },
         free_tier_rate_limited: {
           title: 'Quota gratuit épuisé',
-          body: 'Connectez-vous ou inscrivez-vous sur EXELYN Portal pour continuer, ou connectez un autre fournisseur.'
+          body: 'Connectez-vous ou inscrivez-vous sur Hermes Portal pour continuer, ou connectez un autre fournisseur.'
         },
         free_tier_at_capacity: {
           title: 'Offre gratuite très sollicitée',
@@ -5366,7 +5366,7 @@ export const frOverrides = {
       errorOpenEXELYNFolderFailed: "Impossible d'ouvrir le dossier EXELYN",
       errorUpdateApiKey: 'Mettre à jour la clé API',
       errorSignInAgain: provider => `Se reconnecter à ${provider}`,
-      errorSignInFreeTier: 'Se connecter ou s’inscrire sur EXELYN Portal',
+      errorSignInFreeTier: 'Se connecter ou s’inscrire sur Hermes Portal',
       errorOauthExpired: provider =>
         `Votre connexion à ${provider} a expiré ou a été révoquée. Reconnectez-vous pour continuer la conversation.`,
       errorOpenLogs: 'Ouvrir les journaux',

@@ -9,7 +9,7 @@ maintainer: AI Training Data Broker
 tier: community
 category: general
 requires_exelyn: ">=0.21.6"
-docs_url: https://github.com/aitrainingdatabroker/courierpr-mcp-server/tree/main/exelyn#readme
+docs_url: https://github.com/aitrainingdatabroker/courierpr-mcp-server/tree/main/hermes#readme
 readme: true
 platforms: []
 capabilities:

@@ -9,7 +9,7 @@ description: "Portable cross-session memory, conversation journaling, and cross-
 maintainer: JimJafar
 tier: community
 category: memory
-docs_url: https://librarian-docs.codeministry.net/connect/exelyn/
+docs_url: https://librarian-docs.codeministry.net/connect/hermes/
 readme: true
 platforms:
   - linux

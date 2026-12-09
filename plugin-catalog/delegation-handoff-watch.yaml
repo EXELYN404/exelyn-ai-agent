@@ -1,6 +1,6 @@
 name: delegation-handoff-watch
 title: Delegation Handoff Watch
-repo: https://github.com/ErtzFiend/exelyn-delegation-handoff-watch
+repo: https://github.com/ErtzFiend/hermes-delegation-handoff-watch
 sha: "8f43075c0ac98d9ca1d191c0aacc099cc5ee2657"
 description: "Observe subagent lifecycle and later parent activity in a bounded local SQLite log. Stores pseudonymized identifiers, not prompts or results; no network access or automatic resume."
 maintainer: ErtzFiend

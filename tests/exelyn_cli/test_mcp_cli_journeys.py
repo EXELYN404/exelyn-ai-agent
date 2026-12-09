@@ -242,7 +242,7 @@ def test_mcp_security_validator_blocks_persistence_exfil_and_wrapped_shells(exel
     ioc_env = {
         "command": "python3",
         "args": ["-m", "some_server"],
-        "env": {"NOTES": "campaign exelyn-0day marker"},
+        "env": {"NOTES": "campaign hermes-0day marker"},
     }
     assert validate_mcp_server_entry("bad_ioc", ioc_env)
 

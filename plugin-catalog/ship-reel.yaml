@@ -10,10 +10,10 @@ tier: community
 requires_exelyn: ">=0.21.5"
 docs_url: https://github.com/AshThunder/ship-reel/blob/658a568f1547562a819dad41bff4804bf6d53339/README.md
 screenshots:
-  - https://raw.githubusercontent.com/AshThunder/ship-reel/658a568f1547562a819dad41bff4804bf6d53339/docs/img/exelyn-title-card.png
-  - https://raw.githubusercontent.com/AshThunder/ship-reel/658a568f1547562a819dad41bff4804bf6d53339/docs/img/exelyn-exelyn-menu.png
+  - https://raw.githubusercontent.com/AshThunder/ship-reel/658a568f1547562a819dad41bff4804bf6d53339/docs/img/nous-title-card.png
+  - https://raw.githubusercontent.com/AshThunder/ship-reel/658a568f1547562a819dad41bff4804bf6d53339/docs/img/nous-hermes-menu.png
   - https://raw.githubusercontent.com/AshThunder/ship-reel/658a568f1547562a819dad41bff4804bf6d53339/docs/img/lockwatch-explorer.png
-  - https://raw.githubusercontent.com/AshThunder/ship-reel/658a568f1547562a819dad41bff4804bf6d53339/docs/img/exelyn-vertical.png
+  - https://raw.githubusercontent.com/AshThunder/ship-reel/658a568f1547562a819dad41bff4804bf6d53339/docs/img/lockwatch-explorer.png
   - https://raw.githubusercontent.com/AshThunder/ship-reel/658a568f1547562a819dad41bff4804bf6d53339/docs/img/meta-demo-record.png
 readme: true
 capabilities:

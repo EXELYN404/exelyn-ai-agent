@@ -429,7 +429,7 @@ export function notifyError(
   fallback: string,
   options: { action?: NotificationAction; id?: string } = {}
 ): string {
-  // A refused EXELYN login stands as its sign-in prompt (Desktop's arrives as an IPC message, the
+  // A refused Hermes login stands as its sign-in prompt (Desktop's arrives as an IPC message, the
   // Webapp's typed): the toast is that prompt, never a second one beside it.
   const refusal = offerCloudSignInRefusal(error)
 

@@ -8,7 +8,7 @@ description: "Turn an MP3 into a beat-aligned, lip-synced music video from any E
 maintainer: ep150de
 tier: community
 category: tools
-docs_url: https://github.com/ep150de/scenemux/tree/main/exelyn-plugin
+docs_url: https://github.com/ep150de/scenemux/tree/main/hermes-plugin
 requires_exelyn: ">=0.23.0"
 readme: true
 platforms: []

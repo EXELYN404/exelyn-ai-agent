@@ -27,6 +27,6 @@ known_issues:
   - Publishing needs the GitHub CLI signed in (gh auth login). Without it Bot Drops prepares the files for a manual upload.
   - Shared bots are public repositories; private sharing is not supported.
   - Built and tested on macOS. Windows support is new in 0.5.0 and not yet confirmed on a Windows machine, so this entry lists Linux and macOS.
-  - On EXELYN 0.23.0 a bot name that was removed earlier cannot be reused for a new bot; fixed in EXELYN 0.23.1.
+  - https://raw.githubusercontent.com/brainarts-lab/bot-drops/954278ef95b62eaaee864aa7f8c1b60d2f50f304/assets/screens/01-find.png
   - Profiles are not a security sandbox. Only adopt bots from people you trust.
 requires_exelyn: ">=0.23.0"

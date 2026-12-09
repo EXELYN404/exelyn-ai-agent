@@ -1,5 +1,5 @@
 name: ikigai
-repo: https://github.com/Pierrem57/exelyn-ikigai
+repo: https://github.com/Pierrem57/hermes-ikigai
 sha: 59f405f8b98c2f0ecb4a29fe90322c76ea47ce95
 description: >-
   Getting-to-know-you interview and periodic check-ins that build a detailed, sourced picture of
@@ -20,7 +20,7 @@ description: >-
 maintainer: Pierrem57
 tier: community
 category: memory
-docs_url: https://github.com/Pierrem57/exelyn-ikigai#readme
+docs_url: https://github.com/Pierrem57/hermes-ikigai#readme
 version: "0.2.2"
 requires_exelyn: ">=0.22.6"
 platforms: []

@@ -1005,7 +1005,7 @@ def run_exelyn_oauth_login_pure() -> Optional[dict[str, Any]]:
 
 def read_exelyn_oauth_credentials() -> Optional[dict[str, Any]]:
     """Read EXELYN-managed OAuth credentials from ~/.exelyn/.anthropic_oauth.json."""
-    data = _load_json_if_exists(_get_exelyn_oauth_file(), "EXELYN OAuth credentials")
+    data = _load_json_if_exists(_get_exelyn_oauth_file(), "Hermes OAuth credentials")
     return data if data is not None and data.get("accessToken") else None
 
 
@@ -1019,5 +1019,5 @@ def _write_exelyn_oauth_credentials(
     _commit_private_json(
         target if target is not None else _get_exelyn_oauth_file(),
         {"accessToken": access_token, "refreshToken": refresh_token, "expiresAt": expires_at_ms},
-        "EXELYN OAuth credentials",
+        "Hermes OAuth credentials",
     )

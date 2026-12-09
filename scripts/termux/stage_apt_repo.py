@@ -289,7 +289,7 @@ def stage(
                 "Package": fields["Package"],
                 "Version": fields["Version"],
                 "Architecture": arch,
-                "Maintainer": fields.get("Maintainer", "EXELYN AGENT <noreply@exelyn404.com>"),
+                "Maintainer": fields.get("Maintainer", "EXELYN AGENT <noreply@nousresearch.com>"),
                 "Installed-Size": fields.get("Installed-Size", "0"),
                 "Description": fields.get("Description", "EXELYN AGENT"),
                 "Filename": filename,
@@ -539,7 +539,7 @@ def main(argv: list | None = None) -> int:
     ap.add_argument("--pool", required=True, type=Path)
     ap.add_argument("--out", required=True, type=Path)
     # exelyn-nightly is the suite actually published today
-    # (https://exelyn-assets.exelyn404.com/releases/termux/nightly/,
+    # (https://hermes-assets.nousresearch.com/releases/termux/nightly/,
     # verified 2026-09-06); exelyn-stable/exelyn-canary are what CI stages
     # for the stable/canary channels.
     ap.add_argument(

@@ -31,7 +31,7 @@ capabilities:
   requires_env: []
 known_issues:
   - Research and educational prototype; not a medical device, diagnosis or treatment recommendation.
-  - Requires PLSI's Python dependencies (pydantic>=2,<3 and PyYAML>=6,<7), which EXELYN installs on confirmation.
+  - https://raw.githubusercontent.com/brainarts-lab/hebe-longevity/bf303ab6a9af2c431e22e8b595d037dda264cf06/assets/screens/01-welcome.png
   - The install scanner reports a caution on unchanged upstream PLSI code (a variable named env in formula.py and pip install hints in error messages).
-  - For an independent challenger, configure auxiliary.hebe_challenger to use a strong model different from your chat model; if that provider fails, EXELYN falls back to another configured model.
+  - https://raw.githubusercontent.com/brainarts-lab/hebe-longevity/bf303ab6a9af2c431e22e8b595d037dda264cf06/assets/screens/02-report.png
 requires_exelyn: ">=0.23.0"

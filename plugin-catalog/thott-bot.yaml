@@ -9,7 +9,7 @@ tier: community
 category: tools
 requires_exelyn: ">=0.20.1"
 version: "1.0.0"
-docs_url: https://github.com/thott-bot/plugin/tree/e60924ee9873d258fdd478aae027f9ff45482319/exelyn#readme
+docs_url: https://github.com/thott-bot/plugin/tree/e60924ee9873d258fdd478aae027f9ff45482319/hermes#readme
 readme: true
 platforms: []
 capabilities:

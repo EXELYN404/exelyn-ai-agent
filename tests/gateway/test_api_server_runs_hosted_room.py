@@ -125,7 +125,7 @@ class TestHostedRoomRuns:
     ):
         monkeypatch.setenv("EXELYN_DESKTOP", "1")
         monkeypatch.setenv(
-            "EXELYN_ROOM_LINK_URL", "https://peer.example.test/exelyn"
+            "EXELYN_ROOM_LINK_URL", "https://peer.example.test/hermes"
         )
         app = _create_runs_app(auth_adapter)
         async with TestClient(TestServer(app)) as cli:
@@ -146,7 +146,7 @@ class TestHostedRoomRuns:
         assert body["catalog"]["link_modes"] == ["direct"]
         assert body["catalog"]["endpoint"] == {
             "available": True,
-            "url": "https://peer.example.test/exelyn",
+            "url": "https://peer.example.test/hermes",
             "transport_security": "tls",
         }
         assert body["expires_at"] == body["status_expires_at"]

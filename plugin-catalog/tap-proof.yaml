@@ -1,6 +1,6 @@
 name: tap-proof
 title: Tap Proof
-repo: https://github.com/ladyFaye1998/exelyn-tap-proof
+repo: https://github.com/ladyFaye1998/hermes-tap-proof
 sha: f1de5b62d7a8100fb0a71110eb20cdd660018934
 description: >-
   Find the exact CSS viewport widths where a control on a local web page
@@ -14,7 +14,7 @@ maintainer: ladyFaye1998
 tier: community
 category: tools
 requires_exelyn: ">=0.23.1"
-docs_url: https://github.com/ladyFaye1998/exelyn-tap-proof#readme
+docs_url: https://github.com/ladyFaye1998/hermes-tap-proof#readme
 version: "0.1.0"
 readme: true
 platforms: [windows]

@@ -8,7 +8,7 @@ description: "Manage your TesterSwap account through TesterSwap's hosted MCP ser
 maintainer: SuperCollective
 tier: community
 category: tools
-docs_url: https://github.com/sohhamm/supercollective-plugins/tree/f1b61908a3d3da1f73f4aafda58ed1307e618bce/exelyn/testerswap
+docs_url: https://github.com/sohhamm/supercollective-plugins/tree/f1b61908a3d3da1f73f4aafda58ed1307e618bce/hermes/testerswap
 requires_exelyn: ">=0.21.6"
 readme: true
 platforms: []

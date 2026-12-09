@@ -9,7 +9,7 @@ maintainer: Upstash
 tier: community
 category: memory
 requires_exelyn: ">=0.19"
-docs_url: https://github.com/upstash/agentkit/tree/main/python/exelyn-memory#readme
+docs_url: https://github.com/upstash/agentkit/tree/main/python/hermes-memory#readme
 readme: true
 platforms: []
 capabilities:

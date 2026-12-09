@@ -25,7 +25,7 @@ capabilities:
     - AGENT_POOL_TASK_ALLOCATIONS
     - AGENT_POOL_WORKTREE_ROOT
     - AGENT_POOL_DATA_DIR
-    - EXELYN_IROH_RELAY
-    - EXELYN_IROH_STATE_DIR
+    - https://raw.githubusercontent.com/maxcurrent420/agent-pool/57be2c6abb5476aebd2142e1e8d1757a2cac3039/media/pane.png
+    - https://raw.githubusercontent.com/maxcurrent420/agent-pool/57be2c6abb5476aebd2142e1e8d1757a2cac3039/media/injection-blocked.png
     - EXELYN_IROH_SEND_TIMEOUT
     - EXELYN_IROH_FETCH_TIMEOUT

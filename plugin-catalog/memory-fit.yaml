@@ -8,7 +8,7 @@ description: "Memory.fit: your training, your AI, one memory. Memory.fit connect
 maintainer: Memory.fit
 tier: community
 category: tools
-docs_url: https://github.com/Fun-Management-SRL/memory-fit-mcp/tree/main/exelyn-plugin
+docs_url: https://github.com/Fun-Management-SRL/memory-fit-mcp/tree/main/hermes-plugin
 requires_exelyn: ">=0.21.6"
 readme: true
 platforms: []

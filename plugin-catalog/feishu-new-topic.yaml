@@ -1,5 +1,5 @@
 name: feishu-new-topic
-repo: https://github.com/kaigregliu/exelyn-feishu-new-topic
+repo: https://github.com/kaigregliu/hermes-feishu-new-topic
 sha: "d8da4b34f3e0354e01f88f42ec1ddc36e74398c5"
 version: "0.3.5"
 title: Feishu New Topic
@@ -8,7 +8,7 @@ maintainer: kaigregliu
 tier: community
 category: platform
 requires_exelyn: ">=0.22"
-docs_url: https://github.com/kaigregliu/exelyn-feishu-new-topic/blob/d8da4b34f3e0354e01f88f42ec1ddc36e74398c5/README.md
+docs_url: https://github.com/kaigregliu/hermes-feishu-new-topic/blob/d8da4b34f3e0354e01f88f42ec1ddc36e74398c5/README.md
 readme: true
 capabilities:
   provides_tools: []

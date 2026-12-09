@@ -20,7 +20,7 @@ import {
 } from './webapp-boot-mint-retry'
 
 afterEach(() => {
-  document.documentElement.removeAttribute('data-exelyn-desktop-host')
+  document.documentElement.removeAttribute('data-hermes-desktop-host')
   delete (window as Window & { __EXELYN_AUTH_REQUIRED__?: boolean; __EXELYN_UI_SURFACE__?: string })
     .__EXELYN_AUTH_REQUIRED__
   delete (window as Window & { __EXELYN_UI_SURFACE__?: string }).__EXELYN_UI_SURFACE__

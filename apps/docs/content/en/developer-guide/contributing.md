@@ -346,7 +346,7 @@ See [Package management](../reference/package-management.md) for PM commands and
 - **Comments**: Only when explaining non-obvious intent, trade-offs, or API quirks
 - **Error handling**: Catch specific exceptions. Use `logger.warning()`/`logger.error()` with `exc_info=True` for unexpected errors
 - **Cross-platform**: Never assume Unix (see below)
-- **Agent-safe paths**: Never hardcode `~/.exelyn` — use `get_exelyn_home()` from `exelyn_constants` for code paths and `display_exelyn_home()` for user-facing messages. See [AGENTS.md](https://github.com/EXELYN404/exelyn-agent/blob/main/AGENTS.md#profiles-multi-instance-support) for full rules.
+- **Agent-safe paths**: Never hardcode `~/.exelyn` — use `get_exelyn_home()` from `exelyn_constants` for code paths and `display_exelyn_home()` for user-facing messages. See [AGENTS.md](https://github.com/NousResearch/hermes-agent/blob/main/AGENTS.md#profiles-multi-instance-support) for full rules.
 
 ## Cross-Platform Compatibility
 
@@ -491,7 +491,7 @@ When you ask EXELYN to review a PR in a repository that has `.agents/checks/`, t
 
 ## Reporting Issues
 
-- Use [GitHub Issues](https://github.com/EXELYN404/exelyn-agent/issues)
+- Use [GitHub Issues](https://github.com/NousResearch/hermes-agent/issues)
 - Include: OS, Python version, EXELYN version (`exelyn --version`), full error traceback
 - Include steps to reproduce
 - Check existing issues before creating duplicates
@@ -499,10 +499,10 @@ When you ask EXELYN to review a PR in a repository that has `.agents/checks/`, t
 
 ## Community
 
-- **Discord**: [discord.gg/EXELYN404](https://discord.gg/EXELYN404)
+- **Discord**: [discord.gg/EXELYN404](https://discord.gg/NousResearch)
 - **GitHub Discussions**: For design proposals and architecture discussions
 - **Skills Hub**: Upload specialized skills and share with the community
 
 ## License
 
-By contributing, you agree that your contributions will be licensed under the [MIT License](https://github.com/EXELYN404/exelyn-agent/blob/main/LICENSE).
+By contributing, you agree that your contributions will be licensed under the [MIT License](https://github.com/NousResearch/hermes-agent/blob/main/LICENSE).

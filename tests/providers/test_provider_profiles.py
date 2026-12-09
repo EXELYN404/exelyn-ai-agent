@@ -102,7 +102,7 @@ class TestEXELYNProfile:
         assert first["session_id"] == second["session_id"]
 
     def test_extra_body_ignores_provider_preferences(self):
-        """EXELYN Portal rejects caller-supplied provider routing prefs (HTTP 400)."""
+        """Hermes Portal rejects caller-supplied provider routing prefs (HTTP 400)."""
         p = get_provider_profile("exelyn")
         body = p.build_extra_body(
             provider_preferences={"allow": ["anthropic"], "sort": "price"}

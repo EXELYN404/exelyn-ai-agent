@@ -553,16 +553,16 @@ class TestLoadGatewayConfig:
         exelyn_home.mkdir()
         (exelyn_home / "config.yaml").write_text(
             "gateway:\n"
-            "  room_link_url: https://peer.example.test/exelyn\n",
+            "  room_link_url: https://peer.example.test/hermes\n",
             encoding="utf-8",
         )
         monkeypatch.setenv("EXELYN_HOME", str(exelyn_home))
 
         config = load_gateway_config()
 
-        assert config.room_link_url == "https://peer.example.test/exelyn"
+        assert config.room_link_url == "https://peer.example.test/hermes"
         assert GatewayConfig.from_dict(config.to_dict()).room_link_url == (
-            "https://peer.example.test/exelyn"
+            "https://peer.example.test/hermes"
         )
 
 

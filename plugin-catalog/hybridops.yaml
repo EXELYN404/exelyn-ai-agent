@@ -1,6 +1,6 @@
 name: hybridops
 title: HybridOps Recovery
-repo: https://github.com/hybridops-tech/exelyn-plugin-hybridops
+repo: https://github.com/hybridops-tech/hermes-plugin-hybridops
 sha: f49a02346cb72e981487622ce77041efcf91c189
 version: "0.1.0"
 description: >-
@@ -18,7 +18,7 @@ maintainer: hybridops-tech
 tier: community
 category: automation
 requires_exelyn: ">=0.23.3"
-docs_url: https://github.com/hybridops-tech/exelyn-plugin-hybridops#readme
+docs_url: https://github.com/hybridops-tech/hermes-plugin-hybridops#readme
 readme: true
 platforms:
   - linux

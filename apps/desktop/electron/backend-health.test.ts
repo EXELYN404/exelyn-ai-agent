@@ -427,14 +427,14 @@ test('isServerSideHttpError detects 502/503/504', () => {
 
 test('isEXELYNCloudAgentUrl detects cloud agent hosts', () => {
   // Positive cases
-  assert.equal(isEXELYNCloudAgentUrl('https://ares-3009.agents.exelyn404.com'), true)
-  assert.equal(isEXELYNCloudAgentUrl('https://ares-3009.agents.exelyn404.com/api/health'), true)
-  assert.equal(isEXELYNCloudAgentUrl('http://test.agents.exelyn404.com'), true)
+  assert.equal(isEXELYNCloudAgentUrl('https://ares-3009.agents.nousresearch.com'), true)
+  assert.equal(isEXELYNCloudAgentUrl('https://ares-3009.agents.nousresearch.com/api/health'), true)
+  assert.equal(isEXELYNCloudAgentUrl('http://test.agents.nousresearch.com'), true)
 
   // Negative cases
   assert.equal(isEXELYNCloudAgentUrl('http://127.0.0.1:9000'), false)
   assert.equal(isEXELYNCloudAgentUrl('https://gateway.example.com'), false)
-  assert.equal(isEXELYNCloudAgentUrl('https://exelyn404.com'), false)
+  assert.equal(isEXELYNCloudAgentUrl('https://nousresearch.com'), false)
   assert.equal(isEXELYNCloudAgentUrl('not-a-url'), false)
 })
 
@@ -443,7 +443,7 @@ test('waitForEXELYNReady classifies a persistent cloud agent 503 as cloud-backen
   const currentTime = { value: 0 }
 
   try {
-    await waitForEXELYNReady('https://ares-3009.agents.exelyn404.com', {
+    await waitForEXELYNReady('https://ares-3009.agents.nousresearch.com', {
       fetchPublicJson: async () => {
         attempts++
         // Always return 503
@@ -537,7 +537,7 @@ test('isServerSideHttpError structured path excludes 500/401/403/404/429 even wh
 test('makeEXELYNCloudBackendDownError produces the Cloud shape and preserves cause', () => {
   const err = new Error('upstream unavailable') as any
   err.statusCode = 503
-  const result = makeEXELYNCloudBackendDownError('https://ares-3009.agents.exelyn404.com', err)
+  const result = makeEXELYNCloudBackendDownError('https://ares-3009.agents.nousresearch.com', err)
   assert.ok(result)
   assert.equal((result as any).isCloudBackendDown, true)
   assert.equal((result as any).statusCode, 503)
@@ -547,7 +547,7 @@ test('makeEXELYNCloudBackendDownError produces the Cloud shape and preserves cau
 test('makeEXELYNCloudBackendDownError returns null for a Cloud 401 (routes to reauth)', () => {
   const err = new Error('Unauthorized') as any
   err.statusCode = 401
-  assert.equal(makeEXELYNCloudBackendDownError('https://ares-3009.agents.exelyn404.com', err), null)
+  assert.equal(makeEXELYNCloudBackendDownError('https://ares-3009.agents.nousresearch.com', err), null)
 })
 
 test('makeEXELYNCloudBackendDownError returns null for a non-Cloud 503 (generic remote failure)', () => {
@@ -559,7 +559,7 @@ test('makeEXELYNCloudBackendDownError returns null for a non-Cloud 503 (generic 
 
 test('makeEXELYNCloudBackendDownError preserves legacy string-prefix compatibility', () => {
   const result = makeEXELYNCloudBackendDownError(
-    'https://ares-3009.agents.exelyn404.com',
+    'https://ares-3009.agents.nousresearch.com',
     new Error('503: Service Unavailable')
   )
 

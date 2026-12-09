@@ -7,7 +7,7 @@ description: "The athlete's own training and health data from 39 apps (Garmin, O
 maintainer: athletedata
 tier: community
 category: tools
-docs_url: https://github.com/athletedata-health/mcp#exelyn-agent
+docs_url: https://github.com/athletedata-health/mcp#hermes-agent
 requires_exelyn: ">=0.21.6"
 readme: true
 platforms: []
