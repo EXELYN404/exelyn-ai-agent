@@ -1,0 +1,16 @@
+name: exelyn-telegram-business
+repo: https://github.com/EXELYN404/exelyn-labs-plugins
+sha: f9fd3a3f3990369e7a8b01eccc7fd2eba9f10bc7
+subdir: telegram-business
+description: "Observe-with-approval Telegram Business Mode (secretary bot): EXELYN drafts replies to your customers' messages and DMs each draft to you with Send, Edit and Discard buttons; nothing reaches a customer until you tap Send. A EXELYN Labs plugin: built by EXELYN404, not supported. Disclosure — each customer message is sent to your active EXELYN model to draft the reply, and drafts and connection records are stored locally in <EXELYN_HOME>/telegram-business/state.db."
+maintainer: EXELYN404
+tier: community
+category: platform
+docs_url: https://github.com/EXELYN404/exelyn-labs-plugins/tree/main/telegram-business
+image: https://raw.githubusercontent.com/EXELYN404/exelyn-labs-plugins/f9fd3a3f3990369e7a8b01eccc7fd2eba9f10bc7/assets/telegram-business.jpg
+platforms: []
+capabilities:
+  provides_tools: []
+  provides_hooks: []
+  provides_middleware: []
+  requires_env: []

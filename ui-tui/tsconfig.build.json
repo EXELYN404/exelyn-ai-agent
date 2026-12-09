@@ -1,0 +1,8 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "paths": {
+      "@exelyn/ink": ["src/types/exelyn-ink.d.ts"]
+    }
+  }
+}

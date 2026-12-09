@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Run Python in this checkout's environment: `scripts/exelyn-python ARGS...`.
+#
+# A GitHub Actions job runs the interpreter setup-pm exported as EXELYN_PYTHON,
+# so a recipe never re-runs setup on a runner. Anywhere else EXELYN_PYTHON may
+# be inherited from a wrapped `exelyn` (a release venv without the dev tools),
+# so scripts/run-in-exelyn-env applies (and if stale, syncs) the environment
+# `source ./activate` gives a shell.
+set -euo pipefail
+
+if [ "${GITHUB_ACTIONS:-}" = true ] && [ -z "${__EXELYN_ACTIVATED:-}" ] && [ -n "${EXELYN_PYTHON:-}" ] \
+    && [ -x "$EXELYN_PYTHON" ]; then
+    exec "$EXELYN_PYTHON" "$@"
+fi
+exec "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/run-in-exelyn-env" python "$@"
