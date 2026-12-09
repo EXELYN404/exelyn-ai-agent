@@ -965,10 +965,10 @@ fn conversation_context(session: &Session, input: &str) -> String {
 
 fn title_from(input: &str) -> String {
     let line = input.lines().next().unwrap_or("New session").trim();
-    if line.chars().count() > 56 {
-        format!("{}…", line.chars().take(56).collect::<String>())
-    } else if line.is_empty() {
+    if line.is_empty() || crate::sessions::is_system_title(line) {
         "New session".into()
+    } else if line.chars().count() > 56 {
+        format!("{}…", line.chars().take(56).collect::<String>())
     } else {
         line.to_string()
     }

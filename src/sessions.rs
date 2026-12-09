@@ -102,14 +102,56 @@ impl SessionStore {
                 continue;
             };
             out.push(SessionMeta {
-                id: session.id,
-                title: session.title,
+                id: session.id.clone(),
+                title: display_title(&session),
                 updated_at: session.updated_at,
                 messages: session.messages.len(),
             });
         }
         out.sort_by_key(|session| std::cmp::Reverse(session.updated_at));
         Ok(out)
+    }
+}
+
+/// Older sessions could inherit the system prompt as their title because the
+/// first stored user turn was introspective. Prefer a real user request when
+/// presenting the session list, and keep the fallback unique per session.
+pub fn display_title(session: &Session) -> String {
+    let stored = session.title.trim();
+    if !stored.is_empty() && stored != "New session" && !is_system_title(stored) {
+        return truncate_title(stored);
+    }
+    for message in &session.messages {
+        if message.role != "user" {
+            continue;
+        }
+        let candidate = truncate_title(message.content.as_deref().unwrap_or(""));
+        if !candidate.is_empty() && !is_system_title(&candidate) {
+            return candidate;
+        }
+    }
+    let short = session.id.get(..8).unwrap_or(&session.id);
+    format!("Session {short}")
+}
+
+pub fn is_system_title(value: &str) -> bool {
+    let value = value.trim_start().to_ascii_lowercase();
+    value.starts_with("you are the exelyn")
+        || value.starts_with("you are exelyn")
+        || (value.starts_with("you are ")
+            && (value.contains("agent") || value.contains("assistant")))
+}
+
+fn truncate_title(value: &str) -> String {
+    let line = value
+        .lines()
+        .map(str::trim)
+        .find(|line| !line.is_empty())
+        .unwrap_or("");
+    if line.chars().count() > 56 {
+        format!("{}…", line.chars().take(56).collect::<String>())
+    } else {
+        line.to_string()
     }
 }
 
@@ -128,6 +170,41 @@ mod tests {
         let loaded = store.load(&a.id).unwrap().unwrap();
         assert_eq!(loaded.messages.len(), 1);
         assert_eq!(store.list().unwrap().len(), 1);
+        let _ = fs::remove_dir_all(root);
+    }
+
+    #[test]
+    fn system_prompt_title_is_replaced_by_the_first_user_request() {
+        let root =
+            std::env::temp_dir().join(format!("exelyn-session-title-{}", uuid::Uuid::new_v4()));
+        let store = SessionStore::new(&root);
+        let mut session = store
+            .create("You are the EXELYN agent. You have persistent memory.")
+            .unwrap();
+        session
+            .messages
+            .push(Message::user("Fix the login redirect"));
+        store.save(&mut session).unwrap();
+
+        assert_eq!(store.list().unwrap()[0].title, "Fix the login redirect");
+        let _ = fs::remove_dir_all(root);
+    }
+
+    #[test]
+    fn system_prompt_title_without_a_user_request_gets_a_unique_fallback() {
+        let root =
+            std::env::temp_dir().join(format!("exelyn-session-fallback-{}", uuid::Uuid::new_v4()));
+        let store = SessionStore::new(&root);
+        store
+            .create("You are the EXELYN agent. You have persistent memory.")
+            .unwrap();
+
+        let title = store.list().unwrap()[0].title.clone();
+        assert!(title.starts_with("Session "));
+        assert_ne!(
+            title,
+            "You are the EXELYN agent. You have persistent memory."
+        );
         let _ = fs::remove_dir_all(root);
     }
 }
