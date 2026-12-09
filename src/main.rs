@@ -24,7 +24,7 @@ mod tui;
 mod types;
 
 use config::{ApprovalMode, Config, ProviderKind, APP_NAME};
-use providers::ProviderClient;
+use providers::{ModelInfo, ProviderClient};
 
 #[derive(Parser, Debug)]
 #[command(
@@ -297,7 +297,7 @@ async fn model_command(model: Option<String>, list: bool) -> Result<()> {
     if list {
         let models = ProviderClient::new(&cfg)?.list_models().await?;
         for model in models {
-            println!("{}", model.id);
+            println!("{}{}", model.id, if model.free { "  [free]" } else { "" });
         }
         return Ok(());
     }
@@ -696,17 +696,37 @@ fn choose_provider(current: ProviderKind) -> Result<ProviderKind> {
         .ok_or_else(|| anyhow::anyhow!("provider must be 1-4"))
 }
 
+fn preferred_model_index(provider: ProviderKind, models: &[ModelInfo]) -> usize {
+    if provider == ProviderKind::Kilo {
+        if let Some(index) = models.iter().position(|model| model.id == "kilo-auto/free") {
+            return index;
+        }
+    }
+    models.iter().position(|model| model.free).unwrap_or(0)
+}
+
 async fn list_and_choose(cfg: &Config) -> Result<String> {
     let provider = ProviderClient::new(cfg)?;
     let models = provider.list_models().await?;
     if models.is_empty() {
         anyhow::bail!("provider returned no models");
     }
+    let default = preferred_model_index(cfg.provider, &models);
     println!("Models from {}:", cfg.provider.label());
     for (index, model) in models.iter().take(40).enumerate() {
-        println!("  {:>2}. {:<48} {}", index + 1, model.id, model.name);
+        println!(
+            "  {:>2}. {:<48} {}{}",
+            index + 1,
+            model.id,
+            model.name,
+            if model.free { "  [free]" } else { "" }
+        );
     }
-    let answer = prompt(&format!("Model [1-{}]: ", models.len().min(40)))?;
+    let answer = prompt(&format!(
+        "Model [1-{}, default {}]: ",
+        models.len().min(40),
+        models[default].id
+    ))?;
     if let Ok(index) = answer.trim().parse::<usize>() {
         if let Some(model) = models.get(index.saturating_sub(1)) {
             return Ok(model.id.clone());
@@ -715,7 +735,7 @@ async fn list_and_choose(cfg: &Config) -> Result<String> {
     if !answer.trim().is_empty() {
         return Ok(answer.trim().to_string());
     }
-    Ok(models[0].id.clone())
+    Ok(models[default].id.clone())
 }
 
 fn prompt(label: &str) -> Result<String> {
@@ -740,7 +760,7 @@ fn print_summary(cfg: &Config) {
     println!("  approval  {}", cfg.approval_mode);
     println!(
         "  config    {}",
-        config::home_root().join("config.toml").display()
+        config::active_config_path(&config::home_root()).display()
     );
     println!("  tui       exelyn --tui");
     println!("  telegram  exelyn gateway");

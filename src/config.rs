@@ -672,6 +672,10 @@ fn existing_config_path(root: &Path) -> Option<PathBuf> {
     toml.exists().then_some(toml)
 }
 
+pub fn active_config_path(root: &Path) -> PathBuf {
+    existing_config_path(root).unwrap_or_else(|| config_path(root))
+}
+
 pub fn auth_path(root: &Path) -> PathBuf {
     root.join("auth.json")
 }
@@ -708,7 +712,7 @@ impl Config {
 
     pub fn save_to(&self, root: &Path) -> Result<()> {
         fs::create_dir_all(root).with_context(|| format!("create {}", root.display()))?;
-        let path = existing_config_path(root).unwrap_or_else(|| config_path(root));
+        let path = active_config_path(root);
         let text = if path.extension().and_then(|v| v.to_str()) == Some("yaml")
             || path.extension().and_then(|v| v.to_str()) == Some("yml")
         {

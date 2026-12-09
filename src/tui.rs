@@ -116,6 +116,7 @@ struct App {
     blocks: Vec<Block>,
     input: String,
     cursor: usize,
+    slash_index: usize,
     history: Vec<String>,
     history_index: Option<usize>,
     scroll: u16,
@@ -158,6 +159,7 @@ impl App {
             blocks: Vec::new(),
             input: String::new(),
             cursor: 0,
+            slash_index: 0,
             history: Vec::new(),
             history_index: None,
             scroll: 0,
@@ -605,11 +607,26 @@ impl App {
                 ));
             }
             "/model" => {
-                if !rest.is_empty() {
-                    match self.runtime.set_model(rest).await {
+                let requested = if rest.eq_ignore_ascii_case("free") {
+                    match self.runtime.models().await {
+                        Ok(models) => models
+                            .iter()
+                            .find(|model| model.free)
+                            .map(|model| model.id.clone())
+                            .unwrap_or_else(|| "kilo-auto/free".into()),
+                        Err(error) => {
+                            self.error(error.to_string());
+                            return;
+                        }
+                    }
+                } else {
+                    rest.to_string()
+                };
+                if !requested.is_empty() {
+                    match self.runtime.set_model(&requested).await {
                         Ok(()) => {
-                            self.model = rest.to_string();
-                            self.notice(format!("Model set to {rest}"));
+                            self.model = requested.clone();
+                            self.notice(format!("Model set to {requested}"));
                         }
                         Err(error) => self.error(error.to_string()),
                     }
@@ -618,11 +635,18 @@ impl App {
                         Ok(models) => {
                             let body = models
                                 .iter()
-                                .take(30)
-                                .map(|model| format!("  {}  {}", model.id, model.name))
+                                .take(40)
+                                .map(|model| {
+                                    format!(
+                                        "  {}  {}{}",
+                                        model.id,
+                                        model.name,
+                                        if model.free { "  [free]" } else { "" }
+                                    )
+                                })
                                 .collect::<Vec<_>>()
                                 .join("\n");
-                            self.notice(format!("Models from {}:\n{}\n\nUse /model <id> to switch.", self.provider, body));
+                            self.notice(format!("Models from {}:\n{}\n\nUse /model <id> or /model free to switch.", self.provider, body));
                         }
                         Err(error) => self.error(error.to_string()),
                     }
@@ -887,6 +911,37 @@ impl App {
             return;
         }
 
+        let matches = slash_matches(&self.input);
+        if !matches.is_empty() {
+            let selected = self.slash_index.min(matches.len() - 1);
+            match key.code {
+                KeyCode::Tab | KeyCode::Down => {
+                    self.slash_index = (selected + 1) % matches.len();
+                    self.input = matches[self.slash_index].0.to_string();
+                    self.cursor = self.input.chars().count();
+                    return;
+                }
+                KeyCode::Up => {
+                    self.slash_index = if selected == 0 {
+                        matches.len() - 1
+                    } else {
+                        selected - 1
+                    };
+                    self.input = matches[self.slash_index].0.to_string();
+                    self.cursor = self.input.chars().count();
+                    return;
+                }
+                KeyCode::Enter if self.input != matches[selected].0 => {
+                    self.input = matches[selected].0.to_string();
+                    self.cursor = self.input.chars().count();
+                    self.slash_index = 0;
+                    Box::pin(self.submit()).await;
+                    return;
+                }
+                _ => {}
+            }
+        }
+
         if key.modifiers.contains(KeyModifiers::CONTROL) {
             match key.code {
                 KeyCode::Char('c') | KeyCode::Char('q') => self.quit = true,
@@ -919,6 +974,7 @@ impl App {
                     let index = byte_index(&self.input, self.cursor - 1);
                     self.input.remove(index);
                     self.cursor -= 1;
+                    self.slash_index = 0;
                 }
             }
             KeyCode::Delete => {
@@ -976,6 +1032,7 @@ impl App {
                 let index = byte_index(&self.input, self.cursor);
                 self.input.insert(index, c);
                 self.cursor += 1;
+                self.slash_index = 0;
             }
             _ => {}
         }
@@ -989,14 +1046,19 @@ fn byte_index(text: &str, chars: usize) -> usize {
         .unwrap_or(text.len())
 }
 
-fn complete_slash(input: &str) -> Option<String> {
-    if !input.starts_with('/') || input.contains(' ') {
-        return None;
+fn slash_matches(input: &str) -> Vec<(&'static str, &'static str)> {
+    if !input.starts_with('/') || input.chars().any(char::is_whitespace) {
+        return Vec::new();
     }
-    let matches: Vec<_> = SLASHES
+    SLASHES
         .iter()
+        .copied()
         .filter(|(name, _)| name.starts_with(input))
-        .collect();
+        .collect()
+}
+
+fn complete_slash(input: &str) -> Option<String> {
+    let matches = slash_matches(input);
     if matches.len() == 1 {
         Some(matches[0].0.to_string())
     } else {
@@ -1102,6 +1164,7 @@ fn draw(frame: &mut Frame, app: &mut App) {
     }
     draw_status(frame, app, rows[2]);
     draw_input(frame, app, rows[3]);
+    draw_slash_menu(frame, app, area);
 
     if app.approval.is_some() {
         draw_approval(frame, app, area);
@@ -1474,13 +1537,12 @@ fn draw_status(frame: &mut Frame, app: &App, area: Rect) {
 
 fn draw_input(frame: &mut Frame, app: &mut App, area: Rect) {
     let hint = if app.input.starts_with('/') {
-        SLASHES
-            .iter()
-            .filter(|(name, _)| name.starts_with(&app.input))
-            .take(4)
-            .map(|(name, _)| *name)
-            .collect::<Vec<_>>()
-            .join("  ")
+        let count = slash_matches(&app.input).len();
+        if count == 0 {
+            "no matching command".into()
+        } else {
+            format!("{count} commands · Tab insert · ↑↓ select")
+        }
     } else {
         "Enter to send".into()
     };
@@ -1511,6 +1573,59 @@ fn draw_input(frame: &mut Frame, app: &mut App, area: Rect) {
         x.min(inner.right().saturating_sub(1)),
         cursor_row.min(inner.bottom().saturating_sub(1)),
     ));
+}
+
+fn draw_slash_menu(frame: &mut Frame, app: &App, area: Rect) {
+    let matches = slash_matches(&app.input);
+    if matches.is_empty() {
+        return;
+    }
+    let visible = matches.len().min(10);
+    let width = area.width.saturating_sub(8).clamp(36, 84);
+    let height = visible as u16 + 2;
+    let rect = Rect::new(
+        area.x + (area.width.saturating_sub(width)) / 2,
+        area.bottom().saturating_sub(6 + height).max(area.y),
+        width,
+        height,
+    );
+    frame.render_widget(Clear, rect);
+    let block = UiBlock::default()
+        .borders(Borders::ALL)
+        .border_style(Style::default().fg(BORDER))
+        .style(Style::default().bg(PANEL))
+        .title(Span::styled(
+            " commands · ↑↓ select · Tab insert ",
+            Style::default().fg(MUTED),
+        ));
+    let inner = block.inner(rect);
+    frame.render_widget(block, rect);
+
+    let selected = app.slash_index.min(matches.len() - 1);
+    let start = selected.saturating_sub(visible.saturating_sub(1));
+    let lines = matches
+        .iter()
+        .skip(start)
+        .take(visible)
+        .enumerate()
+        .map(|(offset, (name, description))| {
+            let active = start + offset == selected;
+            let style = if active {
+                Style::default().fg(TEXT).bg(BORDER)
+            } else {
+                Style::default().fg(MUTED)
+            };
+            Line::from(vec![
+                Span::styled(if active { "› " } else { "  " }, Style::default().fg(CYAN)),
+                Span::styled(
+                    format!("{name:<12}"),
+                    style.fg(if active { CYAN } else { VIOLET }),
+                ),
+                Span::styled(short(description, width as usize - 18), style),
+            ])
+        })
+        .collect::<Vec<_>>();
+    frame.render_widget(Paragraph::new(Text::from(lines)), inner);
 }
 
 fn draw_approval(frame: &mut Frame, app: &App, area: Rect) {
@@ -1623,6 +1738,15 @@ mod tests {
         assert_eq!(complete_slash("/he"), Some("/help".into()));
         assert_eq!(complete_slash("/zzz"), None);
         assert_eq!(complete_slash("/help now"), None);
+    }
+
+    #[test]
+    fn slash_menu_exposes_every_command() {
+        assert_eq!(slash_matches("/").len(), SLASHES.len());
+        assert!(slash_matches("/cap")
+            .iter()
+            .any(|(name, _)| *name == "/capsule"));
+        assert!(slash_matches("/model ").is_empty());
     }
 
     #[test]

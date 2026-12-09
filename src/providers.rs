@@ -16,6 +16,8 @@ pub struct ModelInfo {
     pub id: String,
     #[serde(default)]
     pub name: String,
+    #[serde(default)]
+    pub free: bool,
 }
 
 #[derive(Clone, Debug)]
@@ -97,43 +99,60 @@ impl ProviderClient {
         events: &mpsc::UnboundedSender<AgentEvent>,
         agent: &str,
     ) -> Result<AssistantTurn> {
-        let mut payload = json!({
-            "model": self.model,
-            "messages": messages,
-            "stream": true,
-        });
-        if !tools.is_empty() {
-            payload["tools"] = Value::Array(tools.to_vec());
-            payload["tool_choice"] = json!("auto");
-        }
+        let mut model = self.model.clone();
+        let mut tried_free = false;
+        let resp = loop {
+            let mut payload = json!({
+                "model": model,
+                "messages": messages,
+                "stream": true,
+            });
+            if !tools.is_empty() {
+                payload["tools"] = Value::Array(tools.to_vec());
+                payload["tool_choice"] = json!("auto");
+            }
 
-        let mut request = self
-            .http
-            .post(format!("{}/chat/completions", self.base_url))
-            .header(AUTHORIZATION, format!("Bearer {}", self.api_key))
-            .header(CONTENT_TYPE, "application/json")
-            .header(USER_AGENT, "exelyn-agent/0.1")
-            .json(&payload);
-        if self.kind == ProviderKind::OpenRouter {
-            request = request
-                .header(
-                    "HTTP-Referer",
-                    "https://github.com/EXELYN404/exelyn-ai-agent",
-                )
-                .header("X-Title", "EXELYN AGENT");
-        }
+            let mut request = self
+                .http
+                .post(format!("{}/chat/completions", self.base_url))
+                .header(AUTHORIZATION, format!("Bearer {}", self.api_key))
+                .header(CONTENT_TYPE, "application/json")
+                .header(USER_AGENT, "exelyn-agent/0.1")
+                .json(&payload);
+            if self.kind == ProviderKind::OpenRouter {
+                request = request
+                    .header(
+                        "HTTP-Referer",
+                        "https://github.com/EXELYN404/exelyn-ai-agent",
+                    )
+                    .header("X-Title", "EXELYN AGENT");
+            }
 
-        let resp = request.send().await.context("POST chat/completions")?;
-        let status = resp.status();
-        if !status.is_success() {
-            let body = resp.text().await.unwrap_or_default();
-            anyhow::bail!(
-                "{} chat endpoint returned {}: {}",
-                self.kind.label(),
-                status,
-                truncate(&body, 600)
-            );
-        }
+            let resp = request.send().await.context("POST chat/completions")?;
+            let status = resp.status();
+            if !status.is_success() {
+                let body = resp.text().await.unwrap_or_default();
+                if status.as_u16() == 402
+                    && self.kind == ProviderKind::Kilo
+                    && !tried_free
+                    && model != "kilo-auto/free"
+                {
+                    let _ = events.send(AgentEvent::Notice(
+                        "Kilo Code model needs credits; retrying with kilo-auto/free.".into(),
+                    ));
+                    model = "kilo-auto/free".into();
+                    tried_free = true;
+                    continue;
+                }
+                anyhow::bail!(
+                    "{} chat endpoint returned {}: {}",
+                    self.kind.label(),
+                    status,
+                    truncate(&body, 600)
+                );
+            }
+            break resp;
+        };
 
         let content_type = resp
             .headers()
@@ -375,13 +394,18 @@ fn parse_models(body: &str) -> Result<Vec<ModelInfo>> {
                 .and_then(Value::as_str)
                 .unwrap_or("")
                 .to_string();
+            let free = item
+                .get("isFree")
+                .and_then(Value::as_bool)
+                .unwrap_or_else(|| id.ends_with(":free") || id == "kilo-auto/free");
             models.push(ModelInfo {
                 id: id.to_string(),
                 name,
+                free,
             });
         }
     }
-    models.sort_by(|a, b| a.id.cmp(&b.id));
+    models.sort_by(|a, b| b.free.cmp(&a.free).then(a.id.cmp(&b.id)));
     models.dedup_by(|a, b| a.id == b.id);
     Ok(models)
 }
@@ -534,6 +558,17 @@ mod tests {
         let models = parse_models(wrapped).unwrap();
         assert_eq!(models.len(), 2);
         assert_eq!(models[1].id, "openai/gpt-5");
+    }
+
+    #[test]
+    fn free_models_sort_first() {
+        let body = r#"{"data":[{"id":"aion-labs/paid"},{"id":"kilo-auto/free","isFree":true},{"id":"vendor/model:free"}]}"#;
+        let models = parse_models(body).unwrap();
+        assert_eq!(models[0].id, "kilo-auto/free");
+        assert_eq!(models[1].id, "vendor/model:free");
+        assert!(models[0].free);
+        assert!(models[1].free);
+        assert!(!models[2].free);
     }
 
     #[test]
