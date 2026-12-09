@@ -5,7 +5,7 @@ use std::path::{Path, PathBuf};
 use std::str::FromStr;
 
 use anyhow::{Context, Result};
-use serde::{Deserialize, Serialize};
+use serde::{Deserialize, Deserializer, Serialize};
 
 pub const APP_NAME: &str = "EXELYN AGENT";
 pub const APP_HOME_DIR: &str = ".exelyn";
@@ -369,13 +369,50 @@ impl Default for ProactiveConfig {
     }
 }
 
+#[derive(Deserialize)]
+#[serde(untagged)]
+enum ModelValue {
+    Text(String),
+    Detailed(ModelDetails),
+}
+
+#[derive(Deserialize)]
+struct ModelDetails {
+    #[serde(default)]
+    default: Option<String>,
+    #[serde(default)]
+    name: Option<String>,
+    #[serde(default)]
+    id: Option<String>,
+    #[serde(default)]
+    model: Option<String>,
+    #[serde(default)]
+    slug: Option<String>,
+}
+
+fn deserialize_model<'de, D>(deserializer: D) -> Result<String, D::Error>
+where
+    D: Deserializer<'de>,
+{
+    Ok(match ModelValue::deserialize(deserializer)? {
+        ModelValue::Text(value) => value,
+        ModelValue::Detailed(details) => details
+            .default
+            .or(details.name)
+            .or(details.id)
+            .or(details.model)
+            .or(details.slug)
+            .unwrap_or_default(),
+    })
+}
+
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct Config {
     #[serde(default = "default_schema")]
     pub schema: u32,
     #[serde(default = "default_provider")]
     pub provider: ProviderKind,
-    #[serde(default)]
+    #[serde(default, deserialize_with = "deserialize_model")]
     pub model: String,
     #[serde(default)]
     pub api_key: String,
@@ -787,6 +824,20 @@ mod tests {
         cfg.save_to(&root).unwrap();
         assert!(yaml_config_path(&root).exists());
         assert!(!config_path(&root).exists());
+        let _ = fs::remove_dir_all(root);
+    }
+
+    #[test]
+    fn legacy_model_mapping_is_accepted() {
+        let root = env::temp_dir().join(format!("exelyn-legacy-model-{}", uuid::Uuid::new_v4()));
+        fs::create_dir_all(&root).unwrap();
+        fs::write(
+            yaml_config_path(&root),
+            "model:\n  provider: openrouter\n  default: openrouter/auto\n  base_url: ''\n  api_mode: chat_completions\n",
+        )
+        .unwrap();
+        let cfg = Config::load_from(&root).unwrap();
+        assert_eq!(cfg.model, "openrouter/auto");
         let _ = fs::remove_dir_all(root);
     }
 
