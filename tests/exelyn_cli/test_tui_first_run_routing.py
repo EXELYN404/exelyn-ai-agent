@@ -74,6 +74,14 @@ def test_blank_install_classic_cli_still_gets_the_guard(monkeypatch):
     assert _run_chat(monkeypatch, ["chat", "--cli"], provider_configured=False) == ["guard"]
 
 
+def test_blank_install_configured_tui_still_reaches_the_guard(monkeypatch):
+    """A display.interface=tui default must not paint an alt-screen before first-run setup."""
+    import exelyn_cli.main as main_mod
+
+    monkeypatch.setattr(main_mod, "_resolve_use_tui", lambda _args: True)
+    assert _run_chat(monkeypatch, ["chat"], provider_configured=False) == ["guard"]
+
+
 def test_a_classic_chat_that_ignores_config_gets_no_setup_offer(monkeypatch):
     """Under EXELYN_IGNORE_USER_CONFIG=1 a provider saved only in config.yaml is invisible, and `exelyn setup`
     is refused: the explicit route (--provider/--model/--base-url) goes on to the launch."""

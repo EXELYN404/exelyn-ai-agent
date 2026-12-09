@@ -163,7 +163,7 @@ _POWER_ROWS: tuple[tuple[str, str], ...] = (
     ("github-copilot", "GitHub Copilot — GitHub device sign-in (gho_ token)"),
     ("free", "Free, start now — no account, no API key"),
     ("portal", "Sign in to EXELYN Portal — 300+ models + web, image, browser tools"),
-    ("own", "Use my own API key or a subscription (ChatGPT, OpenCode Go, …)"),
+    ("own", "Browse all providers & portals — API key, subscription, local, custom"),
 )
 
 

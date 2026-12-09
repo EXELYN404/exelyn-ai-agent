@@ -1485,10 +1485,10 @@ def cmd_chat(args):
 
     _warn_retired_xai_models()
 
-    # The TUI owns its first-run state: it renders "Setup Required" with in-place /setup.
-    # The classic prompt only fronts the classic CLI.
+    # Blank installs reach setup before the TUI; an explicit --tui keeps Setup Required.
     provider_configured = _has_any_provider_configured()
-    if not use_tui and not provider_configured and not user_config_ignored():  # setup is refused under the flag
+    explicit_tui = getattr(args, "tui", False) or getattr(args, "tui_native", False)
+    if not provider_configured and not user_config_ignored() and not explicit_tui:
         _first_run_setup_guard(args)
         return
 
