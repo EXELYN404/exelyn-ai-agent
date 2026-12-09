@@ -863,6 +863,19 @@ pub fn tool_definitions() -> Vec<Value> {
             }),
         ),
         tool(
+            "skill_create",
+            "Create or update a reusable Markdown skill after a task reveals a repeatable procedure.",
+            json!({
+                "type":"object",
+                "properties":{
+                    "name":{"type":"string","description":"Short skill name, for example deploy-rust"},
+                    "description":{"type":"string","description":"One-line description shown in the skill index"},
+                    "body":{"type":"string","description":"The procedure, checklist or examples"}
+                },
+                "required":["name","body"]
+            }),
+        ),
+        tool(
             "cron_add",
             "Schedule a recurring agent prompt.",
             json!({
@@ -1008,6 +1021,16 @@ mod tests {
             "original"
         );
         let _ = std::fs::remove_dir_all(root);
+    }
+
+    #[test]
+    fn skill_create_is_exposed_to_the_model() {
+        assert!(tool_definitions().iter().any(|tool| {
+            tool.get("function")
+                .and_then(|function| function.get("name"))
+                .and_then(Value::as_str)
+                == Some("skill_create")
+        }));
     }
 
     #[tokio::test]
