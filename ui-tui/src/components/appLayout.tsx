@@ -33,7 +33,7 @@ import { AgentsOverlay } from './agentsOverlay.js'
 import { LiveAgentsPanel } from './agentsPanel.js'
 import { GoodVibesHeart, StatusRule, StickyPromptTracker, TranscriptScrollbar } from './appChrome.js'
 import { FloatingOverlays, PromptZone } from './appOverlays.js'
-import { Banner, Panel, SessionPanel } from './branding.js'
+import { BannerFrame, Panel, SessionPanel } from './branding.js'
 import { HalfBlockImage, KittyImage } from './cellImage.js'
 import { FpsOverlay } from './fpsOverlay.js'
 import { GoalBar } from './goalBar.js'
@@ -41,6 +41,7 @@ import { HelpHint } from './helpHint.js'
 import { Journey } from './journey.js'
 import { LoopBar } from './loopBar.js'
 import { MessageLine } from './messageLine.js'
+import { MultiAgentRail } from './multiAgentRail.js'
 import { PasteHint } from './pasteSections.js'
 import { QueuedMessages } from './queuedMessages.js'
 import { RewindFocusScroller, useBacktrackHint, useRewindFocusIndex } from './rewindFocus.js'
@@ -220,8 +221,6 @@ const TranscriptPane = memo(function TranscriptPane({
           {row.msg.kind === 'intro' ? (
             nativeMode ? null : (
               <Box flexDirection="column" paddingTop={1}>
-                <Banner maxWidth={Math.max(1, composer.cols - 2)} t={ui.theme} />
-
                 {row.msg.info && (
                   <SessionPanel
                     info={row.msg.info}
@@ -379,7 +378,7 @@ const ComposerPane = memo(function ComposerPane({
 
   const promptWidth = composerPromptWidth(promptText)
   const promptBlank = ' '.repeat(promptWidth)
-  const inputColumns = stableComposerColumns(composer.cols, promptWidth, TERMUX_TUI_MODE)
+  const inputColumns = stableComposerColumns(Math.max(8, composer.cols - 4), promptWidth, TERMUX_TUI_MODE)
   // A paste expanded for editing can be taller than the screen: show a window
   // of rows that follows the cursor instead of pushing it off the bottom.
   const inputSel = useStore($inputSelection)
@@ -480,8 +479,11 @@ const ComposerPane = memo(function ComposerPane({
       <AmbientDock placement="dock-top" />
 
       <Box
+        borderColor={ui.theme.color.border}
+        borderStyle="round"
         flexDirection="column"
         marginTop={nativeMode || ui.statusBar === 'top' ? 0 : 1}
+        paddingX={1}
         position={nativeMode ? undefined : 'relative'}
       >
         {!nativeMode && <FloatingOverlays {...floatingOverlayProps} />}
@@ -509,7 +511,7 @@ const ComposerPane = memo(function ComposerPane({
               onMouseDrag={dragFromPromptRow}
               onMouseUp={endInputDrag}
               position="relative"
-              width={Math.max(1, composer.cols - 2)}
+              width={Math.max(1, composer.cols - 6)}
             >
               <Box width={promptWidth}>
                 {sh ? (
@@ -560,7 +562,7 @@ const ComposerPane = memo(function ComposerPane({
 
       {nativeMode && composer.input === '?' && !composer.inputBuf.length && <HelpHint nativeMode t={ui.theme} />}
 
-      {!composer.empty && !ui.sid && <Text color={ui.theme.color.muted}>☤ {ui.status}</Text>}
+      {!composer.empty && !ui.sid && <Text color={ui.theme.color.muted}>◈ {ui.status}</Text>}
 
       <AmbientDock placement="dock-bottom" />
       <StatusRulePane at="bottom" composer={composer} nativeMode={nativeMode} status={status} />
@@ -661,27 +663,35 @@ export const AppLayout = memo(function AppLayout({
     <Shell {...shellProps}>
       <Box flexDirection="column" flexGrow={1} position={NATIVE_MODE ? undefined : 'relative'}>
         <Box flexDirection="row" flexGrow={1}>
-          {!overlay.agents && !overlay.journey && <AmbientRail side="left" />}
-          {overlay.agents ? (
-            <PerfPane id="agents">
-              <AgentsOverlayPane />
-            </PerfPane>
-          ) : overlay.journey ? (
-            <PerfPane id="journey">
-              <JourneyPane />
-            </PerfPane>
-          ) : (
-            <PerfPane id="transcript">
-              <TranscriptPane
-                actions={actions}
-                composer={composer}
-                nativeMode={NATIVE_MODE}
-                progress={progress}
-                transcript={transcript}
-              />
-            </PerfPane>
-          )}
-          {!overlay.agents && !overlay.journey && <AmbientRail side="right" />}
+          {!overlay.agents && !overlay.journey && <MultiAgentRail t={ui.theme} />}
+
+          <Box flexDirection="column" flexGrow={1}>
+            {!overlay.agents && !overlay.journey && <BannerFrame t={ui.theme} />}
+
+            <Box flexDirection="row" flexGrow={1}>
+              {!overlay.agents && !overlay.journey && <AmbientRail side="left" />}
+              {overlay.agents ? (
+                <PerfPane id="agents">
+                  <AgentsOverlayPane />
+                </PerfPane>
+              ) : overlay.journey ? (
+                <PerfPane id="journey">
+                  <JourneyPane />
+                </PerfPane>
+              ) : (
+                <PerfPane id="transcript">
+                  <TranscriptPane
+                    actions={actions}
+                    composer={composer}
+                    nativeMode={NATIVE_MODE}
+                    progress={progress}
+                    transcript={transcript}
+                  />
+                </PerfPane>
+              )}
+              {!overlay.agents && !overlay.journey && <AmbientRail side="right" />}
+            </Box>
+          </Box>
         </Box>
 
         {!overlay.agents && !overlay.journey && (

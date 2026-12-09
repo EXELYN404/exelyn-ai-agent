@@ -121,26 +121,11 @@ export function Banner({ maxWidth, t }: { maxWidth?: number; t: Theme }) {
   // layout-engine surface.
   if (cols >= logoW + 2) {
     return (
-      <Box flexDirection="column" marginBottom={1}>
-        <WidgetGrid
-          cols={cols}
-          columns={1}
-          gap={0}
-          paddingX={0}
-          paddingY={0}
-          rowGap={0}
-          widgets={[
-            { children: <ArtLines lines={logoLines} />, id: 'banner-art' },
-            {
-              children: (
-                <Text color={t.color.muted} wrap="truncate-end">
-                  {t.brand.icon} {T.tagFull}
-                </Text>
-              ),
-              id: 'banner-tagline'
-            }
-          ]}
-        />
+      <Box alignItems="center" flexDirection="column" marginBottom={1}>
+        <ArtLines lines={logoLines} />
+        <Text color={t.color.muted} wrap="truncate-end">
+          {t.brand.icon} {T.tagFull}
+        </Text>
       </Box>
     )
   }
@@ -190,6 +175,22 @@ export function Banner({ maxWidth, t }: { maxWidth?: number; t: Theme }) {
           }
         ]}
       />
+    </Box>
+  )
+}
+
+/** Fixed, hairline-framed header above the transcript. The banner is no longer part of the
+ * scrolling intro, so it stays visible while the conversation grows. */
+export function BannerFrame({ t }: { t: Theme }) {
+  const term = useStdout().stdout?.columns ?? 80
+
+  if (term < 60) {
+    return null
+  }
+
+  return (
+    <Box alignItems="center" borderColor={t.color.border} borderStyle="round" flexShrink={0} justifyContent="center" marginBottom={1} paddingX={1}>
+      <Banner maxWidth={Math.max(1, term - 4)} t={t} />
     </Box>
   )
 }
