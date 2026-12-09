@@ -15,7 +15,7 @@ import os
 from exelyn_cli.config import clear_model_endpoint_credentials
 from exelyn_cli.model_setup_flows_common import (
     _HTTP, _activate_provider_model, _ask, _commit_model_config, _curses_choice,
-    _ensure_dict_section, _ensure_flow_api_key, _finish_model,
+    _ensure_dict_section, _ensure_flow_api_key, _existing_api_key_for_model_flow, _finish_model,
     _load_config_model_section, _models_dev_merged, _oauth_gate, _persist_model, _pick_model_or_prompt,
     _print_numbered, _prompt_auth_credentials_choice,
     _note_setup_failure, _run_login, _say, _show_curated)
@@ -52,16 +52,33 @@ def _report_live_models(model_list, source: str) -> None:
 
 
 def _model_flow_openrouter(config, current_model=""):
-    """OpenRouter provider: ensure API key, then pick model."""
+    """OpenRouter provider: browser PKCE or API key, then pick a model."""
     from exelyn_constants import OPENROUTER_BASE_URL
     from exelyn_cli.auth import ProviderConfig, _prompt_model_selection
+    from exelyn_cli.auth_openrouter import _openrouter_pkce_login, save_openrouter_api_key
 
     # OpenRouter isn't in PROVIDER_REGISTRY so we synthesize a minimal pconfig.
     pconfig = ProviderConfig(id="openrouter", name="OpenRouter", auth_type="api_key", api_key_env_vars=("OPENROUTER_API_KEY",))
-    existing_key, _resolved, abort = _ensure_flow_api_key(
-        "openrouter", pconfig, missing_hint=("Get one at: https://openrouter.ai/keys", ""))
-    if abort:
-        return
+    existing_key, _existing_source = _existing_api_key_for_model_flow("openrouter", pconfig)
+    if not existing_key:
+        _say("Choose how to sign in to OpenRouter:",
+             "  1. Browser sign-in (PKCE) — recommended, no key to paste",
+             "  2. API key from https://openrouter.ai/keys", "")
+        choice = _ask("  Choice [1/2] (1): ", raw=True, cancel_msg="No change.", on_cancel="1")
+        if choice == "2":
+            existing_key, _resolved, abort = _ensure_flow_api_key("openrouter", pconfig)
+            if abort:
+                return
+        else:
+            try:
+                creds = _openrouter_pkce_login()
+                save_openrouter_api_key(creds["api_key"])
+                existing_key = creds["api_key"]
+                print("  ✓ Signed in to OpenRouter; the key is stored in the credential pool.")
+            except (ImportError, RuntimeError, OSError, ValueError, TypeError) as exc:
+                _say(f"  ✗ OpenRouter sign-in failed: {exc}")
+                _note_setup_failure("auth")
+                return
 
     from exelyn_cli.models import model_ids
     from exelyn_cli.models_pricing import get_pricing_for_provider
@@ -70,9 +87,66 @@ def _model_flow_openrouter(config, current_model=""):
     pricing = get_pricing_for_provider("openrouter", force_refresh=True)
     selected = _prompt_model_selection(
         openrouter_models, current_model=current_model, pricing=pricing, confirm_provider="openrouter",
-        confirm_base_url=OPENROUTER_BASE_URL, confirm_api_key=_resolved or existing_key)
+        confirm_base_url=OPENROUTER_BASE_URL, confirm_api_key=existing_key)
     _finish_model(selected, "openrouter", f"Default model set to: {selected} (via OpenRouter)",
                   base_url=OPENROUTER_BASE_URL, api_mode="chat_completions")
+
+
+def _model_flow_pollinations(config, current_model=""):
+    """Pollinations.ai: keyless, so there is no credential prompt before the model picker."""
+    from exelyn_cli.auth import _prompt_model_selection
+    from providers import get_provider_profile
+
+    profile = get_provider_profile("pollinations")
+    if profile is None:
+        _say("Pollinations.ai provider is not registered.", "")
+        return
+    live = None
+    with contextlib.suppress(Exception):
+        live = profile.fetch_models()
+    model_list = list(live or profile.fallback_models or [])
+    if not model_list:
+        _say("Could not read the Pollinations catalog; enter a model name manually.", "")
+    selected = _prompt_model_selection(
+        model_list, current_model=current_model, confirm_provider="pollinations",
+        confirm_base_url=profile.base_url, confirm_api_key="no-key-required")
+    _finish_model(
+        selected, "pollinations", f"Default model set to: {selected} (via Pollinations.ai, keyless)",
+        base_url=profile.base_url, api_mode="chat_completions")
+
+
+def _model_flow_github_copilot(config, current_model=""):
+    """GitHub Copilot: GitHub device-code sign-in, then the account's live model catalog."""
+    from exelyn_cli.auth import _prompt_model_selection
+    from providers import get_provider_profile
+
+    profile = get_provider_profile("github-copilot-api")
+    if profile is None:
+        _say("GitHub Copilot provider is not registered.", "")
+        return
+    resolved = profile.resolve_api_key_secret() or ("", "")
+    if not resolved[0]:
+        _say("GitHub Copilot uses your GitHub account (device sign-in, gho_ token).", "")
+        try:
+            handled = bool(profile.auth_handler and profile.auth_handler("add", None))
+        except SystemExit as exc:
+            if str(exc).strip():
+                _say(f"  {exc}")
+            return
+        if not handled:
+            _note_setup_failure("auth")
+            return
+    resolved = profile.resolve_api_key_secret() or ("", "")
+    api_token = resolved[0]
+    live = None
+    with contextlib.suppress(Exception):
+        live = profile.fetch_models(api_key=api_token)
+    model_list = list(live or profile.fallback_models or [])
+    selected = _prompt_model_selection(
+        model_list, current_model=current_model, confirm_provider="github-copilot-api",
+        confirm_base_url=profile.base_url, confirm_api_key=api_token)
+    _activate_provider_model(
+        selected, "github-copilot-api", profile.base_url, f"Default model set to: {selected} (via GitHub Copilot)")
 
 
 def _model_flow_ai_gateway(config, current_model=""):

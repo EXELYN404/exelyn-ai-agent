@@ -12,7 +12,7 @@ from __future__ import annotations
 
 import secrets
 import webbrowser
-from typing import Any, Dict
+from typing import Any
 from urllib.parse import urlencode
 
 from exelyn_cli.auth_constants import (
@@ -108,6 +108,121 @@ def _openrouter_pkce_login(*, open_browser: bool = True, timeout_seconds: float 
         code = _openrouter_loopback_code(params, open_browser=open_browser, timeout_seconds=timeout_seconds)
     print("Exchanging the authorization code for an OpenRouter API key...")
     return {"api_key": _openrouter_exchange_code(code, code_verifier)}
+
+
+def save_openrouter_api_key(api_key: str, *, label: str = "OpenRouter browser sign-in") -> str:
+    """Persist a PKCE-minted key in the OpenRouter credential pool and return its label."""
+    import uuid
+    from agent.credential_pool import AUTH_TYPE_API_KEY, PooledCredential, load_pool
+    from exelyn_constants import OPENROUTER_BASE_URL
+
+    token = str(api_key or "").strip()
+    if not token:
+        raise _openrouter_err("OpenRouter returned an empty key.", "openrouter_token_exchange_invalid")
+    pool = load_pool("openrouter")
+    entry = pool.add_entry(PooledCredential(
+        provider="openrouter", id=uuid.uuid4().hex[:6], label=label,
+        auth_type=AUTH_TYPE_API_KEY, priority=0, source="manual:openrouter_pkce",
+        access_token=token, base_url=OPENROUTER_BASE_URL))
+    return entry.label or label
+
+
+class OpenRouterPKCESession:
+    """In-app (Desktop/Web) OpenRouter PKCE session.
+
+    OpenRouter has no token endpoint: the callback code is traded for a permanent
+    API key, so the session returns that key as ``access_token`` and the caller
+    stores it through :func:`save_openrouter_api_key`.
+    """
+
+    poll_interval = 2
+
+    def __init__(self) -> None:
+        import threading
+
+        from exelyn_cli.auth_device_flow import (
+            _bind_loopback_callback_server, _make_loopback_callback_handler,
+            _pkce_code_challenge, _pkce_code_verifier)
+
+        self._lock = threading.Lock()
+        self._exchanged = False
+        self._serving = False
+        self._verifier = _pkce_code_verifier()
+        nonce = secrets.token_urlsafe(16)
+        path = f"/callback/{nonce}"
+        handler_cls, self._result = _make_loopback_callback_handler(path, display_name="OpenRouter")
+        self._server = _bind_loopback_callback_server(
+            "127.0.0.1", 0, handler_cls, err=_openrouter_err, bind_failed_code="openrouter_callback_bind_failed")
+        self.redirect_uri = f"http://127.0.0.1:{self._server.server_address[1]}{path}"
+        params = {
+            "callback_url": self.redirect_uri,
+            "code_challenge": _pkce_code_challenge(self._verifier),
+            "code_challenge_method": "S256",
+        }
+        self.auth_url = f"{OPENROUTER_AUTH_URL}?{urlencode(params)}"
+        self.expires_in = 600
+
+    def _exchange(self, code: str) -> dict[str, Any]:
+        import time
+
+        with self._lock:
+            if self._exchanged:
+                raise _openrouter_err("Authorization code was already exchanged.", "oauth_already_exchanged")
+            self._exchanged = True
+        key = _openrouter_exchange_code(code, self._verifier)
+        return {"access_token": key, "refresh_token": None, "expires_at_ms": None,
+                "last_refresh": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+
+    def wait_for_callback(self, *, cancelled: Any = None, manual_callback_reader: Any = None,
+                          allow_stdin_paste: bool = False) -> dict[str, Any] | None:
+        from exelyn_cli.auth_device_flow import _serve_loopback_callback
+
+        del cancelled, manual_callback_reader, allow_stdin_paste
+        self._serving = True
+        try:
+            callback = _serve_loopback_callback(
+                self._server, self._result, timeout_seconds=self.expires_in, err=_openrouter_err,
+                timeout_code="openrouter_callback_timeout")
+        finally:
+            self._serving = False
+        if callback is None:
+            return None
+        if callback.get("error"):
+            raise _openrouter_err(
+                f"OpenRouter authorization failed: {callback.get('error_description') or callback['error']}",
+                "openrouter_auth_denied")
+        code = str(callback.get("code") or "").strip()
+        if not code:
+            raise _openrouter_err("OpenRouter callback did not carry an authorization code.", "openrouter_auth_no_code")
+        return self._exchange(code)
+
+    def submit_code(self, code: str) -> dict[str, Any]:
+        from urllib.parse import parse_qs, urlparse
+
+        raw = str(code or "").strip()
+        if "code=" in raw:
+            raw = str((parse_qs(urlparse(raw).query).get("code") or [""])[0]).strip()
+        if not raw:
+            raise _openrouter_err("No authorization code entered.", "openrouter_auth_no_code")
+        return self._exchange(raw)
+
+    def close(self) -> None:
+        import contextlib
+
+        if self._serving:
+            with contextlib.suppress(Exception):
+                self._server.shutdown()
+        with contextlib.suppress(Exception):
+            self._server.server_close()
+
+
+def start_openrouter_pkce_session() -> dict[str, Any]:
+    """Profile hook payload: the session plus the saver the web/desktop router calls on success."""
+    def _on_complete(tokens: dict[str, Any]) -> dict[str, Any]:
+        save_openrouter_api_key(str(tokens.get("access_token") or ""))
+        return {}
+
+    return {"session": OpenRouterPKCESession(), "on_complete": _on_complete}
 
 
 def _openrouter_pconfig():

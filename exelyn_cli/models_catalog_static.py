@@ -23,6 +23,8 @@ _OPENROUTER_DESCRIPTIONS = {
     "z-ai/glm-5.3": "default",
     "z-ai/glm-5.3-flashx": "high-speed tier of glm-5.3-flash",
     "openrouter/pareto-code": "auto-routes to cheapest coder meeting openrouter.min_coding_score",
+    "openrouter/auto": "auto-router (picks a model per prompt)",
+    "openrouter/free": "free auto-router (free models only)",
 }
 OPENROUTER_MODELS: list[tuple[str, str]] = [
     (mid, _OPENROUTER_DESCRIPTIONS.get(mid, "free" if mid.endswith(":free") else ""))
@@ -40,6 +42,7 @@ OPENROUTER_MODELS: list[tuple[str, str]] = [
         "xiaomi/mimo-v2.6-pro-ultraspeed", "tencent/hy4-preview", "stepfun/step-3.7-flash",
         "nvidia/nemotron-3-super-120b-a12b", "meta/muse-spark-1.3", "meta/muse-spark-1.3-contributor",
         "sakana/fugu-ultra", "upstage/solar-pro4", "amazon/ergo-1.0", "openrouter/pareto-code",
+        "openrouter/auto", "openrouter/free",
         "nvidia/nemotron-3-ultra-550b-a55b:free", "nvidia/nemotron-3.5-lightning:free",
     )
 ]
@@ -47,7 +50,7 @@ OPENROUTER_MODELS: list[tuple[str, str]] = [
 # OpenRouter entries the Hermes Portal does not carry (routing/fast variants; ``:free`` SKUs are
 # dropped separately below).
 _OPENROUTER_ONLY = {
-    "meta/muse-spark-1.3-contributor", "openrouter/pareto-code",
+    "meta/muse-spark-1.3-contributor", "openrouter/pareto-code", "openrouter/auto", "openrouter/free",
 }
 
 
@@ -201,6 +204,9 @@ _ALIBABA_TOKEN_PLAN_MODELS = [
 _PROVIDER_MODELS: dict[str, list[str]] = _CuratedCatalog({
     "moa": ["default"],
     "exelyn": [mid for mid, _ in OPENROUTER_MODELS if mid not in _OPENROUTER_ONLY and not mid.endswith(":free")],
+    # Free anonymous tier first; `openai` is the catalog alias for `openai-fast`.
+    "pollinations": ["openai-fast", "openai"],
+    "github-copilot-api": ["gpt-5.5", "gpt-5.4", "gpt-5.4-mini"],
     # Used by /model counts and provider_model_ids fallback when /v1/models is unavailable.
     "openai": list(_OPENAI_CHAT_MODELS),
     "openai-api": [
@@ -349,8 +355,10 @@ class ProviderEntry(NamedTuple):
 
 CANONICAL_PROVIDERS: list[ProviderEntry] = [ProviderEntry(*row) for row in (
     ("exelyn", "Hermes Portal", "Hermes Portal (Everything your agent needs, 300+ models with bundled tool use)"),
+    ("openrouter", "OpenRouter", "OpenRouter (Pay-per-use API aggregator; browser PKCE sign-in or API key)"),
+    ("pollinations", "Pollinations.ai", "Pollinations.ai (Free keyless text models; optional API key)"),
+    ("github-copilot-api", "GitHub Copilot", "GitHub Copilot (GitHub device sign-in with a gho_ token)"),
     ("fireworks", "Fireworks AI", "Fireworks AI (OpenAI-compatible direct model API)"),
-    ("openrouter", "OpenRouter", "OpenRouter (Pay-per-use API aggregator)"),
     ("moa", "Mixture of Agents", "Mixture of Agents (named presets; aggregator acts after reference models)"),
     ("novita", "NovitaAI", "NovitaAI (Cloud: Model API, Agent Sandbox, GPU Cloud)"),
     ("lmstudio", "LM Studio", "LM Studio (Local desktop app with built-in model server)"),

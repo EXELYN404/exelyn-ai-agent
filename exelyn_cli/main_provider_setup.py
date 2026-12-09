@@ -997,4 +997,8 @@ def _build_provider_picker_rows(config: dict, active: str, provider_labels: dict
     ordered.append(("reasoning", "Reasoning effort for the current model...", []))
     ordered.append(("aux-config", "Configure auxiliary models...", []))
     ordered.append(("cancel", "Leave unchanged", []))
+    if not active:
+        # No provider yet: land on a candidate that works without a paid account,
+        # rather than the first canonical row (the EXELYN/Hermes portal).
+        default_idx = next((i for i, (key, _label, _members) in enumerate(ordered) if key == "openrouter"), 0)
     return ordered, default_idx

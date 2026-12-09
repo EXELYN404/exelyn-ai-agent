@@ -204,13 +204,29 @@ class OpenRouterProfile(ProviderProfile):
         return extra_body, top_level
 
 
+def start_pkce_login() -> dict[str, Any]:
+    """In-app OpenRouter browser PKCE sign-in for Desktop / Web."""
+    from exelyn_cli.auth_openrouter import start_openrouter_pkce_session
+
+    return start_openrouter_pkce_session()
+
+
+def account_status() -> dict[str, Any]:
+    from exelyn_cli.auth_openrouter import get_openrouter_auth_status
+
+    return get_openrouter_auth_status()
+
+
 openrouter = OpenRouterProfile(
     name="openrouter", aliases=("or",), env_vars=("OPENROUTER_API_KEY",), display_name="OpenRouter",
-    description="OpenRouter — unified API for 200+ models", signup_url="https://openrouter.ai/keys",
+    description="OpenRouter — unified API for 200+ models with browser PKCE sign-in", signup_url="https://openrouter.ai/keys",
     base_url="https://openrouter.ai/api/v1", models_url="https://openrouter.ai/api/v1/models",
+    start_pkce_login=start_pkce_login,
+    account_status=account_status,
+    account_card={"name": "OpenRouter", "docs_url": "https://openrouter.ai/docs/guides/overview/auth/oauth"},
     fallback_models=(
         "anthropic/claude-sonnet-4.6", "openai/gpt-5.4", "deepseek/deepseek-chat", "google/gemini-3.8-flash",
-        "google/gemini-3.7-flash", "qwen/qwen3-plus",
+        "google/gemini-3.7-flash", "qwen/qwen3-plus", "openrouter/auto", "openrouter/free",
     ),
 )
 

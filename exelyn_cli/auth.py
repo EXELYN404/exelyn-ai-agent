@@ -10,7 +10,7 @@
   re-imported here so ``exelyn_cli.auth.<name>`` stays the public/patchable surface."""
 
 from __future__ import annotations
-
+from exelyn_cli.auth_provider_status import get_copilot_auth_status, get_pollinations_auth_status
 from pm import install_hint
 import errno
 import json
@@ -172,9 +172,7 @@ def _api_key_provider(
         api_key_env_vars=api_key_env_vars, base_url_env_var=base_url_env_var)
 
 
-# Registry rows in priority order (resolve_provider() scans api_key rows in this order). A tuple
-# row is ``_api_key_provider(id, name, inference_base_url, api_key_env_vars[, base_url_env_var
-# [, auth_type]])``; OAuth / bespoke rows are full ``ProviderConfig`` objects.
+# Registry rows in priority order; tuples are _api_key_provider(...) rows, OAuth rows are ProviderConfig.
 _REGISTRY_ROWS: tuple[Any, ...] = (
     ProviderConfig(
         "exelyn", "Hermes Portal", "oauth_device_code", portal_base_url=DEFAULT_EXELYN_PORTAL_URL,
@@ -182,6 +180,8 @@ _REGISTRY_ROWS: tuple[Any, ...] = (
         scope=DEFAULT_EXELYN_SCOPE),
     ProviderConfig("openai-codex", "OpenAI Codex", "oauth_external", inference_base_url=DEFAULT_CODEX_BASE_URL),
     ("openai-api", "OpenAI API", "https://api.openai.com/v1", ("OPENAI_API_KEY",), "OPENAI_BASE_URL"),
+    ("pollinations", "Pollinations.ai", "https://text.pollinations.ai/openai", ("POLLINATIONS_API_KEY",)),
+    ("github-copilot-api", "GitHub Copilot", "https://api.githubcopilot.com", (), "", "oauth_device_code"),
     ProviderConfig(
         "xai-oauth", "xAI Grok OAuth (SuperGrok / Premium+)", "oauth_external",
         inference_base_url=DEFAULT_XAI_OAUTH_BASE_URL),
@@ -2119,11 +2119,11 @@ def get_auth_status(provider_id: Optional[str] = None) -> dict[str, Any]:
     return {"logged_in": False}
 
 
-# Bespoke status builders (name -> looked up in this module at call time) win over the
-# auth_type-keyed fallbacks below.
+
 _BESPOKE_STATUS_FUNCTIONS: dict[str, str] = {
     **{pid: flow.status_fn for pid, flow in OAUTH_PROVIDER_FLOWS.items()},
-    "azure-foundry": "_get_azure_foundry_auth_status", "openrouter": "get_openrouter_auth_status"}
+    "azure-foundry": "_get_azure_foundry_auth_status", "openrouter": "get_openrouter_auth_status",
+    "pollinations": "get_pollinations_auth_status", "github-copilot-api": "get_copilot_auth_status"}
 _STATUS_BY_AUTH_TYPE: dict[str, str] = {
     "external_process": "get_external_process_provider_status",
     "api_key": "get_api_key_provider_status",

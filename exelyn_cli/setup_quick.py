@@ -153,15 +153,46 @@ def _own_provider(config: dict) -> None:
 
 
 # "How do you want to power EXELYN?": (key, label), in menu order. ``imported`` and ``free`` are
-# offered only when they can work (``first_run_power_rows``).
+# offered only when they can work (``first_run_power_rows``). The no-account candidates come
+# first so a fresh install never defaults to a portal subscription.
 _POWER_ROWS: tuple[tuple[str, str], ...] = (
     ("imported", "Keep my imported model ({label})"),
+    ("openrouter", "OpenRouter — browser sign-in (PKCE), no key to paste"),
+    ("pollinations", "Pollinations.ai — free keyless models, no account"),
+    ("minimax-oauth", "MiniMax — browser / device-code sign-in"),
+    ("github-copilot", "GitHub Copilot — GitHub device sign-in (gho_ token)"),
     ("free", "Free, start now — no account, no API key"),
-    ("portal", "Sign in to Hermes Portal — 300+ models + web, image, browser tools"),
+    ("portal", "Sign in to EXELYN Portal — 300+ models + web, image, browser tools"),
     ("own", "Use my own API key or a subscription (ChatGPT, OpenCode Go, …)"),
 )
+
+
+def _openrouter_power(config: dict) -> None:
+    from exelyn_cli.model_setup_flows import _model_flow_openrouter
+    _model_flow_openrouter(config)
+
+
+def _pollinations_power(config: dict) -> None:
+    from exelyn_cli.model_setup_flows import _model_flow_pollinations
+    _model_flow_pollinations(config)
+
+
+def _minimax_power(config: dict) -> None:
+    from exelyn_cli.model_setup_flows import _model_flow_minimax_oauth
+    _model_flow_minimax_oauth(config)
+
+
+def _copilot_power(config: dict) -> None:
+    from exelyn_cli.model_setup_flows import _model_flow_github_copilot
+    _model_flow_github_copilot(config)
+
+
 _POWER_FLOWS = {
     "imported": lambda config: None,
+    "openrouter": _openrouter_power,
+    "pollinations": _pollinations_power,
+    "minimax-oauth": _minimax_power,
+    "github-copilot": _copilot_power,
     "free": _claim_free_tier,
     "portal": lambda config: _quick_setup_exelyn_portal(config),
     "own": _own_provider,
@@ -216,7 +247,7 @@ def _print_first_run_primer(config: dict) -> None:
     print()
 
 
-def _run_first_time_quick_setup(config: dict, exelyn_home, is_existing: bool, power: str = "portal"):
+def _run_first_time_quick_setup(config: dict, exelyn_home, is_existing: bool, power: str = "openrouter"):
     """First run after one answer to "How do you want to power EXELYN?" (*power*, a ``_POWER_ROWS``
     key): set up that model, give everything else its recommended default (terminal runs locally,
     no messaging, no service), then print where to go next."""

@@ -1495,12 +1495,16 @@ class TestOpenRouterCatalogDiskCache:
 
         stale = time.time() - _models_mod._openrouter_catalog_disk_ttl() - 1
         path.write_text(json.dumps({"fetched_at": stale, "curated": [["old/model", ""]]}))
-        assert fetch_openrouter_models() == [("a/one", "free")]
+        first = fetch_openrouter_models()
+        assert first[0] == ("a/one", "free")
+        assert {model for model, _ in first} >= {"openrouter/auto", "openrouter/free"}
         assert len(calls) == 1
 
         _models_mod._openrouter_catalog_cache = None
         path.write_text("{not json")
-        assert fetch_openrouter_models() == [("a/one", "free")]
+        second = fetch_openrouter_models()
+        assert second[0] == ("a/one", "free")
+        assert {model for model, _ in second} >= {"openrouter/auto", "openrouter/free"}
         assert len(calls) == 2
 
 

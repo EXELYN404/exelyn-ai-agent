@@ -1,0 +1,5 @@
+name: pollinations-provider
+kind: model-provider
+version: 1.0.0
+description: Pollinations.ai keyless text provider
+author: EXELYN404

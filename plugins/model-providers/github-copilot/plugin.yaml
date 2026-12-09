@@ -1,0 +1,5 @@
+name: github-copilot-provider
+kind: model-provider
+version: 1.0.0
+description: GitHub Copilot device-sign-in provider
+author: EXELYN404

@@ -697,15 +697,15 @@ def fetch_openrouter_models(
         # Hide models without tool-calling support — selecting one fails at the first tool call.
         if live_item is None or not _openrouter_model_supports_tools(live_item):
             continue
-        # Hide models that don't advertise tool-calling support — exelyn-agent requires it and surfacing
-        # them leads to immediate runtime failures when the user selects them. Ported from
-        # Kilo-Org/kilocode#9068.
         if preferred_id == silent_default:
             desc = "default"  # keep the silent-default badge through the live refresh
         else:
             desc = "free" if _openrouter_model_is_free(live_item.get("pricing")) else ""
         curated.append((preferred_id, desc))
 
+    # OpenRouter's virtual routers stay selectable even when /v1/models omits them.
+    present = {model_id for model_id, _ in curated}
+    curated += [row for row in OPENROUTER_MODELS if row[0].startswith("openrouter/") and row[0] not in present]
     if not curated:
         return list(cached or fallback)
     if not curated[0][1]:

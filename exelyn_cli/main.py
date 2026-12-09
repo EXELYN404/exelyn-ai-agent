@@ -614,7 +614,7 @@ import threading
 from datetime import datetime
 
 from exelyn_cli.model_setup_flows import (
-    _model_flow_openrouter,
+    _model_flow_openrouter, _model_flow_pollinations, _model_flow_github_copilot,
     _model_flow_exelyn,
     _model_flow_openai_codex,
     _model_flow_xai_oauth,
@@ -1654,12 +1654,12 @@ def cmd_model(args):
         )
 
 
-# Provider id -> flow(config, current_model, args). Lambdas resolve the
-# _model_flow_* names at call time so test monkeypatches keep intercepting.
-# ``custom:*``, remove-custom and the generic API-key set are the fallthrough
-# branches in select_provider_and_model.
+# Provider id -> flow(config, current_model, args), resolved at call time so tests can patch it.
+# ``custom:*``, remove-custom and the generic API-key set fall through in select_provider_and_model.
 _PROVIDER_MODEL_FLOWS = {
     "openrouter": lambda c, m, a: _model_flow_openrouter(c, m),
+    "pollinations": lambda c, m, a: _model_flow_pollinations(c, m),
+    "github-copilot-api": lambda c, m, a: _model_flow_github_copilot(c, m),
     "moa": lambda c, m, a: _model_flow_moa(c, m),
     "ai-gateway": lambda c, m, a: _model_flow_ai_gateway(c, m),
     "exelyn": lambda c, m, a: _model_flow_exelyn(c, m, args=a),

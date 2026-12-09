@@ -70,7 +70,7 @@ class EXELYNProfile(ProviderProfile):
 
 exelyn = EXELYNProfile(
     name="exelyn", aliases=("exelyn-portal", "exelyn404"), env_vars=("EXELYN_API_KEY",),
-    display_name="EXELYN404", description="EXELYN404 — EXELYN model family",
+    display_name="EXELYN Portal", description="EXELYN Portal — 300+ models with bundled tools",
     signup_url="https://nousresearch.com/", fallback_models=("hermes-3-405b", "hermes-3-70b"),
     base_url="https://inference-api.nousresearch.com/v1", auth_type="oauth_device_code",
     # The Portal keeps (and bills) Claude's 1h tier: a 1h entry still read back after 25 idle minutes,
