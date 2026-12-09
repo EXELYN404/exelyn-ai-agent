@@ -61,10 +61,17 @@ def _model_flow_openrouter(config, current_model=""):
     pconfig = ProviderConfig(id="openrouter", name="OpenRouter", auth_type="api_key", api_key_env_vars=("OPENROUTER_API_KEY",))
     existing_key, _existing_source = _existing_api_key_for_model_flow("openrouter", pconfig)
     if not existing_key:
-        _say("Choose how to sign in to OpenRouter:",
-             "  1. Browser sign-in (PKCE) — recommended, no key to paste",
-             "  2. API key from https://openrouter.ai/keys", "")
-        choice = _ask("  Choice [1/2] (1): ", raw=True, cancel_msg="No change.", on_cancel="1")
+        choices = ["Browser sign-in (PKCE) — recommended, no key to paste",
+                   "API key — paste one from https://openrouter.ai/keys"]
+        title = "Sign in to OpenRouter"
+        idx = _curses_choice(title, choices, 0)
+        if idx is not None and idx >= 0:
+            print()
+            choice = "2" if idx == 1 else "1"
+        else:
+            _print_numbered(title, choices, 0)
+            print()
+            choice = _ask("  Choice [1/2] (1): ", raw=True, cancel_msg="No change.", on_cancel="1")
         if choice == "2":
             existing_key, _resolved, abort = _ensure_flow_api_key("openrouter", pconfig)
             if abort:
