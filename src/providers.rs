@@ -537,6 +537,119 @@ pub async fn poll_exelyn_device(cfg: &Config, code: &DeviceCode) -> Result<Strin
     }
 }
 
+pub async fn start_hermes_device(cfg: &Config) -> Result<DeviceCode> {
+    let http = reqwest::Client::builder()
+        .timeout(Duration::from_secs(30))
+        .build()?;
+    let base = cfg.provider.portal_url().trim_end_matches('/');
+    let url = format!("{base}/api/oauth/device/code");
+    let resp = http
+        .post(&url)
+        .form(&[("client_id", "hermes-cli")])
+        .send()
+        .await
+        .with_context(|| format!("POST {url}"))?;
+    let status = resp.status();
+    let body = resp.text().await.unwrap_or_default();
+    if !status.is_success() {
+        anyhow::bail!(
+            "Hermes Portal device-code endpoint returned {}: {}",
+            status,
+            truncate(&body, 400)
+        );
+    }
+    let value: Value = serde_json::from_str(&body).context("parse Hermes device-code response")?;
+    let device_code = text_field(&value, &["device_code", "deviceCode"]);
+    let user_code = text_field(&value, &["user_code", "userCode"]);
+    let verification_uri = text_field(&value, &["verification_uri", "verificationUrl"]);
+    let complete = text_field(
+        &value,
+        &["verification_uri_complete", "verificationUrlComplete"],
+    );
+    if device_code.is_empty() || user_code.is_empty() {
+        anyhow::bail!("Hermes Portal device-code response did not include a device code");
+    }
+    let verification_uri = if verification_uri.is_empty() {
+        format!("{base}/login")
+    } else {
+        verification_uri
+    };
+    let verification_uri_complete = if complete.is_empty() {
+        format!(
+            "{verification_uri}?user_code={}",
+            urlencoding::encode(&user_code)
+        )
+    } else {
+        complete
+    };
+    Ok(DeviceCode {
+        device_code,
+        user_code,
+        verification_uri_complete,
+        expires_in: value
+            .get("expires_in")
+            .and_then(Value::as_u64)
+            .unwrap_or(900),
+        interval: value
+            .get("interval")
+            .and_then(Value::as_u64)
+            .unwrap_or(5)
+            .max(1),
+    })
+}
+
+pub async fn poll_hermes_device(cfg: &Config, code: &DeviceCode) -> Result<String> {
+    let http = reqwest::Client::builder()
+        .timeout(Duration::from_secs(30))
+        .build()?;
+    let base = cfg.provider.portal_url().trim_end_matches('/');
+    let url = format!("{base}/api/oauth/token");
+    let deadline = tokio::time::Instant::now() + Duration::from_secs(code.expires_in.max(30));
+    loop {
+        if tokio::time::Instant::now() >= deadline {
+            anyhow::bail!("timed out waiting for Hermes Portal device authorization");
+        }
+        let resp = http
+            .post(&url)
+            .form(&[
+                ("grant_type", "urn:ietf:params:oauth:grant-type:device_code"),
+                ("client_id", "hermes-cli"),
+                ("device_code", &code.device_code),
+            ])
+            .send()
+            .await
+            .with_context(|| format!("POST {url}"))?;
+        let status = resp.status();
+        let body = resp.text().await.unwrap_or_default();
+        let value: Value = serde_json::from_str(&body).unwrap_or_else(|_| json!({"error": body}));
+        if let Some(token) = value.get("access_token").and_then(Value::as_str) {
+            if !token.trim().is_empty() {
+                return Ok(token.to_string());
+            }
+        }
+        let error = value
+            .get("error")
+            .and_then(Value::as_str)
+            .unwrap_or("")
+            .to_ascii_lowercase();
+        if error == "authorization_pending" || error == "slow_down" {
+            tokio::time::sleep(Duration::from_secs(code.interval)).await;
+            continue;
+        }
+        if !status.is_success() {
+            anyhow::bail!(
+                "Hermes Portal token endpoint returned {}: {}",
+                status,
+                truncate(&body, 400)
+            );
+        }
+        anyhow::bail!(
+            "Hermes Portal authorization failed: {}",
+            truncate(&body, 400)
+        );
+    }
+}
+
 fn text_field(value: &Value, names: &[&str]) -> String {
     for name in names {
         if let Some(text) = value.get(*name).and_then(Value::as_str) {
@@ -572,10 +685,14 @@ mod tests {
     }
 
     #[test]
-    fn base_urls_are_the_four_approved_gateways() {
+    fn base_urls_are_the_five_approved_gateways() {
         assert_eq!(
             ProviderKind::Exelyn.base_url(),
             "https://exelyn-ai-cloud.vercel.app/api/v1"
+        );
+        assert_eq!(
+            ProviderKind::Hermes.base_url(),
+            "https://inference-api.nousresearch.com/v1"
         );
         assert_eq!(
             ProviderKind::OpenRouter.base_url(),

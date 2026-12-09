@@ -1,4 +1,4 @@
-use std::io::{self, Write};
+use std::io::{self, IsTerminal, Write};
 use std::str::FromStr;
 use std::sync::Arc;
 
@@ -58,8 +58,11 @@ enum Command {
         allowed_users: Option<String>,
         #[arg(long)]
         approval: Option<String>,
+        /// Do not open the TUI after setup.
+        #[arg(long)]
+        no_tui: bool,
     },
-    /// Connect a portal: EXELYN device flow, or an API key for the other three.
+    /// Connect a portal: device flow for EXELYN/Hermes, or an API key for the others.
     Portal {
         #[arg(long)]
         provider: Option<String>,
@@ -119,9 +122,14 @@ enum CheckpointCommand {
 
 #[tokio::main]
 async fn main() -> Result<()> {
+    match config::migrate_legacy_home() {
+        Ok(true) => eprintln!("Migrated legacy data from ~/.hermes to ~/.exelyn (original kept)."),
+        Ok(false) => {}
+        Err(error) => eprintln!("warning: legacy home migration failed: {error}"),
+    }
     let cli = Cli::parse();
     match cli.command {
-        None | Some(Command::Tui) => run_tui().await,
+        None | Some(Command::Tui) => ensure_tui().await,
         Some(Command::Setup {
             provider,
             api_key,
@@ -129,6 +137,7 @@ async fn main() -> Result<()> {
             telegram_token,
             allowed_users,
             approval,
+            no_tui,
         }) => {
             setup(
                 provider,
@@ -137,6 +146,7 @@ async fn main() -> Result<()> {
                 telegram_token,
                 allowed_users,
                 approval,
+                no_tui,
             )
             .await
         }
@@ -157,6 +167,17 @@ async fn main() -> Result<()> {
     }
 }
 
+async fn ensure_tui() -> Result<()> {
+    let config = Config::load()?;
+    if !config.provider_ready() {
+        return setup(None, None, None, None, None, None, false).await;
+    }
+    if config.model.trim().is_empty() {
+        model_command(None, false).await?;
+    }
+    run_tui().await
+}
+
 async fn run_tui() -> Result<()> {
     let config = Config::load()?;
     let (tx, rx) = mpsc::unbounded_channel();
@@ -173,6 +194,7 @@ async fn setup(
     telegram_token: Option<String>,
     allowed_users: Option<String>,
     approval: Option<String>,
+    no_tui: bool,
 ) -> Result<()> {
     let mut cfg = Config::load()?;
     let provider_selected = provider.is_some();
@@ -192,11 +214,12 @@ async fn setup(
         cfg.api_key = key.trim().to_string();
     } else if provider.uses_device_flow() {
         println!(
-            "EXELYN Portal: press Enter for browser device login, or paste an sk-exelyn- API key."
+            "{}: press Enter for browser device login, or paste an API key.",
+            provider.label()
         );
         let line = prompt("API key (optional): ")?;
         if line.trim().is_empty() {
-            connect_exelyn(&mut cfg).await?;
+            connect_portal(&mut cfg).await?;
         } else {
             cfg.api_key = line.trim().to_string();
         }
@@ -249,6 +272,10 @@ async fn setup(
         cfg.save()?;
     }
     print_summary(&cfg);
+    if !no_tui && std::io::stdin().is_terminal() && std::io::stdout().is_terminal() {
+        println!("\nOpening EXELYN AGENT TUI…");
+        run_tui().await?;
+    }
     Ok(())
 }
 
@@ -265,7 +292,7 @@ async fn portal(provider: Option<String>, api_key: Option<String>) -> Result<()>
         cfg.api_key = key.trim().to_string();
         cfg.save()?;
     } else if cfg.provider.uses_device_flow() {
-        connect_exelyn(&mut cfg).await?;
+        connect_portal(&mut cfg).await?;
     } else {
         let key = prompt(&format!("{} API key: ", cfg.provider.label()))?;
         if key.trim().is_empty() {
@@ -652,17 +679,34 @@ async fn gateway() -> Result<()> {
     telegram::run(runtime, rx).await
 }
 
-async fn connect_exelyn(cfg: &mut Config) -> Result<()> {
-    let code = providers::start_exelyn_device(cfg).await?;
-    println!("Open this URL to approve EXELYN AGENT:");
+async fn connect_portal(cfg: &mut Config) -> Result<()> {
+    let (label, code) = match cfg.provider {
+        ProviderKind::Exelyn => (
+            cfg.provider.label(),
+            providers::start_exelyn_device(cfg).await?,
+        ),
+        ProviderKind::Hermes => (
+            cfg.provider.label(),
+            providers::start_hermes_device(cfg).await?,
+        ),
+        _ => anyhow::bail!(
+            "{} does not use a browser device flow",
+            cfg.provider.label()
+        ),
+    };
+    println!("Open this URL to approve {label}:");
     println!("  {}", code.verification_uri_complete);
     println!("Code: {}", code.user_code);
     let _ = webbrowser::open(&code.verification_uri_complete);
     println!("Waiting for approval…");
-    let token = providers::poll_exelyn_device(cfg, &code).await?;
-    cfg.store_token(&token)?;
+    let access_token = match cfg.provider {
+        ProviderKind::Exelyn => providers::poll_exelyn_device(cfg, &code).await?,
+        ProviderKind::Hermes => providers::poll_hermes_device(cfg, &code).await?,
+        _ => unreachable!(),
+    };
+    cfg.store_token(&access_token)?;
     cfg.api_key.clear();
-    println!("EXELYN Portal connected.");
+    println!("{label} connected.");
     Ok(())
 }
 
@@ -679,7 +723,7 @@ fn choose_provider(current: ProviderKind) -> Result<ProviderKind> {
         );
     }
     let answer = prompt(&format!(
-        "Provider [1-4, default {}]: ",
+        "Provider [1-5, default {}]: ",
         ProviderKind::ALL
             .iter()
             .position(|p| *p == current)
@@ -693,7 +737,7 @@ fn choose_provider(current: ProviderKind) -> Result<ProviderKind> {
     ProviderKind::ALL
         .get(index.saturating_sub(1))
         .copied()
-        .ok_or_else(|| anyhow::anyhow!("provider must be 1-4"))
+        .ok_or_else(|| anyhow::anyhow!("provider must be 1-5"))
 }
 
 fn preferred_model_index(provider: ProviderKind, models: &[ModelInfo]) -> usize {

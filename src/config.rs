@@ -16,6 +16,8 @@ pub const CONFIG_SCHEMA: u32 = 1;
 pub enum ProviderKind {
     #[serde(alias = "exelyn")]
     Exelyn,
+    #[serde(alias = "hermes", alias = "nous", alias = "nous-portal")]
+    Hermes,
     #[serde(alias = "openrouter", alias = "open-router")]
     OpenRouter,
     #[serde(alias = "opencode", alias = "opencode-zen")]
@@ -25,16 +27,18 @@ pub enum ProviderKind {
 }
 
 impl ProviderKind {
-    pub const ALL: [ProviderKind; 4] = [
+    pub const ALL: [ProviderKind; 5] = [
         ProviderKind::Exelyn,
         ProviderKind::OpenRouter,
         ProviderKind::OpenCode,
         ProviderKind::Kilo,
+        ProviderKind::Hermes,
     ];
 
     pub fn id(self) -> &'static str {
         match self {
             ProviderKind::Exelyn => "exelyn",
+            ProviderKind::Hermes => "hermes",
             ProviderKind::OpenRouter => "openrouter",
             ProviderKind::OpenCode => "opencode",
             ProviderKind::Kilo => "kilo",
@@ -44,6 +48,7 @@ impl ProviderKind {
     pub fn label(self) -> &'static str {
         match self {
             ProviderKind::Exelyn => "EXELYN Portal",
+            ProviderKind::Hermes => "Hermes Portal",
             ProviderKind::OpenRouter => "OpenRouter",
             ProviderKind::OpenCode => "OpenCode Zen",
             ProviderKind::Kilo => "Kilo Code",
@@ -53,6 +58,7 @@ impl ProviderKind {
     pub fn base_url(self) -> &'static str {
         match self {
             ProviderKind::Exelyn => "https://exelyn-ai-cloud.vercel.app/api/v1",
+            ProviderKind::Hermes => "https://inference-api.nousresearch.com/v1",
             ProviderKind::OpenRouter => "https://openrouter.ai/api/v1",
             ProviderKind::OpenCode => "https://opencode.ai/zen/v1",
             ProviderKind::Kilo => "https://ai-gateway.kilo.ai/api/v1",
@@ -62,6 +68,7 @@ impl ProviderKind {
     pub fn portal_url(self) -> &'static str {
         match self {
             ProviderKind::Exelyn => "https://exelyn-ai-cloud.vercel.app",
+            ProviderKind::Hermes => "https://portal.nousresearch.com",
             ProviderKind::OpenRouter => "https://openrouter.ai",
             ProviderKind::OpenCode => "https://opencode.ai",
             ProviderKind::Kilo => "https://kilo.ai",
@@ -71,6 +78,7 @@ impl ProviderKind {
     pub fn key_env(self) -> &'static [&'static str] {
         match self {
             ProviderKind::Exelyn => &["EXELYN_API_KEY"],
+            ProviderKind::Hermes => &["NOUS_API_KEY", "HERMES_API_KEY"],
             ProviderKind::OpenRouter => &["OPENROUTER_API_KEY"],
             ProviderKind::OpenCode => &["OPENCODE_API_KEY", "OPENCODE_ZEN_API_KEY"],
             ProviderKind::Kilo => &["KILOCODE_API_KEY", "KILO_API_KEY"],
@@ -80,6 +88,7 @@ impl ProviderKind {
     pub fn key_prefix(self) -> Option<&'static str> {
         match self {
             ProviderKind::Exelyn => Some("sk-exelyn-"),
+            ProviderKind::Hermes => None,
             ProviderKind::OpenRouter => Some("sk-or-"),
             ProviderKind::OpenCode => None,
             ProviderKind::Kilo => Some("kilo_"),
@@ -87,7 +96,7 @@ impl ProviderKind {
     }
 
     pub fn uses_device_flow(self) -> bool {
-        matches!(self, ProviderKind::Exelyn)
+        matches!(self, ProviderKind::Exelyn | ProviderKind::Hermes)
     }
 }
 
@@ -103,11 +112,12 @@ impl FromStr for ProviderKind {
     fn from_str(value: &str) -> Result<Self> {
         match value.trim().to_ascii_lowercase().as_str() {
             "exelyn" | "portal" => Ok(ProviderKind::Exelyn),
+            "hermes" | "nous" | "nous-portal" => Ok(ProviderKind::Hermes),
             "openrouter" | "open-router" => Ok(ProviderKind::OpenRouter),
             "opencode" | "opencode-zen" | "zen" => Ok(ProviderKind::OpenCode),
             "kilo" | "kilocode" | "kilo-code" => Ok(ProviderKind::Kilo),
             other => anyhow::bail!(
-                "unknown provider {other:?}; use exelyn, openrouter, opencode or kilo"
+                "unknown provider {other:?}; use exelyn, hermes, openrouter, opencode or kilo"
             ),
         }
     }
@@ -640,6 +650,85 @@ pub struct StoredAuth {
     pub saved_at: String,
 }
 
+/// Copy the old Hermes home into `~/.exelyn` once, without deleting the original.
+/// Only user-facing state is copied; caches and package environments are left behind.
+pub fn migrate_legacy_home() -> Result<bool> {
+    if env::var("EXELYN_HOME")
+        .map(|v| !v.trim().is_empty())
+        .unwrap_or(false)
+    {
+        return Ok(false);
+    }
+    let Some(home) = dirs::home_dir() else {
+        return Ok(false);
+    };
+    let legacy = home.join(".hermes");
+    let target = home_root();
+    if !legacy.is_dir() || target == legacy {
+        return Ok(false);
+    }
+    fs::create_dir_all(&target).with_context(|| format!("create {}", target.display()))?;
+    let mut migrated = false;
+    for name in [
+        "config.yaml",
+        "config.yml",
+        "config.toml",
+        ".env",
+        "auth.json",
+        "SOUL.md",
+        "USER.md",
+        "MEMORY.md",
+        "AGENTS.md",
+        "state.db",
+        "hermes.db",
+    ] {
+        let source = legacy.join(name);
+        let destination = target.join(name);
+        if source.is_file() && !destination.exists() {
+            fs::copy(&source, &destination)
+                .with_context(|| format!("migrate {}", source.display()))?;
+            migrated = true;
+        }
+    }
+    for name in [
+        "skills",
+        "memory",
+        "sessions",
+        "cron",
+        "checkpoints",
+        "logs",
+        "worktrees",
+        "lab",
+    ] {
+        migrated |= copy_missing_tree(&legacy.join(name), &target.join(name))?;
+    }
+    Ok(migrated)
+}
+
+fn copy_missing_tree(source: &Path, destination: &Path) -> Result<bool> {
+    if !source.is_dir() {
+        return Ok(false);
+    }
+    fs::create_dir_all(destination).with_context(|| format!("create {}", destination.display()))?;
+    let mut copied = false;
+    for entry in fs::read_dir(source).with_context(|| format!("read {}", source.display()))? {
+        let entry = entry?;
+        let from = entry.path();
+        let to = destination.join(entry.file_name());
+        let metadata = fs::symlink_metadata(&from)?;
+        if metadata.file_type().is_symlink() {
+            continue;
+        }
+        if metadata.is_dir() {
+            copied |= copy_missing_tree(&from, &to)?;
+        } else if metadata.is_file() && !to.exists() {
+            fs::copy(&from, &to).with_context(|| format!("migrate {}", from.display()))?;
+            copied = true;
+        }
+    }
+    Ok(copied)
+}
+
 pub fn home_root() -> PathBuf {
     if let Ok(value) = env::var("EXELYN_HOME") {
         if !value.trim().is_empty() {
@@ -791,10 +880,13 @@ mod tests {
     use super::*;
 
     #[test]
-    fn provider_catalogue_is_exactly_four() {
-        assert_eq!(ProviderKind::ALL.len(), 4);
+    fn provider_catalogue_includes_every_portal() {
+        assert_eq!(ProviderKind::ALL.len(), 5);
         let ids: Vec<_> = ProviderKind::ALL.iter().map(|p| p.id()).collect();
-        assert_eq!(ids, vec!["exelyn", "openrouter", "opencode", "kilo"]);
+        assert_eq!(
+            ids,
+            vec!["exelyn", "openrouter", "opencode", "kilo", "hermes"]
+        );
     }
 
     #[test]

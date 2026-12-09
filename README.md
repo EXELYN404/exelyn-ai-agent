@@ -32,7 +32,7 @@ A fast, autonomous AI agent in a single Rust binary. It reads your workspace, ru
 Most agents are chat windows with shell access. EXELYN is designed as an operator:
 
 - **It does the work.** A streaming agent loop calls tools, reads results, and keeps going until the task is finished.
-- **It stays in your environment.** Your workspace, your model key, your `~/.exelyn` profile. No account required to run the binary.
+- **It stays in your environment.** Your workspace, your model key, your `~/.exelyn` profile. A first run copies compatible state from `~/.hermes` into `~/.exelyn` without deleting the original. No account required to run the binary.
 - **It is inspectable.** Every tool call is a compact card. Every mutation can be rolled back. Every role has an explicit tool allowlist.
 - **It goes where you go.** Start in the TUI, continue from Telegram, or run one prompt headlessly from a script.
 
@@ -40,7 +40,7 @@ Most agents are chat windows with shell access. EXELYN is designed as an operato
 
 | | |
 |---|---|
-| **Modern TUI** | A dark-first `ratatui` cockpit with streamed replies, syntax-friendly output, tool cards, approvals, sessions, and a live sub-agent roster. |
+| **Modern TUI** | A dark-first `ratatui` cockpit with streamed replies, syntax-friendly output, tool cards, approvals, sessions, and a live sub-agent roster. Six animated cat mascots are always visible in the sidebar — no command needed. |
 | **Real tools** | Shell, file read/write/edit, search, web fetch/search, memory, skills, cron, checkpoints, and delegation. |
 | **MCP native** | Connect stdio Model Context Protocol servers; their tools are discovered and exposed to the model automatically. |
 | **Scoped sub-agents** | Parallel workers with per-role tools, model, approval mode, and iteration limits. The lead agent sees the role catalogue. |
@@ -104,7 +104,7 @@ Then connect a model:
 exelyn setup
 ```
 
-`setup` connects a provider, selects a model, and writes `~/.exelyn/config.yaml`. Prefer the command line?
+`setup` walks the short path: choose a portal, connect it, choose a model (free models are marked and Kilo defaults to `kilo-auto/free`), then opens the TUI automatically. The same flow starts when a fresh `exelyn` binary has no provider configured. Prefer the command line?
 
 ```bash
 exelyn portal --provider exelyn
@@ -171,18 +171,19 @@ exelyn checkpoint rollback latest --purge
 | `Up` / `Down` | History or transcript scroll. |
 | `y` / `n` | Approve or deny a pending tool action. |
 
-Useful slash commands: `/help`, `/model`, `/approvals`, `/roles`, `/mcp`, `/checkpoint`, `/rollback`, `/skills`, `/sessions`, `/status`, `/swarm`, `/cron`, `/memory`, `/capsule`, `/agenda`, `/remind`, `/tools`, `/voice`, `/sleep`.
+`/help` lists the full TUI catalogue. Core commands include `/model`, `/approvals`, `/agents`, `/roles`, `/mcp`, `/checkpoint`, `/rollback`, `/skills`, `/sessions`, `/status`, `/usage`, `/config`, `/swarm`, `/cron`, `/memory`, `/capsule`, `/agenda`, `/remind`, `/tools`, `/voice`, and `/sleep`.
 
 ## Providers
 
 | Provider | Connection | Default gateway |
 |---|---|---|
 | **EXELYN Portal** | Browser device flow or `sk-exelyn-` key | `https://exelyn-ai-cloud.vercel.app/api/v1` |
+| **Hermes Portal** | Browser device flow; the original portal URL is preserved | `https://inference-api.nousresearch.com/v1` |
 | **OpenRouter** | API key | `https://openrouter.ai/api/v1` |
 | **OpenCode Zen** | API key | `https://opencode.ai/zen/v1` |
 | **Kilo Code** | API key | `https://ai-gateway.kilo.ai/api/v1` |
 
-Environment overrides: `EXELYN_API_KEY`, `OPENROUTER_API_KEY`, `OPENCODE_API_KEY` / `OPENCODE_ZEN_API_KEY`, and `KILOCODE_API_KEY` / `KILO_API_KEY`. Set `EXELYN_BASE_URL` for a self-hosted or test gateway, and `EXELYN_HOME` to isolate an entire profile.
+Environment overrides: `EXELYN_API_KEY`, `NOUS_API_KEY` / `HERMES_API_KEY`, `OPENROUTER_API_KEY`, `OPENCODE_API_KEY` / `OPENCODE_ZEN_API_KEY`, and `KILOCODE_API_KEY` / `KILO_API_KEY`. Set `EXELYN_BASE_URL` for a self-hosted or test gateway, and `EXELYN_HOME` to isolate an entire profile.
 
 ## Self-improving skills
 

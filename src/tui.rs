@@ -59,6 +59,68 @@ const SLASHES: &[(&str, &str)] = &[
     ("/new", "new session"),
     ("/clear", "clear transcript"),
     ("/quit", "leave EXELYN"),
+    ("/reset", "new session"),
+    ("/exit", "leave EXELYN"),
+    ("/agents", "agents and roles"),
+    ("/usage", "runtime usage"),
+    ("/history", "session history"),
+    ("/resume", "resume a session"),
+    ("/config", "show active config"),
+    ("/logs", "log location"),
+    ("/save", "sessions are saved automatically"),
+    ("/branch", "branch this session"),
+    ("/compress", "compress context"),
+    ("/retry", "retry the last turn"),
+    ("/undo", "undo the last assistant block"),
+    ("/rewind", "rewind the last turn"),
+    ("/stop", "stop the current turn"),
+    ("/queue", "queue the next prompt"),
+    ("/steer", "steer the current turn"),
+    ("/btw", "add a side note"),
+    ("/bg", "move the task to background"),
+    ("/personality", "agent personality"),
+    ("/reasoning", "reasoning level"),
+    ("/fast", "fast mode"),
+    ("/busy", "busy mode"),
+    ("/verbose", "verbose output"),
+    ("/yolo", "skip approvals"),
+    ("/image", "attach an image"),
+    ("/browser", "browser tools"),
+    ("/plugins", "plugin manager"),
+    ("/connectors", "connectors"),
+    ("/journey", "session journey"),
+    ("/replay", "replay a session"),
+    ("/replay-diff", "replay diff"),
+    ("/pet", "cat companions"),
+    ("/theme", "TUI theme"),
+    ("/skin", "TUI skin"),
+    ("/theme-info", "theme diagnostics"),
+    ("/density", "layout density"),
+    ("/details", "tool detail density"),
+    ("/focus", "focus mode"),
+    ("/battery", "battery indicator"),
+    ("/indicator", "status indicator"),
+    ("/statusbar", "status bar"),
+    ("/timestamps", "timestamps"),
+    ("/title", "set the window title"),
+    ("/mouse", "mouse capture"),
+    ("/redraw", "redraw the screen"),
+    ("/copy", "copy the last response"),
+    ("/paste", "paste from clipboard"),
+    ("/prompt", "prompt tools"),
+    ("/terminal-setup", "terminal setup"),
+    ("/fortune", "fortune"),
+    ("/wake", "wake the proactive daemon"),
+    ("/billing", "billing (hidden)"),
+    ("/topup", "billing (hidden)"),
+    ("/subscription", "billing (hidden)"),
+    ("/setup", "configuration wizard"),
+    ("/update", "check for updates"),
+    ("/reload", "reload configuration"),
+    ("/widgets-reload", "reload TUI widgets"),
+    ("/heapdump", "memory heap snapshot"),
+    ("/mem", "memory diagnostics"),
+    ("/debug", "debug diagnostics"),
 ];
 
 #[derive(Clone, Debug)]
@@ -133,6 +195,7 @@ struct App {
     cwd: String,
     agents: BTreeMap<String, AgentRow>,
     voice_buffer: String,
+    cat_tick: u64,
     started: std::time::Instant,
 }
 
@@ -176,6 +239,7 @@ impl App {
             cwd: String::new(),
             agents,
             voice_buffer: String::new(),
+            cat_tick: 0,
             started: std::time::Instant::now(),
         }
     }
@@ -884,6 +948,67 @@ impl App {
                     Box::pin(self.submit()).await;
                 }
             }
+            "/reset" => Box::pin(self.slash("/new")).await,
+            "/agents" => Box::pin(self.slash("/roles")).await,
+            "/usage" => Box::pin(self.slash("/status")).await,
+            "/history" | "/resume" => Box::pin(self.slash("/sessions")).await,
+            "/config" => {
+                let config = self.runtime.config().await;
+                self.notice(format!(
+                    "Config    {}
+Provider  {}
+Model     {}
+Workspace {}",
+                    crate::config::active_config_path(&crate::config::home_root()).display(),
+                    config.provider.label(),
+                    if config.model.is_empty() { "(not selected)" } else { &config.model },
+                    config.workdir().display()
+                ));
+            }
+            "/logs" => {
+                let logs = crate::config::home_root().join("logs");
+                self.notice(format!("Logs: {}", logs.display()));
+            }
+            "/save" => self.notice("Sessions are saved automatically."),
+            "/branch" => {
+                if let Ok(session) = self.runtime.sessions.create("Branch session") {
+                    self.session_id = session.id;
+                    self.blocks.clear();
+                    self.sessions = self.runtime.sessions.list().unwrap_or_default();
+                    self.notice("Started a branch session.");
+                }
+            }
+            "/stop" => {
+                self.busy = false;
+                self.notice("Stop requested. The current provider stream will finish its in-flight request.");
+            }
+            "/undo" | "/rewind" => {
+                if matches!(self.blocks.last().map(|block| &block.kind), Some(BlockKind::Assistant { .. } | BlockKind::Tool { .. } | BlockKind::Error)) {
+                    self.blocks.pop();
+                    self.notice("Removed the last assistant/tool block.");
+                } else {
+                    self.notice("Nothing to undo.");
+                }
+            }
+            "/retry" => {
+                if let Some(text) = self.history.last().cloned() {
+                    self.input = text;
+                    self.cursor = self.input.chars().count();
+                    self.notice("Last prompt restored. Press Enter to send.");
+                } else {
+                    self.notice("No prompt to retry.");
+                }
+            }
+            "/pet" => self.notice("The six multi-agent cats are always visible in the left sidebar and animate automatically."),
+            "/billing" | "/topup" | "/subscription" => self.notice("Billing is hidden in EXELYN AGENT."),
+            "/setup" => self.notice("Run `exelyn setup` in a terminal, or use Settings in the web dashboard."),
+            "/update" => self.notice("Update with the installer from https://github.com/EXELYN404/exelyn-ai-agent."),
+            "/theme" | "/skin" | "/theme-info" | "/density" | "/details" | "/focus" | "/battery" | "/indicator" | "/statusbar" | "/timestamps" | "/mouse" | "/redraw" => {
+                self.notice("EXELYN uses the Graphite/Cyan theme. This display control is not yet wired.");
+            }
+            "/compress" | "/personality" | "/reasoning" | "/fast" | "/busy" | "/verbose" | "/yolo" | "/image" | "/browser" | "/plugins" | "/connectors" | "/journey" | "/replay" | "/replay-diff" | "/copy" | "/paste" | "/prompt" | "/terminal-setup" | "/fortune" | "/wake" | "/queue" | "/steer" | "/btw" | "/bg" | "/title" | "/reload" | "/widgets-reload" | "/heapdump" | "/mem" | "/debug" => {
+                self.notice(format!("{command} is in the Hermes command catalogue; its Rust handler is pending."));
+            }
             other => self.error(format!("Unknown command {other}. Try /help.")),
         }
     }
@@ -1117,7 +1242,9 @@ async fn event_loop(
                     app.handle_event(event);
                 }
             }
-            _ = tick.tick() => {}
+            _ = tick.tick() => {
+                app.cat_tick = app.cat_tick.wrapping_add(1);
+            }
         }
     }
     Ok(())
@@ -1215,6 +1342,56 @@ fn draw_header(frame: &mut Frame, app: &App, area: Rect) {
     );
 }
 
+const CAT_ROLES: [(&str, Color); 6] = [
+    ("lead", TEXT),
+    ("architect", CYAN),
+    ("frontend", VIOLET),
+    ("backend", EMERALD),
+    ("researcher", Color::Rgb(56, 189, 248)),
+    ("qa", AMBER),
+];
+
+fn cat_name(role: &str) -> &'static str {
+    match role {
+        "lead" => "lead",
+        "architect" => "architect",
+        "frontend" => "frontend",
+        "backend" => "backend",
+        "researcher" => "researcher",
+        "qa" => "qa",
+        _ => "agent",
+    }
+}
+
+fn cat_art(role: &str, frame: usize, line: usize) -> &'static str {
+    let face = match (role, frame) {
+        ("lead", 0) => "( o.o )",
+        ("lead", _) => "( -.- )",
+        ("architect", 0) => "( ^.^ )",
+        ("architect", _) => "( -.- )",
+        ("frontend", 0) => "( o.O )",
+        ("frontend", _) => "( O.o )",
+        ("backend", 0) => "( o_o )",
+        ("backend", _) => "( -_- )",
+        ("researcher", 0) => "( @.@ )",
+        ("researcher", _) => "( o.@ )",
+        ("qa", 0) => "( x.x )",
+        ("qa", _) => "( X.x )",
+        _ => "( o.o )",
+    };
+    match line {
+        0 => " /\\_/\\ ",
+        1 => face,
+        _ => {
+            if frame == 0 {
+                " > ^ < "
+            } else {
+                " ~^~^~ "
+            }
+        }
+    }
+}
+
 fn draw_sidebar(frame: &mut Frame, app: &App, area: Rect) {
     let block = UiBlock::default()
         .borders(Borders::ALL)
@@ -1255,6 +1432,40 @@ fn draw_sidebar(frame: &mut Frame, app: &App, area: Rect) {
             "no sessions yet",
             Style::default().fg(MUTED),
         )));
+    }
+    items.push(Line::from(""));
+    items.push(Line::from(Span::styled(
+        "MULTI AGENT",
+        Style::default().fg(MUTED),
+    )));
+    for pair in CAT_ROLES.chunks(2) {
+        let mut names = Vec::new();
+        for (role, color) in pair {
+            names.push(Span::styled(
+                format!("{:<11}", cat_name(role)),
+                Style::default().fg(*color).add_modifier(Modifier::BOLD),
+            ));
+        }
+        items.push(Line::from(names));
+        for line in 0..3 {
+            let mut art = Vec::new();
+            for (role, color) in pair {
+                let working = app
+                    .agents
+                    .values()
+                    .any(|agent| agent.role == *role && agent.state != "idle" && !agent.done);
+                let frame = if working {
+                    (app.cat_tick / 2 % 2) as usize
+                } else {
+                    (app.cat_tick / 8 % 2) as usize
+                };
+                art.push(Span::styled(
+                    format!("{:<11}", cat_art(role, frame, line)),
+                    Style::default().fg(*color),
+                ));
+            }
+            items.push(Line::from(art));
+        }
     }
     items.push(Line::from(""));
     items.push(Line::from(Span::styled(
@@ -1735,7 +1946,7 @@ mod tests {
 
     #[test]
     fn slash_completion_only_completes_unique_prefixes() {
-        assert_eq!(complete_slash("/he"), Some("/help".into()));
+        assert_eq!(complete_slash("/hel"), Some("/help".into()));
         assert_eq!(complete_slash("/zzz"), None);
         assert_eq!(complete_slash("/help now"), None);
     }
