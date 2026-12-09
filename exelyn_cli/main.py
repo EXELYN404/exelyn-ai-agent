@@ -1793,7 +1793,7 @@ def select_provider_and_model(args=None):
 
     from exelyn_cli.models import _PROVIDER_LABELS
 
-    provider_labels = dict(_PROVIDER_LABELS)  # derive from canonical list
+    provider_labels = {**_PROVIDER_LABELS, "exelyn": "EXELYN Portal"}  # wizard label, rebranded
     if active and active in _custom_provider_map:
         active_label = _custom_provider_map[active]["name"]
     else:

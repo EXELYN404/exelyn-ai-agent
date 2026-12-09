@@ -1,4 +1,4 @@
-"""Streamlined setup flows: the Hermes Portal one-shot (`exelyn portal`), first-time quick setup,
+"""Streamlined setup flows: the EXELYN Portal one-shot (`exelyn portal`), first-time quick setup,
 Blank Slate setup and the `--quick` missing-items pass. Names from setup.py are imported lazily
 per function so test patches on ``exelyn_cli.setup`` take effect."""
 
@@ -55,12 +55,12 @@ def _run_exelyn_flow(config: dict, *, context: str, cancel_exc: tuple, cancel_li
 
 
 def _run_portal_one_shot(config: dict) -> None:
-    """One-shot Hermes Portal setup (``exelyn setup --portal`` / ``exelyn portal``)."""
+    """One-shot EXELYN Portal setup (``exelyn setup --portal`` / ``exelyn portal``)."""
     from exelyn_cli.setup import _info, _print_banner, _record_setup_completed, print_error, print_info, print_success
-    _print_banner("│     ☤ EXELYN Setup — Hermes Portal (one-shot)             │")
+    _print_banner("│     ☤ EXELYN Setup — EXELYN Portal (one-shot)             │")
     _info(None, "  One subscription, 300+ models, plus the Tool Gateway:",
           "    web search, image generation, TTS, browser automation",
-          "    — all routed through your Hermes Portal sub.", None,
+          "    — all routed through your EXELYN Portal sub.", None,
           "  Sign up: https://portal.nousresearch.com/manage-subscription", None)
 
     def _on_error(exc: Exception) -> None:
@@ -103,9 +103,9 @@ def _imported_model_label(config: dict) -> str:
 
 
 def _quick_setup_exelyn_portal(config: dict) -> None:
-    """Quick Setup's Hermes Portal step: OAuth login + model selection (provider set to "exelyn" by the save)."""
+    """Quick Setup's EXELYN Portal step: OAuth login + model selection (provider set to "exelyn" by the save)."""
     from exelyn_cli.setup import _info, print_header, print_info, print_warning
-    print_header("Hermes Portal", gap=True)
+    print_header("EXELYN Portal", gap=True)
     _info("One subscription, 300+ models, plus the Tool Gateway:",
           "  web search, image generation, TTS, browser automation.",
           "Sign up: https://portal.nousresearch.com/manage-subscription", None)
@@ -118,7 +118,7 @@ def _quick_setup_exelyn_portal(config: dict) -> None:
             print_info(line)
 
     _run_exelyn_flow(config, context="quick setup", cancel_exc=(KeyboardInterrupt, EOFError),
-                   cancel_lines=(None, "Hermes Portal setup cancelled."), print_error=_on_error)
+                   cancel_lines=(None, "EXELYN Portal setup cancelled."), print_error=_on_error)
     # The wizard's later save_config(config) must not clobber the login/model save.
     _reload_config_into(config)
 
