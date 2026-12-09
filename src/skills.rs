@@ -266,6 +266,24 @@ impl SkillStore {
     }
 
     #[allow(dead_code)]
+    pub fn delete(&self, name: &str) -> Result<bool> {
+        let Some(skill) = self.view(name)? else {
+            return Ok(false);
+        };
+        let slug = skill
+            .path
+            .file_name()
+            .and_then(|value| value.to_str())
+            .unwrap_or(name);
+        let dir = self.dir().join(slug);
+        if dir.exists() {
+            fs::remove_dir_all(&dir)?;
+        } else {
+            fs::remove_file(&skill.path)?;
+        }
+        Ok(true)
+    }
+
     pub fn install(&self, name: &str, body: &str) -> Result<PathBuf> {
         self.save(SkillInput {
             name: name.to_string(),

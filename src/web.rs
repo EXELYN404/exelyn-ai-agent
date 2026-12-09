@@ -143,6 +143,159 @@ async fn handle(mut stream: TcpStream, _peer: SocketAddr, state: Arc<WebState>) 
                 }
             }
         }
+        ("POST", "/api/skills/delete") => {
+            let body = body_json(&request);
+            let name = body.get("name").and_then(Value::as_str).unwrap_or("");
+            let store = SkillStore::new(config::home_root());
+            match store.delete(name) {
+                Ok(found) => json_response(&mut stream, 200, json!({"ok": found})).await,
+                Err(error) => {
+                    json_response(&mut stream, 500, json!({"error": error.to_string()})).await
+                }
+            }
+        }
+        ("GET", "/api/tools") => {
+            let tools = crate::agent::tool_schema_summary()
+                .into_iter()
+                .map(|name| json!({"name": name, "source": "native"}))
+                .collect::<Vec<_>>();
+            json_response(&mut stream, 200, json!({"tools": tools})).await
+        }
+        ("GET", "/api/toolsets") => {
+            let toolsets = crate::tools::TOOLSETS
+                .iter()
+                .map(|(name, tools)| json!({"name": name, "tools": tools}))
+                .collect::<Vec<_>>();
+            json_response(&mut stream, 200, json!({"toolsets": toolsets})).await
+        }
+        ("GET", "/api/portals") => {
+            let config = Config::load()?;
+            let portals = ProviderKind::ALL
+                .into_iter()
+                .map(|provider| {
+                    let mut probe = config.clone();
+                    probe.provider = provider;
+                    json!({
+                        "id": provider.id(),
+                        "label": provider.label(),
+                        "base_url": if provider == ProviderKind::Legacy { "configured endpoint" } else { provider.base_url() },
+                        "portal_url": provider.portal_url(),
+                        "device_flow": provider.uses_device_flow(),
+                        "connected": probe.api_key().is_some(),
+                    })
+                })
+                .collect::<Vec<_>>();
+            json_response(&mut stream, 200, json!({"portals": portals})).await
+        }
+        ("GET", "/api/roles") => {
+            let config = Config::load()?;
+            let roles = config
+                .subagents
+                .roles
+                .iter()
+                .map(|(name, role)| {
+                    json!({
+                        "name": name,
+                        "description": role.description,
+                        "model": role.model,
+                        "tools": role.tools,
+                    })
+                })
+                .collect::<Vec<_>>();
+            json_response(&mut stream, 200, json!({"roles": roles})).await
+        }
+        ("POST", "/api/roles") => {
+            let body = body_json(&request);
+            let mut config = Config::load()?;
+            if let Some(roles) = body.get("roles").and_then(Value::as_object) {
+                for (name, value) in roles {
+                    if let Some(role) = config.subagents.roles.get_mut(name) {
+                        if let Some(model) = value.get("model").and_then(Value::as_str) {
+                            role.model = if model.trim().is_empty() {
+                                None
+                            } else {
+                                Some(model.to_string())
+                            };
+                        }
+                    }
+                }
+            }
+            config.save()?;
+            json_response(&mut stream, 200, json!({"ok": true})).await
+        }
+        ("GET", "/api/memory") => {
+            let store = crate::memory::MemoryStore::new(config::home_root());
+            let query = request.query.get("q").map(String::as_str).unwrap_or("");
+            let hits = if query.trim().is_empty() {
+                Vec::new()
+            } else {
+                store.search(query, 30)?
+            };
+            json_response(
+                &mut stream,
+                200,
+                json!({"stats": store.stats()?, "hits": hits}),
+            )
+            .await
+        }
+        ("POST", "/api/memory") => {
+            let body = body_json(&request);
+            let store = crate::memory::MemoryStore::new(config::home_root());
+            let note = body.get("note").and_then(Value::as_str).unwrap_or("");
+            if note.trim().is_empty() {
+                return json_response(&mut stream, 400, json!({"error": "note is required"})).await;
+            }
+            if body.get("scope").and_then(Value::as_str) == Some("user") {
+                store.add_user(note)?;
+            } else {
+                store.add(note)?;
+            }
+            json_response(&mut stream, 200, json!({"ok": true})).await
+        }
+        ("GET", "/api/kanban") => {
+            let store = crate::kanban::KanbanStore::new(config::home_root());
+            json_response(&mut stream, 200, json!({"tasks": store.list()?})).await
+        }
+        ("POST", "/api/kanban") => {
+            let body = body_json(&request);
+            let store = crate::kanban::KanbanStore::new(config::home_root());
+            let action = body.get("action").and_then(Value::as_str).unwrap_or("list");
+            let id = body.get("id").and_then(Value::as_str).unwrap_or("");
+            let text = body
+                .get("text")
+                .or_else(|| body.get("title"))
+                .and_then(Value::as_str)
+                .unwrap_or("");
+            let task = match action {
+                "create" => store.create(
+                    text,
+                    body.get("description")
+                        .and_then(Value::as_str)
+                        .unwrap_or(""),
+                    body.get("assignee").and_then(Value::as_str),
+                ),
+                "claim" => store.claim(
+                    id,
+                    body.get("assignee")
+                        .and_then(Value::as_str)
+                        .unwrap_or("operator"),
+                ),
+                "complete" => store.complete(id),
+                "block" => store.block(id, text),
+                "unblock" => store.unblock(id),
+                "comment" => store.comment(id, "operator", text),
+                "heartbeat" => store.heartbeat(id),
+                _ => store.show(id),
+            };
+            match task {
+                Ok(task) => {
+                    json_response(&mut stream, 200, json!({"ok": true, "task": task})).await
+                }
+                Err(error) => {
+                    json_response(&mut stream, 400, json!({"error": error.to_string()})).await
+                }
+            }
+        }
         ("GET", "/api/cron") => {
             json_response(&mut stream, 200, json!({"jobs": cron_json()?})).await
         }
@@ -168,6 +321,20 @@ async fn handle(mut stream: TcpStream, _peer: SocketAddr, state: Arc<WebState>) 
             let store = CronStore::new(config::home_root());
             match store.remove(id) {
                 Ok(found) => json_response(&mut stream, 200, json!({"ok": found})).await,
+                Err(error) => {
+                    json_response(&mut stream, 500, json!({"error": error.to_string()})).await
+                }
+            }
+        }
+        ("POST", "/api/cron/toggle") => {
+            let body = body_json(&request);
+            let id = body.get("id").and_then(Value::as_str).unwrap_or("");
+            let enabled = body.get("enabled").and_then(Value::as_bool).unwrap_or(true);
+            let store = CronStore::new(config::home_root());
+            match store.set_enabled(id, enabled) {
+                Ok(found) => {
+                    json_response(&mut stream, 200, json!({"ok": found, "enabled": enabled})).await
+                }
                 Err(error) => {
                     json_response(&mut stream, 500, json!({"error": error.to_string()})).await
                 }
@@ -655,7 +822,7 @@ fn state_for(config: &Config) -> Value {
             "id": provider.id(),
             "label": provider.label(),
             "portal": provider.portal_url(),
-            "base_url": provider.base_url(),
+            "base_url": if *provider == ProviderKind::Legacy { "configured endpoint" } else { provider.base_url() },
             "device_flow": provider.uses_device_flow(),
             "connected": *provider == config.provider && config.provider_ready(),
         })).collect::<Vec<_>>(),
@@ -755,7 +922,8 @@ fn save_settings(body: &Value) -> Result<Config> {
     }
     if let Some(key) = body.get("api_key").and_then(Value::as_str) {
         if !key.trim().is_empty() {
-            config.api_key = key.trim().to_string();
+            config.store_token(key.trim())?;
+            config.api_key.clear();
         }
     }
     if let Some(approval) = body.get("approval").and_then(Value::as_str) {

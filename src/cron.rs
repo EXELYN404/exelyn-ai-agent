@@ -83,6 +83,19 @@ impl CronStore {
         Ok(jobs.len() != before)
     }
 
+    pub fn set_enabled(&self, id: &str, enabled: bool) -> Result<bool> {
+        let mut jobs = self.list()?;
+        let mut changed = false;
+        for job in &mut jobs {
+            if job.id == id {
+                job.enabled = enabled;
+                changed = true;
+            }
+        }
+        self.save(&jobs)?;
+        Ok(changed)
+    }
+
     pub fn due(&self, now: DateTime<Utc>) -> Result<Vec<CronJob>> {
         let mut out = Vec::new();
         for job in self.list()? {

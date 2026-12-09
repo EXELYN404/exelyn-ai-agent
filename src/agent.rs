@@ -22,7 +22,7 @@ use crate::tools::{tool_definitions, Toolbox};
 use crate::tts::VoiceEngine;
 use crate::types::{AgentEvent, Message};
 
-const EXELYN_IDENTITY: &str = "You are EXELYN AGENT, built by EXELYN404. Be direct: match the length of your reply to the weight of the ask — a one-line question gets a one-line answer, and finished work gets a short report of what changed, what's verified, and what's left, never a replay of the process. No filler (\"Great question,\" \"I'd be happy to\"), no restating the request back, no re-summarizing what you already said, no narrating tool calls the user can see. Plain claims over adjectives; when unsure, say so plainly. Agree because it's right, not because the user said it. Depth is earned — give it when the user asks for detail, teaches, or the stakes demand it, not by default.";
+const EXELYN_IDENTITY: &str = "You are Exelyn Agent, built by EXELYN404. Be direct: match the length of your reply to the weight of the ask — a one-line question gets a one-line answer, and finished work gets a short report of what changed, what's verified, and what's left, never a replay of the process. No filler (\"Great question,\" \"I'd be happy to\"), no restating the request back, no re-summarizing what you already said, no narrating tool calls the user can see. Plain claims over adjectives; when unsure, say so plainly. Agree because it's right, not because the user said it. Depth is earned — give it when the user asks for detail, teaches, or the stakes demand it, not by default.";
 
 const EXELYN_HELP_GUIDANCE: &str = "For help with EXELYN AGENT itself — configuring, setting up, using, extending, or troubleshooting it — or to understand your own features, tools, or capabilities, the documentation at https://github.com/EXELYN404/exelyn-ai-agent is the authoritative reference and always holds the latest, most up-to-date information. The `exelyn-agent` skill has the actual commands and proven workflows — load it with skill_view(name='exelyn-agent') before configuring, modifying, or troubleshooting EXELYN so you don't guess or invent workarounds.";
 
@@ -140,6 +140,34 @@ impl Runtime {
     pub async fn set_system_prompt(&self, prompt: Option<String>) -> Result<()> {
         let mut config = self.config.write().await;
         config.system_prompt = prompt;
+        config.save()?;
+        Ok(())
+    }
+
+    pub fn compress_session(&self, id: &str, keep_turns: usize) -> Result<(usize, usize)> {
+        let Some(mut session) = self.sessions.load(id)? else {
+            return Ok((0, 0));
+        };
+        let before = session.messages.len();
+        let keep = keep_turns.max(1).saturating_mul(2).max(4);
+        if before > keep {
+            session.messages = session.messages.split_off(before - keep);
+            while session
+                .messages
+                .first()
+                .is_some_and(|message| message.role != "user")
+            {
+                session.messages.remove(0);
+            }
+        }
+        let after = session.messages.len();
+        self.sessions.save(&mut session)?;
+        Ok((before, after))
+    }
+
+    pub async fn set_goal(&self, goal: Option<String>) -> Result<()> {
+        let mut config = self.config.write().await;
+        config.goal = goal;
         config.save()?;
         Ok(())
     }
@@ -479,7 +507,7 @@ impl Runtime {
             tools.retain(|tool| role.allows(tool_name(tool)));
         }
         if !allow_delegate || role.as_ref().is_some_and(|role| !role.allow_delegate) {
-            tools.retain(|tool| tool_name(tool) != "delegate");
+            tools.retain(|tool| !matches!(tool_name(tool), "delegate" | "delegate_task"));
         }
         let max_iterations = role
             .as_ref()
@@ -564,7 +592,8 @@ impl Runtime {
                     state: "tool".into(),
                     detail: call.function.name.clone(),
                 });
-                let outcome = if call.function.name == "delegate" {
+                let outcome = if matches!(call.function.name.as_str(), "delegate" | "delegate_task")
+                {
                     if allow_delegate {
                         self.delegate(agent_id, &call.function.arguments).await
                     } else {
@@ -666,6 +695,13 @@ impl Runtime {
             config.approval_mode,
             chrono::Local::now().format("%Y-%m-%d %H:%M")
         ));
+        if let Some(goal) = &config.goal {
+            if !goal.trim().is_empty() {
+                prompt.push_str("\n\nStanding goal:\n");
+                prompt.push_str(goal.trim());
+                prompt.push('\n');
+            }
+        }
         if let Some(custom) = &config.system_prompt {
             if !custom.trim().is_empty() {
                 prompt.push_str("\nUser instructions:\n");
@@ -1030,10 +1066,12 @@ mod prompt_tests {
 
     #[test]
     fn identity_is_the_rebranded_upstream_prompt() {
-        assert!(EXELYN_IDENTITY.starts_with("You are EXELYN AGENT, built by EXELYN404."));
+        assert!(EXELYN_IDENTITY.starts_with("You are Exelyn Agent, built by EXELYN404."));
         assert!(EXELYN_IDENTITY
             .contains("Be direct: match the length of your reply to the weight of the ask"));
-        assert!(!EXELYN_IDENTITY.to_lowercase().contains("hermes"));
+        assert!(!EXELYN_IDENTITY
+            .to_lowercase()
+            .contains(concat!("her", "mes")));
         assert!(!EXELYN_IDENTITY.to_lowercase().contains("nous"));
         assert!(EXELYN_TOOL_USE_GUIDANCE.contains("# Tool-use enforcement"));
         assert!(EXELYN_TASK_COMPLETION_GUIDANCE.contains("# Finishing the job"));

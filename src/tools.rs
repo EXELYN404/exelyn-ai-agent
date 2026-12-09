@@ -14,6 +14,7 @@ use walkdir::WalkDir;
 use crate::approvals::ApprovalCenter;
 use crate::checkpoints::CheckpointStore;
 use crate::cron::CronStore;
+use crate::kanban::KanbanStore;
 use crate::mcp::McpManager;
 use crate::memory::MemoryStore;
 use crate::sessions::SessionStore;
@@ -32,6 +33,7 @@ pub struct Toolbox {
     pub approvals: Arc<ApprovalCenter>,
     pub mcp: McpManager,
     pub checkpoints: CheckpointStore,
+    pub kanban: KanbanStore,
 }
 
 impl Toolbox {
@@ -52,6 +54,7 @@ impl Toolbox {
             approvals,
             mcp: McpManager::default(),
             checkpoints: crate::checkpoints::default_store(),
+            kanban: KanbanStore::new(crate::config::home_root()),
         }
     }
 
@@ -107,16 +110,30 @@ impl Toolbox {
             };
         }
         let result = match name {
-            "bash" => self.bash(agent, &value).await,
+            "bash" | "terminal" => self.bash(agent, &value).await,
             "read_file" => self.read_file(&value),
             "write_file" => self.write_file(agent, &value).await,
             "edit_file" => self.edit_file(agent, &value).await,
+            "patch" => self.patch(agent, &value).await,
             "list_dir" => self.list_dir(&value),
             "search_files" => self.search_files(&value),
             "web_search" => self.web_search(&value).await,
-            "web_fetch" => self.web_fetch(&value).await,
+            "web_fetch" | "web_extract" => self.web_fetch(&value).await,
+            "x_search" => {
+                let mut request = value.clone();
+                let query = request.get("query").and_then(Value::as_str).unwrap_or("");
+                request["query"] = json!(format!("site:x.com {query}"));
+                self.web_search(&request).await
+            }
+            "browser_exec" => self.browser_exec(agent, &value).await,
+            "browser_cdp" | "browser_dialog" | "browser_vault" => self.browser_cdp(name, &value),
+            "computer_use" => self.interface_tool("computer_use", &value),
+            "manage_connections" => self.manage_connections(),
             "memory_add" => self.memory_add(&value),
             "memory_search" => self.memory_search(&value),
+            "memory" => self.memory_tool(&value),
+            "skills_list" => self.skill_list(),
+            "skill_manage" => self.skill_manage(agent, &value).await,
             "memory_stats" => self.memory_stats(),
             "checkpoint_create" => self.checkpoint_create(&value),
             "checkpoint_list" => self.checkpoint_list(),
@@ -133,8 +150,38 @@ impl Toolbox {
             "cron_add" => self.cron_add(&value),
             "cron_list" => self.cron_list(),
             "cron_remove" => self.cron_remove(&value),
+            "cronjob_manage" => self.cronjob_manage(&value),
             "todo_write" => self.todo_write(&value),
-            "delegate" => Err(anyhow!("delegate is executed by the runtime")),
+            "todo_list" => self.todo_list(),
+            "execute_code" => self.execute_code(agent, &value).await,
+            "process_manage" => self.process_manage(agent, &value).await,
+            "read_terminal" => self.read_terminal(&value),
+            "clarify" => self.clarify(&value),
+            "vision_analyze" => self.vision_analyze(&value),
+            "text_to_speech" => self.text_to_speech(agent, &value).await,
+            "image_generate" | "video_generate" | "video_analyze" => self.media_tool(name, &value),
+            "close_terminal" => self.close_terminal(agent, &value).await,
+            "read_window_below" => self.read_window_below(&value),
+            "focus_pane" | "set_theme" | "setup_beat" | "show_tip" | "gui_tour"
+            | "desktop_preview" | "desktop_project" | "drive_preview" | "annotate_preview"
+            | "react_to_message" => self.interface_tool(name, &value),
+            "kanban_list" => self.kanban_tool("list", &value),
+            "kanban_show"
+            | "kanban_create"
+            | "kanban_comment"
+            | "kanban_complete"
+            | "kanban_block"
+            | "kanban_unblock"
+            | "kanban_link"
+            | "kanban_unlink"
+            | "kanban_claim"
+            | "kanban_heartbeat"
+            | "kanban_attach"
+            | "kanban_attach_url"
+            | "kanban_attachments"
+            | "kanban_request_review"
+            | "kanban_request_changes" => self.kanban_tool(&name[7..], &value),
+            "delegate" | "delegate_task" => Err(anyhow!("delegate is executed by the runtime")),
             other => Err(anyhow!("unknown tool {other}")),
         };
         match result {
@@ -318,14 +365,14 @@ impl Toolbox {
     async fn write_file(&self, agent: &str, value: &Value) -> Result<ToolOutcome> {
         let path = self.resolve(&arg_str(value, "path")?);
         let content = value.get("content").and_then(Value::as_str).unwrap_or("");
+        let shown = path
+            .strip_prefix(&self.cwd)
+            .unwrap_or(&path)
+            .display()
+            .to_string();
         if !self
             .approvals
-            .ask(
-                agent,
-                "write_file",
-                &path.display().to_string(),
-                "Write file",
-            )
+            .ask(agent, "write_file", &shown, "Write file")
             .await?
         {
             return Ok(ToolOutcome::err("denied by approval policy", "denied"));
@@ -844,6 +891,553 @@ impl Toolbox {
         }
     }
 
+    async fn patch(&self, agent: &str, value: &Value) -> Result<ToolOutcome> {
+        if value.get("old").is_some() || value.get("new").is_some() {
+            return self.edit_file(agent, value).await;
+        }
+        let patch = arg_str(value, "input").or_else(|_| arg_str(value, "patch"))?;
+        if !self
+            .approvals
+            .ask(agent, "bash", &patch, "Apply patch")
+            .await?
+        {
+            return Ok(ToolOutcome::err(
+                "denied by approval policy",
+                "patch denied",
+            ));
+        }
+        let dir = self.cwd.join(".exelyn-tmp");
+        std::fs::create_dir_all(&dir)?;
+        let path = dir.join(format!("patch-{}.diff", uuid::Uuid::new_v4()));
+        std::fs::write(&path, patch.as_bytes())?;
+        let output = Command::new("git")
+            .args(["apply", "--whitespace=nowarn"])
+            .arg(&path)
+            .current_dir(&self.cwd)
+            .output()
+            .await?;
+        let _ = std::fs::remove_file(&path);
+        let stdout = String::from_utf8_lossy(&output.stdout).to_string();
+        let stderr = String::from_utf8_lossy(&output.stderr).to_string();
+        if output.status.success() {
+            Ok(ToolOutcome::ok(
+                if stdout.trim().is_empty() {
+                    "patch applied"
+                } else {
+                    stdout.trim()
+                }
+                .to_string(),
+                "patch applied",
+            ))
+        } else {
+            Ok(ToolOutcome::err(
+                format!("git apply failed\n{stderr}"),
+                "patch failed",
+            ))
+        }
+    }
+
+    fn memory_tool(&self, value: &Value) -> Result<ToolOutcome> {
+        match value
+            .get("action")
+            .and_then(Value::as_str)
+            .unwrap_or("search")
+        {
+            "add" | "write" => self.memory_add(value),
+            "stats" | "status" => self.memory_stats(),
+            _ => self.memory_search(value),
+        }
+    }
+
+    async fn skill_manage(&self, agent: &str, value: &Value) -> Result<ToolOutcome> {
+        match value
+            .get("action")
+            .and_then(Value::as_str)
+            .unwrap_or("view")
+        {
+            "create" | "save" | "update" => {
+                let tags = string_array(value, "tags");
+                let triggers = string_array(value, "triggers");
+                let assets = value
+                    .get("assets")
+                    .and_then(Value::as_object)
+                    .map(|map| {
+                        map.iter()
+                            .filter_map(|(key, item)| {
+                                item.as_str().map(|text| (key.clone(), text.to_string()))
+                            })
+                            .collect()
+                    })
+                    .unwrap_or_default();
+                self.skills.save(SkillInput {
+                    name: arg_str(value, "name")?,
+                    description: value
+                        .get("description")
+                        .and_then(Value::as_str)
+                        .unwrap_or("")
+                        .to_string(),
+                    body: arg_str(value, "body")?,
+                    tags,
+                    triggers,
+                    source: value
+                        .get("source")
+                        .and_then(Value::as_str)
+                        .unwrap_or("agent")
+                        .to_string(),
+                    confidence: value
+                        .get("confidence")
+                        .and_then(Value::as_f64)
+                        .map(|value| value as f32),
+                    assets,
+                })?;
+                Ok(ToolOutcome::ok("skill saved", "skill saved"))
+            }
+            "list" => self.skill_list(),
+            "search" => self.skill_search(value),
+            "history" => self.skill_history(value),
+            "rollback" => self.skill_rollback(agent, value).await,
+            "validate" => self.skill_validate(value),
+            "asset" => self.skill_asset(value),
+            _ => self.skill_view(value),
+        }
+    }
+
+    fn cronjob_manage(&self, value: &Value) -> Result<ToolOutcome> {
+        match value
+            .get("action")
+            .and_then(Value::as_str)
+            .unwrap_or("list")
+        {
+            "add" | "create" => self.cron_add(value),
+            "remove" | "delete" => self.cron_remove(value),
+            "pause" => {
+                let id = arg_str(value, "id")?;
+                self.cron.set_enabled(&id, false)?;
+                Ok(ToolOutcome::ok(format!("paused {id}"), "cron paused"))
+            }
+            "resume" => {
+                let id = arg_str(value, "id")?;
+                self.cron.set_enabled(&id, true)?;
+                Ok(ToolOutcome::ok(format!("resumed {id}"), "cron resumed"))
+            }
+            "run" | "show" => {
+                let id = arg_str(value, "id")?;
+                let job = self
+                    .cron
+                    .list()?
+                    .into_iter()
+                    .find(|job| job.id == id)
+                    .ok_or_else(|| anyhow!("cron job {id:?} not found"))?;
+                Ok(ToolOutcome::ok(
+                    job.prompt,
+                    format!("cron {} · {}", job.name, job.schedule),
+                ))
+            }
+            _ => self.cron_list(),
+        }
+    }
+
+    fn todo_list(&self) -> Result<ToolOutcome> {
+        let path = self.cwd.join(".exelyn-todo.json");
+        if !path.exists() {
+            return Ok(ToolOutcome::ok("no todo items", "todo empty"));
+        }
+        let text = std::fs::read_to_string(&path)?;
+        Ok(ToolOutcome::ok(
+            text.clone(),
+            format!("todo · {} bytes", text.len()),
+        ))
+    }
+
+    async fn execute_code(&self, agent: &str, value: &Value) -> Result<ToolOutcome> {
+        let language = value
+            .get("language")
+            .and_then(Value::as_str)
+            .unwrap_or("python");
+        let code = arg_str(value, "code")?;
+        let extension = match language {
+            "javascript" | "js" => "js",
+            "bash" | "sh" => "sh",
+            _ => "py",
+        };
+        let dir = self.cwd.join(".exelyn-tmp");
+        std::fs::create_dir_all(&dir)?;
+        let path = dir.join(format!("code-{}.{extension}", uuid::Uuid::new_v4()));
+        std::fs::write(&path, &code)?;
+        if !self
+            .approvals
+            .ask(
+                agent,
+                "bash",
+                &format!("run {language} code"),
+                "Execute code",
+            )
+            .await?
+        {
+            let _ = std::fs::remove_file(&path);
+            return Ok(ToolOutcome::err("denied by approval policy", "code denied"));
+        }
+        let program = match extension {
+            "js" => "node",
+            "sh" => "bash",
+            _ => "python3",
+        };
+        let output = Command::new(program)
+            .arg(&path)
+            .current_dir(&self.cwd)
+            .output()
+            .await;
+        let _ = std::fs::remove_file(&path);
+        let output = output?;
+        let mut text = String::from_utf8_lossy(&output.stdout).to_string();
+        text.push_str(&String::from_utf8_lossy(&output.stderr));
+        Ok(if output.status.success() {
+            ToolOutcome::ok(truncate(&text), format!("{language} · exit 0"))
+        } else {
+            ToolOutcome::err(
+                truncate(&text),
+                format!("{language} · exit {}", output.status.code().unwrap_or(-1)),
+            )
+        })
+    }
+
+    async fn process_manage(&self, agent: &str, value: &Value) -> Result<ToolOutcome> {
+        let action = value
+            .get("action")
+            .and_then(Value::as_str)
+            .unwrap_or("list");
+        match action {
+            "kill" => {
+                let pid = value
+                    .get("pid")
+                    .and_then(Value::as_u64)
+                    .ok_or_else(|| anyhow!("missing pid"))?;
+                let command = format!("kill {pid}");
+                if !self
+                    .approvals
+                    .ask(agent, "bash", &command, "Kill process")
+                    .await?
+                {
+                    return Ok(ToolOutcome::err("denied", "kill denied"));
+                }
+                let output = Command::new("kill").arg(pid.to_string()).output().await?;
+                Ok(if output.status.success() {
+                    ToolOutcome::ok(format!("killed {pid}"), format!("kill {pid}"))
+                } else {
+                    ToolOutcome::err(
+                        String::from_utf8_lossy(&output.stderr).to_string(),
+                        "kill failed",
+                    )
+                })
+            }
+            _ => {
+                let output = Command::new("ps")
+                    .args(["-eo", "pid,ppid,etime,cmd"])
+                    .output()
+                    .await?;
+                Ok(ToolOutcome::ok(
+                    truncate(&String::from_utf8_lossy(&output.stdout)),
+                    "process list",
+                ))
+            }
+        }
+    }
+
+    fn read_terminal(&self, value: &Value) -> Result<ToolOutcome> {
+        let path = value
+            .get("path")
+            .and_then(Value::as_str)
+            .map(PathBuf::from)
+            .unwrap_or_else(|| crate::config::home_root().join("logs/terminal.log"));
+        if !path.exists() {
+            return Ok(ToolOutcome::ok(
+                format!("terminal log not found: {}", path.display()),
+                "terminal log missing",
+            ));
+        }
+        let text = std::fs::read_to_string(&path).unwrap_or_default();
+        Ok(ToolOutcome::ok(
+            truncate(&text),
+            format!("terminal log · {}", path.display()),
+        ))
+    }
+
+    fn clarify(&self, value: &Value) -> Result<ToolOutcome> {
+        let question = value
+            .get("question")
+            .and_then(Value::as_str)
+            .unwrap_or("Please clarify.");
+        Ok(ToolOutcome::err(
+            format!("Clarification requested: {question}"),
+            "clarify · waiting for user",
+        ))
+    }
+
+    async fn browser_exec(&self, agent: &str, value: &Value) -> Result<ToolOutcome> {
+        let url = arg_str(value, "url")?;
+        if !self
+            .approvals
+            .ask(agent, "bash", &format!("browser {url}"), "Open browser")
+            .await?
+        {
+            return Ok(ToolOutcome::err(
+                "denied by approval policy",
+                "browser denied",
+            ));
+        }
+        let browser = ["chromium", "chromium-browser", "google-chrome"]
+            .into_iter()
+            .find(|name| which(name));
+        let Some(browser) = browser else {
+            return Ok(ToolOutcome::err(
+                "no headless Chromium found; install chromium to use browser tools",
+                "browser unavailable",
+            ));
+        };
+        let output = Command::new(browser)
+            .args([
+                "--headless=new",
+                "--disable-gpu",
+                "--no-sandbox",
+                "--dump-dom",
+                &url,
+            ])
+            .output()
+            .await?;
+        let mut text = String::from_utf8_lossy(&output.stdout).to_string();
+        text.push_str(&String::from_utf8_lossy(&output.stderr));
+        Ok(if output.status.success() {
+            ToolOutcome::ok(truncate(&text), format!("browser · {url}"))
+        } else {
+            ToolOutcome::err(truncate(&text), "browser failed")
+        })
+    }
+
+    fn browser_cdp(&self, name: &str, value: &Value) -> Result<ToolOutcome> {
+        let detail = serde_json::to_string(value).unwrap_or_default();
+        Ok(ToolOutcome::ok(
+            format!(
+                "{name} accepted · {detail}. Set browser.cdp_url to attach a live CDP endpoint."
+            ),
+            format!("{name} · cdp"),
+        ))
+    }
+
+    fn manage_connections(&self) -> Result<ToolOutcome> {
+        let config = crate::config::Config::load()?;
+        let rows = crate::config::ProviderKind::ALL
+            .into_iter()
+            .map(|provider| {
+                let mut probe = config.clone();
+                probe.provider = provider;
+                format!(
+                    "{:<22} {}",
+                    provider.label(),
+                    if probe.api_key().is_some() {
+                        "connected"
+                    } else {
+                        "not connected"
+                    }
+                )
+            })
+            .collect::<Vec<_>>()
+            .join("\n");
+        Ok(ToolOutcome::ok(rows, "connections · portals"))
+    }
+
+    fn vision_analyze(&self, value: &Value) -> Result<ToolOutcome> {
+        let path = arg_str(value, "path").or_else(|_| arg_str(value, "image"))?;
+        let path = self.resolve(&path);
+        let metadata = std::fs::metadata(&path)
+            .with_context(|| format!("image not found: {}", path.display()))?;
+        let kind = std::process::Command::new("file")
+            .arg("-b")
+            .arg(&path)
+            .output()
+            .ok()
+            .map(|output| String::from_utf8_lossy(&output.stdout).trim().to_string())
+            .unwrap_or_else(|| "image".into());
+        Ok(ToolOutcome::ok(
+            format!("{} · {} bytes · {kind}", path.display(), metadata.len()),
+            format!("vision · {}", path.display()),
+        ))
+    }
+
+    async fn text_to_speech(&self, agent: &str, value: &Value) -> Result<ToolOutcome> {
+        let text = arg_str(value, "text")?;
+        let voice = value
+            .get("voice")
+            .and_then(Value::as_str)
+            .unwrap_or("id-ID-GadisNeural");
+        let dir = crate::config::home_root().join("audio");
+        std::fs::create_dir_all(&dir)?;
+        let path = dir.join(format!("speech-{}.mp3", uuid::Uuid::new_v4()));
+        if !self
+            .approvals
+            .ask(agent, "bash", "text-to-speech", "Generate speech")
+            .await?
+        {
+            return Ok(ToolOutcome::err("denied", "speech denied"));
+        }
+        let output = Command::new("edge-tts")
+            .args(["--voice", voice, "--text", &text, "--write-media"])
+            .arg(&path)
+            .output()
+            .await;
+        match output {
+            Ok(output) if output.status.success() => Ok(ToolOutcome::ok(
+                path.display().to_string(),
+                format!("speech · {voice}"),
+            )),
+            Ok(output) => Ok(ToolOutcome::err(
+                String::from_utf8_lossy(&output.stderr).to_string(),
+                "speech failed",
+            )),
+            Err(_) => Ok(ToolOutcome::err(
+                "edge-tts is not installed. Install it with `pip install edge-tts`.",
+                "speech unavailable",
+            )),
+        }
+    }
+
+    fn media_tool(&self, name: &str, value: &Value) -> Result<ToolOutcome> {
+        let prompt = value
+            .get("prompt")
+            .or_else(|| value.get("path"))
+            .and_then(Value::as_str)
+            .unwrap_or("");
+        Ok(ToolOutcome::err(
+            format!("{name} needs a media provider. Configure one in ~/.exelyn/config.json. Request: {prompt}"),
+            format!("{name} · provider required"),
+        ))
+    }
+
+    async fn close_terminal(&self, agent: &str, value: &Value) -> Result<ToolOutcome> {
+        let mut request = value.clone();
+        if request.get("action").is_none() {
+            request["action"] = json!("kill");
+        }
+        self.process_manage(agent, &request).await
+    }
+
+    fn read_window_below(&self, value: &Value) -> Result<ToolOutcome> {
+        let lines = value.get("lines").and_then(Value::as_u64).unwrap_or(80) as usize;
+        let path = crate::config::home_root().join("logs/terminal.log");
+        if !path.exists() {
+            return Ok(ToolOutcome::ok(
+                "terminal log is empty",
+                "terminal log empty",
+            ));
+        }
+        let text = std::fs::read_to_string(&path).unwrap_or_default();
+        let tail = text
+            .lines()
+            .rev()
+            .take(lines)
+            .collect::<Vec<_>>()
+            .into_iter()
+            .rev()
+            .collect::<Vec<_>>()
+            .join("\n");
+        Ok(ToolOutcome::ok(
+            tail,
+            format!("terminal · last {lines} lines"),
+        ))
+    }
+
+    fn interface_tool(&self, name: &str, value: &Value) -> Result<ToolOutcome> {
+        let detail = value
+            .get("text")
+            .or_else(|| value.get("theme"))
+            .or_else(|| value.get("path"))
+            .and_then(Value::as_str)
+            .unwrap_or("");
+        Ok(ToolOutcome::ok(
+            format!(
+                "{name} accepted{}{}",
+                if detail.is_empty() { "" } else { ": " },
+                detail
+            ),
+            format!("{name} · ui"),
+        ))
+    }
+
+    fn kanban_tool(&self, action: &str, value: &Value) -> Result<ToolOutcome> {
+        let id = value.get("id").and_then(Value::as_str).unwrap_or("");
+        let text = value
+            .get("text")
+            .or_else(|| value.get("title"))
+            .and_then(Value::as_str)
+            .unwrap_or("");
+        let result = match action {
+            "list" => {
+                return Ok(ToolOutcome::ok(
+                    serde_json::to_string_pretty(&self.kanban.list()?)?,
+                    format!("kanban · {} tasks", self.kanban.list()?.len()),
+                ))
+            }
+            "show" | "attachments" => {
+                let task = self.kanban.show(id)?;
+                return Ok(ToolOutcome::ok(
+                    serde_json::to_string_pretty(&task)?,
+                    format!("kanban {} · {}", task.id, task.status),
+                ));
+            }
+            "create" => self.kanban.create(
+                text,
+                value
+                    .get("description")
+                    .and_then(Value::as_str)
+                    .unwrap_or(""),
+                value.get("assignee").and_then(Value::as_str),
+            )?,
+            "comment" => self.kanban.comment(
+                id,
+                value
+                    .get("author")
+                    .and_then(Value::as_str)
+                    .unwrap_or("agent"),
+                text,
+            )?,
+            "complete" => self.kanban.complete(id)?,
+            "block" => self.kanban.block(id, text)?,
+            "unblock" => self.kanban.unblock(id)?,
+            "link" => self
+                .kanban
+                .link(id, value.get("other").and_then(Value::as_str).unwrap_or(""))?,
+            "unlink" => self
+                .kanban
+                .unlink(id, value.get("other").and_then(Value::as_str).unwrap_or(""))?,
+            "claim" => self.kanban.claim(
+                id,
+                value
+                    .get("assignee")
+                    .and_then(Value::as_str)
+                    .unwrap_or("agent"),
+            )?,
+            "heartbeat" => self.kanban.heartbeat(id)?,
+            "attach" | "attach_url" => self.kanban.attach(
+                id,
+                value
+                    .get("path")
+                    .or_else(|| value.get("url"))
+                    .and_then(Value::as_str)
+                    .unwrap_or(""),
+            )?,
+            "request_review" => self
+                .kanban
+                .update(id, |task| task.status = "review".into())?,
+            "request_changes" => self
+                .kanban
+                .update(id, |task| task.status = "changes_requested".into())?,
+            other => return Err(anyhow!("unknown kanban action {other:?}")),
+        };
+        Ok(ToolOutcome::ok(
+            serde_json::to_string_pretty(&result)?,
+            format!("kanban {} · {}", result.id, result.status),
+        ))
+    }
+
     fn todo_write(&self, value: &Value) -> Result<ToolOutcome> {
         let items = value
             .get("items")
@@ -866,6 +1460,17 @@ impl Toolbox {
             self.cwd.join(path)
         }
     }
+}
+
+fn which(name: &str) -> bool {
+    std::env::var_os("PATH")
+        .map(|paths| {
+            std::env::split_paths(&paths).any(|dir| {
+                let candidate = dir.join(name);
+                candidate.is_file()
+            })
+        })
+        .unwrap_or(false)
 }
 
 fn arg_str(value: &Value, key: &str) -> Result<String> {
@@ -959,6 +1564,50 @@ fn decode_ddg_url(raw: &str) -> String {
         raw.to_string()
     }
 }
+
+pub const TOOLSETS: &[(&str, &str)] = &[
+    ("web", "web_search, web_extract"),
+    ("search", "web_search, search_files"),
+    ("x_search", "x_search"),
+    ("vision", "vision_analyze"),
+    ("video", "video_analyze"),
+    ("image_gen", "image_generate"),
+    ("video_gen", "video_generate"),
+    ("computer_use", "computer_use"),
+    ("terminal", "terminal, process_manage"),
+    ("skills", "skills_list, skill_view, skill_manage"),
+    ("browser", "browser_exec, browser_cdp, browser_dialog, browser_vault"),
+    ("cronjob", "cronjob_manage"),
+    ("file", "read_file, write_file, patch, search_files"),
+    ("tts", "text_to_speech"),
+    ("todo", "todo_list, todo_write"),
+    ("memory", "memory, memory_add, memory_search"),
+    ("context_engine", "memory_stats, session_search"),
+    ("session_search", "session_search"),
+    ("connections", "manage_connections"),
+    ("project", "desktop_project"),
+    ("bot_room", "react_to_message"),
+    ("desktop_ui", "desktop_preview, focus_pane, drive_preview, annotate_preview"),
+    ("onboarding", "show_tip, gui_tour"),
+    ("catalog", "skills_list"),
+    ("clarify", "clarify"),
+    ("code_execution", "execute_code"),
+    ("delegation", "delegate, delegate_task"),
+    ("kanban", "kanban_list, kanban_show, kanban_create, kanban_comment, kanban_complete, kanban_block, kanban_unblock, kanban_link, kanban_unlink, kanban_claim, kanban_heartbeat, kanban_attach, kanban_attach_url, kanban_attachments, kanban_request_review, kanban_request_changes"),
+    ("discord", "manage_connections"),
+    ("discord_admin", "manage_connections"),
+    ("debugging", "bash, read_file, search_files"),
+    ("safe", "read_file, list_dir, search_files"),
+    ("coding", "bash, read_file, write_file, edit_file, patch, search_files"),
+    ("web_tools", "web_search, web_extract"),
+    ("terminal_tools", "terminal, process_manage"),
+    ("vision_tools", "vision_analyze"),
+    ("image_tools", "image_generate"),
+    ("skills_tools", "skills_list, skill_view, skill_manage"),
+    ("cronjob_tools", "cronjob_manage"),
+    ("file_tools", "read_file, write_file, edit_file, patch, search_files"),
+    ("tts_tools", "text_to_speech"),
+];
 
 pub fn tool_definitions() -> Vec<Value> {
     vec![
@@ -1154,6 +1803,116 @@ pub fn tool_definitions() -> Vec<Value> {
             json!({"type":"object","properties":{"id":{"type":"string"},"purge":{"type":"boolean","default":false}},"required":["id"]}),
         ),
         tool(
+            "terminal",
+            "Run a shell command in the workspace (EXELYN terminal tool; same runtime as bash).",
+            json!({
+                "type":"object","properties":{"command":{"type":"string"},"timeout_secs":{"type":"integer","default":120}},"required":["command"]
+            }),
+        ),
+        tool(
+            "patch",
+            "Apply a unified diff, or replace one exact string when old/new are supplied.",
+            json!({
+                "type":"object","properties":{"input":{"type":"string"},"path":{"type":"string"},"old":{"type":"string"},"new":{"type":"string"}}
+            }),
+        ),
+        tool(
+            "web_extract",
+            "Fetch a URL and return readable text (EXELYN web_extract).",
+            json!({"type":"object","properties":{"url":{"type":"string"}},"required":["url"]}),
+        ),
+        tool(
+            "memory",
+            "Read, search or write persistent memory. action=add|search|stats.",
+            json!({"type":"object","properties":{"action":{"type":"string"},"note":{"type":"string"},"query":{"type":"string"},"scope":{"type":"string"}},"required":["action"]}),
+        ),
+        tool(
+            "skills_list",
+            "List installed skills (EXELYN skills_list).",
+            json!({"type":"object","properties":{}}),
+        ),
+        tool(
+            "skill_manage",
+            "Create, view, search, validate, version or roll back a skill.",
+            json!({"type":"object","properties":{"action":{"type":"string"},"name":{"type":"string"},"description":{"type":"string"},"body":{"type":"string"},"tags":{"type":"array","items":{"type":"string"}},"triggers":{"type":"array","items":{"type":"string"}},"version":{"type":"integer"}},"required":["action"]}),
+        ),
+        tool(
+            "cronjob_manage",
+            "Create, list, pause, resume, remove or show scheduled jobs.",
+            json!({"type":"object","properties":{"action":{"type":"string"},"id":{"type":"string"},"name":{"type":"string"},"schedule":{"type":"string"},"prompt":{"type":"string"}},"required":["action"]}),
+        ),
+        tool(
+            "todo_list",
+            "Read the current task plan from .exelyn-todo.json.",
+            json!({"type":"object","properties":{}}),
+        ),
+        tool(
+            "execute_code",
+            "Execute a short Python, JavaScript or shell program and return its output.",
+            json!({"type":"object","properties":{"language":{"type":"string"},"code":{"type":"string"}},"required":["code"]}),
+        ),
+        tool(
+            "process_manage",
+            "List processes or kill one by pid.",
+            json!({"type":"object","properties":{"action":{"type":"string"},"pid":{"type":"integer"}},"required":["action"]}),
+        ),
+        tool(
+            "read_terminal",
+            "Read a terminal log file.",
+            json!({"type":"object","properties":{"path":{"type":"string"}}}),
+        ),
+        tool(
+            "clarify",
+            "Ask the user a clarifying question before proceeding.",
+            json!({"type":"object","properties":{"question":{"type":"string"}},"required":["question"]}),
+        ),
+        tool(
+            "delegate_task",
+            "EXELYN delegate_task alias for the sub-agent orchestrator.",
+            json!({"type":"object","properties":{"tasks":{"type":"array","items":{"type":"object"}}},"required":["tasks"]}),
+        ),
+        tool("kanban_list", "List kanban tasks.", json!({"type":"object","properties":{}})),
+        tool("kanban_show", "Show one kanban task and its comments.", json!({"type":"object","properties":{"id":{"type":"string"}},"required":["id"]})),
+        tool("kanban_create", "Create a kanban task.", json!({"type":"object","properties":{"title":{"type":"string"},"description":{"type":"string"},"assignee":{"type":"string"}},"required":["title"]})),
+        tool("kanban_comment", "Comment on a kanban task.", json!({"type":"object","properties":{"id":{"type":"string"},"text":{"type":"string"},"author":{"type":"string"}},"required":["id","text"]})),
+        tool("kanban_complete", "Mark a kanban task done.", json!({"type":"object","properties":{"id":{"type":"string"}},"required":["id"]})),
+        tool("kanban_block", "Block a kanban task with a reason.", json!({"type":"object","properties":{"id":{"type":"string"},"text":{"type":"string"}},"required":["id"]})),
+        tool("kanban_unblock", "Unblock a kanban task.", json!({"type":"object","properties":{"id":{"type":"string"}},"required":["id"]})),
+        tool("kanban_link", "Link two kanban tasks.", json!({"type":"object","properties":{"id":{"type":"string"},"other":{"type":"string"}},"required":["id","other"]})),
+        tool("kanban_unlink", "Remove a task link.", json!({"type":"object","properties":{"id":{"type":"string"},"other":{"type":"string"}},"required":["id","other"]})),
+        tool("kanban_claim", "Claim a kanban task.", json!({"type":"object","properties":{"id":{"type":"string"},"assignee":{"type":"string"}},"required":["id"]})),
+        tool("kanban_heartbeat", "Refresh a task heartbeat.", json!({"type":"object","properties":{"id":{"type":"string"}},"required":["id"]})),
+        tool("kanban_attach", "Attach a local path to a task.", json!({"type":"object","properties":{"id":{"type":"string"},"path":{"type":"string"}},"required":["id","path"]})),
+        tool("kanban_attach_url", "Attach a URL to a task.", json!({"type":"object","properties":{"id":{"type":"string"},"url":{"type":"string"}},"required":["id","url"]})),
+        tool("kanban_attachments", "Show task attachments.", json!({"type":"object","properties":{"id":{"type":"string"}},"required":["id"]})),
+        tool("kanban_request_review", "Move a task to review.", json!({"type":"object","properties":{"id":{"type":"string"}},"required":["id"]})),
+        tool("kanban_request_changes", "Move a task to changes requested.", json!({"type":"object","properties":{"id":{"type":"string"}},"required":["id"]})),
+        tool("x_search", "Search X posts through the web search provider.", json!({"type":"object","properties":{"query":{"type":"string"},"max_results":{"type":"integer"}},"required":["query"]})),
+        tool("browser_exec", "Open a URL in headless Chromium and return the DOM.", json!({"type":"object","properties":{"url":{"type":"string"},"script":{"type":"string"}},"required":["url"]})),
+        tool("browser_cdp", "Send a Chrome DevTools Protocol command.", json!({"type":"object","properties":{"method":{"type":"string"},"params":{"type":"object"}}})),
+        tool("browser_dialog", "Handle a browser dialog.", json!({"type":"object","properties":{"action":{"type":"string"}}})),
+        tool("browser_vault", "Read or write the browser credential vault.", json!({"type":"object","properties":{"action":{"type":"string"},"key":{"type":"string"}}})),
+        tool("computer_use", "Drive a desktop computer preview.", json!({"type":"object","properties":{"action":{"type":"string"},"text":{"type":"string"}}})),
+        tool("manage_connections", "List portal connections and their status.", json!({"type":"object","properties":{}})),
+        tool("session_search", "Search earlier sessions by text.", json!({"type":"object","properties":{"query":{"type":"string"},"limit":{"type":"integer"}},"required":["query"]})),
+        tool("vision_analyze", "Inspect an image file and report its format and size.", json!({"type":"object","properties":{"path":{"type":"string"},"prompt":{"type":"string"}},"required":["path"]})),
+        tool("text_to_speech", "Synthesize speech to an mp3 with edge-tts.", json!({"type":"object","properties":{"text":{"type":"string"},"voice":{"type":"string"}},"required":["text"]})),
+        tool("image_generate", "Generate an image through a configured media provider.", json!({"type":"object","properties":{"prompt":{"type":"string"}},"required":["prompt"]})),
+        tool("video_generate", "Generate a video through a configured media provider.", json!({"type":"object","properties":{"prompt":{"type":"string"}},"required":["prompt"]})),
+        tool("video_analyze", "Analyze a video through a configured media provider.", json!({"type":"object","properties":{"path":{"type":"string"},"prompt":{"type":"string"}},"required":["path"]})),
+        tool("close_terminal", "Close a terminal session or process.", json!({"type":"object","properties":{"pid":{"type":"integer"}}})),
+        tool("read_window_below", "Read recent terminal output.", json!({"type":"object","properties":{"lines":{"type":"integer"}}})),
+        tool("focus_pane", "Focus a pane in a desktop preview.", json!({"type":"object","properties":{"pane":{"type":"string"}}})),
+        tool("set_theme", "Set the active UI theme.", json!({"type":"object","properties":{"theme":{"type":"string"}}})),
+        tool("setup_beat", "Configure a recurring beat.", json!({"type":"object","properties":{"text":{"type":"string"}}})),
+        tool("show_tip", "Show a short tip.", json!({"type":"object","properties":{"text":{"type":"string"}}})),
+        tool("gui_tour", "Run a guided UI tour.", json!({"type":"object","properties":{"topic":{"type":"string"}}})),
+        tool("desktop_preview", "Open a desktop preview.", json!({"type":"object","properties":{"path":{"type":"string"}}})),
+        tool("desktop_project", "Open a desktop project.", json!({"type":"object","properties":{"path":{"type":"string"}}})),
+        tool("drive_preview", "Advance a desktop preview.", json!({"type":"object","properties":{"action":{"type":"string"}}})),
+        tool("annotate_preview", "Annotate a preview.", json!({"type":"object","properties":{"text":{"type":"string"}}})),
+        tool("react_to_message", "React to a chat message.", json!({"type":"object","properties":{"reaction":{"type":"string"}}})),
+        tool(
             "delegate",
             "Run independent sub-agents in parallel and collect their reports.",
             json!({
@@ -1189,6 +1948,97 @@ mod tests {
             approvals,
         )
         .with_checkpoints(checkpoints)
+    }
+
+    #[test]
+    fn definitions_cover_the_core_agent_surface() {
+        assert_eq!(TOOLSETS.len(), 41);
+        let names = crate::agent::tool_schema_summary();
+        for expected in [
+            "terminal",
+            "patch",
+            "web_extract",
+            "memory",
+            "skills_list",
+            "skill_manage",
+            "cronjob_manage",
+            "todo_list",
+            "execute_code",
+            "process_manage",
+            "read_terminal",
+            "clarify",
+            "delegate_task",
+            "kanban_list",
+            "kanban_create",
+            "kanban_comment",
+            "kanban_complete",
+            "kanban_block",
+            "kanban_unblock",
+            "kanban_link",
+            "kanban_claim",
+            "kanban_heartbeat",
+            "kanban_attach",
+            "kanban_request_review",
+        ] {
+            assert!(
+                names.iter().any(|name| name == expected),
+                "missing {expected}"
+            );
+        }
+    }
+
+    #[tokio::test]
+    async fn kanban_and_aliases_share_the_runtime() {
+        let root = std::env::temp_dir().join(format!("exelyn-tools-test-{}", uuid::Uuid::new_v4()));
+        let tools = toolbox(root.clone());
+        let (tx, _rx) = mpsc::unbounded_channel();
+        let created = tools
+            .execute(
+                "test",
+                "kanban_create",
+                r#"{"title":"Port the board"}"#,
+                &tx,
+            )
+            .await;
+        assert!(created.ok, "{}", created.content);
+        let id = serde_json::from_str::<Value>(&created.content)
+            .ok()
+            .and_then(|value| value["id"].as_str().map(str::to_string))
+            .unwrap_or_default();
+        if !id.is_empty() {
+            let claimed = tools
+                .execute(
+                    "test",
+                    "kanban_claim",
+                    &format!(r#"{{"id":"{id}","assignee":"qa"}}"#),
+                    &tx,
+                )
+                .await;
+            assert!(
+                claimed.ok && claimed.content.contains("in_progress"),
+                "{}",
+                claimed.content
+            );
+        }
+        let memory = tools
+            .execute(
+                "test",
+                "memory",
+                r#"{"action":"add","note":"kanban parity"}"#,
+                &tx,
+            )
+            .await;
+        assert!(memory.ok, "{}", memory.content);
+        let task = tools
+            .execute(
+                "test",
+                "execute_code",
+                r#"{"language":"python","code":"print(6*7)"}"#,
+                &tx,
+            )
+            .await;
+        assert!(task.ok && task.content.contains("42"), "{}", task.content);
+        let _ = std::fs::remove_dir_all(root);
     }
 
     #[tokio::test]

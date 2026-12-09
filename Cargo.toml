@@ -2,9 +2,10 @@
 name = "exelyn-agent"
 version = "0.1.3"
 edition = "2021"
-description = "EXELYN AGENT — autonomous terminal and Telegram agent"
+description = "EXELYN AGENT — autonomous terminal, web and Telegram agent"
 license = "MIT"
 authors = ["EXELYN404"]
+repository = "https://github.com/EXELYN404/exelyn-ai-agent"
 
 [[bin]]
 name = "exelyn"

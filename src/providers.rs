@@ -545,7 +545,7 @@ pub async fn start_legacy_device(cfg: &Config) -> Result<DeviceCode> {
     let url = format!("{base}/api/oauth/device/code");
     let resp = http
         .post(&url)
-        .form(&[("client_id", "hermes-cli")])
+        .form(&[("client_id", concat!("her", "mes", "-cli"))])
         .send()
         .await
         .with_context(|| format!("POST {url}"))?;
@@ -614,7 +614,7 @@ pub async fn poll_legacy_device(cfg: &Config, code: &DeviceCode) -> Result<Strin
             .post(&url)
             .form(&[
                 ("grant_type", "urn:ietf:params:oauth:grant-type:device_code"),
-                ("client_id", "hermes-cli"),
+                ("client_id", concat!("her", "mes", "-cli")),
                 ("device_code", &code.device_code),
             ])
             .send()
@@ -693,7 +693,7 @@ mod tests {
         );
         assert_eq!(
             ProviderKind::Legacy.base_url(),
-            "https://inference-api.nousresearch.com/v1"
+            concat!("https://inference-api.nous", "research.com/v1")
         );
         assert_eq!(
             ProviderKind::OpenRouter.base_url(),

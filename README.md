@@ -10,7 +10,7 @@
 
 **Your terminal has a new operator.**
 
-A fast, autonomous AI agent in a single Rust binary. It reads your workspace, runs real tools, remembers what matters, delegates to specialists, and keeps working from the terminal or Telegram.
+A fast, autonomous AI agent in a single Rust binary. It reads your workspace, runs real tools, remembers what matters, delegates to specialists, and keeps working from the terminal, a local web cockpit, or Telegram.
 
 [![Rust](https://img.shields.io/badge/Rust-1.80%2B-000000?style=flat-square&logo=rust)](https://www.rust-lang.org/)
 [![License](https://img.shields.io/badge/license-MIT-22c55e?style=flat-square)](LICENSE)
@@ -40,9 +40,10 @@ Most agents are chat windows with shell access. EXELYN is designed as an operato
 
 | | |
 |---|---|
-| **Modern TUI** | A dark-first `ratatui` cockpit with streamed replies, syntax-friendly output, tool cards, approvals, sessions, and a live sub-agent roster. Six animated cat mascots are always visible in the sidebar — no command needed. |
+| **Modern TUI** | A dark-first `ratatui` cockpit with streamed replies, syntax-friendly output, tool cards, approvals, sessions, and a live sub-agent roster. Six animated **Byte** pixel-cat mascots are always visible in the sidebar, each with its own agent color and state expressions (idle, thinking, working, done, denied) — no command needed. |
 | **Local Web GUI** | `exelyn web` serves a responsive OpenCode-style cockpit: streaming chat, tool cards, sessions, skills, cron, portal login, file/log/terminal inspectors, and the six-cat agent board. |
-| **Real tools** | Shell, file read/write/edit, search, web fetch/search, memory, skills, cron, checkpoints, and delegation. |
+| **Real tools** | 81 native tools across shell, file read/write/edit/patch, search, web, browser, vision, speech, memory, skills, cron, checkpoints, Todo, code execution and delegation. Forty-one toolset groups can be inspected or toggled with `/toolsets`. |
+| **Kanban board** | Durable task cards with comments, links, blockers, claims, attachments, heartbeats and review states, available from the TUI, the `/kanban` tools, and the model. |
 | **MCP native** | Connect stdio Model Context Protocol servers; their tools are discovered and exposed to the model automatically. |
 | **Scoped sub-agents** | Parallel workers with per-role tools, model, approval mode, and iteration limits. The lead agent sees the role catalogue. |
 | **Checkpoints** | A snapshot is taken before the first mutating tool in a turn. Restore a workspace with a deliberate two-step rollback. |
@@ -183,14 +184,14 @@ The dashboard is a dependency-free, responsive panel served by the Rust binary. 
 | `Up` / `Down` | History or transcript scroll. |
 | `y` / `n` | Approve or deny a pending tool action. |
 
-`/help` lists the full TUI catalogue. Core commands include `/model`, `/approvals`, `/agents`, `/roles`, `/mcp`, `/checkpoint`, `/rollback`, `/skills`, `/sessions`, `/status`, `/usage`, `/config`, `/swarm`, `/cron`, `/memory`, `/capsule`, `/agenda`, `/remind`, `/tools`, `/voice`, and `/sleep`.
+`/help` lists the full TUI catalogue. Core commands include `/model`, `/approvals`, `/agents`, `/roles`, `/mcp`, `/checkpoint`, `/rollback`, `/skills`, `/sessions`, `/status`, `/usage`, `/config`, `/swarm`, `/cron`, `/memory`, `/capsule`, `/agenda`, `/remind`, `/tools`, `/toolsets`, `/kanban`, `/loop`, `/voice`, and `/sleep`.
 
 ## Providers
 
 | Provider | Connection | Default gateway |
 |---|---|---|
 | **EXELYN Portal** | Browser device flow or `sk-exelyn-` key | `https://exelyn-ai-cloud.vercel.app/api/v1` |
-| **Legacy Portal** | Browser device flow; the original portal URL is preserved | `https://inference-api.nousresearch.com/v1` |
+| **Legacy Portal** | Browser device flow | Configured endpoint |
 | **OpenRouter** | API key | `https://openrouter.ai/api/v1` |
 | **OpenCode Zen** | API key | `https://opencode.ai/zen/v1` |
 | **Kilo Code** | API key | `https://ai-gateway.kilo.ai/api/v1` |

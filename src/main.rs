@@ -1,3 +1,4 @@
+use std::collections::HashMap;
 use std::io::{self, IsTerminal, Write};
 use std::str::FromStr;
 use std::sync::Arc;
@@ -12,6 +13,7 @@ mod checkpoints;
 mod config;
 mod cron;
 mod daemon;
+mod kanban;
 mod mcp;
 mod memory;
 mod providers;
@@ -21,6 +23,7 @@ mod telegram;
 mod tools;
 mod tts;
 mod tui;
+mod tui_cat;
 mod types;
 mod web;
 
@@ -31,7 +34,7 @@ use providers::{ModelInfo, ProviderClient};
 #[command(
     name = "exelyn",
     version,
-    about = "EXELYN AGENT — autonomous terminal and Telegram agent"
+    about = "EXELYN AGENT — autonomous terminal, web and Telegram agent"
 )]
 struct Cli {
     /// Open the terminal UI (default).
@@ -360,6 +363,15 @@ async fn model_command(model: Option<String>, list: bool) -> Result<()> {
     Ok(())
 }
 
+fn event_prefix(agent: &str) -> String {
+    if agent == "main" {
+        return String::new();
+    }
+    let tail = agent.rsplit('/').next().unwrap_or(agent);
+    let role = tail.splitn(3, '-').nth(2).unwrap_or(tail);
+    format!("[{role}] ")
+}
+
 async fn run_once(prompt: String) -> Result<()> {
     if prompt.trim().is_empty() {
         anyhow::bail!("usage: exelyn run <prompt>");
@@ -381,6 +393,7 @@ async fn run_once(prompt: String) -> Result<()> {
         tokio::spawn(async move { runtime.run_turn(&session, &prompt, "main").await })
     };
     let mut task = task;
+    let mut tool_agents: HashMap<String, String> = HashMap::new();
     let outcome = loop {
         tokio::select! {
             event = rx.recv() => {
@@ -388,15 +401,40 @@ async fn run_once(prompt: String) -> Result<()> {
                     break task.await;
                 };
                 match event {
-                    types::AgentEvent::TextDelta { text, .. } => {
-                        print!("{text}");
-                        io::stdout().flush()?;
+                    types::AgentEvent::TextDelta { agent, text } => {
+                        if agent == "main" {
+                            print!("{text}");
+                            io::stdout().flush()?;
+                        }
                     }
-                    types::AgentEvent::ToolStart { name, args, .. } => {
-                        eprintln!("\n[tool] {name} {args}");
+                    types::AgentEvent::ToolStart {
+                        agent, id, name, args, ..
+                    } => {
+                        tool_agents.insert(id, agent.clone());
+                        eprintln!("\n{}[tool] {name} {args}", event_prefix(&agent));
                     }
-                    types::AgentEvent::ToolResult { ok, output, .. } => {
-                        eprintln!("[{}] {output}", if ok { "ok" } else { "failed" });
+                    types::AgentEvent::ToolResult { id, ok, output } => {
+                        let agent = tool_agents
+                            .remove(&id)
+                            .unwrap_or_else(|| "main".to_string());
+                        let label = if ok { "ok" } else { "failed" };
+                        let body = output.replace('\n', "\n  ");
+                        eprintln!("{}[{label}] {body}", event_prefix(&agent));
+                    }
+                    types::AgentEvent::ApprovalRequest {
+                        agent, id, tool, command, ..
+                    } => {
+                        eprintln!(
+                            "{}[approval required] {tool}: {command} — denied in headless mode; run the TUI to approve",
+                            event_prefix(&agent)
+                        );
+                        runtime.approvals.resolve(&id, false).await;
+                    }
+                    types::AgentEvent::AgentSpawned { agent, role } => {
+                        eprintln!("{}spawned · {role}", event_prefix(&agent));
+                    }
+                    types::AgentEvent::AgentDone { agent, .. } => {
+                        eprintln!("{}done", event_prefix(&agent));
                     }
                     types::AgentEvent::Error(error) => eprintln!("error: {error}"),
                     types::AgentEvent::Notice(text) => eprintln!("[notice] {text}"),
@@ -837,4 +875,16 @@ fn print_summary(cfg: &Config) {
 fn _assert_arc_send_sync() {
     fn assert<T: Send + Sync>() {}
     assert::<Arc<agent::Runtime>>();
+}
+
+#[cfg(test)]
+mod tests {
+    use super::event_prefix;
+
+    #[test]
+    fn prefixes_subagent_events_by_role_only() {
+        assert_eq!(event_prefix("main"), "");
+        assert_eq!(event_prefix("main/sub-1-researcher"), "[researcher] ");
+        assert_eq!(event_prefix("main/sub-2-frontend-ui"), "[frontend-ui] ");
+    }
 }

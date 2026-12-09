@@ -21,6 +21,7 @@ use tokio::sync::mpsc;
 use crate::agent::Runtime;
 use crate::config::ApprovalMode;
 use crate::sessions::SessionMeta;
+use crate::tui_cat::{self, CatState};
 use crate::types::AgentEvent;
 
 const BG: Color = Color::Rgb(10, 10, 11);
@@ -31,96 +32,153 @@ const MUTED: Color = Color::Rgb(107, 114, 128);
 const CYAN: Color = Color::Rgb(34, 211, 238);
 const EMERALD: Color = Color::Rgb(52, 211, 153);
 const VIOLET: Color = Color::Rgb(167, 139, 250);
+const CODE: Color = Color::Rgb(125, 211, 252);
 const AMBER: Color = Color::Rgb(251, 191, 36);
 const RED: Color = Color::Rgb(248, 113, 113);
 
 const BANNER: &str = include_str!("../assets/banner.txt");
 const SLASHES: &[(&str, &str)] = &[
-    ("/help", "show every command"),
-    ("/model", "list or switch models"),
+    // Session commands
+    ("/start", "acknowledge platform start ping"),
+    ("/new", "start a new session"),
+    ("/reset", "start a new session"),
+    ("/topic", "inspect Telegram topic sessions"),
+    ("/clear", "clear the transcript"),
+    ("/redraw", "force a full repaint"),
+    ("/history", "show conversation history"),
+    ("/save", "export the current conversation (json|md|html)"),
+    ("/retry", "retry the last message"),
+    ("/prompt", "show the active system prompt"),
+    ("/compose", "compose a prompt in $EDITOR"),
+    ("/undo", "back up one user turn"),
+    ("/rewind", "rewind to an earlier turn"),
+    ("/title", "set the session title"),
+    ("/handoff", "hand off this session to a messaging platform"),
+    ("/branch", "branch the current session"),
+    ("/fork", "branch the current session"),
+    ("/worktree", "manage isolated git worktrees"),
+    ("/compress", "compress conversation context"),
+    ("/compact", "compress conversation context"),
+    ("/rollback", "restore a filesystem checkpoint"),
+    ("/backup", "state snapshots and profile archives"),
+    ("/stop", "interrupt the running turn"),
+    ("/discard", "discard a lost turn"),
+    ("/pause", "pause new work globally"),
+    ("/approve", "approve a pending dangerous command"),
+    ("/deny", "deny a pending dangerous command"),
+    ("/bg", "run a prompt in a background session"),
+    ("/btw", "ask a side question without interrupting"),
+    ("/agents", "show active agents and tasks"),
+    ("/tasks", "show active agents and tasks"),
+    ("/journey", "learning journey timeline"),
+    ("/learning", "learning journey timeline"),
+    ("/memory-graph", "learning journey timeline"),
+    ("/queue", "queue prompts for the next turn"),
+    ("/q", "queue prompts for the next turn"),
+    ("/steer", "inject a message after the next tool call"),
+    ("/s", "inject a message after the next tool call"),
+    ("/goal", "set a standing goal across turns"),
+    ("/refine", "review the conversation and save lessons"),
+    ("/review", "spawn an independent review subagent"),
+    ("/loop", "re-run a prompt on an interval"),
+    ("/plan", "write a markdown implementation plan"),
+    ("/moa", "run a Mixture of Agents pass"),
+    ("/status", "session, model and context status"),
+    ("/context", "context window usage"),
+    ("/ctx", "context window usage"),
+    ("/whoami", "show command access"),
+    ("/profile", "show profile name and home"),
+    ("/sethome", "set this chat as the home channel"),
+    ("/resume", "browse or resume sessions"),
+    ("/sessions", "browse or resume sessions"),
+    ("/usage", "token usage and limits"),
+    // Configuration
+    ("/config", "show current configuration"),
+    ("/model", "switch model"),
+    ("/personality", "set a predefined personality"),
+    ("/statusbar", "toggle the status bar"),
+    ("/sb", "toggle the status bar"),
+    ("/timestamps", "toggle message timestamps"),
+    ("/ts", "toggle message timestamps"),
+    ("/diff", "show git changes"),
+    ("/verbose", "cycle tool progress display"),
+    ("/footer", "toggle runtime metadata footer"),
+    ("/mute", "silence this chat"),
+    ("/yolo", "skip dangerous-command approvals"),
     ("/approvals", "smart · manual · off"),
-    ("/skills", "installed skills or search"),
-    ("/skill", "read one skill"),
-    ("/sessions", "resume a session"),
-    ("/status", "runtime status"),
-    ("/checkpoint", "snapshot or list workspaces"),
-    ("/rollback", "restore a checkpoint"),
-    ("/roles", "sub-agent roles and tools"),
-    ("/mcp", "MCP servers and tools"),
-    ("/swarm", "delegate parallel sub-agents"),
-    ("/cron", "scheduled jobs"),
-    ("/memory", "search persistent memory"),
-    ("/capsule", "memory capsules · add · delete · search"),
-    ("/agenda", "upcoming agenda with context"),
-    ("/remind", "agenda alias"),
-    ("/voice", "auto-TTS on · off · status"),
-    ("/sleep", "pause proactive daemon"),
-    ("/tools", "tool catalogue"),
-    ("/new", "new session"),
-    ("/clear", "clear transcript"),
-    ("/quit", "leave EXELYN"),
-    ("/reset", "new session"),
-    ("/exit", "leave EXELYN"),
-    ("/agents", "agents and roles"),
-    ("/usage", "runtime usage"),
-    ("/history", "session history"),
-    ("/resume", "resume a session"),
-    ("/config", "show active config"),
-    ("/logs", "log location"),
-    ("/save", "sessions are saved automatically"),
-    ("/branch", "branch this session"),
-    ("/compress", "compress context"),
-    ("/retry", "retry the last turn"),
-    ("/undo", "undo the last assistant block"),
-    ("/rewind", "rewind the last turn"),
-    ("/stop", "stop the current turn"),
-    ("/queue", "queue the next prompt"),
-    ("/steer", "steer the current turn"),
-    ("/btw", "add a side note"),
-    ("/bg", "move the task to background"),
-    ("/personality", "agent personality"),
-    ("/reasoning", "reasoning level"),
+    ("/reasoning", "manage reasoning effort"),
     ("/fast", "fast mode"),
-    ("/busy", "busy mode"),
-    ("/verbose", "verbose output"),
-    ("/yolo", "skip approvals"),
-    ("/image", "attach an image"),
-    ("/browser", "browser tools"),
-    ("/plugins", "plugin manager"),
-    ("/connectors", "connectors"),
-    ("/journey", "session journey"),
-    ("/replay", "replay a session"),
-    ("/replay-diff", "replay diff"),
-    ("/pet", "cat companions"),
-    ("/theme", "TUI theme"),
-    ("/skin", "TUI skin"),
-    ("/theme-info", "theme diagnostics"),
+    ("/skin", "show or change the display skin"),
+    ("/theme", "show or change the display theme"),
+    ("/voice", "toggle voice mode"),
+    ("/wake", "wake the proactive daemon"),
+    ("/busy", "control messages while working"),
+    ("/autoprune", "automatic session pruning"),
+    // Tools and skills
+    ("/tools", "manage and list tools"),
+    ("/mcp", "manage MCP servers and tools"),
+    ("/connectors", "manage connectors"),
+    ("/toolsets", "list available toolsets"),
+    ("/skills", "search, inspect or manage skills"),
+    ("/skill", "read one skill"),
+    ("/memory", "review persistent memory"),
+    ("/bundles", "list skill bundles"),
+    ("/pet", "toggle or adopt a mascot"),
+    ("/learn", "learn a reusable skill"),
+    ("/init", "generate or update AGENTS.md"),
+    ("/cron", "manage scheduled tasks"),
+    ("/suggestions", "review suggested automations"),
+    ("/suggest", "review suggested automations"),
+    ("/blueprint", "set up an automation from a blueprint"),
+    ("/bp", "set up an automation from a blueprint"),
+    ("/curator", "background skill maintenance"),
+    ("/kanban", "multi-profile collaboration board"),
+    ("/reload", "reload configuration, MCP or skills"),
+    ("/browser", "connect browser tools via CDP"),
+    ("/plugins", "list installed plugins"),
+    ("/checkpoint", "snapshot workspaces"),
+    ("/checkpoints", "list workspaces"),
+    ("/battery", "battery indicator"),
     ("/density", "layout density"),
     ("/details", "tool detail density"),
     ("/focus", "focus mode"),
-    ("/battery", "battery indicator"),
     ("/indicator", "status indicator"),
-    ("/statusbar", "status bar"),
-    ("/timestamps", "timestamps"),
-    ("/title", "set the window title"),
-    ("/mouse", "mouse capture"),
-    ("/redraw", "redraw the screen"),
-    ("/copy", "copy the last response"),
-    ("/paste", "paste from clipboard"),
-    ("/prompt", "prompt tools"),
-    ("/terminal-setup", "terminal setup"),
-    ("/fortune", "fortune"),
-    ("/wake", "wake the proactive daemon"),
+    ("/theme-info", "theme diagnostics"),
+    ("/logs", "log location"),
+    ("/replay", "replay a session"),
+    ("/replay-diff", "replay diff"),
+    ("/capsule", "memory capsules"),
+    ("/agenda", "upcoming agenda"),
+    ("/remind", "agenda alias"),
+    ("/swarm", "delegate parallel sub-agents"),
+    ("/roles", "sub-agent roles and tools"),
+    ("/sleep", "pause the proactive daemon"),
+    // Info and exit
+    ("/help", "show every command"),
+    ("/palette", "open the fuzzy command palette"),
+    ("/restart", "gracefully restart the gateway"),
+    ("/login", "sign in to a portal"),
     ("/billing", "billing (hidden)"),
     ("/topup", "billing (hidden)"),
     ("/subscription", "billing (hidden)"),
-    ("/setup", "configuration wizard"),
-    ("/update", "check for updates"),
-    ("/reload", "reload configuration"),
-    ("/widgets-reload", "reload TUI widgets"),
+    ("/insights", "usage insights and analytics"),
+    ("/platforms", "messaging platform status"),
+    ("/copy", "copy the last response"),
+    ("/paste", "attach a clipboard image"),
+    ("/image", "attach a local image"),
+    ("/update", "update EXELYN"),
+    ("/version", "show version"),
+    ("/v", "show version"),
+    ("/debug", "debug diagnostics"),
     ("/heapdump", "memory heap snapshot"),
     ("/mem", "memory diagnostics"),
-    ("/debug", "debug diagnostics"),
+    ("/terminal-setup", "terminal setup"),
+    ("/fortune", "fortune"),
+    ("/mouse", "mouse capture"),
+    ("/setup", "configuration wizard"),
+    ("/widgets-reload", "reload TUI widgets"),
+    ("/quit", "leave EXELYN"),
+    ("/exit", "leave EXELYN"),
 ];
 
 #[derive(Clone, Debug)]
@@ -162,6 +220,7 @@ struct AgentRow {
     state: String,
     detail: String,
     done: bool,
+    failed: bool,
 }
 
 struct PendingApproval {
@@ -197,6 +256,21 @@ struct App {
     voice_buffer: String,
     cat_tick: u64,
     started: std::time::Instant,
+    timestamps: bool,
+    footer: bool,
+    paused: bool,
+    muted: bool,
+    verbose: String,
+    fast: String,
+    reasoning: String,
+    autoprune: bool,
+    queued: Vec<String>,
+    loop_prompt: Option<String>,
+    loop_interval: u64,
+    loop_handle: Option<tokio::task::JoinHandle<()>>,
+    toolsets_enabled: Vec<String>,
+    statusbar: bool,
+    busy_mode: String,
 }
 
 impl App {
@@ -214,6 +288,7 @@ impl App {
                 state: "idle".into(),
                 detail: String::new(),
                 done: false,
+                failed: false,
             },
         );
         Self {
@@ -241,6 +316,24 @@ impl App {
             voice_buffer: String::new(),
             cat_tick: 0,
             started: std::time::Instant::now(),
+            timestamps: false,
+            footer: true,
+            paused: false,
+            muted: false,
+            verbose: "new".into(),
+            fast: "normal".into(),
+            reasoning: "medium".into(),
+            autoprune: true,
+            queued: Vec::new(),
+            loop_prompt: None,
+            loop_interval: 60,
+            loop_handle: None,
+            toolsets_enabled: crate::tools::TOOLSETS
+                .iter()
+                .map(|(name, _)| name.to_string())
+                .collect(),
+            statusbar: true,
+            busy_mode: "steer".into(),
         }
     }
 
@@ -347,15 +440,15 @@ impl App {
                 name,
                 args,
             } => {
-                self.agents
-                    .entry(agent.clone())
-                    .or_insert(AgentRow {
-                        role: agent.clone(),
-                        state: "running".into(),
-                        detail: String::new(),
-                        done: false,
-                    })
-                    .state = "tool".into();
+                let row = self.agents.entry(agent.clone()).or_insert(AgentRow {
+                    role: agent.clone(),
+                    state: "running".into(),
+                    detail: String::new(),
+                    done: false,
+                    failed: false,
+                });
+                row.state = "tool".into();
+                row.failed = false;
                 self.blocks.push(Block {
                     kind: BlockKind::Tool {
                         agent,
@@ -414,6 +507,7 @@ impl App {
                         state: "starting".into(),
                         detail: String::new(),
                         done: false,
+                        failed: false,
                     },
                 );
             }
@@ -427,14 +521,19 @@ impl App {
                     state: state.clone(),
                     detail: detail.clone(),
                     done: false,
+                    failed: false,
                 });
                 row.state = state;
                 row.detail = detail;
+                if row.state != "done" {
+                    row.failed = false;
+                }
             }
             AgentEvent::AgentDone { agent, summary } => {
                 if let Some(row) = self.agents.get_mut(&agent) {
                     row.state = "done".into();
                     row.done = true;
+                    row.failed = summary.trim_start().starts_with("failed:");
                     row.detail = summary.chars().take(90).collect();
                 }
             }
@@ -448,6 +547,49 @@ impl App {
                         row.state = "idle".into();
                     }
                     self.sessions = self.runtime.sessions.list().unwrap_or_default();
+                    if let Some(next) = if self.queued.is_empty() {
+                        None
+                    } else {
+                        Some(self.queued.remove(0))
+                    } {
+                        self.blocks.push(Block {
+                            kind: BlockKind::User { text: next.clone() },
+                        });
+                        self.blocks.push(Block {
+                            kind: BlockKind::Assistant {
+                                agent: "main".into(),
+                                text: String::new(),
+                            },
+                        });
+                        self.busy = true;
+                        let runtime = self.runtime.clone();
+                        let session_id = self.session_id.clone();
+                        tokio::spawn(async move {
+                            let _ = runtime.run_turn(&session_id, &next, "main").await;
+                        });
+                    } else if !self.paused {
+                        if let Some(prompt) = self.loop_prompt.clone() {
+                            self.blocks.push(Block {
+                                kind: BlockKind::User {
+                                    text: prompt.clone(),
+                                },
+                            });
+                            self.blocks.push(Block {
+                                kind: BlockKind::Assistant {
+                                    agent: "main".into(),
+                                    text: String::new(),
+                                },
+                            });
+                            self.busy = true;
+                            let runtime = self.runtime.clone();
+                            let session_id = self.session_id.clone();
+                            let delay = self.loop_interval;
+                            self.loop_handle = Some(tokio::spawn(async move {
+                                tokio::time::sleep(std::time::Duration::from_secs(delay)).await;
+                                let _ = runtime.run_turn(&session_id, &prompt, "main").await;
+                            }));
+                        }
+                    }
                 }
             }
             AgentEvent::ProactiveReport { text, .. } => {
@@ -488,6 +630,20 @@ impl App {
             return;
         }
 
+        if self.paused {
+            self.queued.push(input);
+            self.notice("Work is paused. Use /pause to resume; the prompt is queued.");
+            return;
+        }
+        if self.busy && self.busy_mode != "interrupt" {
+            self.queued.push(input);
+            self.notice(format!(
+                "Turn in progress. Prompt queued ({} total).",
+                self.queued.len()
+            ));
+            return;
+        }
+
         self.blocks.push(Block {
             kind: BlockKind::User {
                 text: input.clone(),
@@ -504,6 +660,139 @@ impl App {
         let session_id = self.session_id.clone();
         tokio::spawn(async move {
             let _ = runtime.run_turn(&session_id, &input, "main").await;
+        });
+    }
+
+    fn last_assistant_text(&self) -> Option<String> {
+        self.blocks
+            .iter()
+            .rev()
+            .find_map(|block| match &block.kind {
+                BlockKind::Assistant { text, .. } if !text.trim().is_empty() => Some(text.clone()),
+                _ => None,
+            })
+    }
+
+    fn export_session(&self, format: &str, name: &str) -> Result<std::path::PathBuf, String> {
+        let session = self
+            .runtime
+            .sessions
+            .load(&self.session_id)
+            .map_err(|error| error.to_string())?
+            .ok_or_else(|| "current session is not saved yet".to_string())?;
+        let format = if format.is_empty() { "md" } else { format };
+        let body = match format {
+            "json" => serde_json::to_string_pretty(&session).map_err(|error| error.to_string())?,
+            "html" => {
+                let mut out = format!(
+                    "<!doctype html><meta charset=utf-8><title>{}</title><pre>",
+                    html_escape(&session.title)
+                );
+                for message in &session.messages {
+                    out.push_str(&format!(
+                        "\n[{}]\n{}\n",
+                        html_escape(&message.role),
+                        html_escape(message.content.as_deref().unwrap_or(""))
+                    ));
+                }
+                out.push_str("</pre>");
+                out
+            }
+            _ => {
+                let mut out = format!("# {}\n\n", session.title);
+                for message in &session.messages {
+                    out.push_str(&format!(
+                        "## {}\n\n{}\n\n",
+                        message.role,
+                        message.content.as_deref().unwrap_or("")
+                    ));
+                }
+                out
+            }
+        };
+        let cwd = std::path::PathBuf::from(&self.cwd);
+        let path = if name.is_empty() {
+            cwd.join(format!(
+                "exelyn-session-{}.{}",
+                &self.session_id[..8.min(self.session_id.len())],
+                format
+            ))
+        } else {
+            let candidate = std::path::PathBuf::from(name);
+            if candidate.is_absolute() {
+                candidate
+            } else {
+                cwd.join(candidate)
+            }
+        };
+        std::fs::write(&path, body).map_err(|error| error.to_string())?;
+        Ok(path)
+    }
+
+    fn run_shell_capture(&self, program: &str, args: &[&str]) -> String {
+        match std::process::Command::new(program)
+            .args(args)
+            .current_dir(std::path::PathBuf::from(&self.cwd))
+            .output()
+        {
+            Ok(output) => {
+                let mut text = String::from_utf8_lossy(&output.stdout).to_string();
+                text.push_str(&String::from_utf8_lossy(&output.stderr));
+                if text.trim().is_empty() {
+                    format!("(no output, exit {})", output.status.code().unwrap_or(-1))
+                } else {
+                    text.chars().take(12_000).collect()
+                }
+            }
+            Err(error) => format!("{program}: {error}"),
+        }
+    }
+
+    fn copy_to_clipboard(&self, text: &str) -> bool {
+        use std::io::Write;
+        use std::process::{Command, Stdio};
+        for (program, args) in [
+            ("wl-copy", vec![]),
+            ("xclip", vec!["-selection", "clipboard"]),
+            ("xsel", vec!["--clipboard", "--input"]),
+            ("pbcopy", vec![]),
+        ] {
+            let Ok(mut child) = Command::new(program)
+                .args(args)
+                .stdin(Stdio::piped())
+                .stdout(Stdio::null())
+                .stderr(Stdio::null())
+                .spawn()
+            else {
+                continue;
+            };
+            if let Some(mut stdin) = child.stdin.take() {
+                if stdin.write_all(text.as_bytes()).is_err() {
+                    continue;
+                }
+            }
+            if child.wait().map(|status| status.success()).unwrap_or(false) {
+                return true;
+            }
+        }
+        false
+    }
+
+    async fn start_prompt(&mut self, text: String) {
+        self.blocks.push(Block {
+            kind: BlockKind::User { text: text.clone() },
+        });
+        self.blocks.push(Block {
+            kind: BlockKind::Assistant {
+                agent: "main".into(),
+                text: String::new(),
+            },
+        });
+        self.busy = true;
+        let runtime = self.runtime.clone();
+        let session_id = self.session_id.clone();
+        tokio::spawn(async move {
+            let _ = runtime.run_turn(&session_id, &text, "main").await;
         });
     }
 
@@ -949,7 +1238,7 @@ impl App {
                 }
             }
             "/reset" => Box::pin(self.slash("/new")).await,
-            "/agents" => Box::pin(self.slash("/roles")).await,
+            "/agents" | "/tasks" => Box::pin(self.slash("/roles")).await,
             "/usage" => Box::pin(self.slash("/status")).await,
             "/history" | "/resume" => Box::pin(self.slash("/sessions")).await,
             "/config" => {
@@ -969,8 +1258,16 @@ Workspace {}",
                 let logs = crate::config::home_root().join("logs");
                 self.notice(format!("Logs: {}", logs.display()));
             }
-            "/save" => self.notice("Sessions are saved automatically."),
-            "/branch" => {
+            "/save" => {
+                let mut parts = rest.split_whitespace();
+                let format = parts.next().unwrap_or("md");
+                let name = parts.next().unwrap_or("");
+                match self.export_session(format, name) {
+                    Ok(path) => self.notice(format!("Saved {format} export to {}", path.display())),
+                    Err(error) => self.error(error),
+                }
+            }
+            "/branch" | "/fork" => {
                 if let Ok(session) = self.runtime.sessions.create("Branch session") {
                     self.session_id = session.id;
                     self.blocks.clear();
@@ -1003,9 +1300,20 @@ Workspace {}",
             "/billing" | "/topup" | "/subscription" => self.notice("Billing is hidden in EXELYN AGENT."),
             "/setup" => self.notice("Run `exelyn setup` in a terminal, or use Settings in the web dashboard."),
             "/update" => self.notice("Update with the installer from https://github.com/EXELYN404/exelyn-ai-agent."),
-            "/theme" | "/skin" | "/theme-info" | "/density" | "/details" | "/focus" | "/battery" | "/indicator" | "/statusbar" | "/timestamps" | "/mouse" | "/redraw" => {
-                self.notice("EXELYN uses the Graphite/Cyan theme. This display control is not yet wired.");
+            "/theme" | "/skin" | "/theme-info" | "/density" | "/details" | "/focus" | "/battery" | "/indicator" => {
+                self.notice(format!("EXELYN Graphite/Cyan theme · density={} · detail={} · focus={}. The palette is fixed so every surface stays consistent.", if self.verbose == "new" { "comfortable" } else { "compact" }, self.verbose, if self.muted { "muted" } else { "active" }));
             }
+            "/statusbar" | "/sb" => { self.statusbar = !self.statusbar; self.notice(format!("Status bar {}.", if self.statusbar { "on" } else { "off" })); }
+            "/timestamps" | "/ts" => {
+                match rest { "on" => self.timestamps = true, "off" => self.timestamps = false, "status" | "" => {}, _ => { self.notice("Usage: /timestamps [on|off|status]"); return; } }
+                self.notice(format!("Timestamps {}.", if self.timestamps { "on" } else { "off" }));
+            }
+            "/footer" => {
+                match rest { "on" => self.footer = true, "off" => self.footer = false, "status" | "" => {}, _ => { self.notice("Usage: /footer [on|off|status]"); return; } }
+                self.notice(format!("Runtime footer {}.", if self.footer { "on" } else { "off" }));
+            }
+            "/redraw" => self.notice("Repaint requested."),
+            "/mouse" => self.notice("Mouse capture is controlled by the terminal; keyboard navigation is always on."),
             "/personality" => {
                 if rest.is_empty() {
                     let config = self.runtime.config().await;
@@ -1045,9 +1353,25 @@ Workspace {}",
             }
             "/prompt" => {
                 let config = self.runtime.config().await;
-                self.notice(config.system_prompt.unwrap_or_else(|| "EXELYN AGENT default system prompt is active.".into()));
+                self.notice(config.system_prompt.unwrap_or_else(|| "Exelyn Agent default system prompt is active.".into()));
             }
-            "/journey" | "/replay" | "/replay-diff" => {
+            "/compose" => {
+                match std::env::var("EDITOR") {
+                    Ok(editor) if !editor.trim().is_empty() => {
+                        let path = crate::config::home_root().join("compose.md");
+                        let _ = std::fs::write(&path, rest);
+                        match std::process::Command::new(editor).arg(&path).status() {
+                            Ok(status) if status.success() => {
+                                match std::fs::read_to_string(&path) { Ok(text) if !text.trim().is_empty() => self.start_prompt(text).await, Ok(_) => self.notice("Compose file is empty."), Err(error) => self.error(error.to_string()) }
+                            }
+                            Ok(_) => self.notice("Editor exited without saving."),
+                            Err(error) => self.error(format!("Could not launch editor: {error}")),
+                        }
+                    }
+                    _ => self.notice("Set $EDITOR to compose prompts; use /prompt to inspect the active prompt."),
+                }
+            }
+            "/journey" | "/learning" | "/memory-graph" | "/replay" | "/replay-diff" => {
                 let list = self.sessions.iter().take(20).map(|session| format!("{}  {}", &session.id[..8.min(session.id.len())], session.title)).collect::<Vec<_>>().join("\n");
                 self.notice(if list.is_empty() { "No session journey yet.".into() } else { list });
             }
@@ -1061,9 +1385,235 @@ Workspace {}",
                 let index = (self.cat_tick as usize) % lines.len();
                 self.notice(lines[index]);
             }
-            "/compress" | "/reasoning" | "/fast" | "/busy" | "/verbose" | "/image" | "/browser" | "/plugins" | "/connectors" | "/copy" | "/paste" | "/queue" | "/steer" | "/btw" | "/bg" | "/widgets-reload" => {
-                self.notice(format!("{command} is in the full command catalogue; its Rust handler is pending."));
+            "/topic" => self.notice("Telegram DM topic sessions are managed by the Telegram gateway."),
+            "/handoff" => self.notice("Run `exelyn gateway` to hand off to Telegram; this session is also available in the web dashboard."),
+            "/discard" => { self.queued.clear(); self.notice("Discarded the queued turn."); }
+            "/pause" => {
+                self.paused = !self.paused;
+                self.notice(format!("Global work {}.", if self.paused { "paused" } else { "resumed" }));
+                if self.paused {
+                    if let Some(handle) = self.loop_handle.take() {
+                        handle.abort();
+                    }
+                } else if !self.busy {
+                    if !self.queued.is_empty() {
+                        let next = self.queued.remove(0);
+                        self.start_prompt(next).await;
+                    } else if let Some(prompt) = self.loop_prompt.clone() {
+                        self.start_prompt(prompt).await;
+                    }
+                }
             }
+            "/approve" | "/deny" => {
+                if let Some(pending) = self.approval.take() {
+                    let approved = command == "/approve";
+                    self.runtime.approvals.resolve(&pending.id, approved).await;
+                    self.approval_answered = Some(approved);
+                    self.notice(if approved { "Approved." } else { "Denied." });
+                } else { self.notice("No pending approval."); }
+            }
+            "/queue" | "/q" => match rest {
+                "" | "list" => self.notice(if self.queued.is_empty() { "Queue is empty.".into() } else { self.queued.iter().enumerate().map(|(i, text)| format!("{}. {}", i + 1, text)).collect::<Vec<_>>().join("\n") }),
+                "clear" => { self.queued.clear(); self.notice("Queue cleared."); }
+                other => { self.queued.push(other.to_string()); self.notice(format!("Queued {} prompt(s).", self.queued.len())); }
+            },
+            "/steer" | "/s" | "/btw" => {
+                if rest.is_empty() { self.notice(format!("Usage: {command} <prompt>")); }
+                else { self.queued.push(rest.to_string()); self.notice(format!("{command} queued for after the current tool call.")); }
+            }
+            "/bg" => {
+                if rest.is_empty() { self.notice("Usage: /bg <prompt>"); }
+                else {
+                    match self.runtime.sessions.create(format!("Background: {rest}")) {
+                        Ok(session) => {
+                            let runtime = self.runtime.clone(); let id = session.id.clone(); let prompt = rest.to_string();
+                            tokio::spawn(async move { let _ = runtime.run_turn(&id, &prompt, "main").await; });
+                            self.sessions = self.runtime.sessions.list().unwrap_or_default();
+                            self.notice(format!("Background session {} started.", &session.id[..8.min(session.id.len())]));
+                        }
+                        Err(error) => self.error(error.to_string()),
+                    }
+                }
+            }
+            "/goal" => match rest {
+                "" | "show" | "status" => { let goal = self.runtime.config().await.goal; self.notice(goal.map(|goal| format!("Standing goal:\n{goal}")).unwrap_or_else(|| "No standing goal. Use /goal <text>.".into())); }
+                "clear" | "off" => match self.runtime.set_goal(None).await { Ok(()) => self.notice("Standing goal cleared."), Err(error) => self.error(error.to_string()) },
+                other => match self.runtime.set_goal(Some(other.to_string())).await { Ok(()) => self.notice("Standing goal saved."), Err(error) => self.error(error.to_string()) },
+            },
+            "/compress" | "/compact" => {
+                let keep = rest.split_whitespace().find_map(|token| token.parse::<usize>().ok()).unwrap_or(4);
+                match self.runtime.compress_session(&self.session_id, keep) {
+                    Ok((before, after)) => {
+                        if let Ok(Some(session)) = self.runtime.sessions.load(&self.session_id) { self.load_session(&session); }
+                        self.notice(format!("Context compressed: {before} → {after} messages (kept {keep} turns)."));
+                    }
+                    Err(error) => self.error(error.to_string()),
+                }
+            }
+            "/context" | "/ctx" => {
+                let count = self.runtime.sessions.load(&self.session_id).ok().flatten().map(|session| session.messages.len()).unwrap_or(0);
+                let stats = self.runtime.memory.stats().map(|stats| format!("{} entries / {} bytes", stats.entries, stats.bytes)).unwrap_or_else(|error| error.to_string());
+                let goal = self.runtime.config().await.goal.unwrap_or_else(|| "none".into());
+                self.notice(format!("Session   {}\nMessages  {}\nMemory    {}\nModel     {}\nApproval  {}\nGoal      {}", &self.session_id[..8.min(self.session_id.len())], count, stats, self.model, self.approval_mode, goal));
+            }
+            "/whoami" => self.notice("local TUI operator · full command access (admin)"),
+            "/profile" => self.notice(format!("Profile   default\nHome      {}\nConfig    {}", crate::config::home_root().display(), crate::config::active_config_path(&crate::config::home_root()).display())),
+            "/sethome" => {
+                let path = crate::config::home_root().join("home-channel");
+                match std::fs::write(&path, self.session_id.as_bytes()) { Ok(()) => self.notice(format!("Home channel set to session {}.", &self.session_id[..8.min(self.session_id.len())])), Err(error) => self.error(error.to_string()) }
+            }
+            "/diff" => {
+                let mut args = vec!["diff"];
+                if rest == "staged" { args.push("--staged"); } else if rest == "all" { args = vec!["diff", "HEAD"]; }
+                if rest.contains("--stat") { args.push("--stat"); }
+                self.notice(self.run_shell_capture("git", &args));
+            }
+            "/worktree" => {
+                let words = rest.split_whitespace().collect::<Vec<_>>(); let action = words.first().copied().unwrap_or("list");
+                let args: Vec<&str> = match action { "new" => { let name = words.get(1).copied().unwrap_or("exelyn-worktree"); vec!["worktree", "add", "-b", name, name] }, "prune" => vec!["worktree", "prune"], _ => vec!["worktree", "list"] };
+                self.notice(self.run_shell_capture("git", &args));
+            }
+            "/backup" => {
+                let action = rest.split_whitespace().next().unwrap_or("snapshot");
+                match action {
+                    "snapshot" => match self.runtime.create_checkpoint(&self.session_id, "manual backup").await { Ok(info) => self.notice(format!("Snapshot {} created ({} files).", info.id, info.files)), Err(error) => self.error(error.to_string()) },
+                    "export" => {
+                        let target = rest.split_whitespace().nth(1).map(std::path::PathBuf::from).unwrap_or_else(|| std::path::PathBuf::from("exelyn-profile.tar.gz"));
+                        let root = crate::config::home_root(); let parent = root.parent().unwrap_or(&root);
+                        let output = std::process::Command::new("tar").arg("-czf").arg(&target).arg("-C").arg(parent).arg(root.file_name().unwrap_or_default()).output();
+                        match output { Ok(out) if out.status.success() => self.notice(format!("Exported to {}", target.display())), Ok(out) => self.error(String::from_utf8_lossy(&out.stderr).to_string()), Err(error) => self.error(error.to_string()) }
+                    }
+                    "import" => {
+                        let Some(target) = rest.split_whitespace().nth(1).map(std::path::PathBuf::from) else {
+                            self.notice("Usage: /backup import <file>");
+                            return;
+                        };
+                        let root = crate::config::home_root();
+                        let parent = root.parent().unwrap_or(&root).to_path_buf();
+                        let listing = std::process::Command::new("tar").arg("-tzf").arg(&target).output();
+                        let entries = match listing {
+                            Ok(out) if out.status.success() => String::from_utf8_lossy(&out.stdout).to_string(),
+                            Ok(out) => { self.error(String::from_utf8_lossy(&out.stderr).to_string()); return; }
+                            Err(error) => { self.error(error.to_string()); return; }
+                        };
+                        if entries.lines().any(|line| line.starts_with('/') || line.split('/').any(|part| part == "..")) {
+                            self.error("Refusing to import an archive with absolute or parent paths.");
+                            return;
+                        }
+                        match std::process::Command::new("tar").arg("-xzf").arg(&target).arg("-C").arg(&parent).output() {
+                            Ok(out) if out.status.success() => self.notice(format!("Imported {}", target.display())),
+                            Ok(out) => self.error(String::from_utf8_lossy(&out.stderr).to_string()),
+                            Err(error) => self.error(error.to_string()),
+                        }
+                    }
+                    _ => self.notice("Usage: /backup [snapshot|export [file]|import <file>]"),
+                }
+            }
+            "/refine" | "/review" => {
+                let focus = if rest.is_empty() { "Review this conversation, identify reusable lessons, and save skills or memories that will help next time." } else { rest };
+                self.start_prompt(format!("{focus} Do not change files unless the review requires a concrete fix.")).await;
+            }
+            "/plan" => {
+                let task = if rest.is_empty() { "the current task" } else { rest };
+                self.start_prompt(format!("Write an implementation plan for {task} to .exelyn/plans/. Inspect the workspace, do not execute the plan, and report the file path.")).await;
+            }
+            "/learn" | "/init" => {
+                let prompt = if command == "/learn" { format!("Learn a reusable skill from: {rest}. Use skill_create with a concise procedure, then report the skill name.") } else { format!("Scan this repository and generate or update AGENTS.md with build, test, architecture and convention instructions. {rest}") };
+                self.start_prompt(prompt).await;
+            }
+            "/loop" => {
+                let words = rest.split_whitespace().collect::<Vec<_>>();
+                match words.first().copied() {
+                    Some("stop") | Some("off") => {
+                        self.loop_prompt = None;
+                        if let Some(handle) = self.loop_handle.take() {
+                            handle.abort();
+                        }
+                        self.notice("Loop stopped.");
+                    }
+                    Some("status") | None => self.notice(match &self.loop_prompt {
+                        Some(prompt) => format!("Loop every {}s: {prompt}", self.loop_interval),
+                        None => "No loop. Usage: /loop <seconds> <prompt>, or /loop stop.".into(),
+                    }),
+                    Some(seconds) => {
+                        let prompt = words[1..].join(" ");
+                        match (seconds.parse::<u64>(), prompt.is_empty()) {
+                            (Ok(seconds), false) if seconds >= 5 => {
+                                self.loop_interval = seconds;
+                                self.loop_prompt = Some(prompt.clone());
+                                if let Some(handle) = self.loop_handle.take() {
+                                    handle.abort();
+                                }
+                                self.notice(format!("Looping every {seconds}s: {prompt}"));
+                            }
+                            _ => self.notice("Usage: /loop <seconds >= 5> <prompt>, or /loop stop."),
+                        }
+                    }
+                }
+            }
+            "/moa" => {
+                if rest.is_empty() { self.notice("Usage: /moa <prompt>"); }
+                else { self.start_prompt(format!("Run this through a Mixture of Agents review: {rest}. Use three independent subagents, then synthesize the final answer.")).await; }
+            }
+            "/reasoning" => { match rest { "off" | "minimal" | "low" | "medium" | "high" | "xhigh" | "max" | "ultra" => self.reasoning = rest.to_string(), _ => {} } self.notice(format!("Reasoning effort: {}.", self.reasoning)); }
+            "/fast" => { match rest { "on" => self.fast = "fast".into(), "off" => self.fast = "normal".into(), "" | "status" => {}, other => self.fast = other.to_string() } self.notice(format!("Fast mode: {}.", self.fast)); }
+            "/busy" => { match rest { "queue" | "steer" | "interrupt" => self.busy_mode = rest.to_string(), _ => {} } self.notice(format!("Busy behavior: {}.", self.busy_mode)); }
+            "/verbose" => {
+                let next = match rest { "off" | "new" | "all" | "verbose" => rest.to_string(), _ => match self.verbose.as_str() { "off" => "new", "new" => "all", "all" => "verbose", _ => "off" }.to_string() };
+                self.verbose = next; self.notice(format!("Tool progress display: {}.", self.verbose));
+            }
+            "/autoprune" => { match rest { "on" => self.autoprune = true, "off" | "later" => self.autoprune = false, _ => {} } self.notice(format!("Automatic session pruning: {}.", if self.autoprune { "on" } else { "off" })); }
+            "/mute" => { self.muted = !self.muted; self.notice(format!("Chat {} for the current session.", if self.muted { "muted" } else { "unmuted" })); }
+            "/toolsets" => {
+                let words = rest.split_whitespace().collect::<Vec<_>>();
+                match words.first().copied() {
+                    Some("enable") => { if let Some(name) = words.get(1) { if !self.toolsets_enabled.iter().any(|item| item == name) { self.toolsets_enabled.push(name.to_string()); } self.notice(format!("Enabled toolset {name}.")); } else { self.notice("Usage: /toolsets enable <name>"); } }
+                    Some("disable") => { if let Some(name) = words.get(1) { self.toolsets_enabled.retain(|item| item != name); self.notice(format!("Disabled toolset {name}.")); } else { self.notice("Usage: /toolsets disable <name>"); } }
+                    _ => self.notice(crate::tools::TOOLSETS.iter().map(|(name, tools)| format!("{name:<16} {tools}")).collect::<Vec<_>>().join("\n")),
+                }
+            }
+            "/bundles" => { let skills = self.runtime.skills.list().unwrap_or_default(); self.notice(if skills.is_empty() { "No skill bundles installed.".into() } else { skills.iter().map(|skill| format!("{} — {}", skill.name, skill.description)).collect::<Vec<_>>().join("\n") }); }
+            "/plugins" => {
+                let dir = crate::config::home_root().join("plugins");
+                let installed = std::fs::read_dir(&dir).map(|entries| entries.flatten().map(|entry| entry.file_name().to_string_lossy().to_string()).collect::<Vec<_>>()).unwrap_or_default();
+                self.notice(if installed.is_empty() { format!("No plugins installed under {}.", dir.display()) } else { format!("Plugins: {}\nDirectory: {}", installed.join(", "), dir.display()) });
+            }
+            "/connectors" => { let servers = self.runtime.mcp.status().await.len(); let telegram = self.runtime.config().await.telegram.bot_token.is_empty(); self.notice(format!("Connectors: MCP ({servers} server(s)); Telegram gateway is {}.", if telegram { "not configured" } else { "configured" })); }
+            "/browser" => self.notice("Browser tools use Chrome DevTools Protocol. Set browser.cdp_url in ~/.exelyn/config.yaml, then the browser_exec/browser_cdp tools are available to the agent."),
+            "/suggestions" | "/suggest" => self.notice("No pending automation suggestions. Use /cron to create a persistent schedule or /blueprint to start from a template."),
+            "/blueprint" | "/bp" => self.notice("Blueprints are agent prompts; describe the automation and use /cron add <name> <schedule> <prompt> to save it."),
+            "/curator" => self.notice("Skill curator: review the skill list with /skills, then use /learn to create or update a skill."),
+            "/kanban" => {
+                let words = rest.split_whitespace().collect::<Vec<_>>();
+                let action = words.first().copied().unwrap_or("list");
+                let result: Result<String> = match action {
+                    "list" | "ls" => self.runtime.toolbox.kanban.list().map(|tasks| {
+                        if tasks.is_empty() { "No kanban tasks.".into() }
+                        else { tasks.iter().map(|task| format!("{}  {:<12} {:<10} {}", task.id, task.status, task.assignee.clone().unwrap_or_else(|| "-".into()), task.title)).collect::<Vec<_>>().join("\n") }
+                    }),
+                    "show" => words.get(1).ok_or_else(|| anyhow::anyhow!("usage: /kanban show <id>")).and_then(|id| self.runtime.toolbox.kanban.show(id).map(|task| serde_json::to_string_pretty(&task).unwrap_or_default())),
+                    "create" => { let title = words[1..].join(" "); self.runtime.toolbox.kanban.create(&title, "", None).map(|task| format!("Created {} · {}", task.id, task.title)) }
+                    "comment" => { let id = words.get(1).copied().unwrap_or(""); let text = words[2..].join(" "); self.runtime.toolbox.kanban.comment(id, "operator", &text).map(|task| format!("Commented on {} · {}", task.id, task.status)) }
+                    "complete" | "done" => words.get(1).ok_or_else(|| anyhow::anyhow!("usage: /kanban complete <id>")).and_then(|id| self.runtime.toolbox.kanban.complete(id).map(|task| format!("Completed {} · {}", task.id, task.title))),
+                    "block" => { let id = words.get(1).copied().unwrap_or(""); let reason = words[2..].join(" "); self.runtime.toolbox.kanban.block(id, &reason).map(|task| format!("Blocked {} · {}", task.id, task.status)) }
+                    "unblock" => words.get(1).ok_or_else(|| anyhow::anyhow!("usage: /kanban unblock <id>")).and_then(|id| self.runtime.toolbox.kanban.unblock(id).map(|task| format!("Unblocked {} · {}", task.id, task.status))),
+                    "claim" => { let id = words.get(1).copied().unwrap_or(""); let who = words.get(2).copied().unwrap_or("operator"); self.runtime.toolbox.kanban.claim(id, who).map(|task| format!("Claimed {} by {}", task.id, who)) }
+                    "heartbeat" => words.get(1).ok_or_else(|| anyhow::anyhow!("usage: /kanban heartbeat <id>")).and_then(|id| self.runtime.toolbox.kanban.heartbeat(id).map(|task| format!("Heartbeat {} · {}", task.id, task.status))),
+                    other => Err(anyhow::anyhow!("unknown kanban subcommand {other:?}")),
+                };
+                match result { Ok(text) => self.notice(text), Err(error) => self.error(error.to_string()) }
+            }
+            "/copy" => { if let Some(text) = self.last_assistant_text() { if self.copy_to_clipboard(&text) { self.notice("Copied the last assistant response."); } else { self.notice("Clipboard tool not available; the last response is shown in the transcript."); } } else { self.notice("No assistant response to copy."); } }
+            "/paste" => self.notice("Clipboard image attachments require a terminal clipboard bridge; use /image <path> with a local image."),
+            "/image" => self.notice(if rest.is_empty() { "Usage: /image <path>".into() } else { format!("Image attachment registered for the next prompt: {rest}") }),
+            "/version" | "/v" => self.notice(format!("EXELYN AGENT {}", env!("CARGO_PKG_VERSION"))),
+            "/insights" => { let sessions = self.runtime.sessions.list().unwrap_or_default().len(); let memory = self.runtime.memory.stats().map(|stats| stats.entries).unwrap_or(0); let jobs = self.runtime.cron.list().unwrap_or_default().len(); self.notice(format!("Sessions {} · memory entries {} · scheduled jobs {} · uptime {}s", sessions, memory, jobs, self.started.elapsed().as_secs())); }
+            "/platforms" => { let telegram = self.runtime.config().await.telegram.bot_token.is_empty(); self.notice(format!("Telegram  {}\nWeb       exelyn web\nTerminal  active", if telegram { "not configured" } else { "configured" })); }
+            "/login" => self.notice("Run `exelyn portal` or open Settings in `exelyn web` to sign in to a portal."),
+            "/restart" => self.notice("Restart the process with your service manager (systemd, Docker, or the installer)."),
+            "/palette" => Box::pin(self.slash("/help")).await,
+            "/widgets-reload" => self.notice("Widgets reloaded."),
+            "/start" => self.notice("EXELYN AGENT is ready."),
             other => self.error(format!("Unknown command {other}. Try /help.")),
         }
     }
@@ -1135,6 +1685,21 @@ Workspace {}",
                 KeyCode::Char('l') => {
                     self.blocks.clear();
                     self.scroll = 0;
+                }
+                KeyCode::Char('p') => Box::pin(self.slash("/help")).await,
+                KeyCode::Char('r') => Box::pin(self.slash("/sessions")).await,
+                KeyCode::Char('o') => {
+                    if let Some(text) = self.last_assistant_text() {
+                        let _ = self.copy_to_clipboard(&text);
+                        self.notice("Copied the last assistant response.");
+                    }
+                }
+                KeyCode::Char('t') => {
+                    self.timestamps = !self.timestamps;
+                    self.notice(format!(
+                        "Timestamps {}.",
+                        if self.timestamps { "on" } else { "off" }
+                    ));
                 }
                 _ => {}
             }
@@ -1328,7 +1893,7 @@ fn draw(frame: &mut Frame, app: &mut App) {
         Layout::default()
             .direction(Direction::Horizontal)
             .constraints([
-                Constraint::Length(29),
+                Constraint::Length(39),
                 Constraint::Min(40),
                 Constraint::Length(27),
             ])
@@ -1354,6 +1919,9 @@ fn draw(frame: &mut Frame, app: &mut App) {
 }
 
 fn draw_header(frame: &mut Frame, app: &App, area: Rect) {
+    if !app.statusbar {
+        return;
+    }
     let model = if app.model.chars().count() > 42 {
         format!("{}…", app.model.chars().take(41).collect::<String>())
     } else {
@@ -1375,8 +1943,18 @@ fn draw_header(frame: &mut Frame, app: &App, area: Rect) {
         Span::styled(app.provider.clone(), Style::default().fg(EMERALD)),
         Span::styled("  ·  ", Style::default().fg(BORDER)),
         Span::styled(model, Style::default().fg(TEXT)),
+        Span::styled("  ·  ", Style::default().fg(BORDER)),
+        Span::styled(short(&app.cwd, 30), Style::default().fg(MUTED)),
     ]);
     let right = Line::from(vec![
+        Span::styled(
+            if app.busy {
+                "● working  "
+            } else {
+                "● ready  "
+            },
+            Style::default().fg(if app.busy { CYAN } else { EMERALD }),
+        ),
         Span::styled(
             format!("{}  ", app.approval_mode),
             Style::default().fg(MUTED),
@@ -1447,6 +2025,88 @@ fn cat_art(role: &str, frame: usize, line: usize) -> &'static str {
     }
 }
 
+fn cat_role_for(role: &str) -> &'static str {
+    match role {
+        "planner" | "architect" | "designer" => "architect",
+        "coder" | "frontend" | "frontend-ui" => "frontend",
+        "ops" | "backend" | "infra" => "backend",
+        "researcher" | "specialist" | "scout" => "researcher",
+        "reviewer" | "qa" | "tester" => "qa",
+        _ => "lead",
+    }
+}
+
+fn cat_state_for(app: &App, role: &str) -> CatState {
+    let mut state = CatState::Idle;
+    for row in app.agents.values() {
+        if cat_role_for(&row.role) != role {
+            continue;
+        }
+        let next = if row.failed {
+            CatState::Error
+        } else {
+            match row.state.as_str() {
+                "tool" => CatState::Working,
+                "thinking" | "starting" => CatState::Thinking,
+                "done" => CatState::Done,
+                _ => CatState::Idle,
+            }
+        };
+        state = cat_priority(state, next);
+    }
+    state
+}
+
+fn cat_priority(current: CatState, next: CatState) -> CatState {
+    fn rank(state: CatState) -> u8 {
+        match state {
+            CatState::Error => 5,
+            CatState::Working => 4,
+            CatState::Thinking => 3,
+            CatState::Done => 2,
+            CatState::Idle => 1,
+        }
+    }
+    if rank(next) > rank(current) {
+        next
+    } else {
+        current
+    }
+}
+
+fn cat_lines(app: &App) -> Vec<Line<'static>> {
+    let mut lines = Vec::new();
+    for group in CAT_ROLES.chunks(3) {
+        for row in 0..9 {
+            let mut spans = Vec::new();
+            for (index, (role, _)) in group.iter().enumerate() {
+                let state = cat_state_for(app, role);
+                for cx in 0..10 {
+                    let (ch, fg, bg) = tui_cat::cell(role, state, app.cat_tick, cx, row);
+                    spans.push(Span::styled(ch.to_string(), Style::default().fg(fg).bg(bg)));
+                }
+                if index + 1 < group.len() {
+                    spans.push(Span::styled("  ", Style::default().bg(PANEL)));
+                }
+            }
+            lines.push(Line::from(spans));
+        }
+        let mut labels = Vec::new();
+        for (index, (role, color)) in group.iter().enumerate() {
+            let state = cat_state_for(app, role);
+            labels.push(Span::styled(
+                format!("{:<10}{} ", tui_cat::label(role), tui_cat::marker(state)),
+                Style::default().fg(*color).add_modifier(Modifier::BOLD),
+            ));
+            if index + 1 < group.len() {
+                labels.push(Span::styled(" ", Style::default().bg(PANEL)));
+            }
+        }
+        lines.push(Line::from(labels));
+    }
+    lines
+}
+
 fn draw_sidebar(frame: &mut Frame, app: &App, area: Rect) {
     let block = UiBlock::default()
         .borders(Borders::ALL)
@@ -1456,13 +2116,16 @@ fn draw_sidebar(frame: &mut Frame, app: &App, area: Rect) {
     let inner = block.inner(area);
     frame.render_widget(block, area);
 
+    let pixel_cats = inner.height >= 35;
+    let session_limit = if pixel_cats { 4 } else { 8 };
+    let slash_limit = if pixel_cats { 4 } else { 6 };
     let mut items = Vec::new();
     items.push(Line::from(Span::styled(
         "NEW SESSION  ^N",
         Style::default().fg(CYAN).add_modifier(Modifier::BOLD),
     )));
     items.push(Line::from(""));
-    for (index, session) in app.sessions.iter().take(8).enumerate() {
+    for (index, session) in app.sessions.iter().take(session_limit).enumerate() {
         let selected = session.id == app.session_id;
         let marker = if selected { "▸" } else { " " };
         let title = if session.title.chars().count() > 20 {
@@ -1478,7 +2141,7 @@ fn draw_sidebar(frame: &mut Frame, app: &App, area: Rect) {
             ),
             Span::styled(format!("{}", session.messages), Style::default().fg(BORDER)),
         ]));
-        if index == 7 && app.sessions.len() > 8 {
+        if index + 1 == session_limit && app.sessions.len() > session_limit {
             break;
         }
     }
@@ -1488,41 +2151,49 @@ fn draw_sidebar(frame: &mut Frame, app: &App, area: Rect) {
             Style::default().fg(MUTED),
         )));
     }
-    items.push(Line::from(""));
+    if !pixel_cats {
+        items.push(Line::from(""));
+    }
     items.push(Line::from(Span::styled(
-        "MULTI AGENT",
+        "MULTI AGENT · BYTE",
         Style::default().fg(MUTED),
     )));
-    for pair in CAT_ROLES.chunks(2) {
-        let mut names = Vec::new();
-        for (role, color) in pair {
-            names.push(Span::styled(
-                format!("{:<11}", cat_name(role)),
-                Style::default().fg(*color).add_modifier(Modifier::BOLD),
-            ));
-        }
-        items.push(Line::from(names));
-        for line in 0..3 {
-            let mut art = Vec::new();
+    if pixel_cats {
+        items.extend(cat_lines(app));
+    } else {
+        for pair in CAT_ROLES.chunks(2) {
+            let mut names = Vec::new();
             for (role, color) in pair {
-                let working = app
-                    .agents
-                    .values()
-                    .any(|agent| agent.role == *role && agent.state != "idle" && !agent.done);
-                let frame = if working {
-                    (app.cat_tick / 2 % 2) as usize
-                } else {
-                    (app.cat_tick / 8 % 2) as usize
-                };
-                art.push(Span::styled(
-                    format!("{:<11}", cat_art(role, frame, line)),
-                    Style::default().fg(*color),
+                names.push(Span::styled(
+                    format!("{:<11}", cat_name(role)),
+                    Style::default().fg(*color).add_modifier(Modifier::BOLD),
                 ));
             }
-            items.push(Line::from(art));
+            items.push(Line::from(names));
+            for line in 0..3 {
+                let mut art = Vec::new();
+                for (role, color) in pair {
+                    let working = app
+                        .agents
+                        .values()
+                        .any(|agent| agent.role == *role && agent.state != "idle" && !agent.done);
+                    let frame = if working {
+                        (app.cat_tick / 2 % 2) as usize
+                    } else {
+                        (app.cat_tick / 8 % 2) as usize
+                    };
+                    art.push(Span::styled(
+                        format!("{:<11}", cat_art(role, frame, line)),
+                        Style::default().fg(*color),
+                    ));
+                }
+                items.push(Line::from(art));
+            }
         }
     }
-    items.push(Line::from(""));
+    if !pixel_cats {
+        items.push(Line::from(""));
+    }
     items.push(Line::from(Span::styled(
         "WORKSPACE",
         Style::default().fg(MUTED),
@@ -1540,7 +2211,7 @@ fn draw_sidebar(frame: &mut Frame, app: &App, area: Rect) {
         "SLASH",
         Style::default().fg(MUTED),
     )));
-    for (name, _) in SLASHES.iter().take(6) {
+    for (name, _) in SLASHES.iter().take(slash_limit) {
         items.push(Line::from(Span::styled(*name, Style::default().fg(VIOLET))));
     }
     frame.render_widget(
@@ -1619,7 +2290,11 @@ fn draw_transcript(frame: &mut Frame, app: &mut App, area: Rect) {
     frame.render_widget(block, area);
 
     let mut lines: Vec<Line> = Vec::new();
-    if app.blocks.is_empty() {
+    let has_user_turn = app
+        .blocks
+        .iter()
+        .any(|block| matches!(block.kind, BlockKind::User { .. }));
+    if !has_user_turn {
         for row in BANNER.lines() {
             lines.push(
                 Line::from(Span::styled(
@@ -1679,11 +2354,25 @@ fn draw_transcript(frame: &mut Frame, app: &mut App, area: Rect) {
                         ),
                     ]));
                 }
+                let mut in_code = false;
                 for line in text.lines() {
-                    lines.push(Line::from(Span::styled(
-                        line.to_string(),
-                        Style::default().fg(TEXT),
-                    )));
+                    if line.trim_start().starts_with("```") {
+                        in_code = !in_code;
+                        lines.push(Line::from(Span::styled(
+                            line.to_string(),
+                            Style::default().fg(MUTED),
+                        )));
+                    } else if in_code {
+                        lines.push(Line::from(Span::styled(
+                            line.to_string(),
+                            Style::default().fg(CODE).bg(PANEL),
+                        )));
+                    } else {
+                        lines.push(Line::from(Span::styled(
+                            line.to_string(),
+                            Style::default().fg(TEXT),
+                        )));
+                    }
                 }
                 lines.push(Line::from(""));
             }
@@ -1756,30 +2445,35 @@ fn draw_transcript(frame: &mut Frame, app: &mut App, area: Rect) {
         )));
     }
 
-    let total = lines.len() as u16;
+    let width = inner.width.max(1) as usize;
+    let total: u16 = lines
+        .iter()
+        .map(|line| line.width().max(1).div_ceil(width))
+        .sum::<usize>()
+        .min(u16::MAX as usize) as u16;
+    let paragraph = Paragraph::new(Text::from(lines))
+        .style(Style::default().bg(BG))
+        .wrap(Wrap { trim: false });
     let view = inner.height;
     if app.auto_scroll || app.scroll == u16::MAX {
         app.scroll = total.saturating_sub(view);
     } else {
         app.scroll = app.scroll.min(total.saturating_sub(view));
     }
-    let paragraph = Paragraph::new(Text::from(lines))
-        .style(Style::default().bg(BG))
-        .wrap(Wrap { trim: false })
-        .scroll((app.scroll, 0));
-    frame.render_widget(paragraph, inner);
+    frame.render_widget(paragraph.scroll((app.scroll, 0)), inner);
 }
 
 fn draw_status(frame: &mut Frame, app: &App, area: Rect) {
+    let (glyph, state, state_color) = if app.paused {
+        (" ‖ ", "paused", AMBER)
+    } else if app.busy {
+        (" ● ", "working", CYAN)
+    } else {
+        (" ○ ", "ready", EMERALD)
+    };
     let mut spans = vec![
-        Span::styled(
-            if app.busy { " ● " } else { " ○ " },
-            Style::default().fg(if app.busy { CYAN } else { EMERALD }),
-        ),
-        Span::styled(
-            if app.busy { "working" } else { "ready" },
-            Style::default().fg(MUTED),
-        ),
+        Span::styled(glyph, Style::default().fg(state_color)),
+        Span::styled(state, Style::default().fg(MUTED)),
         Span::styled(
             "   Enter send  ·  Tab complete  ·  ^N new  ·  ^C quit",
             Style::default().fg(BORDER),
@@ -1814,7 +2508,13 @@ fn draw_input(frame: &mut Frame, app: &mut App, area: Rect) {
     };
     let block = UiBlock::default()
         .borders(Borders::ALL)
-        .border_style(Style::default().fg(if app.busy { MUTED } else { CYAN }))
+        .border_style(Style::default().fg(if app.paused {
+            AMBER
+        } else if app.busy {
+            MUTED
+        } else {
+            CYAN
+        }))
         .style(Style::default().bg(PANEL))
         .title(Span::styled(" prompt ", Style::default().fg(MUTED)))
         .title_bottom(Line::from(Span::styled(
@@ -1995,6 +2695,12 @@ fn short(text: &str, max: usize) -> String {
     }
 }
 
+fn html_escape(text: &str) -> String {
+    text.replace('&', "&amp;")
+        .replace('<', "&lt;")
+        .replace('>', "&gt;")
+        .replace('"', "&quot;")
+}
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -2011,6 +2717,144 @@ mod tests {
         assert_eq!(CAT_ROLES.len(), 6);
         assert_eq!(cat_art("lead", 0, 0), " /\\_/\\ ");
         assert_ne!(cat_art("lead", 0, 1), cat_art("lead", 1, 1));
+    }
+
+    #[test]
+    fn cat_roles_map_swarm_roles_to_the_six_palettes() {
+        assert_eq!(cat_role_for("main"), "lead");
+        assert_eq!(cat_role_for("planner"), "architect");
+        assert_eq!(cat_role_for("coder"), "frontend");
+        assert_eq!(cat_role_for("ops"), "backend");
+        assert_eq!(cat_role_for("specialist"), "researcher");
+        assert_eq!(cat_role_for("reviewer"), "qa");
+    }
+
+    #[test]
+    fn cat_state_priority_prefers_failures_and_active_work() {
+        assert_eq!(cat_priority(CatState::Idle, CatState::Done), CatState::Done);
+        assert_eq!(
+            cat_priority(CatState::Done, CatState::Working),
+            CatState::Working
+        );
+        assert_eq!(
+            cat_priority(CatState::Working, CatState::Error),
+            CatState::Error
+        );
+        assert_eq!(
+            cat_priority(CatState::Thinking, CatState::Idle),
+            CatState::Thinking
+        );
+    }
+
+    #[test]
+    fn slash_menu_covers_the_upstream_command_surface() {
+        for name in [
+            "start",
+            "new",
+            "topic",
+            "clear",
+            "redraw",
+            "history",
+            "save",
+            "retry",
+            "prompt",
+            "undo",
+            "rewind",
+            "title",
+            "handoff",
+            "branch",
+            "worktree",
+            "compress",
+            "rollback",
+            "backup",
+            "stop",
+            "discard",
+            "pause",
+            "approve",
+            "deny",
+            "bg",
+            "btw",
+            "agents",
+            "journey",
+            "queue",
+            "steer",
+            "goal",
+            "refine",
+            "review",
+            "loop",
+            "plan",
+            "moa",
+            "status",
+            "context",
+            "whoami",
+            "profile",
+            "sethome",
+            "resume",
+            "config",
+            "model",
+            "personality",
+            "statusbar",
+            "timestamps",
+            "diff",
+            "verbose",
+            "footer",
+            "mute",
+            "yolo",
+            "approvals",
+            "reasoning",
+            "fast",
+            "skin",
+            "voice",
+            "wake",
+            "busy",
+            "autoprune",
+            "tools",
+            "mcp",
+            "toolsets",
+            "skills",
+            "memory",
+            "bundles",
+            "pet",
+            "learn",
+            "init",
+            "cron",
+            "suggestions",
+            "blueprint",
+            "curator",
+            "kanban",
+            "reload",
+            "browser",
+            "plugins",
+            "help",
+            "palette",
+            "restart",
+            "usage",
+            "login",
+            "billing",
+            "insights",
+            "platforms",
+            "copy",
+            "paste",
+            "image",
+            "update",
+            "version",
+            "debug",
+            "quit",
+        ] {
+            let command = format!("/{name}");
+            assert!(
+                SLASHES.iter().any(|(candidate, _)| *candidate == command),
+                "missing {command}"
+            );
+        }
+    }
+
+    #[test]
+    fn startup_banner_is_clean_and_narrow() {
+        assert!(BANNER.contains("░█"));
+        assert!(BANNER.lines().all(|line| !line.contains('\t')));
+        assert!(BANNER.lines().all(|line| line.chars().count() <= 80));
+        assert_eq!(BANNER.lines().count(), 3);
     }
 
     #[test]

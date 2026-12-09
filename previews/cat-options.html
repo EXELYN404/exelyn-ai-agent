@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EXELYN · Pixel Cat Character Options</title>
+<link rel="stylesheet" href="cat-options.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <div class="brandmark">E</div>
+      <div><h1>EXELYN AGENT</h1><p>PIXEL CHARACTER LAB · TUI SIDEBAR</p></div>
+    </div>
+    <button class="demo" id="autoBtn">PAUSE LIVE DEMO</button>
+  </header>
+
+  <section class="hero">
+    <div class="kicker">04 directions · 06 agent palettes · 05 states</div>
+    <h2>Pilih karakter kucing <em>pixel art</em> untuk sidebar TUI.</h2>
+    <p>Setiap opsi memakai sprite 20×18 px, warna berbeda per agent, dan ekspresi yang berubah mengikuti kondisi: idle, thinking, working, done, dan error/denied. Preview di bawah sudah beranimasi.</p>
+    <div class="meta">
+      <span class="pill"><b>sprite</b> 20×18 px</span>
+      <span class="pill"><b>terminal</b> 10×9 cells</span>
+      <span class="pill"><b>agent</b> lead · architect · frontend · backend · researcher · qa</span>
+      <span class="pill"><b>animation</b> blink · tail · bob · sparkle</span>
+    </div>
+  </section>
+
+  <main class="grid" id="grid"></main>
+
+  <div class="foot">
+    <span>Klik <b>Pilih arah ini</b>, lalu sebutkan namanya di chat. Saya akan port ke sidebar TUI dengan animasi tick terminal.</span>
+    <span id="selectedNote">belum ada pilihan</span>
+  </div>
+</div>
+<script src="cat-options.js"></script>
+</body>
+</html>

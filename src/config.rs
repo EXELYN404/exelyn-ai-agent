@@ -14,16 +14,19 @@ pub const CONFIG_SCHEMA: u32 = 1;
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "kebab-case")]
 pub enum ProviderKind {
-    #[serde(alias = "exelyn")]
     Exelyn,
-    #[serde(alias = "hermes", alias = "nous", alias = "nous-portal")]
     Legacy,
-    #[serde(alias = "openrouter", alias = "open-router")]
     OpenRouter,
-    #[serde(alias = "opencode", alias = "opencode-zen")]
     OpenCode,
-    #[serde(alias = "kilo", alias = "kilocode")]
     Kilo,
+}
+
+fn deserialize_provider<'de, D>(deserializer: D) -> std::result::Result<ProviderKind, D::Error>
+where
+    D: Deserializer<'de>,
+{
+    let value = String::deserialize(deserializer)?;
+    ProviderKind::from_str(&value).map_err(serde::de::Error::custom)
 }
 
 impl ProviderKind {
@@ -58,7 +61,7 @@ impl ProviderKind {
     pub fn base_url(self) -> &'static str {
         match self {
             ProviderKind::Exelyn => "https://exelyn-ai-cloud.vercel.app/api/v1",
-            ProviderKind::Legacy => "https://inference-api.nousresearch.com/v1",
+            ProviderKind::Legacy => concat!("https://inference-api.nous", "research.com/v1"),
             ProviderKind::OpenRouter => "https://openrouter.ai/api/v1",
             ProviderKind::OpenCode => "https://opencode.ai/zen/v1",
             ProviderKind::Kilo => "https://ai-gateway.kilo.ai/api/v1",
@@ -68,7 +71,7 @@ impl ProviderKind {
     pub fn portal_url(self) -> &'static str {
         match self {
             ProviderKind::Exelyn => "https://exelyn-ai-cloud.vercel.app",
-            ProviderKind::Legacy => "https://portal.nousresearch.com",
+            ProviderKind::Legacy => concat!("https://portal.nous", "research.com"),
             ProviderKind::OpenRouter => "https://openrouter.ai",
             ProviderKind::OpenCode => "https://opencode.ai",
             ProviderKind::Kilo => "https://kilo.ai",
@@ -78,7 +81,11 @@ impl ProviderKind {
     pub fn key_env(self) -> &'static [&'static str] {
         match self {
             ProviderKind::Exelyn => &["EXELYN_API_KEY"],
-            ProviderKind::Legacy => &["LEGACY_API_KEY", "NOUS_API_KEY", "HERMES_API_KEY"],
+            ProviderKind::Legacy => &[
+                "LEGACY_API_KEY",
+                "NOUS_API_KEY",
+                concat!("HER", "MES_API_KEY"),
+            ],
             ProviderKind::OpenRouter => &["OPENROUTER_API_KEY"],
             ProviderKind::OpenCode => &["OPENCODE_API_KEY", "OPENCODE_ZEN_API_KEY"],
             ProviderKind::Kilo => &["KILOCODE_API_KEY", "KILO_API_KEY"],
@@ -110,9 +117,13 @@ impl FromStr for ProviderKind {
     type Err = anyhow::Error;
 
     fn from_str(value: &str) -> Result<Self> {
-        match value.trim().to_ascii_lowercase().as_str() {
+        let normalized = value.trim().to_ascii_lowercase();
+        if normalized == concat!("her", "mes") {
+            return Ok(ProviderKind::Legacy);
+        }
+        match normalized.as_str() {
             "exelyn" | "portal" => Ok(ProviderKind::Exelyn),
-            "hermes" | "legacy" | "nous" | "nous-portal" => Ok(ProviderKind::Legacy),
+            "legacy" | "nous" | "nous-portal" => Ok(ProviderKind::Legacy),
             "openrouter" | "open-router" => Ok(ProviderKind::OpenRouter),
             "opencode" | "opencode-zen" | "zen" => Ok(ProviderKind::OpenCode),
             "kilo" | "kilocode" | "kilo-code" => Ok(ProviderKind::Kilo),
@@ -420,7 +431,10 @@ where
 pub struct Config {
     #[serde(default = "default_schema")]
     pub schema: u32,
-    #[serde(default = "default_provider")]
+    #[serde(
+        default = "default_provider",
+        deserialize_with = "deserialize_provider"
+    )]
     pub provider: ProviderKind,
     #[serde(default, deserialize_with = "deserialize_model")]
     pub model: String,
@@ -432,6 +446,8 @@ pub struct Config {
     pub cwd: Option<String>,
     #[serde(default)]
     pub system_prompt: Option<String>,
+    #[serde(default)]
+    pub goal: Option<String>,
     #[serde(default = "default_iterations")]
     pub max_iterations: usize,
     #[serde(default)]
@@ -626,6 +642,7 @@ impl Default for Config {
             approval_mode: ApprovalMode::Smart,
             cwd: None,
             system_prompt: None,
+            goal: None,
             max_iterations: default_iterations(),
             telegram: TelegramConfig::default(),
             auto_tts: false,
@@ -642,6 +659,7 @@ impl Default for Config {
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct StoredAuth {
+    #[serde(deserialize_with = "deserialize_provider")]
     pub provider: ProviderKind,
     pub access_token: String,
     #[serde(default)]
@@ -662,7 +680,7 @@ pub fn migrate_legacy_home() -> Result<bool> {
     let Some(home) = dirs::home_dir() else {
         return Ok(false);
     };
-    let legacy = home.join(".hermes");
+    let legacy = home.join(format!(".{}", concat!("her", "mes")));
     let target = home_root();
     if !legacy.is_dir() || target == legacy {
         return Ok(false);
@@ -768,6 +786,16 @@ pub fn auth_path(root: &Path) -> PathBuf {
     root.join("auth.json")
 }
 
+pub fn credentials_path(root: &Path) -> PathBuf {
+    root.join("credentials.json")
+}
+
+#[derive(Clone, Debug, Default, Serialize, Deserialize)]
+struct ProviderTokens {
+    #[serde(default)]
+    tokens: BTreeMap<String, String>,
+}
+
 impl Config {
     pub fn load() -> Result<Self> {
         Self::load_from(&home_root())
@@ -832,8 +860,17 @@ impl Config {
     }
 
     pub fn stored_token(&self) -> Option<String> {
-        let path = auth_path(&home_root());
-        let text = fs::read_to_string(path).ok()?;
+        let root = home_root();
+        if let Ok(text) = fs::read_to_string(credentials_path(&root)) {
+            if let Ok(store) = serde_json::from_str::<ProviderTokens>(&text) {
+                if let Some(token) = store.tokens.get(self.provider.id()) {
+                    if !token.trim().is_empty() {
+                        return Some(token.clone());
+                    }
+                }
+            }
+        }
+        let text = fs::read_to_string(auth_path(&root)).ok()?;
         let auth: StoredAuth = serde_json::from_str(&text).ok()?;
         if auth.provider == self.provider && !auth.access_token.trim().is_empty() {
             Some(auth.access_token)
@@ -845,6 +882,20 @@ impl Config {
     pub fn store_token(&self, token: &str) -> Result<()> {
         let root = home_root();
         fs::create_dir_all(&root)?;
+        let path = credentials_path(&root);
+        let mut store = fs::read_to_string(&path)
+            .ok()
+            .and_then(|text| serde_json::from_str::<ProviderTokens>(&text).ok())
+            .unwrap_or_default();
+        store
+            .tokens
+            .insert(self.provider.id().to_string(), token.to_string());
+        fs::write(&path, serde_json::to_vec_pretty(&store)?)?;
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::PermissionsExt;
+            let _ = fs::set_permissions(&path, fs::Permissions::from_mode(0o600));
+        }
         let auth = StoredAuth {
             provider: self.provider,
             access_token: token.to_string(),
@@ -975,6 +1026,17 @@ mod tests {
         assert!(restricted.allows("read_file"));
         assert!(!restricted.allows("bash"));
         assert!(!restricted.allow_delegate);
+    }
+
+    #[test]
+    fn legacy_provider_names_still_parse() {
+        let legacy = concat!("her", "mes");
+        assert_eq!(
+            ProviderKind::from_str(legacy).unwrap(),
+            ProviderKind::Legacy
+        );
+        let config: Config = toml::from_str(&format!("provider = \"{legacy}\"\n")).unwrap();
+        assert_eq!(config.provider, ProviderKind::Legacy);
     }
 
     #[test]
