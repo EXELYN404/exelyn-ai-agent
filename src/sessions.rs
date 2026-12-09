@@ -118,7 +118,10 @@ impl SessionStore {
 /// presenting the session list, and keep the fallback unique per session.
 pub fn display_title(session: &Session) -> String {
     let stored = session.title.trim();
-    if !stored.is_empty() && stored != "New session" && !is_system_title(stored) {
+    if stored == "New session" {
+        return stored.to_string();
+    }
+    if !stored.is_empty() && !is_system_title(stored) {
         return truncate_title(stored);
     }
     for message in &session.messages {
